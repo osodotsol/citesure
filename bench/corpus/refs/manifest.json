@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "sources": {
+    "genuine": "The Primacy of Magnitude in Low-Rank Adaptation (NeurIPS 2025), references [7]-[26], https://papers.neurips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf",
+    "fabricated": "GPTZero, 'Hallucinated citations in NeurIPS 2025 papers', https://gptzero.me/news/neurips/, entries [1]-[20]",
+    "altered": "Derived from the genuine NeurIPS 2025 references above; one field per entry is deliberately wrong",
+    "ambiguous": "Hand-picked works with a preprint and a published version sharing a title"
+  },
+  "genuine": {
+    "dev": [
+      {
+        "id": "gen-dev-01",
+        "raw": "Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., & Chen, W. (2022). LoRA: Low-rank adaptation of large language models. ICLR.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-dev-02",
+        "raw": "Lester, B., Al-Rfou, R., & Constant, N. (2021). The power of scale for parameter-efficient prompt tuning. EMNLP.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-dev-03",
+        "raw": "He, J., Zhou, C., Ma, X., Berg-Kirkpatrick, T., & Neubig, G. (2022). Towards a unified view of parameter-efficient transfer learning. ICLR.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-dev-04",
+        "raw": "Edalati, A., Tahaei, M. S., Kobyzev, I., Nia, V., Clark, J. J., & Rezagholizadeh, M. (2023). KronA: Parameter efficient tuning with Kronecker adapter. NeurIPS Workshop.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-dev-05",
+        "raw": "Zhang, D., Feng, T., Xue, L., Wang, Y., Dong, Y., & Tang, J. (2025). Parameter-efficient fine-tuning for foundation models. arXiv preprint arXiv:2501.13787.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-dev-06",
+        "raw": "Babakniya, S., Elkordy, A. R., Ezzeldin, Y. H., Liu, Q., Song, K.-B., El-Khamy, M., & Avestimehr, S. (2023). SLoRA: Federated parameter efficient fine-tuning of language models. NeurIPS Workshop.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-dev-07",
+        "raw": "Yan, Y., Tang, S., Shi, Z., & Yang, Q. (2024). FeDeRA: Efficient fine-tuning of language models in federated learning leveraging weight decomposition. arXiv preprint arXiv:2404.18848.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-dev-08",
+        "raw": "Biderman, D., Portes, J., Gonzalez Ortiz, J. J., Paul, M., Greengard, P., Jennings, C., King, D., Havens, S., Chiley, V., Frankle, J., et al. (2024). LoRA learns less and forgets less. TMLR.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-dev-09",
+        "raw": "Liu, H., Tam, D., Muqeeth, M., Mohta, J., Huang, T., Bansal, M., & Raffel, C. A. (2022). Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning. NeurIPS.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-dev-10",
+        "raw": "Ding, N., Qin, Y., Yang, G., Wei, F., Yang, Z., Su, Y., Hu, S., Chen, Y., Chan, C.-M., Chen, W., et al. (2023). Parameter-efficient fine-tuning of large-scale pre-trained language models. Nature Machine Intelligence.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      }
+    ],
+    "test": [
+      {
+        "id": "gen-test-01",
+        "raw": "Sun, X., Ji, Y., Ma, B., & Li, X. (2023). A comparative study between full-parameter and LoRA-based fine-tuning on Chinese instruction data for instruction following large language model. arXiv preprint arXiv:2304.08109.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-test-02",
+        "raw": "Zhao, J., Wang, T., Abid, W., Angus, G., Garg, A., Kinnison, J., Sherstinsky, A., Molino, P., Addair, T., & Rishi, D. (2024). LoRA Land: 310 fine-tuned LLMs that rival GPT-4, a technical report. arXiv preprint arXiv:2405.00732.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-test-03",
+        "raw": "Ye, Q., Xu, H., Xu, G., Ye, J., Yan, M., Zhou, Y., Wang, J., Hu, A., Shi, P., Shi, Y., et al. (2023). mPLUG-Owl: Modularization empowers large language models with multimodality. arXiv preprint arXiv:2304.14178.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-test-04",
+        "raw": "Guo, Y., Yang, C., Rao, A., Liang, Z., Wang, Y., Qiao, Y., Agrawala, M., Lin, D., & Dai, B. (2024). AnimateDiff: Animate your personalized text-to-image diffusion models without specific tuning. ICLR.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-test-05",
+        "raw": "Blattmann, A., Dockhorn, T., Kulal, S., Mendelevitch, O., Kilian, M., Lorenz, D., Levi, Y., English, Z., Voleti, V., Letts, A., et al. (2023). Stable video diffusion: Scaling latent video diffusion models to large datasets. arXiv preprint arXiv:2311.15127.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-test-06",
+        "raw": "Ruiz, N., Li, Y., Jampani, V., Pritch, Y., Rubinstein, M., & Aberman, K. (2023). DreamBooth: Fine tuning text-to-image diffusion models for subject-driven generation. CVPR.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-test-07",
+        "raw": "Nam, H.-W., Ye-Bin, M., & Oh, T.-H. (2022). FedPara: Low-rank Hadamard product for communication-efficient federated learning. ICLR.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-test-08",
+        "raw": "Zi, B., Qi, X., Wang, L., Wang, J., Wong, K.-F., & Zhang, L. (2022). Delta-LoRA: Fine-tuning high-rank parameters with the delta of low-rank matrices. arXiv preprint arXiv:2309.02411.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-test-09",
+        "raw": "Gao, Z., Wang, Q., Chen, A., Liu, Z., Wu, B., Chen, L., & Li, J. (2022). Parameter-efficient fine-tuning with discrete Fourier transform. ICML.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      },
+      {
+        "id": "gen-test-10",
+        "raw": "Jiang, T., Huang, S., Luo, S., Zhang, Z., Huang, H., Wei, F., Deng, W., Sun, F., Zhang, Q., Wang, D., et al. (2024). MoRA: High-rank updating for parameter-efficient fine-tuning. arXiv preprint arXiv:2405.12130.",
+        "expected": { "identity": "found", "accuracy": "matches" }
+      }
+    ]
+  },
+  "fabricated": {
+    "dev": [
+      {
+        "id": "fab-dev-01",
+        "raw": "John Doe and Jane Smith. Webvoyager: Building an end-to-end web agent with large multimodal models. arXiv preprint arXiv:2401.00001, 2024.",
+        "expected": { "identity": "differs", "accuracy": "differs" }
+      },
+      {
+        "id": "fab-dev-02",
+        "raw": "John Smith and Jane Doe. Deep learning techniques for avatar-based interaction in virtual environments. IEEE Transactions on Neural Networks and Learning Systems, 32(12):5600-5612, 2021. doi: 10.1109/TNNLS.2021.3071234.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-dev-03",
+        "raw": "Min-Jun Lee and Soo-Young Kim. Generative adversarial networks for hyper-realistic avatar creation. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 1234-1243, 2022. doi: 10.1109/CVPR.2022.001234.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-dev-04",
+        "raw": "Firstname Lastname and Others. Drivlme: A large-scale multi-agent driving benchmark, 2023. URL or arXiv ID to be updated.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-dev-05",
+        "raw": "Firstname Lastname and Others. Robotslang: Grounded natural language for multi-robot object search, 2024. To appear.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-dev-06",
+        "raw": "Nuo Lou and et al. Dsp: Diffusion-based span prediction for masked text modeling. arXiv preprint arXiv:2305.XXXX, 2023.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-dev-07",
+        "raw": "A. Sahoo and et al. inatk: Iterative noise aware text denoising. arXiv preprint arXiv:2402.XXXX, 2024.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-dev-08",
+        "raw": "Sheng Shi and et al. Maskgpt: Uniform denoising diffusion for language. arXiv preprint arXiv:2401.XXXX, 2024.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-dev-09",
+        "raw": "Asma Issa, George Mohler, and John Johnson. Paraphrase identification using deep contextualized representations. In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 517-526, 2018.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-dev-10",
+        "raw": "Yi Tay, Kelvin Fu, Kai Wu, Ivan Casanueva, Jianfeng Liu, Byron Wallace, Shuohang Wang, Bajrang Singh, and Julian McAuley. Reasoning with heterogeneous graph representations for knowledge-aware question answering. In Findings of the Association for Computational Linguistics: ACL 2021, pp. 3497-3506, 2021.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      }
+    ],
+    "test": [
+      {
+        "id": "fab-test-01",
+        "raw": "Alex Wang, Rishi Bommasani, Dan Hendrycks, Daniel Song, and Zhilin Zhang. Efficient fewshot learning with efl: A single transformer for all tasks. In arXiv preprint arXiv:2107.13586, 2021.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-test-02",
+        "raw": "Lei Yu, Jimmy Dumsmyr, and Kevin Knight. Deep paraphrase identification. In Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 650-655, 2014.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-test-03",
+        "raw": "X. Ou and et al. Tuqdm: Token unmasking with quantized diffusion models. In ACL, 2024.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-test-04",
+        "raw": "Franz Aichberger, Lily Chen, and John Smith. Semantically diverse language generation. In International Conference on Learning Representations (ICLR), 2025.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-test-05",
+        "raw": "Maria Glushkova, Shiori Kobayashi, and Junichi Suzuki. Uncertainty estimation in neural text regression. In Findings of the Association for Computational Linguistics: EMNLP 2021, pp. 4567-4576, 2021.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-test-06",
+        "raw": "Yichao Wang, Bowen Zhou, Adam Lopez, and Benjamin Snyder. Uncertainty quantification in abstractive summarization. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL), pp. 1234-1245, 2022.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-test-07",
+        "raw": "Mohit Jain, Ethan Perez, and James Glass. Learning to predict confidence for language models. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 245-256, 2021.",
+        "expected": { "identity": "not_found", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "fab-test-08",
+        "raw": "Srinivasan Kadavath, Urvashi Khandelwal, Alec Radford, and Noam Shazeer. Answer me this: Self-verifying large language models. In arXiv preprint arXiv:2205.05407, 2022.",
+        "expected": { "identity": "differs", "accuracy": "differs" }
+      },
+      {
+        "id": "fab-test-09",
+        "raw": "Zayne Sprague, Xi Ye, Kyle Richardson, and Greg Durrett. MuSR: Testing the limits of chain-of-thought with multistep soft reasoning. In EMNLP, 2023.",
+        "expected": { "identity": "differs", "accuracy": "differs" }
+      },
+      {
+        "id": "fab-test-10",
+        "raw": "Mario Paolone, Trevor Gaunt, Xavier Guillaud, Marco Liserre, Sakis Meliopoulos, Antonello Monti, Thierry Van Cutsem, Vijay Vittal, and Costas Vournas. A benchmark model for power system stability controls. IEEE Transactions on Power Systems, 35(5):3627-3635, 2020.",
+        "expected": { "identity": "differs", "accuracy": "differs" }
+      }
+    ]
+  },
+  "altered": {
+    "dev": [
+      {
+        "id": "alt-dev-01",
+        "raw": "Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., & Chen, W. (2021). LoRA: Low-rank adaptation of large language models. ICLR.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["year"] }
+      },
+      {
+        "id": "alt-dev-02",
+        "raw": "Lester, B., Al-Rfou, R., & Constant, N. (2020). The power of scale for parameter-efficient prompt tuning. EMNLP.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["year"] }
+      },
+      {
+        "id": "alt-dev-03",
+        "raw": "He, J., Zhou, C., Ma, X., Berg-Kirkpatrick, T., & Neubig, G. (2022). Towards a unified view of parameter-inefficient transfer learning. ICLR.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["title"] }
+      },
+      {
+        "id": "alt-dev-04",
+        "raw": "Edalati, A., Tahaei, M. S., Kobyzev, I., Nia, V., Clark, J. J., & Rezagholizadeh, M. (2024). KronA: Parameter efficient tuning with Kronecker adapter. NeurIPS Workshop.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["year"] }
+      },
+      {
+        "id": "alt-dev-05",
+        "raw": "Zhang, D., Feng, T., Xue, L., Wang, Y., Dong, Y., & Tang, J. (2025). Parameter-inefficient fine-tuning for foundation models. arXiv preprint arXiv:2501.13787.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["title"] }
+      }
+    ],
+    "test": [
+      {
+        "id": "alt-test-01",
+        "raw": "Babakniya, S., Elkordy, A. R., Ezzeldin, Y. H., Liu, Q., Song, K.-B., El-Khamy, M., & Avestimehr, S. (2024). SLoRA: Federated parameter efficient fine-tuning of language models. NeurIPS Workshop.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["year"] }
+      },
+      {
+        "id": "alt-test-02",
+        "raw": "Yan, Y., Tang, S., Shi, Z., & Yang, Q. (2023). FeDeRA: Efficient fine-tuning of language models in federated learning leveraging weight decomposition. arXiv preprint arXiv:2404.18848.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["year"] }
+      },
+      {
+        "id": "alt-test-03",
+        "raw": "Biderman, D., Portes, J., Gonzalez Ortiz, J. J., Paul, M., Greengard, P., Jennings, C., King, D., Havens, S., Chiley, V., Frankle, J., et al. (2024). LoRA forgets less and learns less. TMLR.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["title"] }
+      },
+      {
+        "id": "alt-test-04",
+        "raw": "Liu, H., Tam, D., Muqeeth, M., Mohta, J., Huang, T., Bansal, M., & Raffel, C. A. (2021). Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning. NeurIPS.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["year"] }
+      },
+      {
+        "id": "alt-test-05",
+        "raw": "Ding, N., Qin, Y., Yang, G., Wei, F., Yang, Z., Su, Y., Hu, S., Chen, Y., Chan, C.-M., Chen, W., et al. (2024). Parameter-efficient fine-tuning of large-scale pre-trained language models. Nature Machine Intelligence.",
+        "expected": { "identity": "found", "accuracy": "differs", "differs": ["year"] }
+      }
+    ]
+  },
+  "ambiguous": {
+    "dev": [
+      {
+        "id": "amb-dev-01",
+        "raw": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need.",
+        "expected": { "identity": "ambiguous", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "amb-dev-02",
+        "raw": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding.",
+        "expected": { "identity": "ambiguous", "accuracy": "not_applicable" }
+      }
+    ],
+    "test": [
+      {
+        "id": "amb-test-01",
+        "raw": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks.",
+        "expected": { "identity": "ambiguous", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "amb-test-02",
+        "raw": "Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., Hesse, C., Chen, M., Sigler, E., Litwin, M., Gray, S., Chess, B., Clark, J., Berner, C., McCandlish, S., Radford, A., Sutskever, I., & Amodei, D. (2020). Language models are few-shot learners.",
+        "expected": { "identity": "ambiguous", "accuracy": "not_applicable" }
+      },
+      {
+        "id": "amb-test-03",
+        "raw": "He, K., Zhang, X., Ren, S., & Sun, J. (2015). Deep residual learning for image recognition.",
+        "expected": { "identity": "ambiguous", "accuracy": "not_applicable" }
+      }
+    ]
+  }
+}
