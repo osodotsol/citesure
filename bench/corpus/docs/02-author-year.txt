@@ -1,0 +1,15 @@
+Contextual word representations changed how NLP systems are built (Smith, 2019). Retrieval-augmented generation combines retrieval with generation (Lewis et al., 2020). BERT introduced deep bidirectional pre-training (Devlin et al., 2019). Lewis et al. (2020) show that retrieval improves knowledge-intensive tasks. Smith (2019) surveys contextual representations.
+
+References
+
+Smith, N. A. (2019). Contextual word representations: A contextual
+  introduction. arXiv:1902.06006.
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N.,
+  Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., &
+  Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive
+  NLP tasks. Advances in Neural Information Processing Systems.
+  arXiv:2005.11401.
+Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT:
+  Pre-training of deep bidirectional transformers for language
+  understanding. Proceedings of NAACL-HLT. https://doi.org/10.18653/v1/N19-1423.
+  arXiv:1810.04805.

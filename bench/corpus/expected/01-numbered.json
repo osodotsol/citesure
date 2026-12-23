@@ -1,0 +1,146 @@
+{
+  "id": "01-numbered",
+  "category": [
+    "numbered",
+    "range",
+    "list"
+  ],
+  "description": "Numbered markers with a range and a comma list.",
+  "style": "numbered",
+  "referenceCount": 4,
+  "totalEntriesInDraft": 4,
+  "references": [
+    {
+      "key": "vaswani2017",
+      "index": 1,
+      "raw": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.",
+      "title": "Attention is all you need",
+      "authors": [
+        "Vaswani, A.",
+        "Shazeer, N.",
+        "Parmar, N.",
+        "Uszkoreit, J.",
+        "Jones, L.",
+        "Gomez, A. N.",
+        "Kaiser, Ł.",
+        "Polosukhin, I."
+      ],
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "1706.03762",
+      "readable": true
+    },
+    {
+      "key": "devlin2019",
+      "index": 2,
+      "raw": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT. https://doi.org/10.18653/v1/N19-1423. arXiv:1810.04805.",
+      "title": "BERT: Pre-training of deep bidirectional transformers for language understanding",
+      "authors": [
+        "Devlin, J.",
+        "Chang, M.-W.",
+        "Lee, K.",
+        "Toutanova, K."
+      ],
+      "year": 2019,
+      "venue": "Proceedings of NAACL-HLT",
+      "doi": "10.18653/v1/N19-1423",
+      "arxivId": "1810.04805",
+      "readable": true
+    },
+    {
+      "key": "lewis2020",
+      "index": 3,
+      "raw": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems. arXiv:2005.11401.",
+      "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+      "authors": [
+        "Lewis, P.",
+        "Perez, E.",
+        "Piktus, A.",
+        "Petroni, F.",
+        "Karpukhin, V.",
+        "Goyal, N.",
+        "Küttler, H.",
+        "Lewis, M.",
+        "Yih, W.-t.",
+        "Rocktäschel, T.",
+        "Riedel, S.",
+        "Kiela, D."
+      ],
+      "year": 2020,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "2005.11401",
+      "readable": true
+    },
+    {
+      "key": "lecun2015",
+      "index": 4,
+      "raw": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature. https://doi.org/10.1038/nature14539.",
+      "title": "Deep learning",
+      "authors": [
+        "LeCun, Y.",
+        "Bengio, Y.",
+        "Hinton, G."
+      ],
+      "year": 2015,
+      "venue": "Nature",
+      "doi": "10.1038/nature14539",
+      "readable": true
+    }
+  ],
+  "claims": [
+    "Transformers replace recurrence with self-attention [1].",
+    "Pre-trained language models such as BERT improve many downstream tasks [2].",
+    "Retrieval-augmented generation combines a retriever with a generator [3].",
+    "Deep learning has driven progress across many domains [4].",
+    "Attention layers are the core building block of the transformer [1-3].",
+    "These ideas build on deep learning and transformers [1, 4]."
+  ],
+  "markers": [
+    {
+      "marker": "[1]",
+      "claimIndex": 0,
+      "referenceKeys": [
+        "vaswani2017"
+      ]
+    },
+    {
+      "marker": "[2]",
+      "claimIndex": 1,
+      "referenceKeys": [
+        "devlin2019"
+      ]
+    },
+    {
+      "marker": "[3]",
+      "claimIndex": 2,
+      "referenceKeys": [
+        "lewis2020"
+      ]
+    },
+    {
+      "marker": "[4]",
+      "claimIndex": 3,
+      "referenceKeys": [
+        "lecun2015"
+      ]
+    },
+    {
+      "marker": "[1-3]",
+      "claimIndex": 4,
+      "referenceKeys": [
+        "vaswani2017",
+        "devlin2019",
+        "lewis2020"
+      ]
+    },
+    {
+      "marker": "[1, 4]",
+      "claimIndex": 5,
+      "referenceKeys": [
+        "vaswani2017",
+        "lecun2015"
+      ]
+    }
+  ],
+  "issues": []
+}

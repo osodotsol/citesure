@@ -1,0 +1,7 @@
+Les transformateurs remplacent la récurrence par l'auto-attention [1].
+Les modèles de langue pré-entraînés améliorent de nombreuses tâches [2].
+
+Références
+
+[1] Vaswani, A., Shazeer, N., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.
+[2] Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT. arXiv:1810.04805.

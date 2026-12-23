@@ -1,0 +1,18 @@
+{
+  "id": "07-garbage",
+  "category": [
+    "invalid",
+    "garbage",
+    "F05"
+  ],
+  "description": "Symbols and numbers with no readable prose or reference list.",
+  "style": null,
+  "referenceCount": 0,
+  "totalEntriesInDraft": 0,
+  "references": [],
+  "claims": [],
+  "markers": [],
+  "issues": [
+    "F05"
+  ]
+}

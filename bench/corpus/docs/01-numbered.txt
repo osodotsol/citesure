@@ -1,0 +1,8 @@
+Transformers replace recurrence with self-attention [1]. Pre-trained language models such as BERT improve many downstream tasks [2]. Retrieval-augmented generation combines a retriever with a generator [3]. Deep learning has driven progress across many domains [4]. Attention layers are the core building block of the transformer [1-3]. These ideas build on deep learning and transformers [1, 4].
+
+References
+
+[1] Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.
+[2] Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT. https://doi.org/10.18653/v1/N19-1423. arXiv:1810.04805.
+[3] Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems. arXiv:2005.11401.
+[4] LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature. https://doi.org/10.1038/nature14539.

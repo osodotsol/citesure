@@ -1,0 +1,9 @@
+Transformers rely on self-attention [1]. The same transformer paper is cited twice here [2]. An unreadable entry is cited here [3]. Another incomplete entry is cited here [4]. Residual networks made very deep models trainable [5]. This marker has no matching entry [9].
+
+References
+
+[1] Vaswani, A., Shazeer, N., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.
+[2] Vaswani, A., Shazeer, N., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.
+[3] ???
+[4] Smith, J. (2020).
+[5] He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. https://doi.org/10.1109/CVPR.2016.90. arXiv:1512.03385.

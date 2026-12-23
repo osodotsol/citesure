@@ -1,0 +1,1053 @@
+{
+  "id": "04-over-limit",
+  "category": [
+    "numbered",
+    "F02",
+    "over-limit"
+  ],
+  "description": "Sixty-one numbered entries; the parser keeps the first 60 and raises F02.",
+  "style": "numbered",
+  "referenceCount": 60,
+  "totalEntriesInDraft": 61,
+  "omittedEntryCount": 1,
+  "references": [
+    {
+      "key": "vaswani2017",
+      "index": 1,
+      "raw": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.",
+      "title": "Attention is all you need",
+      "authors": [
+        "Vaswani, A.",
+        "Shazeer, N.",
+        "Parmar, N.",
+        "Uszkoreit, J.",
+        "Jones, L.",
+        "Gomez, A. N.",
+        "Kaiser, Ł.",
+        "Polosukhin, I."
+      ],
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "1706.03762",
+      "readable": true
+    },
+    {
+      "key": "devlin2019",
+      "index": 2,
+      "raw": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT. https://doi.org/10.18653/v1/N19-1423. arXiv:1810.04805.",
+      "title": "BERT: Pre-training of deep bidirectional transformers for language understanding",
+      "authors": [
+        "Devlin, J.",
+        "Chang, M.-W.",
+        "Lee, K.",
+        "Toutanova, K."
+      ],
+      "year": 2019,
+      "venue": "Proceedings of NAACL-HLT",
+      "doi": "10.18653/v1/N19-1423",
+      "arxivId": "1810.04805",
+      "readable": true
+    },
+    {
+      "key": "lewis2020",
+      "index": 3,
+      "raw": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems. arXiv:2005.11401.",
+      "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+      "authors": [
+        "Lewis, P.",
+        "Perez, E.",
+        "Piktus, A.",
+        "Petroni, F.",
+        "Karpukhin, V.",
+        "Goyal, N.",
+        "Küttler, H.",
+        "Lewis, M.",
+        "Yih, W.-t.",
+        "Rocktäschel, T.",
+        "Riedel, S.",
+        "Kiela, D."
+      ],
+      "year": 2020,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "2005.11401",
+      "readable": true
+    },
+    {
+      "key": "lecun2015",
+      "index": 4,
+      "raw": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature. https://doi.org/10.1038/nature14539.",
+      "title": "Deep learning",
+      "authors": [
+        "LeCun, Y.",
+        "Bengio, Y.",
+        "Hinton, G."
+      ],
+      "year": 2015,
+      "venue": "Nature",
+      "doi": "10.1038/nature14539",
+      "readable": true
+    },
+    {
+      "key": "he2016",
+      "index": 5,
+      "raw": "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. https://doi.org/10.1109/CVPR.2016.90. arXiv:1512.03385.",
+      "title": "Deep residual learning for image recognition",
+      "authors": [
+        "He, K.",
+        "Zhang, X.",
+        "Ren, S.",
+        "Sun, J."
+      ],
+      "year": 2016,
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "doi": "10.1109/CVPR.2016.90",
+      "arxivId": "1512.03385",
+      "readable": true
+    },
+    {
+      "key": "krizhevsky2012",
+      "index": 6,
+      "raw": "Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. Advances in Neural Information Processing Systems.",
+      "title": "ImageNet classification with deep convolutional neural networks",
+      "authors": [
+        "Krizhevsky, A.",
+        "Sutskever, I.",
+        "Hinton, G. E."
+      ],
+      "year": 2012,
+      "venue": "Advances in Neural Information Processing Systems",
+      "readable": true
+    },
+    {
+      "key": "brown2020",
+      "index": 7,
+      "raw": "Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., Hesse, C., Chen, M., Sigler, E., Litwin, M., Gray, S., Chess, B., Clark, J., Berner, C., McCandlish, S., Radford, A., Sutskever, I., & Amodei, D. (2020). Language models are few-shot learners. Advances in Neural Information Processing Systems. arXiv:2005.14165.",
+      "title": "Language models are few-shot learners",
+      "authors": [
+        "Brown, T. B.",
+        "Mann, B.",
+        "Ryder, N.",
+        "Subbiah, M.",
+        "Kaplan, J.",
+        "Dhariwal, P.",
+        "Neelakantan, A.",
+        "Shyam, P.",
+        "Sastry, G.",
+        "Askell, A.",
+        "Agarwal, S.",
+        "Herbert-Voss, A.",
+        "Krueger, G.",
+        "Henighan, T.",
+        "Child, R.",
+        "Ramesh, A.",
+        "Ziegler, D. M.",
+        "Wu, J.",
+        "Winter, C.",
+        "Hesse, C.",
+        "Chen, M.",
+        "Sigler, E.",
+        "Litwin, M.",
+        "Gray, S.",
+        "Chess, B.",
+        "Clark, J.",
+        "Berner, C.",
+        "McCandlish, S.",
+        "Radford, A.",
+        "Sutskever, I.",
+        "Amodei, D."
+      ],
+      "year": 2020,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "2005.14165",
+      "readable": true
+    },
+    {
+      "key": "hochreiter1997",
+      "index": 8,
+      "raw": "Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. Neural Computation. https://doi.org/10.1162/neco.1997.9.8.1735.",
+      "title": "Long short-term memory",
+      "authors": [
+        "Hochreiter, S.",
+        "Schmidhuber, J."
+      ],
+      "year": 1997,
+      "venue": "Neural Computation",
+      "doi": "10.1162/neco.1997.9.8.1735",
+      "readable": true
+    },
+    {
+      "key": "goodfellow2014",
+      "index": 9,
+      "raw": "Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., & Bengio, Y. (2014). Generative adversarial nets. Advances in Neural Information Processing Systems. arXiv:1406.2661.",
+      "title": "Generative adversarial nets",
+      "authors": [
+        "Goodfellow, I.",
+        "Pouget-Abadie, J.",
+        "Mirza, M.",
+        "Xu, B.",
+        "Warde-Farley, D.",
+        "Ozair, S.",
+        "Courville, A.",
+        "Bengio, Y."
+      ],
+      "year": 2014,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "1406.2661",
+      "readable": true
+    },
+    {
+      "key": "srivastava2014",
+      "index": 10,
+      "raw": "Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., & Salakhutdinov, R. (2014). Dropout: A simple way to prevent neural networks from overfitting. Journal of Machine Learning Research.",
+      "title": "Dropout: A simple way to prevent neural networks from overfitting",
+      "authors": [
+        "Srivastava, N.",
+        "Hinton, G.",
+        "Krizhevsky, A.",
+        "Sutskever, I.",
+        "Salakhutdinov, R."
+      ],
+      "year": 2014,
+      "venue": "Journal of Machine Learning Research",
+      "readable": true
+    },
+    {
+      "key": "bahdanau2015",
+      "index": 11,
+      "raw": "Bahdanau, D., Cho, K., & Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. International Conference on Learning Representations. arXiv:1409.0473.",
+      "title": "Neural machine translation by jointly learning to align and translate",
+      "authors": [
+        "Bahdanau, D.",
+        "Cho, K.",
+        "Bengio, Y."
+      ],
+      "year": 2015,
+      "venue": "International Conference on Learning Representations",
+      "arxivId": "1409.0473",
+      "readable": true
+    },
+    {
+      "key": "sutskever2014",
+      "index": 12,
+      "raw": "Sutskever, I., Vinyals, O., & Le, Q. V. (2014). Sequence to sequence learning with neural networks. Advances in Neural Information Processing Systems. arXiv:1409.3215.",
+      "title": "Sequence to sequence learning with neural networks",
+      "authors": [
+        "Sutskever, I.",
+        "Vinyals, O.",
+        "Le, Q. V."
+      ],
+      "year": 2014,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "1409.3215",
+      "readable": true
+    },
+    {
+      "key": "mikolov2013a",
+      "index": 13,
+      "raw": "Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). Efficient estimation of word representations in vector space. arXiv preprint. arXiv:1301.3781.",
+      "title": "Efficient estimation of word representations in vector space",
+      "authors": [
+        "Mikolov, T.",
+        "Chen, K.",
+        "Corrado, G.",
+        "Dean, J."
+      ],
+      "year": 2013,
+      "venue": "arXiv preprint",
+      "arxivId": "1301.3781",
+      "readable": true
+    },
+    {
+      "key": "pennington2014",
+      "index": 14,
+      "raw": "Pennington, J., Socher, R., & Manning, C. D. (2014). GloVe: Global vectors for word representation. Proceedings of EMNLP. https://doi.org/10.3115/v1/D14-1162.",
+      "title": "GloVe: Global vectors for word representation",
+      "authors": [
+        "Pennington, J.",
+        "Socher, R.",
+        "Manning, C. D."
+      ],
+      "year": 2014,
+      "venue": "Proceedings of EMNLP",
+      "doi": "10.3115/v1/D14-1162",
+      "readable": true
+    },
+    {
+      "key": "kingma2015",
+      "index": 15,
+      "raw": "Kingma, D. P., & Ba, J. (2015). Adam: A method for stochastic optimization. International Conference on Learning Representations. arXiv:1412.6980.",
+      "title": "Adam: A method for stochastic optimization",
+      "authors": [
+        "Kingma, D. P.",
+        "Ba, J."
+      ],
+      "year": 2015,
+      "venue": "International Conference on Learning Representations",
+      "arxivId": "1412.6980",
+      "readable": true
+    },
+    {
+      "key": "rumelhart1986",
+      "index": 16,
+      "raw": "Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by back-propagating errors. Nature. https://doi.org/10.1038/323533a0.",
+      "title": "Learning representations by back-propagating errors",
+      "authors": [
+        "Rumelhart, D. E.",
+        "Hinton, G. E.",
+        "Williams, R. J."
+      ],
+      "year": 1986,
+      "venue": "Nature",
+      "doi": "10.1038/323533a0",
+      "readable": true
+    },
+    {
+      "key": "cortes1995",
+      "index": 17,
+      "raw": "Cortes, C., & Vapnik, V. (1995). Support-vector networks. Machine Learning. https://doi.org/10.1007/BF00994018.",
+      "title": "Support-vector networks",
+      "authors": [
+        "Cortes, C.",
+        "Vapnik, V."
+      ],
+      "year": 1995,
+      "venue": "Machine Learning",
+      "doi": "10.1007/BF00994018",
+      "readable": true
+    },
+    {
+      "key": "breiman2001",
+      "index": 18,
+      "raw": "Breiman, L. (2001). Random forests. Machine Learning. https://doi.org/10.1023/A:1010933404324.",
+      "title": "Random forests",
+      "authors": [
+        "Breiman, L."
+      ],
+      "year": 2001,
+      "venue": "Machine Learning",
+      "doi": "10.1023/A:1010933404324",
+      "readable": true
+    },
+    {
+      "key": "hinton2006",
+      "index": 19,
+      "raw": "Hinton, G. E., Osindero, S., & Teh, Y.-W. (2006). A fast learning algorithm for deep belief nets. Neural Computation. https://doi.org/10.1162/neco.2006.18.7.1527.",
+      "title": "A fast learning algorithm for deep belief nets",
+      "authors": [
+        "Hinton, G. E.",
+        "Osindero, S.",
+        "Teh, Y.-W."
+      ],
+      "year": 2006,
+      "venue": "Neural Computation",
+      "doi": "10.1162/neco.2006.18.7.1527",
+      "readable": true
+    },
+    {
+      "key": "hinton2006b",
+      "index": 20,
+      "raw": "Hinton, G. E., & Salakhutdinov, R. R. (2006). Reducing the dimensionality of data with neural networks. Science. https://doi.org/10.1126/science.1127647.",
+      "title": "Reducing the dimensionality of data with neural networks",
+      "authors": [
+        "Hinton, G. E.",
+        "Salakhutdinov, R. R."
+      ],
+      "year": 2006,
+      "venue": "Science",
+      "doi": "10.1126/science.1127647",
+      "readable": true
+    },
+    {
+      "key": "lecun1998",
+      "index": 21,
+      "raw": "LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE. https://doi.org/10.1109/5.726791.",
+      "title": "Gradient-based learning applied to document recognition",
+      "authors": [
+        "LeCun, Y.",
+        "Bottou, L.",
+        "Bengio, Y.",
+        "Haffner, P."
+      ],
+      "year": 1998,
+      "venue": "Proceedings of the IEEE",
+      "doi": "10.1109/5.726791",
+      "readable": true
+    },
+    {
+      "key": "rabiner1989",
+      "index": 22,
+      "raw": "Rabiner, L. R. (1989). A tutorial on hidden Markov models and selected applications in speech recognition. Proceedings of the IEEE. https://doi.org/10.1109/5.18626.",
+      "title": "A tutorial on hidden Markov models and selected applications in speech recognition",
+      "authors": [
+        "Rabiner, L. R."
+      ],
+      "year": 1989,
+      "venue": "Proceedings of the IEEE",
+      "doi": "10.1109/5.18626",
+      "readable": true
+    },
+    {
+      "key": "shannon1948",
+      "index": 23,
+      "raw": "Shannon, C. E. (1948). A mathematical theory of communication. Bell System Technical Journal. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x.",
+      "title": "A mathematical theory of communication",
+      "authors": [
+        "Shannon, C. E."
+      ],
+      "year": 1948,
+      "venue": "Bell System Technical Journal",
+      "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+      "readable": true
+    },
+    {
+      "key": "turing1950",
+      "index": 24,
+      "raw": "Turing, A. M. (1950). Computing machinery and intelligence. Mind. https://doi.org/10.1093/mind/LIX.236.433.",
+      "title": "Computing machinery and intelligence",
+      "authors": [
+        "Turing, A. M."
+      ],
+      "year": 1950,
+      "venue": "Mind",
+      "doi": "10.1093/mind/LIX.236.433",
+      "readable": true
+    },
+    {
+      "key": "rosenblatt1958",
+      "index": 25,
+      "raw": "Rosenblatt, F. (1958). The perceptron: A probabilistic model for information storage and organization in the brain. Psychological Review. https://doi.org/10.1037/h0042519.",
+      "title": "The perceptron: A probabilistic model for information storage and organization in the brain",
+      "authors": [
+        "Rosenblatt, F."
+      ],
+      "year": 1958,
+      "venue": "Psychological Review",
+      "doi": "10.1037/h0042519",
+      "readable": true
+    },
+    {
+      "key": "fukushima1980",
+      "index": 26,
+      "raw": "Fukushima, K. (1980). Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position. Biological Cybernetics. https://doi.org/10.1007/BF00344251.",
+      "title": "Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position",
+      "authors": [
+        "Fukushima, K."
+      ],
+      "year": 1980,
+      "venue": "Biological Cybernetics",
+      "doi": "10.1007/BF00344251",
+      "readable": true
+    },
+    {
+      "key": "lecun1989",
+      "index": 27,
+      "raw": "LeCun, Y., Boser, B., Denker, J. S., Henderson, D., Howard, R. E., Hubbard, W., & Jackel, L. D. (1989). Backpropagation applied to handwritten zip code recognition. Neural Computation. https://doi.org/10.1162/neco.1989.1.4.541.",
+      "title": "Backpropagation applied to handwritten zip code recognition",
+      "authors": [
+        "LeCun, Y.",
+        "Boser, B.",
+        "Denker, J. S.",
+        "Henderson, D.",
+        "Howard, R. E.",
+        "Hubbard, W.",
+        "Jackel, L. D."
+      ],
+      "year": 1989,
+      "venue": "Neural Computation",
+      "doi": "10.1162/neco.1989.1.4.541",
+      "readable": true
+    },
+    {
+      "key": "simonyan2015",
+      "index": 28,
+      "raw": "Simonyan, K., & Zisserman, A. (2015). Very deep convolutional networks for large-scale image recognition. International Conference on Learning Representations. arXiv:1409.1556.",
+      "title": "Very deep convolutional networks for large-scale image recognition",
+      "authors": [
+        "Simonyan, K.",
+        "Zisserman, A."
+      ],
+      "year": 2015,
+      "venue": "International Conference on Learning Representations",
+      "arxivId": "1409.1556",
+      "readable": true
+    },
+    {
+      "key": "szegedy2015",
+      "index": 29,
+      "raw": "Szegedy, C., Liu, W., Jia, Y., Sermanet, P., Reed, S., Anguelov, D., Erhan, D., Vanhoucke, V., & Rabinovich, A. (2015). Going deeper with convolutions. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. https://doi.org/10.1109/CVPR.2015.7298594.",
+      "title": "Going deeper with convolutions",
+      "authors": [
+        "Szegedy, C.",
+        "Liu, W.",
+        "Jia, Y.",
+        "Sermanet, P.",
+        "Reed, S.",
+        "Anguelov, D.",
+        "Erhan, D.",
+        "Vanhoucke, V.",
+        "Rabinovich, A."
+      ],
+      "year": 2015,
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "doi": "10.1109/CVPR.2015.7298594",
+      "readable": true
+    },
+    {
+      "key": "redmon2016",
+      "index": 30,
+      "raw": "Redmon, J., Divvala, S., Girshick, R., & Farhadi, A. (2016). You only look once: Unified, real-time object detection. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. https://doi.org/10.1109/CVPR.2016.91.",
+      "title": "You only look once: Unified, real-time object detection",
+      "authors": [
+        "Redmon, J.",
+        "Divvala, S.",
+        "Girshick, R.",
+        "Farhadi, A."
+      ],
+      "year": 2016,
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "doi": "10.1109/CVPR.2016.91",
+      "readable": true
+    },
+    {
+      "key": "liu2016",
+      "index": 31,
+      "raw": "Liu, W., Anguelov, D., Erhan, D., Szegedy, C., Reed, S., Fu, C.-Y., & Berg, A. C. (2016). SSD: Single shot multibox detector. European Conference on Computer Vision. https://doi.org/10.1007/978-3-319-46448-0_2.",
+      "title": "SSD: Single shot multibox detector",
+      "authors": [
+        "Liu, W.",
+        "Anguelov, D.",
+        "Erhan, D.",
+        "Szegedy, C.",
+        "Reed, S.",
+        "Fu, C.-Y.",
+        "Berg, A. C."
+      ],
+      "year": 2016,
+      "venue": "European Conference on Computer Vision",
+      "doi": "10.1007/978-3-319-46448-0_2",
+      "readable": true
+    },
+    {
+      "key": "ren2015",
+      "index": 32,
+      "raw": "Ren, S., He, K., Girshick, R., & Sun, J. (2015). Faster R-CNN: Towards real-time object detection with region proposal networks. Advances in Neural Information Processing Systems. arXiv:1506.01497.",
+      "title": "Faster R-CNN: Towards real-time object detection with region proposal networks",
+      "authors": [
+        "Ren, S.",
+        "He, K.",
+        "Girshick, R.",
+        "Sun, J."
+      ],
+      "year": 2015,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "1506.01497",
+      "readable": true
+    },
+    {
+      "key": "long2015",
+      "index": 33,
+      "raw": "Long, J., Shelhamer, E., & Darrell, T. (2015). Fully convolutional networks for semantic segmentation. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. https://doi.org/10.1109/CVPR.2015.7298965.",
+      "title": "Fully convolutional networks for semantic segmentation",
+      "authors": [
+        "Long, J.",
+        "Shelhamer, E.",
+        "Darrell, T."
+      ],
+      "year": 2015,
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "doi": "10.1109/CVPR.2015.7298965",
+      "readable": true
+    },
+    {
+      "key": "ronneberger2015",
+      "index": 34,
+      "raw": "Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. Medical Image Computing and Computer-Assisted Intervention. https://doi.org/10.1007/978-3-319-24574-4_28.",
+      "title": "U-Net: Convolutional networks for biomedical image segmentation",
+      "authors": [
+        "Ronneberger, O.",
+        "Fischer, P.",
+        "Brox, T."
+      ],
+      "year": 2015,
+      "venue": "Medical Image Computing and Computer-Assisted Intervention",
+      "doi": "10.1007/978-3-319-24574-4_28",
+      "readable": true
+    },
+    {
+      "key": "he2017",
+      "index": 35,
+      "raw": "He, K., Gkioxari, G., Dollár, P., & Girshick, R. (2017). Mask R-CNN. Proceedings of the IEEE International Conference on Computer Vision. https://doi.org/10.1109/ICCV.2017.322.",
+      "title": "Mask R-CNN",
+      "authors": [
+        "He, K.",
+        "Gkioxari, G.",
+        "Dollár, P.",
+        "Girshick, R."
+      ],
+      "year": 2017,
+      "venue": "Proceedings of the IEEE International Conference on Computer Vision",
+      "doi": "10.1109/ICCV.2017.322",
+      "readable": true
+    },
+    {
+      "key": "dosovitskiy2021",
+      "index": 36,
+      "raw": "Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., & Houlsby, N. (2021). An image is worth 16x16 words: Transformers for image recognition at scale. International Conference on Learning Representations. arXiv:2010.11929.",
+      "title": "An image is worth 16x16 words: Transformers for image recognition at scale",
+      "authors": [
+        "Dosovitskiy, A.",
+        "Beyer, L.",
+        "Kolesnikov, A.",
+        "Weissenborn, D.",
+        "Zhai, X.",
+        "Unterthiner, T.",
+        "Houlsby, N."
+      ],
+      "year": 2021,
+      "venue": "International Conference on Learning Representations",
+      "arxivId": "2010.11929",
+      "readable": true
+    },
+    {
+      "key": "mikolov2013b",
+      "index": 37,
+      "raw": "Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., & Dean, J. (2013). Distributed representations of words and phrases and their compositionality. Advances in Neural Information Processing Systems. arXiv:1310.4546.",
+      "title": "Distributed representations of words and phrases and their compositionality",
+      "authors": [
+        "Mikolov, T.",
+        "Sutskever, I.",
+        "Chen, K.",
+        "Corrado, G. S.",
+        "Dean, J."
+      ],
+      "year": 2013,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "1310.4546",
+      "readable": true
+    },
+    {
+      "key": "papineni2002",
+      "index": 38,
+      "raw": "Papineni, K., Roukos, S., Ward, T., & Zhu, W.-J. (2002). BLEU: A method for automatic evaluation of machine translation. Proceedings of the Annual Meeting of the Association for Computational Linguistics. https://doi.org/10.3115/1073083.1073135.",
+      "title": "BLEU: A method for automatic evaluation of machine translation",
+      "authors": [
+        "Papineni, K.",
+        "Roukos, S.",
+        "Ward, T.",
+        "Zhu, W.-J."
+      ],
+      "year": 2002,
+      "venue": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+      "doi": "10.3115/1073083.1073135",
+      "readable": true
+    },
+    {
+      "key": "lin2004",
+      "index": 39,
+      "raw": "Lin, C.-Y. (2004). ROUGE: A package for automatic evaluation of summaries. Text Summarization Branches Out.",
+      "title": "ROUGE: A package for automatic evaluation of summaries",
+      "authors": [
+        "Lin, C.-Y."
+      ],
+      "year": 2004,
+      "venue": "Text Summarization Branches Out",
+      "readable": true
+    },
+    {
+      "key": "zhang2020",
+      "index": 40,
+      "raw": "Zhang, T., Kishore, V., Wu, F., Weinberger, K. Q., & Artzi, Y. (2020). BERTScore: Evaluating text generation with BERT. International Conference on Learning Representations. arXiv:1904.09675.",
+      "title": "BERTScore: Evaluating text generation with BERT",
+      "authors": [
+        "Zhang, T.",
+        "Kishore, V.",
+        "Wu, F.",
+        "Weinberger, K. Q.",
+        "Artzi, Y."
+      ],
+      "year": 2020,
+      "venue": "International Conference on Learning Representations",
+      "arxivId": "1904.09675",
+      "readable": true
+    },
+    {
+      "key": "banerjee2005",
+      "index": 41,
+      "raw": "Banerjee, S., & Lavie, A. (2005). METEOR: An automatic metric for MT evaluation with improved correlation with human judgments. Proceedings of the ACL Workshop on Intrinsic and Extrinsic Evaluation Measures for Machine Translation and/or Summarization.",
+      "title": "METEOR: An automatic metric for MT evaluation with improved correlation with human judgments",
+      "authors": [
+        "Banerjee, S.",
+        "Lavie, A."
+      ],
+      "year": 2005,
+      "venue": "Proceedings of the ACL Workshop on Intrinsic and Extrinsic Evaluation Measures for Machine Translation and/or Summarization",
+      "readable": true
+    },
+    {
+      "key": "peters2018",
+      "index": 42,
+      "raw": "Peters, M. E., Neumann, M., Iyyer, M., Gardner, M., Clark, C., Lee, K., & Zettlemoyer, L. (2018). Deep contextualized word representations. Proceedings of NAACL-HLT. https://doi.org/10.18653/v1/N18-1202.",
+      "title": "Deep contextualized word representations",
+      "authors": [
+        "Peters, M. E.",
+        "Neumann, M.",
+        "Iyyer, M.",
+        "Gardner, M.",
+        "Clark, C.",
+        "Lee, K.",
+        "Zettlemoyer, L."
+      ],
+      "year": 2018,
+      "venue": "Proceedings of NAACL-HLT",
+      "doi": "10.18653/v1/N18-1202",
+      "readable": true
+    },
+    {
+      "key": "raffel2020",
+      "index": 43,
+      "raw": "Raffel, C., Shazeer, N., Roberts, A., Lee, K., Narang, S., Matena, M., Zhou, Y., Li, W., & Liu, P. J. (2020). Exploring the limits of transfer learning with a unified text-to-text transformer. Journal of Machine Learning Research. arXiv:1910.10683.",
+      "title": "Exploring the limits of transfer learning with a unified text-to-text transformer",
+      "authors": [
+        "Raffel, C.",
+        "Shazeer, N.",
+        "Roberts, A.",
+        "Lee, K.",
+        "Narang, S.",
+        "Matena, M.",
+        "Zhou, Y.",
+        "Li, W.",
+        "Liu, P. J."
+      ],
+      "year": 2020,
+      "venue": "Journal of Machine Learning Research",
+      "arxivId": "1910.10683",
+      "readable": true
+    },
+    {
+      "key": "liu2019",
+      "index": 44,
+      "raw": "Liu, Y., Ott, M., Goyal, N., Du, J., Joshi, M., Chen, D., Levy, O., Lewis, M., Zettlemoyer, L., & Stoyanov, V. (2019). RoBERTa: A robustly optimized BERT pretraining approach. arXiv preprint. arXiv:1907.11692.",
+      "title": "RoBERTa: A robustly optimized BERT pretraining approach",
+      "authors": [
+        "Liu, Y.",
+        "Ott, M.",
+        "Goyal, N.",
+        "Du, J.",
+        "Joshi, M.",
+        "Chen, D.",
+        "Levy, O.",
+        "Lewis, M.",
+        "Zettlemoyer, L.",
+        "Stoyanov, V."
+      ],
+      "year": 2019,
+      "venue": "arXiv preprint",
+      "arxivId": "1907.11692",
+      "readable": true
+    },
+    {
+      "key": "lan2020",
+      "index": 45,
+      "raw": "Lan, Z., Chen, M., Goodman, S., Gimpel, K., Sharma, P., & Soricut, R. (2020). ALBERT: A lite BERT for self-supervised learning of language representations. International Conference on Learning Representations. arXiv:1909.11942.",
+      "title": "ALBERT: A lite BERT for self-supervised learning of language representations",
+      "authors": [
+        "Lan, Z.",
+        "Chen, M.",
+        "Goodman, S.",
+        "Gimpel, K.",
+        "Sharma, P.",
+        "Soricut, R."
+      ],
+      "year": 2020,
+      "venue": "International Conference on Learning Representations",
+      "arxivId": "1909.11942",
+      "readable": true
+    },
+    {
+      "key": "sanh2019",
+      "index": 46,
+      "raw": "Sanh, V., Debut, L., Chaumond, J., & Wolf, T. (2019). DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter. arXiv preprint. arXiv:1910.01108.",
+      "title": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+      "authors": [
+        "Sanh, V.",
+        "Debut, L.",
+        "Chaumond, J.",
+        "Wolf, T."
+      ],
+      "year": 2019,
+      "venue": "arXiv preprint",
+      "arxivId": "1910.01108",
+      "readable": true
+    },
+    {
+      "key": "clark2020",
+      "index": 47,
+      "raw": "Clark, K., Luong, M.-T., Le, Q. V., & Manning, C. D. (2020). ELECTRA: Pre-training text encoders as discriminators rather than generators. International Conference on Learning Representations. arXiv:2003.10555.",
+      "title": "ELECTRA: Pre-training text encoders as discriminators rather than generators",
+      "authors": [
+        "Clark, K.",
+        "Luong, M.-T.",
+        "Le, Q. V.",
+        "Manning, C. D."
+      ],
+      "year": 2020,
+      "venue": "International Conference on Learning Representations",
+      "arxivId": "2003.10555",
+      "readable": true
+    },
+    {
+      "key": "openai2023",
+      "index": 48,
+      "raw": "OpenAI (2023). GPT-4 technical report. arXiv preprint. arXiv:2303.08774.",
+      "title": "GPT-4 technical report",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "arxivId": "2303.08774",
+      "readable": true
+    },
+    {
+      "key": "ouyang2022",
+      "index": 49,
+      "raw": "Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., & Lowe, R. (2022). Training language models to follow instructions with human feedback. Advances in Neural Information Processing Systems. arXiv:2203.02155.",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": [
+        "Ouyang, L.",
+        "Wu, J.",
+        "Jiang, X.",
+        "Almeida, D.",
+        "Wainwright, C.",
+        "Mishkin, P.",
+        "Zhang, C.",
+        "Agarwal, S.",
+        "Slama, K.",
+        "Ray, A.",
+        "Schulman, J.",
+        "Hilton, J.",
+        "Kelton, F.",
+        "Miller, L.",
+        "Simens, M.",
+        "Askell, A.",
+        "Welinder, P.",
+        "Christiano, P.",
+        "Leike, J.",
+        "Lowe, R."
+      ],
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "2203.02155",
+      "readable": true
+    },
+    {
+      "key": "wei2022",
+      "index": 50,
+      "raw": "Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q. V., & Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. Advances in Neural Information Processing Systems. arXiv:2201.11903.",
+      "title": "Chain-of-thought prompting elicits reasoning in large language models",
+      "authors": [
+        "Wei, J.",
+        "Wang, X.",
+        "Schuurmans, D.",
+        "Bosma, M.",
+        "Ichter, B.",
+        "Xia, F.",
+        "Chi, E.",
+        "Le, Q. V.",
+        "Zhou, D."
+      ],
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "2201.11903",
+      "readable": true
+    },
+    {
+      "key": "yao2023",
+      "index": 51,
+      "raw": "Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2023). ReAct: Synergizing reasoning and acting in language models. International Conference on Learning Representations. arXiv:2210.03629.",
+      "title": "ReAct: Synergizing reasoning and acting in language models",
+      "authors": [
+        "Yao, S.",
+        "Zhao, J.",
+        "Yu, D.",
+        "Du, N.",
+        "Shafran, I.",
+        "Narasimhan, K.",
+        "Cao, Y."
+      ],
+      "year": 2023,
+      "venue": "International Conference on Learning Representations",
+      "arxivId": "2210.03629",
+      "readable": true
+    },
+    {
+      "key": "ho2020",
+      "index": 52,
+      "raw": "Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. Advances in Neural Information Processing Systems. arXiv:2006.11239.",
+      "title": "Denoising diffusion probabilistic models",
+      "authors": [
+        "Ho, J.",
+        "Jain, A.",
+        "Abbeel, P."
+      ],
+      "year": 2020,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "2006.11239",
+      "readable": true
+    },
+    {
+      "key": "kingma2014",
+      "index": 53,
+      "raw": "Kingma, D. P., & Welling, M. (2014). Auto-encoding variational Bayes. International Conference on Learning Representations. arXiv:1312.6114.",
+      "title": "Auto-encoding variational Bayes",
+      "authors": [
+        "Kingma, D. P.",
+        "Welling, M."
+      ],
+      "year": 2014,
+      "venue": "International Conference on Learning Representations",
+      "arxivId": "1312.6114",
+      "readable": true
+    },
+    {
+      "key": "mirza2014",
+      "index": 54,
+      "raw": "Mirza, M., & Osindero, S. (2014). Conditional generative adversarial nets. arXiv preprint. arXiv:1411.1784.",
+      "title": "Conditional generative adversarial nets",
+      "authors": [
+        "Mirza, M.",
+        "Osindero, S."
+      ],
+      "year": 2014,
+      "venue": "arXiv preprint",
+      "arxivId": "1411.1784",
+      "readable": true
+    },
+    {
+      "key": "isola2017",
+      "index": 55,
+      "raw": "Isola, P., Zhu, J.-Y., Zhou, T., & Efros, A. A. (2017). Image-to-image translation with conditional adversarial networks. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. https://doi.org/10.1109/CVPR.2017.632.",
+      "title": "Image-to-image translation with conditional adversarial networks",
+      "authors": [
+        "Isola, P.",
+        "Zhu, J.-Y.",
+        "Zhou, T.",
+        "Efros, A. A."
+      ],
+      "year": 2017,
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "doi": "10.1109/CVPR.2017.632",
+      "readable": true
+    },
+    {
+      "key": "zhu2017",
+      "index": 56,
+      "raw": "Zhu, J.-Y., Park, T., Isola, P., & Efros, A. A. (2017). Unpaired image-to-image translation using cycle-consistent adversarial networks. Proceedings of the IEEE International Conference on Computer Vision. https://doi.org/10.1109/ICCV.2017.244.",
+      "title": "Unpaired image-to-image translation using cycle-consistent adversarial networks",
+      "authors": [
+        "Zhu, J.-Y.",
+        "Park, T.",
+        "Isola, P.",
+        "Efros, A. A."
+      ],
+      "year": 2017,
+      "venue": "Proceedings of the IEEE International Conference on Computer Vision",
+      "doi": "10.1109/ICCV.2017.244",
+      "readable": true
+    },
+    {
+      "key": "karras2019",
+      "index": 57,
+      "raw": "Karras, T., Laine, S., & Aila, T. (2019). A style-based generator architecture for generative adversarial networks. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. https://doi.org/10.1109/CVPR.2019.00820.",
+      "title": "A style-based generator architecture for generative adversarial networks",
+      "authors": [
+        "Karras, T.",
+        "Laine, S.",
+        "Aila, T."
+      ],
+      "year": 2019,
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "doi": "10.1109/CVPR.2019.00820",
+      "readable": true
+    },
+    {
+      "key": "chen2018",
+      "index": 58,
+      "raw": "Chen, R. T. Q., Rubanova, Y., Bettencourt, J., & Duvenaud, D. (2018). Neural ordinary differential equations. Advances in Neural Information Processing Systems. arXiv:1806.07366.",
+      "title": "Neural ordinary differential equations",
+      "authors": [
+        "Chen, R. T. Q.",
+        "Rubanova, Y.",
+        "Bettencourt, J.",
+        "Duvenaud, D."
+      ],
+      "year": 2018,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "1806.07366",
+      "readable": true
+    },
+    {
+      "key": "karpukhin2020",
+      "index": 59,
+      "raw": "Karpukhin, V., Oğuz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W.-t. (2020). Dense passage retrieval for open-domain question answering. Proceedings of EMNLP. https://doi.org/10.18653/v1/2020.emnlp-main.550. arXiv:2004.04906.",
+      "title": "Dense passage retrieval for open-domain question answering",
+      "authors": [
+        "Karpukhin, V.",
+        "Oğuz, B.",
+        "Min, S.",
+        "Lewis, P.",
+        "Wu, L.",
+        "Edunov, S.",
+        "Chen, D.",
+        "Yih, W.-t."
+      ],
+      "year": 2020,
+      "venue": "Proceedings of EMNLP",
+      "doi": "10.18653/v1/2020.emnlp-main.550",
+      "arxivId": "2004.04906",
+      "readable": true
+    },
+    {
+      "key": "guu2020",
+      "index": 60,
+      "raw": "Guu, K., Lee, K., Tung, Z., Pasupat, P., & Chang, M. (2020). REALM: Retrieval-augmented language model pre-training. Proceedings of the International Conference on Machine Learning. arXiv:2002.08909.",
+      "title": "REALM: Retrieval-augmented language model pre-training",
+      "authors": [
+        "Guu, K.",
+        "Lee, K.",
+        "Tung, Z.",
+        "Pasupat, P.",
+        "Chang, M."
+      ],
+      "year": 2020,
+      "venue": "Proceedings of the International Conference on Machine Learning",
+      "arxivId": "2002.08909",
+      "readable": true
+    }
+  ],
+  "claims": [
+    "Machine learning has a long history [1-3].",
+    "Retrieval and generation were later combined [60]."
+  ],
+  "markers": [
+    {
+      "marker": "[1-3]",
+      "claimIndex": 0,
+      "referenceKeys": [
+        "vaswani2017",
+        "devlin2019",
+        "lewis2020"
+      ]
+    },
+    {
+      "marker": "[60]",
+      "claimIndex": 1,
+      "referenceKeys": [
+        "guu2020"
+      ]
+    }
+  ],
+  "issues": [
+    "F02"
+  ]
+}

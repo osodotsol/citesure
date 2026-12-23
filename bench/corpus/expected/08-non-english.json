@@ -1,0 +1,18 @@
+{
+  "id": "08-non-english",
+  "category": [
+    "invalid",
+    "non-English",
+    "F05"
+  ],
+  "description": "French prose and a French reference heading, outside v1 scope.",
+  "style": null,
+  "referenceCount": 0,
+  "totalEntriesInDraft": 0,
+  "references": [],
+  "claims": [],
+  "markers": [],
+  "issues": [
+    "F05"
+  ]
+}

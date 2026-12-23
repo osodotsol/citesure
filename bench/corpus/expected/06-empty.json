@@ -1,0 +1,19 @@
+{
+  "id": "06-empty",
+  "category": [
+    "invalid",
+    "empty",
+    "F01"
+  ],
+  "description": "Empty input; the API blocks it as F01.",
+  "style": null,
+  "referenceCount": 0,
+  "totalEntriesInDraft": 0,
+  "references": [],
+  "claims": [],
+  "markers": [],
+  "issues": [
+    "F05"
+  ],
+  "apiRejected": "F01"
+}

@@ -1,0 +1,137 @@
+{
+  "id": "05-malformed-duplicate-orphan",
+  "category": [
+    "numbered",
+    "F06",
+    "F07",
+    "duplicate_reference"
+  ],
+  "description": "Duplicate entries, two malformed entries and an orphan marker.",
+  "style": "numbered",
+  "referenceCount": 5,
+  "totalEntriesInDraft": 5,
+  "references": [
+    {
+      "key": "vaswani2017a",
+      "index": 1,
+      "raw": "Vaswani, A., Shazeer, N., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.",
+      "title": "Attention is all you need",
+      "authors": [
+        "Vaswani, A.",
+        "Shazeer, N.",
+        "Polosukhin, I."
+      ],
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "1706.03762",
+      "readable": true
+    },
+    {
+      "key": "vaswani2017b",
+      "index": 2,
+      "raw": "Vaswani, A., Shazeer, N., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.",
+      "title": "Attention is all you need",
+      "authors": [
+        "Vaswani, A.",
+        "Shazeer, N.",
+        "Polosukhin, I."
+      ],
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "1706.03762",
+      "readable": true
+    },
+    {
+      "key": "unreadable1",
+      "index": 3,
+      "raw": "???",
+      "title": null,
+      "authors": [],
+      "readable": false
+    },
+    {
+      "key": "unreadable2",
+      "index": 4,
+      "raw": "Smith, J. (2020).",
+      "title": null,
+      "authors": [
+        "Smith, J."
+      ],
+      "year": 2020,
+      "readable": false
+    },
+    {
+      "key": "he2016",
+      "index": 5,
+      "raw": "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. https://doi.org/10.1109/CVPR.2016.90. arXiv:1512.03385.",
+      "title": "Deep residual learning for image recognition",
+      "authors": [
+        "He, K.",
+        "Zhang, X.",
+        "Ren, S.",
+        "Sun, J."
+      ],
+      "year": 2016,
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "doi": "10.1109/CVPR.2016.90",
+      "arxivId": "1512.03385",
+      "readable": true
+    }
+  ],
+  "claims": [
+    "Transformers rely on self-attention [1].",
+    "The same transformer paper is cited twice here [2].",
+    "An unreadable entry is cited here [3].",
+    "Another incomplete entry is cited here [4].",
+    "Residual networks made very deep models trainable [5].",
+    "This marker has no matching entry [9]."
+  ],
+  "markers": [
+    {
+      "marker": "[1]",
+      "claimIndex": 0,
+      "referenceKeys": [
+        "vaswani2017a"
+      ]
+    },
+    {
+      "marker": "[2]",
+      "claimIndex": 1,
+      "referenceKeys": [
+        "vaswani2017b"
+      ]
+    },
+    {
+      "marker": "[3]",
+      "claimIndex": 2,
+      "referenceKeys": [
+        "unreadable1"
+      ]
+    },
+    {
+      "marker": "[4]",
+      "claimIndex": 3,
+      "referenceKeys": [
+        "unreadable2"
+      ]
+    },
+    {
+      "marker": "[5]",
+      "claimIndex": 4,
+      "referenceKeys": [
+        "he2016"
+      ]
+    },
+    {
+      "marker": "[9]",
+      "claimIndex": 5,
+      "referenceKeys": []
+    }
+  ],
+  "issues": [
+    "F06",
+    "F07",
+    "F07",
+    "duplicate_reference"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "02-author-year",
+  "category": [
+    "author-year",
+    "hanging-indent"
+  ],
+  "description": "Author-year markers, parenthetical and narrative, with a hanging-indent reference list.",
+  "style": "author-year",
+  "referenceCount": 3,
+  "totalEntriesInDraft": 3,
+  "references": [
+    {
+      "key": "smith2019",
+      "index": null,
+      "raw": "Smith, N. A. (2019). Contextual word representations: A contextual introduction. arXiv:1902.06006.",
+      "title": "Contextual word representations: A contextual introduction",
+      "authors": [
+        "Smith, N. A."
+      ],
+      "year": 2019,
+      "arxivId": "1902.06006",
+      "readable": true
+    },
+    {
+      "key": "lewis2020",
+      "index": null,
+      "raw": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems. arXiv:2005.11401.",
+      "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+      "authors": [
+        "Lewis, P.",
+        "Perez, E.",
+        "Piktus, A.",
+        "Petroni, F.",
+        "Karpukhin, V.",
+        "Goyal, N.",
+        "Küttler, H.",
+        "Lewis, M.",
+        "Yih, W.-t.",
+        "Rocktäschel, T.",
+        "Riedel, S.",
+        "Kiela, D."
+      ],
+      "year": 2020,
+      "venue": "Advances in Neural Information Processing Systems",
+      "arxivId": "2005.11401",
+      "readable": true
+    },
+    {
+      "key": "devlin2019",
+      "index": null,
+      "raw": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT. https://doi.org/10.18653/v1/N19-1423. arXiv:1810.04805.",
+      "title": "BERT: Pre-training of deep bidirectional transformers for language understanding",
+      "authors": [
+        "Devlin, J.",
+        "Chang, M.-W.",
+        "Lee, K.",
+        "Toutanova, K."
+      ],
+      "year": 2019,
+      "venue": "Proceedings of NAACL-HLT",
+      "doi": "10.18653/v1/N19-1423",
+      "arxivId": "1810.04805",
+      "readable": true
+    }
+  ],
+  "claims": [
+    "Contextual word representations changed how NLP systems are built (Smith, 2019).",
+    "Retrieval-augmented generation combines retrieval with generation (Lewis et al., 2020).",
+    "BERT introduced deep bidirectional pre-training (Devlin et al., 2019).",
+    "Lewis et al. (2020) show that retrieval improves knowledge-intensive tasks.",
+    "Smith (2019) surveys contextual representations."
+  ],
+  "markers": [
+    {
+      "marker": "(Smith, 2019)",
+      "claimIndex": 0,
+      "referenceKeys": [
+        "smith2019"
+      ]
+    },
+    {
+      "marker": "(Lewis et al., 2020)",
+      "claimIndex": 1,
+      "referenceKeys": [
+        "lewis2020"
+      ]
+    },
+    {
+      "marker": "(Devlin et al., 2019)",
+      "claimIndex": 2,
+      "referenceKeys": [
+        "devlin2019"
+      ]
+    },
+    {
+      "marker": "Lewis et al. (2020)",
+      "claimIndex": 3,
+      "referenceKeys": [
+        "lewis2020"
+      ]
+    },
+    {
+      "marker": "Smith (2019)",
+      "claimIndex": 4,
+      "referenceKeys": [
+        "smith2019"
+      ]
+    }
+  ],
+  "issues": []
+}
