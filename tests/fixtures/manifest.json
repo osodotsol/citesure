@@ -1,0 +1,68 @@
+{
+  "valid": [
+    "valid/check-looks-fine.json",
+    "valid/check-looks-fine-minor-differences.json",
+    "valid/check-review-partially-supported.json",
+    "valid/check-review-not-confirmed.json",
+    "valid/check-review-ambiguous.json",
+    "valid/check-needs-attention-not-found.json",
+    "valid/check-needs-attention-differs.json",
+    "valid/check-needs-attention-contradicted.json",
+    "valid/check-couldnt-check-lookup-failed.json",
+    "valid/check-couldnt-check-metadata-only.json",
+    "valid/check-queued.json",
+    "valid/check-cancelled.json"
+  ],
+  "invalid": [
+    {
+      "file": "invalid/supported-without-quote.json",
+      "expectedCode": "R1_NO_VERIFIED_QUOTE",
+      "why": "supported needs at least one verified quote"
+    },
+    {
+      "file": "invalid/supported-with-identity-not-found.json",
+      "expectedCode": "R1_IDENTITY_NOT_FOUND",
+      "why": "supported cannot coexist with identity not_found (R1, R2)"
+    },
+    {
+      "file": "invalid/quote-text-mismatch.json",
+      "expectedCode": "R4_QUOTE_UNVERIFIED",
+      "why": "quote text must equal passage.text.slice(start, end)"
+    },
+    {
+      "file": "invalid/not-found-with-failed-provider.json",
+      "expectedCode": "R9_NOT_FOUND_WITH_FAILED",
+      "why": "not_found requires every provider outcome no_match; a failed provider means lookup_failed (R9)"
+    },
+    {
+      "file": "invalid/contradicted-with-only-supports-quote.json",
+      "expectedCode": "R1_STANCE",
+      "why": "contradicted needs at least one quote with stance contradicts (R1)"
+    },
+    {
+      "file": "invalid/attention-mismatch.json",
+      "expectedCode": "ATTENTION_MISMATCH",
+      "why": "attention must equal deriveAttention(check)"
+    },
+    {
+      "file": "invalid/couldnt-check-without-retryable-error.json",
+      "expectedCode": "COULDNT_CHECK_RETRYABLE",
+      "why": "stage couldnt_check requires error.retryable = true"
+    },
+    {
+      "file": "invalid/attention-on-queued.json",
+      "expectedCode": "ATTENTION_NOT_ALLOWED",
+      "why": "attention is only allowed when stage is done or couldnt_check"
+    },
+    {
+      "file": "invalid/done-without-attention.json",
+      "expectedCode": "ATTENTION_REQUIRED",
+      "why": "stage done requires attention"
+    },
+    {
+      "file": "invalid/metadata-only-with-supported.json",
+      "expectedCode": "R3_SUPPORT_NOT_CANNOT_ASSESS",
+      "why": "metadata_only scope forces support cannot_assess (R3)"
+    }
+  ]
+}

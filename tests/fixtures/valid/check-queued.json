@@ -1,0 +1,20 @@
+{
+  "id": "chk_1",
+  "claimId": "clm_1",
+  "referenceId": "ref_1",
+  "stage": "queued",
+  "identity": "not_checked",
+  "accuracy": {
+    "status": "not_applicable",
+    "differs": []
+  },
+  "evidenceScope": "none",
+  "passages": [],
+  "support": {
+    "label": "cannot_assess",
+    "reason": "No readable source text is available.",
+    "quotes": []
+  },
+  "providerOutcomes": [],
+  "updatedAt": "2026-12-23T12:00:00.000Z"
+}

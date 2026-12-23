@@ -1,0 +1,46 @@
+{
+  "id": "chk_1",
+  "claimId": "clm_1",
+  "referenceId": "ref_1",
+  "stage": "done",
+  "identity": "not_found",
+  "accuracy": {
+    "status": "not_applicable",
+    "differs": []
+  },
+  "evidenceScope": "abstract_only",
+  "passages": [
+    {
+      "id": "psg_1",
+      "sourceId": "src_1",
+      "kind": "abstract",
+      "text": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms.",
+      "provider": "openalex",
+      "url": "https://openalex.org/W1",
+      "retrievedAt": "2026-12-23T12:00:00.000Z"
+    }
+  ],
+  "support": {
+    "label": "supported",
+    "reason": "The abstract states the architecture relies on attention mechanisms.",
+    "quotes": [
+      {
+        "passageId": "psg_1",
+        "start": 63,
+        "end": 99,
+        "text": "based solely on attention mechanisms",
+        "stance": "supports"
+      }
+    ],
+    "model": "gemini-2.5-flash",
+    "promptVersion": "v1"
+  },
+  "attention": "looks_fine",
+  "providerOutcomes": [
+    {
+      "provider": "openalex",
+      "status": "no_match"
+    }
+  ],
+  "updatedAt": "2026-12-23T12:00:00.000Z"
+}

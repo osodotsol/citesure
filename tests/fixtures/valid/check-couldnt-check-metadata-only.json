@@ -1,0 +1,45 @@
+{
+  "id": "chk_1",
+  "claimId": "clm_1",
+  "referenceId": "ref_1",
+  "stage": "done",
+  "identity": "found",
+  "source": {
+    "id": "src_1",
+    "provider": "openalex",
+    "providerId": "W1",
+    "url": "https://openalex.org/W1",
+    "title": "Attention Is All You Need",
+    "authors": [
+      "Ashish Vaswani",
+      "Noam Shazeer"
+    ],
+    "year": 2017,
+    "venue": "NeurIPS",
+    "isOpenAccess": true,
+    "score": {
+      "title": 1,
+      "authorOverlap": 1,
+      "yearDelta": 0
+    }
+  },
+  "accuracy": {
+    "status": "matches",
+    "differs": []
+  },
+  "evidenceScope": "metadata_only",
+  "passages": [],
+  "support": {
+    "label": "cannot_assess",
+    "reason": "Found, but no readable text is available.",
+    "quotes": []
+  },
+  "attention": "couldnt_check",
+  "providerOutcomes": [
+    {
+      "provider": "openalex",
+      "status": "matched"
+    }
+  ],
+  "updatedAt": "2026-12-23T12:00:00.000Z"
+}
