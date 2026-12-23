@@ -1,0 +1,223 @@
+import type { EvidencePassage, EvidenceScope, SourceRecord } from "@/lib/model";
+import { fetchProvider, readJson, readText, type FetchLike } from "@/lib/resolve/http";
+import { Pacer } from "@/lib/resolve/pacer";
+import { rebuildOpenAlexAbstract, stripJats } from "./text";
+
+export type EvidenceContext = {
+  fetchImpl?: FetchLike;
+  pacer?: Pacer;
+  env?: { S2_API_KEY?: string; OPENALEX_API_KEY?: string; CROSSREF_MAILTO?: string };
+  timeoutMs?: number;
+  attempts?: number;
+};
+
+export type EvidenceResult = {
+  passages: EvidencePassage[];
+  evidenceScope: EvidenceScope;
+};
+
+function nowIso(): string {
+  return new Date().toISOString();
+}
+
+function passage(
+  source: SourceRecord,
+  provider: EvidencePassage["provider"],
+  url: string,
+  text: string,
+): EvidencePassage {
+  return {
+    id: `psg_${source.id}_${provider}`,
+    sourceId: source.id,
+    kind: "abstract",
+    section: "Abstract",
+    text,
+    provider,
+    url,
+    retrievedAt: nowIso(),
+  };
+}
+
+async function tryOpenAlex(
+  source: SourceRecord,
+  context: EvidenceContext,
+): Promise<EvidencePassage | undefined> {
+  let url: string | undefined;
+  if (source.doi) {
+    url = `https://api.openalex.org/works/doi:${source.doi}`;
+  } else if (source.provider === "openalex" && source.providerId) {
+    url = `https://api.openalex.org/works/${source.providerId}`;
+  } else if (source.title) {
+    url = `https://api.openalex.org/works?search=${encodeURIComponent(source.title)}&per-page=1`;
+  }
+  if (!url) return undefined;
+  if (context.env?.OPENALEX_API_KEY) {
+    url += url.includes("?") ? "&" : "?";
+    url += `api_key=${encodeURIComponent(context.env.OPENALEX_API_KEY)}`;
+  }
+
+  try {
+    const response = await fetchProvider(url, {
+      provider: "openalex",
+      fetchImpl: context.fetchImpl,
+      pacer: context.pacer,
+      timeoutMs: context.timeoutMs,
+      attempts: context.attempts,
+    });
+    if (response.status === 404) return undefined;
+    if (!response.ok) return undefined;
+    const payload = (await readJson(response, "openalex")) as {
+      id?: string;
+      abstract_inverted_index?: Record<string, number[]> | null;
+    };
+    const text = rebuildOpenAlexAbstract(payload.abstract_inverted_index);
+    if (!text) return undefined;
+    return passage(source, "openalex", payload.id ?? source.url, text);
+  } catch {
+    return undefined;
+  }
+}
+
+function arxivIdOf(source: SourceRecord): string | undefined {
+  if (source.provider === "arxiv") return source.providerId;
+  const match = source.url.match(/arxiv\.org\/abs\/([^/?#]+)/i);
+  return match?.[1]?.replace(/v\d+$/u, "");
+}
+
+async function tryS2(
+  source: SourceRecord,
+  context: EvidenceContext,
+): Promise<EvidencePassage | undefined> {
+  if (!context.env?.S2_API_KEY) return undefined;
+  let url: string | undefined;
+  if (source.doi) {
+    url = `https://api.semanticscholar.org/graph/v1/paper/DOI:${encodeURIComponent(source.doi)}?fields=abstract,url`;
+  } else if (arxivIdOf(source)) {
+    url = `https://api.semanticscholar.org/graph/v1/paper/arXiv:${encodeURIComponent(arxivIdOf(source) ?? "")}?fields=abstract,url`;
+  } else if (source.title) {
+    url = `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(source.title)}&limit=1&fields=abstract,url`;
+  }
+  if (!url) return undefined;
+
+  try {
+    const response = await fetchProvider(url, {
+      provider: "s2",
+      fetchImpl: context.fetchImpl,
+      pacer: context.pacer,
+      timeoutMs: context.timeoutMs,
+      attempts: context.attempts,
+      headers: { "x-api-key": context.env.S2_API_KEY },
+    });
+    if (response.status === 404) return undefined;
+    if (!response.ok) return undefined;
+    const payload = (await readJson(response, "s2")) as {
+      abstract?: string;
+      url?: string;
+      data?: { abstract?: string; url?: string }[];
+    };
+    const item = Array.isArray(payload.data) ? payload.data[0] : payload;
+    const text = item?.abstract?.trim();
+    if (!text) return undefined;
+    return passage(source, "s2", item?.url ?? source.url, text);
+  } catch {
+    return undefined;
+  }
+}
+
+async function tryArxiv(
+  source: SourceRecord,
+  context: EvidenceContext,
+): Promise<EvidencePassage | undefined> {
+  const arxivId = arxivIdOf(source);
+  let url: string | undefined;
+  if (arxivId) {
+    url = `https://export.arxiv.org/api/query?id_list=${encodeURIComponent(arxivId)}&max_results=1`;
+  } else if (source.title) {
+    url = `https://export.arxiv.org/api/query?search_query=ti:${encodeURIComponent(`"${source.title}"`)}&max_results=1`;
+  }
+  if (!url) return undefined;
+
+  try {
+    const response = await fetchProvider(url, {
+      provider: "arxiv",
+      fetchImpl: context.fetchImpl,
+      pacer: context.pacer,
+      timeoutMs: context.timeoutMs,
+      attempts: context.attempts,
+    });
+    if (response.status === 404) return undefined;
+    if (!response.ok) return undefined;
+    const xml = await readText(response, "arxiv");
+    const match = xml.match(/<summary[\s\S]*?>([\s\S]*?)<\/summary>/i);
+    if (!match) return undefined;
+    const text = match[1]
+      .replace(/&lt;/gu, "<")
+      .replace(/&gt;/gu, ">")
+      .replace(/&amp;/gu, "&")
+      .replace(/\s+/gu, " ")
+      .trim();
+    if (!text) return undefined;
+    const absUrl = arxivId ? `https://arxiv.org/abs/${arxivId}` : source.url;
+    return passage(source, "arxiv", absUrl, text);
+  } catch {
+    return undefined;
+  }
+}
+
+async function tryCrossref(
+  source: SourceRecord,
+  context: EvidenceContext,
+): Promise<EvidencePassage | undefined> {
+  let url: string | undefined;
+  if (source.doi) {
+    url = `https://api.crossref.org/works/${encodeURIComponent(source.doi)}`;
+  } else if (source.title) {
+    url = `https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(source.title)}&rows=1`;
+  }
+  if (!url) return undefined;
+
+  try {
+    const response = await fetchProvider(url, {
+      provider: "crossref",
+      fetchImpl: context.fetchImpl,
+      pacer: context.pacer,
+      timeoutMs: context.timeoutMs,
+      attempts: context.attempts,
+      headers: context.env?.CROSSREF_MAILTO
+        ? { "User-Agent": `CiteSure/0.1 (mailto:${context.env.CROSSREF_MAILTO})` }
+        : undefined,
+    });
+    if (response.status === 404) return undefined;
+    if (!response.ok) return undefined;
+    const payload = (await readJson(response, "crossref")) as {
+      message?: { abstract?: string; URL?: string; items?: { abstract?: string; URL?: string }[] };
+    };
+    const item = Array.isArray(payload.message?.items) ? payload.message?.items[0] : payload.message;
+    const raw = item?.abstract;
+    if (!raw) return undefined;
+    const text = stripJats(raw);
+    if (!text) return undefined;
+    return passage(source, "crossref", item?.URL ?? source.url, text);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Get the abstract for a resolved source. OpenAlex's inverted index is tried
+ * first, then Semantic Scholar, arXiv and Crossref. If no abstract is
+ * available, the scope is metadata_only (or none when there is no source).
+ */
+export async function getEvidenceForSource(
+  source: SourceRecord | undefined,
+  context: EvidenceContext = {},
+): Promise<EvidenceResult> {
+  if (!source) return { passages: [], evidenceScope: "none" };
+
+  const providers = [tryOpenAlex, tryS2, tryArxiv, tryCrossref];
+  for (const provider of providers) {
+    const result = await provider(source, context);
+    if (result) return { passages: [result], evidenceScope: "abstract_only" };
+  }
+  return { passages: [], evidenceScope: "metadata_only" };
+}
