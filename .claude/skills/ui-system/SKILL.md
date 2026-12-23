@@ -5,7 +5,7 @@ description: Use when building or changing UI (pages, workspace states, result c
 
 # UI system
 
-Source: `docs/PLAN.md` → Screens; User journey → Information architecture; Requirements → Non-functional; AI design → Responsible AI commitments. Copied verbatim.
+Source: `docs/PLAN.md` → Screens; User journey → Information architecture; Requirements → Non-functional; AI design → Responsible AI commitments. Copied verbatim, with the M0 plan corrections (logged in `docs/DECISIONS.md`).
 Never show a number unless it is read from `bench/results/` or computed at run time. Render all external text as text, never HTML.
 
 ### Information architecture
@@ -38,7 +38,7 @@ The product should feel like a library tool, not a chatbot: quiet, legible, prec
 | Needs attention | Paper not found; details don’t match; or the available text contradicts the claim | Amber outline, warning icon |
 | Review | Support only partial, or not confirmed by the available text | Slate outline, eye icon |
 | Looks fine | Found, details match, supported by verified evidence | Thin green outline, check icon, no fill |
-| Couldn’t check | A service failed, or no usable source text | Grey dashed outline, pause icon, Retry |
+| Couldn’t check | A service failed, or no usable source text | Grey dashed outline, pause icon; Retry only when `error.retryable` is true (F10 cannot_assess with no error shows no Retry) |
 
 Inside each card, the three results are shown separately (see Verification model), each with its own word.
 
@@ -61,6 +61,7 @@ Inside each card, the three results are shown separately (see Verification model
 - Paste box: “Paste your draft, including the reference list.”
 - Two sample buttons, each labelled **Sample**.
 - Privacy note, exact wording finalised in M5: what is sent (citing sentences and reference entries) and to whom (Google’s Gemini API), and that nothing is stored by us.
+- Over 60,000 characters: blocked in the browser before sending (no Issue). Over 60 references: allowed, the F02 Issue says “We’ll check the first 60 references”.
 - Button: **Read my references** (runs parsing only).
 
 ### 3. Workspace: Review

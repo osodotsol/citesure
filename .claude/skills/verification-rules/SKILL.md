@@ -5,7 +5,7 @@ description: Use when writing or testing resolver, judge, grounding or rules cod
 
 # Verification rules
 
-Source: `docs/PLAN.md` → Verification model; AI design and Responsible AI → Judge contract, Quote verification. Copied verbatim; if PLAN.md changes, update this file.
+Source: `docs/PLAN.md` → Verification model; AI design and Responsible AI → Judge contract, Quote verification. Copied verbatim, with the M0 plan corrections (logged in `docs/DECISIONS.md`). If PLAN.md changes, update this file.
 Types for every field named here live in `lib/model/`. Every rule and every attention row needs a table-driven test.
 
 ## Verification model: three results, never merged
@@ -33,7 +33,7 @@ Each citation-reference pair gets three separate results plus an evidence scope.
 
 ### Rules (enforced in code and tested)
 
-1. **R1** supported, partially\_supported or contradicted require identity = found, evidence scope = abstract\_only or full\_text\_snippets, and at least one verified quote (for contradicted, a verified contradicting quote).
+1. **R1** supported, partially\_supported or contradicted require identity = found, evidence scope = abstract\_only or full\_text\_snippets, and at least one verified quote. Stance (M0 correction): supported and partially\_supported need at least one verified quote with stance `supports`; contradicted needs at least one with stance `contradicts`.
 2. **R2** identity other than found → support = cannot\_assess and accuracy = not\_applicable. For ambiguous, the user picks a candidate, then that pair re-runs.
 3. **R3** evidence scope metadata\_only or none → support = cannot\_assess.
 4. **R4** a quote not found in its passage is dropped; if no verified quote remains, supported, partial or contradicted become cannot\_assess with the reason “evidence couldn’t be verified”.
@@ -41,14 +41,24 @@ Each citation-reference pair gets three separate results plus an evidence scope.
 6. **R6** not\_confirmed on abstract\_only is never worded “not supported”.
 7. **R7** a claim citing several references (\[2, 5\]): each pair is judged separately and grouped on one card; a note appears if none supports it.
 8. **R8** a reference cited by several claims: one identity and accuracy result, shared; support judged per claim.
-9. **R9** identity becomes not\_found only when every provider answered and none matched; if any provider failed, it is lookup\_failed.
+9. **R9** identity becomes not\_found only when every provider answered and none matched (`Check.providerOutcomes` all `no_match`); if any provider outcome is `failed` and none matched, it is lookup\_failed.
 
 ### Attention level (derived, highest wins)
+
+Precedence (M0 correction, implemented in `lib/rules/attention.ts`):
+
+1. **Needs attention** — identity not\_found; accuracy differs; support contradicted.
+2. **Review** — identity ambiguous.
+3. **Couldn’t check** — identity lookup\_failed or not\_checked; support cannot\_assess (an AI failure always leaves cannot\_assess, R5/F15/F16).
+4. **Review** — support partially\_supported or not\_confirmed.
+5. **Looks fine** — found, matches or minor\_differences, supported.
+
+`attention` is set only when stage is `done` or `couldnt_check`. Retry is offered only when `error.retryable` is true (`canRetry`); cannot\_assess with no error (F10, metadata only) shows no Retry.
 
 | Level | Triggered by |
 | --- | --- |
 | Needs attention | identity not\_found; accuracy differs; support contradicted |
-| Couldn’t check | identity lookup\_failed; AI failure; support cannot\_assess |
+| Couldn’t check | identity lookup\_failed; identity not\_checked; AI failure; support cannot\_assess |
 | Review | identity ambiguous; support partially\_supported or not\_confirmed |
 | Looks fine | found, matches or minor\_differences, supported |
 

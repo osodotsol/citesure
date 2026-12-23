@@ -24,11 +24,11 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 
 - [ ] Samuel answers the OPEN decisions: go at 74.5, name, Vercel, Gemini billing, Semantic Scholar key request, Adaption.
 - [ ] Samuel tries GPTZero’s citation check on one sample for 15 minutes; notes what it shows.
-- [ ] Repo (public, MIT): Next.js, TypeScript, Tailwind, shadcn/ui; `.env*` ignored.
-- [ ] `lib/model`: types and zod schemas exactly as the Canonical data model; rule tables as data.
-- [ ] `CLAUDE.md`, `docs/PLAN.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`. (Workspace files created in Step 0, 23 Dec; tick when M0 scaffold keeps them.)
-- [ ] CI: lint, typecheck, Vitest, Playwright running one test each.
-- [ ] Spike (30 min): Semantic Scholar snippet search restricted to 5 known papers; record hit rate, speed, 429s. Decides whether snippets are in scope.
+- [ ] Repo (public, MIT): Next.js, TypeScript, Tailwind, shadcn/ui; `.env*` ignored. (Local scaffold done; still to do: make it public, add MIT LICENSE, first push — needs Samuel.)
+- [x] `lib/model`: types and zod schemas exactly as the Canonical data model; rule tables as data. (Includes M0 plan corrections; rules in `lib/rules/` as functions + tables.)
+- [x] `CLAUDE.md`, `docs/PLAN.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`. (Kept through the M0 scaffold; CLAUDE.md commands filled in.)
+- [x] CI: lint, typecheck, Vitest, Playwright running one test each. (`.github/workflows/ci.yml`, local only; first run happens after a push, which needs Samuel's approval.)
+- [x] Spike (30 min): Semantic Scholar snippet search restricted to 5 known papers; record hit rate, speed, 429s. Decides whether snippets are in scope. (Recorded in `bench/results/spike-s2-snippets.json`: OUT without a key; re-run with `S2_API_KEY`.)
 - [ ] OpenAlex key; Vercel hello deploy only if approved.
 
 * **Skeptical focus:** product choice at 74.5; is the snippet spike good enough to matter?

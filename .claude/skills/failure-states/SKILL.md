@@ -5,8 +5,9 @@ description: Use when writing error handling, streaming, cancel, resume, retry o
 
 # Failure states
 
-Source: `docs/PLAN.md` → System model; Architecture → API contracts. Copied verbatim (the check-state diagram is the export's text form).
+Source: `docs/PLAN.md` → System model; Architecture → API contracts. Copied verbatim (the check-state diagram is the export's text form), with the M0 plan corrections (logged in `docs/DECISIONS.md`).
 Every check must end in a terminal state (done, couldnt_check, cancelled). Each F-row needs a test by M5.
+Retry is shown only when `error.retryable` is true (`canRetry` in `lib/rules/attention.ts`); cannot_assess with no error (F10) shows no Retry.
 
 ## System model
 
@@ -56,7 +57,7 @@ A check reaches a support verdict only through Resolving (found), Getting eviden
 | ID | Failure | Trigger | System behaviour | User sees | Recovery | Continues? | Auto-retry? | Never fabricated |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | F01 | Empty input | Box empty or whitespace | Parse blocked | Paste your draft to begin | Paste | n/a | No | Anything |
-| F02 | Too long | Over 60,000 characters or 60 references | Over-length blocked; extra references not checked | We’ll check the first 60 references | Split the draft | Yes | No | Results for unchecked references |
+| F02 | Too long | Over 60 references (the 60,000-character limit is blocked in the browser before parsing and raises no Issue) | Extra references not checked; the F02 Issue records the cap | We’ll check the first 60 references | Split the draft | Yes | No | Results for unchecked references |
 | F03 | Unsupported file (.docx stretch only) | Not .docx, or over 5 MB | Rejected before upload | Only .docx up to 5 MB | Paste instead | n/a | No | File contents |
 | F04 | Corrupted document | Text extraction fails | Rejected | We couldn’t read this file; paste the text | Paste | n/a | No | Partial text |
 | F05 | Missing reference list | No list detected | Review shows fallback box | We couldn’t find a reference list; paste it or mark where it starts | User supplies | Yes | No | References |

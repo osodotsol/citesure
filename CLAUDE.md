@@ -48,18 +48,17 @@ Subagents (`.claude/agents/`): `plan-reviewer`, `security-reviewer` (read-only).
 10. Don't edit `docs/PLAN.md`. Propose changes as a DECISIONS.md entry and tell Samuel.
 11. Never claim CiteSure is the only tool that checks claim support (GPTZero and scite also do).
 
-## Commands (scripts added in M0)
+## Commands
 
-- `npm run lint`
-- `npm run typecheck`
-- `npm test` (Vitest)
-- `npm run test:e2e` (Playwright)
+- `npm run dev` (Next.js dev server, port 3000)
+- `npm run lint` (ESLint)
+- `npm run typecheck` (`next typegen && tsc --noEmit`)
+- `npm test` (Vitest; pinned to 3.x, see DECISIONS.md)
+- `npm run test:e2e` (Playwright; starts the dev server, Chromium)
+- `npm run spike` (bench/spikes/s2-snippets.ts; needs network)
+
+Node >= 20 (built on Node 24), npm. CI: `.github/workflows/ci.yml` runs lint, typecheck, unit and e2e on push and PR.
 
 ## End of milestone
 
 Run the `milestone-gate` skill (`/milestone-gate`).
-
-## Note for M0
-
-Workspace files (CLAUDE.md, AGENTS.md, SECURITY.md, .claude/, docs/) existed before the Next.js scaffold;
-M0 must scaffold around them without overwriting (use a temporary folder and move files in if create-next-app refuses).

@@ -5,7 +5,7 @@ description: Use when touching any data shape, zod schema, fixture or sample (li
 
 # Data model
 
-Source: `docs/PLAN.md` → Canonical data model. Copied verbatim except the Types block, which is implemented in `lib/model/` (the only definitions of data shapes; read them there, or PLAN.md → Canonical data model → Types before M0 is done).
+Source: `docs/PLAN.md` → Canonical data model, with the M0 plan corrections (logged in `docs/DECISIONS.md`). The types and zod schemas live in `lib/model/` (the only definitions of data shapes).
 
 - Export inferred TypeScript types from the zod schemas so there is one source.
 - Changing `lib/model` requires a dated entry in `docs/DECISIONS.md`.
@@ -31,10 +31,15 @@ One set of types in `lib/model/`, with zod schemas derived from them, used uncha
 
 ### Validation rules (zod refinements, tested)
 
-- `support.label` in {supported, partially\_supported, contradicted} requires `identity = "found"`, an evidence scope of abstract\_only or full\_text\_snippets, and at least one Quote (R1).
-- Every Quote’s `text` must equal `passage.text.slice(start, end)`.
+Updated in M0 (see `docs/DECISIONS.md`, 2026-12-23); implemented in `lib/model/check.ts`.
+
+- `support.label` in {supported, partially\_supported, contradicted} requires `identity = "found"`, an evidence scope of abstract\_only or full\_text\_snippets, and at least one verified quote (R1). Quote stance: supported and partially\_supported need at least one verified quote with stance `"supports"`; contradicted needs at least one with stance `"contradicts"` (R1).
+- Every Quote’s `text` must equal `passage.text.slice(start, end)`, and its `passageId` must exist in `passages`.
 - `identity` other than found requires `support.label = "cannot_assess"` and `accuracy.status = "not_applicable"` (R2).
-- `attention` must equal the value computed from the other fields (Verification model).
+- `evidenceScope` metadata\_only or none requires `support.label = "cannot_assess"` (R3).
+- `providerOutcomes: { provider: Provider; status: "matched" | "no_match" | "failed" }[]` is required on every Check. `identity = "not_found"` requires at least one outcome and every outcome `"no_match"`; any `"failed"` with no match means `"lookup_failed"` (R9). `identity = "lookup_failed"` requires at least one `"failed"` outcome.
+- `accuracy.differs` lists the differing fields when `status = "differs"` (non-empty) and is empty otherwise.
+- `attention` is present only when `stage` is `"done"` or `"couldnt_check"`, and must equal the value computed from the other fields (`deriveAttention` in `lib/rules/attention.ts`, Verification model).
 - `stage = "done"` requires every result field to be set; `couldnt_check` requires `error.retryable = true`.
 
 ### Provenance

@@ -18,7 +18,7 @@ Status values: approved · proposed · open · pending (waiting on evidence) · 
 | D6 | 2026-12-23 | Gemini Flash with a fallback chain; billing link before any public link | Free tier only; Adaption; Claude API | Tested on 23 Dec; free-tier data-use terms | **Open: decide Gemini billing before the M4 deploy.** Build on the free tier with the privacy notice until then |
 | D7 | 2026-12-23 | Store nothing; drop Supabase and share links | Supabase cache and shared reports | Simpler and more private | Proposed |
 | D8 | 2026-12-23 | Accept quotes only on exact match after normalisation | Fuzzy matching | Zero tolerance for fabricated evidence; revisit if drop rate above 10% | Proposed |
-| D9 | 2026-12-23 | Full-text snippets only if the M0 spike passes | Always; never | Unknown coverage and rate limits | **Pending: M0 snippet spike** |
+| D9 | 2026-12-23 | Full-text snippets only if the M0 spike passes | Always; never | Unknown coverage and rate limits | **Pending: M0 spike ran without a key and recommends OUT (0/5 snippets, 23 × 429). Re-run with S2_API_KEY to decide; until then snippets are OUT** |
 | D10 | 2026-12-23 | Word-and-icon status levels; no percentages or traffic lights | Green/red verdicts; confidence scores | Avoids false certainty | Proposed |
 
 Other decisions from the plan's OPEN list (not numbered in the register):
@@ -36,3 +36,26 @@ Other decisions from the plan's OPEN list (not numbered in the register):
 - **`bench/feasibility_test.py` missing.** Not found on disk; Samuel to add it (renamed from the working `citecheck_test.py`) before or during M0. Status: open.
 - **`.env.example` is not readable by Claude Code.** `.claude/settings.json` denies `Read(./.env.*)`, which also matches `.env.example`, and deny rules override allow rules, so it can't be carved out. Kept the rule as specified rather than weakening it. Effect: agents can write `.env.example` but must not read it back; variable names are listed in `SECURITY.md` and PLAN.md → Architecture → Environment variables. Status: approved by Step 0 instructions.
 - **Contract path: `lib/model/`, not `lib/contract.ts`.** PLAN.md → Working with Claude Code → Rules for `CLAUDE.md` says "Build to `lib/contract.ts`", but the folder layout, canonical data model and M0 checklist all say `lib/model/`. `CLAUDE.md` uses `lib/model/`. **Proposed change to PLAN.md:** change rule 1 to "Build to `lib/model/`". Status: proposed.
+
+### 2026-12-23: M0 plan corrections (proposed changes to PLAN.md)
+
+Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Samuel to apply in the Claude Doc. Implemented in `lib/model/`, `lib/rules/`, the fixtures and the four updated skills.
+
+1. **`Check.providerOutcomes`** — `Check` gains `providerOutcomes: { provider: Provider; status: "matched" | "no_match" | "failed" }[]`. Refinement (R9): identity `not_found` requires every outcome `no_match` (and at least one outcome); any `failed` with no match means `lookup_failed`. Also enforced: `lookup_failed` requires at least one `failed` outcome. Status: proposed.
+2. **`attention` only when terminal** — `attention` is required only when `stage` is `done` or `couldnt_check` and must be absent otherwise. Status: proposed.
+3. **Quote stance** — `supported` and `partially_supported` need at least one verified quote with stance `supports`; `contradicted` needs at least one with stance `contradicts` (R1). Status: proposed.
+4. **Attention precedence** — `needs_attention` (not_found | differs | contradicted) > `review` if identity `ambiguous` > `couldnt_check` (lookup_failed | not_checked | cannot_assess | AI failure) > `review` (partially_supported | not_confirmed) > `looks_fine`. Implemented in `deriveAttention`. Status: proposed.
+5. **Retry rule** — Retry is offered only when `error.retryable` is true; `cannot_assess` with no error (F10, metadata only) shows no Retry. Implemented as `canRetry`. Status: proposed.
+6. **F02 wording** — the 60,000-character limit blocks in the browser before parsing and raises no Issue; the 60-reference cap is the F02 Issue. Status: proposed.
+7. **Skills updated** — `.claude/skills/data-model`, `verification-rules`, `ui-system`, `failure-states` updated to match items 1–6. Status: done.
+
+### 2026-12-23: M0 build notes
+
+- **Vitest pinned to 3.x (`3.2.7`).** Vitest 5.1.2 and 4.1.12 both fail on this machine (Node 24.23.0, Windows) before any test runs: `TypeError: Cannot read properties of undefined (reading 'config')` at the first `describe`, even for a bare test outside the project. Vitest 3.2.7 works. Revisit at M5 if needed. Status: approved for M0.
+- **`@types/node` bumped to ^24** — Vitest 5 required it; kept at ^24 to match the Node 24 runtime. Status: done.
+- **`npm run typecheck` runs `next typegen` first** — Next 16 types such as `LayoutProps<"/">` are generated into `.next/types`, which is not committed; CI needs them before `tsc --noEmit`. Status: done.
+- **`next dev` appends to `AGENTS.md`** — Next 16.5 adds two generated blocks (`nextjs-agent-rules`, `nextjs-agent-upgrade`) to `AGENTS.md` on `next dev`. Kept and committed so the tree stays clean; Samuel may remove them if unwanted. Status: note.
+- **`.env.example` could not be written by the agent** — `.claude/settings.json` denies `Read(./.env.*)`, which the harness applies to Write too ("covered by a Read deny rule"). Earlier note said agents could write it; they cannot. Samuel: create `.env.example` with the names below and empty values. Status: open (Samuel).
+  `GEMINI_API_KEY`, `GEMINI_MODELS`, `OPENALEX_API_KEY`, `CROSSREF_MAILTO`, `S2_API_KEY` (all with empty values, in `.env.example`, which `.gitignore` allows through via `!.env.example`).
+- **Snippet spike (D9 evidence).** `bench/spikes/s2-snippets.ts` → `bench/results/spike-s2-snippets.json`. Endpoint confirmed from the official swagger (`https://api.semanticscholar.org/graph/v1/swagger.json`, fetched 23 Dec 2026): `GET /graph/v1/snippet/search` with `query` (required), `paperIds` (restrict to paper: paperId sha, `CorpusId:`, `DOI:`, `ARXIV:`, …), `limit` (default 10, max 1000), `fields` (`snippet.text`, `snippet.snippetKind`, `snippet.section`, …); snippets are ~500-word excerpts from title, abstract and body text. Run without `S2_API_KEY` (shared pool): every request answered HTTP 429 even after 2 s/4 s/8 s backoff — 0/5 papers returned a snippet, 23 rate-limit responses, median snippet latency n/a. Recommendation **OUT** (criteria: ≥4/5 relevant, ≤1 429, median ≤3 s). Re-run `npm run spike` with `S2_API_KEY` set to decide on the keyed pool; until then snippets are out of scope (abstracts only). Status: pending (re-run with key).
+- **Scaffold versions** — Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3 (`@tailwindcss/turbopack`), shadcn/ui (base-nova, `@base-ui/react`), zod 4.6.7, ESLint 10, TypeScript 5. Created in a temp folder and moved in; existing workspace files kept. Status: done.
