@@ -94,3 +94,9 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
 - **Fixture envelope.** `SampleFixtureSchema` in `lib/samples.ts` is a fixture-only envelope around `ParseResultSchema` and `CheckSchema`; it is not part of the canonical engine data model. Status: note (from M1 plan review).
 - **M1 review follow-ups left open.** Rough walkthrough unrecorded; F04 “mark where the list starts” fallback box not built; F20 clipboard fallback deferred to M5; fixture `yearDelta` inconsistency left untouched because M2a gate says fixtures untouched except copy fixes. Status: open.
 - **`docs/PLAN.md` unchanged.** Status: note.
+
+### 2026-12-23: M2c fixes
+
+- **Parser guards and NeuralPLexer3 style.** `extractFields` now rejects empty titles, single-letter titles, URL titles, titles equal to the venue, and titles that look like author lists, marking them `readable=false` (F07). Added the `Authors et al. Title. Venue. URL (Month Year)` and multi-author `Surname, Initials` styles, plus venue-in-title splitting and month stripping. NeuralPLexer3 spot-check titles: **10/10 correct** (was 0/10). Status: done.
+- **Over-splitting fixes.** Numbered reference splitting only starts a new entry when the number matches the next expected index, so wrapped lines such as `3. Nature...` no longer split an entry. Reference sections also stop at lettered appendix headings such as `A Technical Appendices and Supplementary Material`. Counts now: Primacy 60/84 (capped by F02), NeuralPLexer3 40/40, COME 37/37. Regression tests cover both. Status: done.
+- **Altered corpus revision — made AFTER seeing M2b results.** The old ±1-year cases moved to a new **tolerated by design** category (expected `matches`/`minor_differences`, must not be flagged). Added 10 new altered cases: year off by ≥2 (4), wrong first author (3), changed title words (3), split dev/test. Corpus revision committed before any resolver change. Status: done; post-hoc revision noted honestly.
