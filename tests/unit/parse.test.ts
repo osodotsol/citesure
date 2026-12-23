@@ -53,6 +53,14 @@ describe("findReferenceSection", () => {
     expect(draft.slice(section.bodyStart, section.end)).toContain("[1] Smith");
     expect(draft.slice(section.bodyStart, section.end)).not.toContain("NeurIPS Paper Checklist");
   });
+
+  it("stops at a lettered Technical Appendices heading", () => {
+    const draft =
+      "Body.\n\nReferences\n\n[1] Smith, J. (2020). Title. Venue.\n\nA Technical Appendices and Supplementary Material\nA.1 More";
+    const section = findReferenceSection(draft)!;
+    expect(draft.slice(section.bodyStart, section.end)).toContain("[1] Smith");
+    expect(draft.slice(section.bodyStart, section.end)).not.toContain("Technical Appendices");
+  });
 });
 
 describe("splitReferences", () => {
@@ -74,6 +82,21 @@ describe("splitReferences", () => {
       { index: 1, raw: "Smith, J. (2020). First title. Venue." },
       { index: 2, raw: "Jones, A. (2021). Second title. Venue. continuation of second." },
     ]);
+  });
+
+  it("does not split a wrapped line that happens to start with a number", () => {
+    const draft = [
+      "Body.",
+      "",
+      "References",
+      "",
+      "1. Abramson, J. et al. Accurate structure prediction with AlphaFold",
+      "      3. Nature 630, 493-500. https://example.org (June 2024).",
+      "2. Jumper, J. et al. Highly accurate protein structure prediction. Nature 596.",
+    ].join("\n");
+    const split = splitReferences(draft);
+    expect(split.entries.map((entry) => entry.index)).toEqual([1, 2]);
+    expect(split.entries[0].raw).toContain("AlphaFold 3. Nature 630");
   });
 
   it("supports numbered styles with parentheses and dots", () => {
@@ -170,6 +193,42 @@ describe("extractFields", () => {
       venue: "In NeurIPS",
       year: 2020,
       readable: true,
+    });
+  });
+
+  it("handles Authors et al. Title. Venue. URL (Month Year) entries", () => {
+    const fields = extractFields(
+      "Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630, 493-500. https://www.nature.com/articles/s41586-024-07487-w (June 2024).",
+    );
+    expect(fields).toMatchObject({
+      authors: ["Abramson, J."],
+      title: "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+      year: 2024,
+      venue: "Nature 630, 493-500",
+      readable: true,
+    });
+  });
+
+  it("parses the NeuralPLexer3 multi-author style", () => {
+    const fields = extractFields(
+      "Qiao, Z., Nie, W., Vahdat, A., Miller III, T. F. & Anandkumar, A. State-specific protein-ligand complex structure prediction with a multiscale deep generative model. Nature Machine Intelligence 6, 195-208. https://www.nature.com/articles/s42256-024-00792-z (2024).",
+    );
+    expect(fields.title).toBe(
+      "State-specific protein-ligand complex structure prediction with a multiscale deep generative model",
+    );
+    expect(fields.readable).toBe(true);
+  });
+
+  it("marks author-list, URL and venue titles unreadable instead of guessing", () => {
+    expect(extractFields("Morris, G. https://example.org/paper.")).toMatchObject({
+      readable: false,
+    });
+    expect(extractFields("https://example.org/paper.")).toMatchObject({ readable: false });
+    expect(extractFields("Smith, J. (2020). Journal of Testing. Journal of Testing.")).toMatchObject({
+      readable: false,
+    });
+    expect(extractFields("Smith, J. (2020). T. Journal of Testing.")).toMatchObject({
+      readable: false,
     });
   });
 });

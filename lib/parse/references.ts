@@ -2,6 +2,7 @@ import {
   collapseWhitespace,
   normalizeArxivId,
   normalizeDoi,
+  normalizeKey,
   normalizeNewlines,
   stripTrailingPunctuation,
 } from "./text";
@@ -15,7 +16,7 @@ import type {
 const REFERENCE_HEADING =
   /^(?:#{1,6}[ \t]*)?(?:[ \t]*(?:\d+|[IVXLC]+)[.)][ \t]+)?(references|bibliography|works[ \t]+cited|literature[ \t]+cited|reference[ \t]+list)[ \t]*:?[ \t]*$/gim;
 const SECTION_END =
-  /^[ \t]*(?:#{1,6}[ \t]*)?(appendix|acknowledg(?:e)?ments?|supplementary|neurips paper checklist)\b/gim;
+  /^[ \t]*(?:#{1,6}[ \t]*)?(?:(?:[A-Z]|\d+)[.)]?\s+)?(?:technical\s+)?(appendix|appendices|acknowledg(?:e)?ments?|supplementary|neurips paper checklist)\b/gim;
 const NUMBERED_LINE = /^[ \t]*(?:\[(\d+)\]|\((\d+)\)|(\d+)[.)])[ \t]+(.*)$/;
 const AUTHOR_START =
   /^(?:[\p{Lu}][\p{L}'’\-]+(?:\s+[\p{Lu}][\p{L}'’\-]+)*,|[\p{Lu}][^()]{0,80}\((?:19|20)\d{2})/u;
@@ -47,24 +48,35 @@ export function findReferenceSection(draft: string): ReferenceSection | null {
 function splitNumbered(body: string): SplitReferenceEntry[] {
   const entries: SplitReferenceEntry[] = [];
   let current: { index: number; lines: string[] } | null = null;
+  let expectedIndex: number | null = null;
+
+  const flush = () => {
+    if (!current) return;
+    const raw = collapseWhitespace(current.lines.join(" "));
+    if (raw) entries.push({ index: current.index, raw });
+    current = null;
+  };
+
   for (const line of body.split("\n")) {
     const match = NUMBERED_LINE.exec(line);
     if (match) {
-      if (current) {
-        const raw = collapseWhitespace(current.lines.join(" "));
-        if (raw) entries.push({ index: current.index, raw });
-      }
       const index = Number.parseInt(match[1] ?? match[2] ?? match[3], 10);
-      current = { index, lines: [match[4] ?? ""] };
+      const isNewEntry = current === null || expectedIndex === index;
+      if (isNewEntry) {
+        flush();
+        current = { index, lines: [match[4] ?? ""] };
+        expectedIndex = index + 1;
+      } else if (current) {
+        // A wrapped line that happens to start with a number (e.g. "3. Nature...").
+        const trimmed = line.trim();
+        if (trimmed) current.lines.push(trimmed);
+      }
     } else if (current) {
       const trimmed = line.trim();
       if (trimmed) current.lines.push(trimmed);
     }
   }
-  if (current) {
-    const raw = collapseWhitespace(current.lines.join(" "));
-    if (raw) entries.push({ index: current.index, raw });
-  }
+  flush();
   return entries;
 }
 
@@ -157,18 +169,93 @@ function parseAuthorSegment(segment: string): string[] {
 }
 
 function cleanTitle(value: string): string {
-  return collapseWhitespace(value.replace(/^[“”"']+|[“”"']+$/gu, "").replace(/\.$/u, ""));
+  return collapseWhitespace(
+    value
+      .replace(/^[“”"']+|[“”"']+$/gu, "")
+      .replace(/\.$/u, "")
+      .replace(/\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?$/iu, ""),
+  );
 }
 
 function cleanVenue(value: string): string | undefined {
   const withoutIdentifiers = value
     .replace(/https?:\/\/doi\.org\/\S+/giu, " ")
+    .replace(/https?:\/\/\S+/giu, " ")
+    .replace(/https?\s*:\s*\/\s*\/\s*\S+/giu, " ")
     .replace(/\bdoi:\s*\S+/giu, " ")
     .replace(/\barxiv:\s*\d{4}\.\d{4,5}(?:v\d+)?\.?/giu, " ")
     .replace(/https?:\/\/arxiv\.org\/(?:abs|pdf)\/\S+/giu, " ");
-  const withoutYear = withoutIdentifiers.replace(/,?\s*(?:19|20)\d{2}\.?$/u, " ");
+  const withoutDate = withoutIdentifiers.replace(
+    /\s*\((?:[A-Za-z]+\.?\s*)?(?:19|20)\d{2}\)\.?$/u,
+    " ",
+  );
+  const withoutYear = withoutDate.replace(/,?\s*(?:19|20)\d{2}\.?$/u, " ");
   const cleaned = stripTrailingPunctuation(collapseWhitespace(withoutYear));
   return cleaned || undefined;
+}
+
+function looksLikeUrl(value: string): boolean {
+  return (
+    /^https?\s*:\s*\/\s*\//iu.test(value) ||
+    /^www\s*\./iu.test(value) ||
+    /\bhttps?\s*:\s*\/\s*\//iu.test(value)
+  );
+}
+
+function looksLikeAuthorList(value: string): boolean {
+  const title = collapseWhitespace(value);
+  if (!title) return true;
+  if (/\bet\s+al\.?$/iu.test(title)) return true;
+  if (/^&\s*[\p{Lu}][\p{L}'’\-]+,\s*\p{Lu}\./u.test(title)) return true;
+  if (/^[\p{Lu}]\.,\s*[\p{Lu}]/u.test(title)) return true;
+  if (/^[\p{Lu}][\p{L}'’\-]+,\s*(?:\p{Lu}\.|\p{Lu}\b)/u.test(title)) return true;
+  return false;
+}
+
+function findAuthorEnd(text: string): number {
+  for (let index = 0; index < text.length - 1; index += 1) {
+    if (text[index] !== "." || text[index + 1] !== " ") continue;
+    let start = index;
+    while (start > 0 && /[\p{L}.]/u.test(text[start - 1])) start -= 1;
+    const token = text.slice(start, index + 1);
+    if (/^(?:\p{Lu}\.)+$/u.test(token) || /^al\.$/iu.test(token)) continue;
+    return index;
+  }
+  return -1;
+}
+
+function looksLikeAuthorSegment(segment: string): boolean {
+  const words = segment.split(/\s+/u).filter(Boolean);
+  return /,|&|\band\b/iu.test(segment) || words.length <= 5;
+}
+
+const ET_AL_PREFIX = /^(.*?\bet\s+al\.?)\s+(.+)$/iu;
+const NPL_AUTHOR_TOKEN =
+  /^(?:\p{Lu}\.\s+)?[\p{Lu}][\p{L}'’\-]+(?:\s+[IVX]+)?,\s*(?:\p{Lu}\.(?:\s*-\s*\p{L}\.)?\s*)+(?:,\s*|&\s*|and\s+)?/u;
+
+function splitNplAuthors(text: string): { authorsPart: string; rest: string } | null {
+  const etAl = text.match(ET_AL_PREFIX);
+  if (etAl) return { authorsPart: etAl[1], rest: etAl[2] };
+
+  let index = 0;
+  let count = 0;
+  while (index < text.length) {
+    const rest = text.slice(index);
+    const match = rest.match(NPL_AUTHOR_TOKEN);
+    if (!match) break;
+    index += match[0].length;
+    count += 1;
+    const nextEtAl = text.slice(index).match(/^et\s+al\.?\s*/iu);
+    if (nextEtAl) {
+      index += nextEtAl[0].length;
+      break;
+    }
+  }
+  if (count === 0) return null;
+  return {
+    authorsPart: text.slice(0, index).trim(),
+    rest: text.slice(index).trim(),
+  };
 }
 
 /**
@@ -189,7 +276,11 @@ export function extractFields(raw: string): ExtractedReferenceFields {
     ? Number.parseInt(yearMatch[0].replace(/[()a-z]/giu, ""), 10)
     : undefined;
 
-  const authorYear = text.match(/^(.*?)\s*(\((?:19|20)\d{2}[a-z]?\))/u);
+  const authorYearCandidate = text.match(/^(.*?)\s*(\((?:19|20)\d{2}[a-z]?\))/u);
+  const authorYear =
+    authorYearCandidate && findAuthorEnd(authorYearCandidate[1]) === -1
+      ? authorYearCandidate
+      : null;
   let authors: string[] = [];
   let rest = "";
 
@@ -197,15 +288,25 @@ export function extractFields(raw: string): ExtractedReferenceFields {
     authors = parseAuthorSegment(authorYear[1]);
     rest = text.slice(authorYear[0].length).replace(/^[\s.]+/u, "");
   } else {
-    // IEEE-like fallback: "Authors. Title. Venue, year." with no year
-    // parenthesis after the authors.
-    const firstDot = text.indexOf(". ");
-    if (firstDot > 0) {
-      authors = parseAuthorSegment(text.slice(0, firstDot));
-      const afterAuthors = text.slice(firstDot + 2);
-      rest = afterAuthors;
+    const npl = splitNplAuthors(text);
+    if (npl) {
+      authors = parseAuthorSegment(npl.authorsPart);
+      rest = npl.rest;
     } else {
-      rest = text.replace(/^[“”"']+/u, "");
+      // IEEE-like fallback: "Authors. Title. Venue, year." with no year
+      // parenthesis after the authors. Skip periods that are initials.
+      const authorEnd = findAuthorEnd(text);
+      if (authorEnd > 0) {
+        const segment = text.slice(0, authorEnd).trim();
+        if (looksLikeAuthorSegment(segment)) {
+          authors = parseAuthorSegment(segment);
+          rest = text.slice(authorEnd + 2).trim();
+        } else {
+          rest = text.replace(/^[“”"']+/u, "");
+        }
+      } else {
+        rest = text.replace(/^[“”"']+/u, "");
+      }
     }
   }
 
@@ -220,7 +321,29 @@ export function extractFields(raw: string): ExtractedReferenceFields {
   } else if (rest) {
     title = cleanTitle(rest);
   }
-  if (!title || !/[A-Za-z]/u.test(title)) title = undefined;
+  if (title && /(?:19|20)\d{2}$/u.test(title) && /https?\s*:/iu.test(text)) {
+    title = cleanTitle(title.replace(/\s+(?:19|20)\d{2}$/u, ""));
+  }
+  if (title) {
+    const venueInTitle = title.match(
+      /\s+in\s+((?:International Conference|Proceedings of|Advances in Neural|NeurIPS|ICML|ICLR|CVPR|EMNLP|ACL)\b.*)$/u,
+    );
+    if (venueInTitle && venueInTitle.index !== undefined) {
+      const tail = venueInTitle[1].replace(/\([^)]*$/u, "").trim();
+      title = cleanTitle(title.slice(0, venueInTitle.index));
+      venue = cleanVenue(`${tail} ${venue ?? ""}`);
+    }
+  }
+  if (
+    !title ||
+    !/[A-Za-z]/u.test(title) ||
+    title.replace(/[^A-Za-z]/gu, "").length < 2 ||
+    looksLikeUrl(title) ||
+    looksLikeAuthorList(title) ||
+    (venue !== undefined && normalizeKey(title) === normalizeKey(venue))
+  ) {
+    title = undefined;
+  }
 
   const readable = Boolean(title);
   const fields: ExtractedReferenceFields = {

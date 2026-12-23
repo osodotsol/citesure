@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T21:03:57.494Z",
-  "commit": "2280ae6054a40c5e08e0b462124167e356653030",
+  "generatedAt": "2026-12-23T21:25:38.397Z",
+  "commit": "6ea45e3a3de3e9f69eaf4f0fd2d431c255cb177c",
   "script": "bench/scripts/parse-spot-check.ts",
   "papers": [
     {
@@ -55,7 +55,7 @@
         {
           "index": 7,
           "raw": "Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, and Weizhu Chen. Lora: Low-rank adaptation of large language models. In ICLR, 2022.",
-          "title": "Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, and Weizhu Chen",
+          "title": "Lora: Low-rank adaptation of large language models",
           "readable": true
         },
         {
@@ -73,7 +73,7 @@
         {
           "index": 10,
           "raw": "Ali Edalati, Marzieh S. Tahaei, Ivan Kobyzev, V. Nia, James J. Clark, and Mehdi Rezagholizadeh. Krona: Parameter efficient tuning with kronecker adapter. In NeurIPS Workshop, 2023.",
-          "title": "Tahaei, Ivan Kobyzev, V",
+          "title": "Krona: Parameter efficient tuning with kronecker adapter",
           "readable": true
         }
       ]
@@ -82,73 +82,73 @@
       "id": "neuralplexer3",
       "source": "https://papers.neurips.cc/paper_files/paper/2025/file/0010031a1b4910aa67edbda26a705518-Paper-Conference.pdf",
       "actualReferenceCount": 40,
-      "parsedReferenceCount": 43,
+      "parsedReferenceCount": 40,
       "cappedAt60": false,
       "stats": {
         "chars": 125113,
-        "references": 43,
+        "references": 40,
         "citations": 32,
         "claims": 27
       },
       "firstTen": [
         {
           "index": 1,
-          "raw": "Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold",
-          "title": "et al",
+          "raw": "Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630, 493�500. https://www.nature.com/articles/s41586-024-07487-w (June 2024).",
+          "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
           "readable": true
         },
         {
           "index": 2,
-          "raw": "Nature 630, 493�500. https://www.nature.com/articles/s41586-024-07487-w (June 2024).",
-          "title": "https://www.nature.com/articles/s41586-024-07487-w (June 2024)",
+          "raw": "Transforming Computational Drug Discovery with NeuralPLexer2 2024. https : / / www . iambic.ai/post/np2.",
+          "title": "Transforming Computational Drug Discovery with NeuralPLexer2",
           "readable": true
         },
         {
           "index": 3,
-          "raw": "Transforming Computational Drug Discovery with NeuralPLexer2 2024. https : / / www . iambic.ai/post/np2.",
-          "title": "https : / / www",
+          "raw": "Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. Nature 596, 583�589. https://www.nature.com/articles/s41586-021-03819-2 (Aug. 2021).",
+          "title": "Highly accurate protein structure prediction with AlphaFold",
           "readable": true
         },
         {
           "index": 4,
-          "raw": "Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. Nature 596, 583�589. https://www.nature.com/articles/s41586-021-03819-2 (Aug. 2021).",
-          "title": "et al",
+          "raw": "Qiao, Z., Nie, W., Vahdat, A., Miller III, T. F. & Anandkumar, A. State-specific protein� ligand complex structure prediction with a multiscale deep generative model. Nature Machine Intelligence 6, 195�208. https://www.nature.com/articles/s42256-024-00792-z (2024).",
+          "title": "State-specific protein� ligand complex structure prediction with a multiscale deep generative model",
           "readable": true
         },
         {
           "index": 5,
-          "raw": "Qiao, Z., Nie, W., Vahdat, A., Miller III, T. F. & Anandkumar, A. State-specific protein� ligand complex structure prediction with a multiscale deep generative model. Nature Machine Intelligence 6, 195�208. https://www.nature.com/articles/s42256-024-00792-z (2024).",
-          "title": null,
-          "readable": false
+          "raw": "Krishna, R. et al. Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science 384, eadl2528. https://www.science.org/doi/10.1126/science.adl2528 (2024).",
+          "title": "Generalized biomolecular modeling and design with RoseTTAFold All-Atom",
+          "readable": true
         },
         {
           "index": 6,
-          "raw": "Krishna, R. et al. Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science 384, eadl2528. https://www.science.org/doi/10.1126/science.adl2528 (2024).",
-          "title": null,
-          "readable": false
+          "raw": "Lu, W. et al. DynamicBind: Predicting ligand-specific protein-ligand complex structure with a deep equivariant generative model. Nature Communications 15, 1071. https://www.nature. com/articles/s41467-024-45461-2 (2024).",
+          "title": "DynamicBind: Predicting ligand-specific protein-ligand complex structure with a deep equivariant generative model",
+          "readable": true
         },
         {
           "index": 7,
-          "raw": "Lu, W. et al. DynamicBind: Predicting ligand-specific protein-ligand complex structure with a deep equivariant generative model. Nature Communications 15, 1071. https://www.nature. com/articles/s41467-024-45461-2 (2024).",
-          "title": null,
-          "readable": false
+          "raw": "Errington, D., Schneider, C., Bouysset, C. & Dreyer, F. Assessing interaction recovery of predicted protein-ligand poses Sept. 2024. https://zenodo.org/doi/10.5281/zenodo. 13843798.",
+          "title": "Assessing interaction recovery of predicted protein-ligand poses",
+          "readable": true
         },
         {
           "index": 8,
-          "raw": "Errington, D., Schneider, C., Bouysset, C. & Dreyer, F. Assessing interaction recovery of predicted protein-ligand poses Sept. 2024. https://zenodo.org/doi/10.5281/zenodo. 13843798.",
-          "title": "& Dreyer, F",
+          "raw": "Mirdita, M. et al. ColabFold: making protein folding accessible to all. Nature Methods 19, 679�682. https://www.nature.com/articles/s41592-022-01488-1 (June 2022). 10",
+          "title": "ColabFold: making protein folding accessible to all",
           "readable": true
         },
         {
           "index": 9,
-          "raw": "Mirdita, M. et al. ColabFold: making protein folding accessible to all. Nature Methods 19, 679�682. https://www.nature.com/articles/s41592-022-01488-1 (June 2022). 10",
-          "title": "et al",
+          "raw": "Buttenschoen, M., M. Morris, G. & M. Deane, C. PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences. Chemical Science 15, 3130� 3139. https://pubs.rsc.org/en/content/articlelanding/2024/sc/d3sc04185a (2024).",
+          "title": "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences",
           "readable": true
         },
         {
           "index": 10,
-          "raw": "Buttenschoen, M., M. Morris, G. & M. Deane, C. PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences. Chemical Science 15, 3130�",
-          "title": "Morris, G",
+          "raw": "Lipman, Y., Chen, R. T. Q., Ben-Hamu, H., Nickel, M. & Le, M. Flow Matching for Generative Modeling in International Conference on Learning Representations (Sept. 2022). https : //openreview.net/forum?id=PqvMRDCJT9t.",
+          "title": "Flow Matching for Generative Modeling",
           "readable": true
         }
       ]
@@ -157,11 +157,11 @@
       "id": "come",
       "source": "https://papers.neurips.cc/paper_files/paper/2025/file/00194580e10ce254fc5cefb93d3dd996-Paper-Conference.pdf",
       "actualReferenceCount": 37,
-      "parsedReferenceCount": 38,
+      "parsedReferenceCount": 37,
       "cappedAt60": false,
       "stats": {
         "chars": 96394,
-        "references": 38,
+        "references": 37,
         "citations": 70,
         "claims": 37
       },
