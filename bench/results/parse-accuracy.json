@@ -1,0 +1,308 @@
+{
+  "generatedAt": "2026-12-23T19:26:50.767Z",
+  "commit": "45d5671c189f329618caa5a75bb0ff490ca57fc6",
+  "script": "bench/scripts/parse-accuracy.ts",
+  "corpus": {
+    "documents": 8,
+    "docsDir": "bench/corpus/docs",
+    "expectedDir": "bench/corpus/expected"
+  },
+  "entrySplitAccuracy": {
+    "correct": 72,
+    "total": 72,
+    "accuracy": 1
+  },
+  "markerLinkAccuracy": {
+    "correct": 19,
+    "total": 19,
+    "accuracy": 1
+  },
+  "perDocument": [
+    {
+      "id": "01-numbered",
+      "category": [
+        "numbered",
+        "range",
+        "list"
+      ],
+      "description": "Numbered markers with a range and a comma list.",
+      "references": {
+        "expected": 4,
+        "parsed": 4
+      },
+      "entries": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1
+      },
+      "markers": {
+        "correct": 6,
+        "total": 6,
+        "accuracy": 1
+      },
+      "claims": {
+        "expected": 6,
+        "parsed": 6
+      },
+      "issues": {
+        "expected": [],
+        "parsed": []
+      },
+      "failures": []
+    },
+    {
+      "id": "02-author-year",
+      "category": [
+        "author-year",
+        "hanging-indent"
+      ],
+      "description": "Author-year markers, parenthetical and narrative, with a hanging-indent reference list.",
+      "references": {
+        "expected": 3,
+        "parsed": 3
+      },
+      "entries": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1
+      },
+      "markers": {
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1
+      },
+      "claims": {
+        "expected": 5,
+        "parsed": 5
+      },
+      "issues": {
+        "expected": [],
+        "parsed": []
+      },
+      "failures": []
+    },
+    {
+      "id": "03-no-reference-list",
+      "category": [
+        "invalid",
+        "F05"
+      ],
+      "description": "Body citations but no reference list.",
+      "references": {
+        "expected": 0,
+        "parsed": 0
+      },
+      "entries": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "markers": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "claims": {
+        "expected": 0,
+        "parsed": 0
+      },
+      "issues": {
+        "expected": [
+          "F05"
+        ],
+        "parsed": [
+          "F05"
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "04-over-limit",
+      "category": [
+        "numbered",
+        "F02",
+        "over-limit"
+      ],
+      "description": "Sixty-one numbered entries; the parser keeps the first 60 and raises F02.",
+      "references": {
+        "expected": 60,
+        "parsed": 60
+      },
+      "entries": {
+        "correct": 60,
+        "total": 60,
+        "accuracy": 1
+      },
+      "markers": {
+        "correct": 2,
+        "total": 2,
+        "accuracy": 1
+      },
+      "claims": {
+        "expected": 2,
+        "parsed": 2
+      },
+      "issues": {
+        "expected": [
+          "F02"
+        ],
+        "parsed": [
+          "F02"
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "05-malformed-duplicate-orphan",
+      "category": [
+        "numbered",
+        "F06",
+        "F07",
+        "duplicate_reference"
+      ],
+      "description": "Duplicate entries, two malformed entries and an orphan marker.",
+      "references": {
+        "expected": 5,
+        "parsed": 5
+      },
+      "entries": {
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1
+      },
+      "markers": {
+        "correct": 6,
+        "total": 6,
+        "accuracy": 1
+      },
+      "claims": {
+        "expected": 6,
+        "parsed": 6
+      },
+      "issues": {
+        "expected": [
+          "F06",
+          "F07",
+          "F07",
+          "duplicate_reference"
+        ],
+        "parsed": [
+          "F06",
+          "F07",
+          "F07",
+          "duplicate_reference"
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "06-empty",
+      "category": [
+        "invalid",
+        "empty",
+        "F01"
+      ],
+      "description": "Empty input; the API blocks it as F01.",
+      "references": {
+        "expected": 0,
+        "parsed": 0
+      },
+      "entries": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "markers": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "claims": {
+        "expected": 0,
+        "parsed": 0
+      },
+      "issues": {
+        "expected": [
+          "F05"
+        ],
+        "parsed": [
+          "F05"
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "07-garbage",
+      "category": [
+        "invalid",
+        "garbage",
+        "F05"
+      ],
+      "description": "Symbols and numbers with no readable prose or reference list.",
+      "references": {
+        "expected": 0,
+        "parsed": 0
+      },
+      "entries": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "markers": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "claims": {
+        "expected": 0,
+        "parsed": 0
+      },
+      "issues": {
+        "expected": [
+          "F05"
+        ],
+        "parsed": [
+          "F05"
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "08-non-english",
+      "category": [
+        "invalid",
+        "non-English",
+        "F05"
+      ],
+      "description": "French prose and a French reference heading, outside v1 scope.",
+      "references": {
+        "expected": 0,
+        "parsed": 0
+      },
+      "entries": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "markers": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "claims": {
+        "expected": 0,
+        "parsed": 0
+      },
+      "issues": {
+        "expected": [
+          "F05"
+        ],
+        "parsed": [
+          "F05"
+        ]
+      },
+      "failures": []
+    }
+  ],
+  "failures": []
+}

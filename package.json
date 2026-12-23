@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "spike": "tsx bench/spikes/s2-snippets.ts"
+    "spike": "tsx bench/spikes/s2-snippets.ts",
+    "bench:parse": "tsx bench/scripts/parse-accuracy.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
