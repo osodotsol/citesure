@@ -113,6 +113,29 @@ test("typed draft is parsed through /api/parse and shown in Review", async ({ pa
   await expect(page.getByTestId("sample-fixture-label")).toHaveCount(0);
 });
 
+test("F05 fallback lets the user paste a missing reference list", async ({ page }) => {
+  await page.goto("/check");
+  await page
+    .getByLabel("Paste your draft, including the reference list.")
+    .fill("Transformers replace recurrence with self-attention [1].");
+  await page.getByRole("button", { name: "Read my references" }).click();
+
+  await expect(page.getByRole("heading", { level: 1, name: "Review what we read" })).toBeVisible();
+  await expect(page.getByText("F05").first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Add the reference list" })).toBeVisible();
+
+  await page
+    .getByRole("textbox", { name: "Reference list" })
+    .fill(
+      "[1] Vaswani, A., Shazeer, N., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.",
+    );
+  await page.getByRole("button", { name: "Use this list" }).click();
+
+  await expect(page.getByText("Attention is all you need")).toBeVisible();
+  await expect(page.getByText("F05")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Engine not connected yet" })).toBeDisabled();
+});
+
 test("input blocks empty and over-limit drafts in the browser", async ({ page }) => {
   await page.goto("/check");
   await page.getByRole("button", { name: "Read my references" }).click();

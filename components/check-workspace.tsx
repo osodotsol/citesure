@@ -113,6 +113,7 @@ export function CheckWorkspace() {
   const [editingRefId, setEditingRefId] = useState<string | null>(null);
   const [reviewNotice, setReviewNotice] = useState<string | null>(null);
   const [resultsNotice, setResultsNotice] = useState<string | null>(null);
+  const [fallbackList, setFallbackList] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -154,6 +155,7 @@ export function CheckWorkspace() {
     setEditingRefId(null);
     setReviewNotice(null);
     setResultsNotice(null);
+    setFallbackList("");
   }
 
   function loadSampleIntoWorkspace(id: "transformer" | "retrieval") {
@@ -182,17 +184,13 @@ export function CheckWorkspace() {
     });
   }
 
-  async function handleReadReferences() {
-    if (state.sample && state.draft === state.sample.draft) {
-      setState((previous) => ({ ...previous, step: "review", inputError: null, inputNotice: null }));
-      return;
-    }
-    const trimmed = state.draft.trim();
+  async function submitDraft(text: string) {
+    const trimmed = text.trim();
     if (trimmed.length === 0) {
       setState((previous) => ({ ...previous, inputError: "Paste your draft to begin.", inputNotice: null }));
       return;
     }
-    if (state.draft.length > MAX_DRAFT_CHARS) {
+    if (text.length > MAX_DRAFT_CHARS) {
       setState((previous) => ({
         ...previous,
         inputError: `Your draft is over ${formatCount(MAX_DRAFT_CHARS)} characters. Shorten it and try again.`,
@@ -201,7 +199,6 @@ export function CheckWorkspace() {
       return;
     }
 
-    const text = state.draft;
     setState((previous) => ({ ...previous, parsing: true, inputError: null, inputNotice: null }));
     try {
       const response = await fetch("/api/parse", {
@@ -261,6 +258,23 @@ export function CheckWorkspace() {
         inputError: "We couldn’t reach the parser. Check your connection and try again.",
       }));
     }
+  }
+
+  async function handleReadReferences() {
+    if (state.sample && state.draft === state.sample.draft) {
+      setState((previous) => ({ ...previous, step: "review", inputError: null, inputNotice: null }));
+      return;
+    }
+    await submitDraft(state.draft);
+  }
+
+  async function handleUseFallbackList() {
+    const list = fallbackList.trim();
+    if (!list) return;
+    const combined = `${state.draft.trim()}\n\nReferences\n\n${list}`;
+    setFallbackList("");
+    setState((previous) => ({ ...previous, draft: combined, parse: null }));
+    await submitDraft(combined);
   }
 
   function startRun() {
@@ -525,6 +539,40 @@ export function CheckWorkspace() {
                 </p>
               )}
             </section>
+
+            {parse.issues.some((issue) => issue.code === "F05") && (
+              <section aria-labelledby="fallback-heading" className="space-y-3">
+                <h2 id="fallback-heading" className="text-xl font-semibold">
+                  Add the reference list
+                </h2>
+                <p className="max-w-2xl text-sm text-muted-foreground">
+                  We couldn’t find a reference list. Paste the list here, or paste the text from the point
+                  where the list starts.
+                </p>
+                <Card>
+                  <CardContent className="space-y-3 pt-5 sm:pt-6">
+                    <label htmlFor="fallback-list" className="block text-base font-medium">
+                      Reference list
+                    </label>
+                    <textarea
+                      id="fallback-list"
+                      value={fallbackList}
+                      onChange={(event) => setFallbackList(event.target.value)}
+                      rows={8}
+                      placeholder="Paste the reference list, or the text from where it starts…"
+                      className="min-h-32 w-full resize-y rounded-lg border border-input bg-background px-4 py-3 text-base leading-relaxed outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+                    />
+                    <Button
+                      type="button"
+                      disabled={!fallbackList.trim() || state.parsing}
+                      onClick={() => void handleUseFallbackList()}
+                    >
+                      Use this list
+                    </Button>
+                  </CardContent>
+                </Card>
+              </section>
+            )}
 
             <section aria-labelledby="warnings-heading" className="space-y-3">
               <h2 id="warnings-heading" className="text-xl font-semibold">
