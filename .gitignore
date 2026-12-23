@@ -1,0 +1,21 @@
+# dependencies and build output
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+
+# secrets: only .env.example (names, no values) is committed
+.env*
+!.env.example
+
+# local agent settings
+.claude/settings.local.json
+
+# benchmark scratch files
+bench/results/*.tmp
+
+# OS
+.DS_Store
+Thumbs.db

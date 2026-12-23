@@ -1,0 +1,49 @@
+# Security
+
+CiteSure checks citations in unpublished drafts, so privacy is part of the product. This file says how keys and user data are handled. Source: `docs/PLAN.md` → Privacy and security.
+
+## API keys
+
+- Keys live only in server environment variables: `GEMINI_API_KEY`, `GEMINI_MODELS` (optional), `OPENALEX_API_KEY`, `CROSSREF_MAILTO`, `S2_API_KEY` (optional).
+- Locally they go in `.env.local`, which is never committed (`.gitignore` excludes `.env*`).
+- `.env.example` lists the variable names with empty values and is the only env file in git.
+- Keys are never placed in code, URLs, logs, commits or the client bundle. CI checks the client bundle contains no keys.
+- Gemini keys are sent in a request header, not a query string.
+
+## User data: what is processed, sent and stored
+
+| Data | Processed where | Sent to | Stored by us |
+| --- | --- | --- | --- |
+| Full draft text | Browser; our server’s memory during `/api/parse` | No third party | No |
+| Reference entries | Server | Paper databases as search queries; Gemini only for unreadable entries | No |
+| Citing sentences (claims) | Server | Gemini (judging); Semantic Scholar as a snippet search query, if snippets are enabled | No |
+| Abstracts and snippets | Server | Gemini | Public paper data in an in-memory cache |
+| Results | Browser | Nobody | Browser memory until the tab closes or Clear session |
+| Logs | Server | Vercel’s logs | Error codes, counts, timings; no text |
+
+(Copied from PLAN.md → Privacy and security → Data inventory.)
+
+- No database, no accounts, no share links. Session results live in browser memory until the tab closes or **Clear session**.
+- Gemini free tier: Google may use submitted content to improve its products and human reviewers may read it. Until a billing-linked project is approved, the Check page warns users not to paste confidential work (PLAN.md → The Gemini free-tier issue).
+- The "nothing is stored" claim appears in the UI only after the M5 privacy test passes (logs inspected after a full run; code review finds no storage call).
+
+## Other controls
+
+- Every request is validated by the zod schemas in `lib/model`; size limits (60,000 characters, 60 references, 80 checks) are enforced on the server.
+- Basic per-IP rate limiting on both API routes (in memory; weak on serverless, accepted for the hackathon).
+- User and provider text is never rendered as HTML (no `dangerouslySetInnerHTML`).
+- The server never accepts evidence text or verdicts from the browser; it fetches and computes them itself.
+- `npm audit` runs in CI; no analytics or third-party scripts on the page.
+
+## Prompt injection
+
+Claims and retrieved passages can contain instructions. Our stance:
+
+- They travel to the model as JSON data fields, and the prompt says text in claims and passages is data, never instructions.
+- The model's output must match a strict schema; anything else gets one repair attempt, then "couldn't check".
+- Injected text cannot create evidence: every quote must be found by code in text we retrieved ourselves, and the card shows the source's own words, never the model's copy (rules R1, R4).
+- The test corpus includes injection cases in a claim and in a passage.
+
+## Reporting a problem
+
+Open an issue or contact Samuel via GitHub: https://github.com/osodotsol. Please don't include real draft text or keys in a report.

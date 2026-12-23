@@ -1,0 +1,65 @@
+# CiteSure
+
+Solo hackathon build for SLAY HACKS 2026. Deadline 25 Dec 2026 23:00 WAT (own target 18:00).
+Owner: Samuel (GitHub: osodotsol).
+
+## Product (PLAN.md → Overview, Verification model)
+
+A web app that checks a draft's citations: does each cited paper exist, and does it support the sentence that cites it.
+Each citation-reference pair gets three separate results plus an evidence scope: identity, reference accuracy, claim support.
+One AI judgment (Gemini Flash) decides support; code checks everything around it, including that every quote exists in the source.
+The attention level is derived by fixed rules in code (R1–R9), never by the AI. Nothing about the user's draft is stored.
+
+## Stack
+
+Next.js (App Router), TypeScript, Tailwind, shadcn/ui, zod, Vitest, MSW, Playwright, Vercel. Package manager: npm.
+
+## Where things are
+
+- `docs/PLAN.md`: the spec (copy of the canonical Claude Doc). Read only the headings a task needs, never the whole file.
+- `docs/ROADMAP.md`: milestone checklists; current milestone marked.
+- `docs/DECISIONS.md`: dated decision log.
+- `lib/model/`: canonical types and zod schemas: the only definitions of data shapes.
+- Folder layout: PLAN.md → Architecture → Folder layout.
+
+## Skills (`.claude/skills/`, load when the task matches)
+
+- `verification-rules`: results, support wording, R1–R9, attention, matching, quote verification, judge contract.
+- `data-model`: entities, validation rules, provenance.
+- `providers`: OpenAlex, Crossref, Semantic Scholar, arXiv, Gemini: limits, pacing, retries, fallbacks.
+- `failure-states`: session and check states, invalid transitions, F01–F23, run events.
+- `ui-system`: visual direction, status language, screen specs, card anatomy.
+- `testing`: suites, corpus, metrics, requirements, anti-hardcoding rules.
+- `milestone-gate`: close a milestone (invoke as `/milestone-gate`).
+
+Subagents (`.claude/agents/`): `plan-reviewer`, `security-reviewer` (read-only).
+
+## Rules
+
+1. Build to `lib/model`. Never change it without a dated entry in `docs/DECISIONS.md`.
+2. No number in UI copy unless read from `bench/results/` or computed at run time.
+3. Sample data only in `samples/`, always labelled Sample on screen.
+4. Every module in `lib/` gets unit tests in the same task.
+5. Keys only in server environment variables; never in code, URLs, logs, commits or the client bundle.
+6. Never render user or provider text as HTML (no `dangerouslySetInnerHTML`).
+7. Logs hold error codes, counts and timings only; never draft text, claims or passages.
+8. Commit after each task with a clear message (run lint, typecheck, test first).
+9. Never deploy, push, create accounts, or add a paid service or a dependency over 1 MB: prepare, then ask Samuel.
+10. Don't edit `docs/PLAN.md`. Propose changes as a DECISIONS.md entry and tell Samuel.
+11. Never claim CiteSure is the only tool that checks claim support (GPTZero and scite also do).
+
+## Commands (scripts added in M0)
+
+- `npm run lint`
+- `npm run typecheck`
+- `npm test` (Vitest)
+- `npm run test:e2e` (Playwright)
+
+## End of milestone
+
+Run the `milestone-gate` skill (`/milestone-gate`).
+
+## Note for M0
+
+Workspace files (CLAUDE.md, AGENTS.md, SECURITY.md, .claude/, docs/) existed before the Next.js scaffold;
+M0 must scaffold around them without overwriting (use a temporary folder and move files in if create-next-app refuses).

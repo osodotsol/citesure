@@ -1,0 +1,94 @@
+# Roadmap
+
+Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tick items as they finish; move **Current** when a gate passes (via `/milestone-gate`). All times WAT.
+
+**Current: M0**
+
+## Schedule
+
+| # | Milestone | When | Gate: done when |
+| --- | --- | --- | --- |
+| — | Sleep | 23 Dec 06:30–11:00 |  |
+| M0 | Product and system definition | 23 Dec 11:00–13:30 | OPEN decisions answered; repo, CI, `lib/model` schemas merged; snippet spike result recorded |
+| M1 | Experience design and frontend foundation | 23 Dec 13:30–19:30 | All screens on schema-valid labelled fixtures; demo storyboard and rough walkthrough recorded |
+| M2 | Verification engine foundation | 23 Dec 19:30–23:30; 24 Dec 07:30–11:00 | Parse, resolve, evidence work on the corpus documents; contract tests pass; corpus labelled |
+| — | Sleep | 23 Dec 23:30 – 24 Dec 07:00 |  |
+| M3 | Claim-support assessment | 24 Dec 11:00–14:30 | Judge, grounding, rules, attention pass their tests; first corpus results recorded |
+| M4 | End-to-end integration | 24 Dec 14:30–18:30 | Real paste → streamed results with real evidence; samples regenerated; run time measured; preview deployed (if approved) |
+| M5 | Reliability, security, quality | 24 Dec 18:30–22:30; 25 Dec 07:00–09:30 | F01–F23 tested; privacy test passed; benchmarks run; Proof page live; feature freeze 09:30 |
+| — | Sleep | 24 Dec 23:00 – 25 Dec 06:30 |  |
+| M6 | Refinement, demonstration, submission | 25 Dec 09:30–18:00 | Video uploaded; Devpost complete; submitted; links checked in a private window |
+| — | Buffer | 25 Dec 18:00–23:00 | Fixes only |
+
+### M0: Product and system definition (2.5 h) ← CURRENT
+
+- [ ] Samuel answers the OPEN decisions: go at 74.5, name, Vercel, Gemini billing, Semantic Scholar key request, Adaption.
+- [ ] Samuel tries GPTZero’s citation check on one sample for 15 minutes; notes what it shows.
+- [ ] Repo (public, MIT): Next.js, TypeScript, Tailwind, shadcn/ui; `.env*` ignored.
+- [ ] `lib/model`: types and zod schemas exactly as the Canonical data model; rule tables as data.
+- [ ] `CLAUDE.md`, `docs/PLAN.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`. (Workspace files created in Step 0, 23 Dec; tick when M0 scaffold keeps them.)
+- [ ] CI: lint, typecheck, Vitest, Playwright running one test each.
+- [ ] Spike (30 min): Semantic Scholar snippet search restricted to 5 known papers; record hit rate, speed, 429s. Decides whether snippets are in scope.
+- [ ] OpenAlex key; Vercel hello deploy only if approved.
+
+* **Skeptical focus:** product choice at 74.5; is the snippet spike good enough to matter?
+
+### M1: Experience design and frontend foundation (6 h)
+
+- [ ] Design tokens, type, status chips per the Screens spec.
+- [ ] Fixtures in `samples/fixtures/`, schema-valid, labelled “Sample (fixture)” until M4 replaces them; covering every attention level, all support labels, ambiguous, orphan markers, partial run.
+- [ ] Landing, workspace (Input, Review, Running with simulated stream, Results), card and evidence panel, Proof placeholder (“benchmarks not yet run”), About.
+- [ ] Responsive check at 1440, 1024, 390 px; keyboard path through Results.
+- [ ] Playwright: landing → sample → results.
+- [ ] **Demo storyboard** (scene list against the Demo plan) and a rough 2-minute screen walkthrough; list what confused.
+
+* **Skeptical focus:** does a stranger understand the three results in 10 seconds? Is anything shown that the engine won’t produce?
+
+### M2: Verification engine foundation (7.5 h)
+
+- [ ] Corpus documents and reference lists in `bench/corpus/` (Samuel labels support cases while the agent codes).
+- [ ] Parser: reference section, entry splitting (numbered, author-year), DOI and arXiv extraction, marker linking, claim sentences, issues; AI fallback.
+- [ ] Resolver: OpenAlex, Crossref, Semantic Scholar, arXiv adapters; matching rule; R9; per-provider pacing; in-memory cache.
+- [ ] Evidence: abstract rebuild; snippets if the spike passed; evidence scope.
+- [ ] Recorded replies (MSW) and contract tests for every adapter’s success and failure.
+- [ ] Wire Review screen to the real parser.
+
+* **Skeptical focus:** parsing accuracy on real drafts; is the matching rule catching NeurIPS-style near-miss fakes?
+
+### M3: Claim-support assessment (3.5 h)
+
+- [ ] Judge prompt and contract; batch of 4; output repair once; model chain.
+- [ ] Grounding as specified; drop rate logged.
+- [ ] Rules R1–R9 and attention as pure functions with full table tests.
+- [ ] First corpus pass: support accuracy per label, grounding drop rate.
+
+* **Skeptical focus:** where does the judge fail? Is not\_confirmed dominating because evidence is too thin?
+
+### M4: End-to-end integration (4 h)
+
+- [ ] `/api/runs` streaming, 3 checks at a time; cancel; resume remaining; retry failed; recheck one.
+- [ ] Browser state for the session; cards update from events.
+- [ ] Regenerate both samples with the real pipeline; replace fixtures in the UI; remove “fixture” labels.
+- [ ] Time a 30-citation draft; record in DECISIONS.md.
+- [ ] Preview deploy (approval needed).
+
+* **Skeptical focus:** is the core journey trustworthy without explanation?
+
+### M5: Reliability, security, quality (6.5 h)
+
+- [ ] Tests for F01–F23 (unit or e2e with recorded replies).
+- [ ] Privacy test: full run, inspect logs, code review for storage calls; then finalise the privacy wording.
+- [ ] Security checks: bundle has no keys, no HTML rendering of external text, size limits, rate limit.
+- [ ] Full benchmarks; Proof page and landing strip read results; README live/sample table.
+- [ ] Accessibility pass. Feature freeze at 09:30 on 25 Dec.
+
+* **Skeptical focus:** would a judge trust these numbers? Are any claims in the UI untested?
+
+### M6: Refinement, demonstration, submission (8.5 h)
+
+- [ ] UI polish from the M1 walkthrough notes; performance check.
+- [ ] Final demo script; record on the deployed product; edit; captions; upload.
+- [ ] Devpost write-up, screenshots, diagrams from this doc.
+- [ ] Re-read the rules page; submit by 18:00; check every link in a private window.
+
+* **Skeptical focus:** does the video prove the central value with real functionality only?
