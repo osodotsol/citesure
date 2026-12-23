@@ -25,6 +25,7 @@ type Manifest = {
   fabricated: { dev: ManifestCase[]; test: ManifestCase[] };
   altered: { dev: ManifestCase[]; test: ManifestCase[] };
   ambiguous: { dev: ManifestCase[]; test: ManifestCase[] };
+  tolerated: { dev: ManifestCase[]; test: ManifestCase[] };
 };
 
 type CaseResult = {
@@ -51,9 +52,14 @@ type SplitMetrics = {
   falseAlarms: number;
   alteredDetected: number | null;
   alteredFields: Record<string, { expected: number; detected: number }>;
+  toleratedFalseAlarms: number;
+  toleratedFalseAlarmRate: number | null;
   ambiguousHandled: number | null;
   foundWithAbstract: number | null;
+  databasesSearched: string[];
+  providerRequests: number;
   providerFailures: Record<string, number>;
+  providerFailureRate: number | null;
   results: CaseResult[];
   misses: CaseResult[];
 };
@@ -110,7 +116,7 @@ async function runSplit(
   manifest: Manifest,
   split: "dev" | "test",
 ): Promise<SplitMetrics> {
-  const categories = ["genuine", "fabricated", "altered", "ambiguous"] as const;
+  const categories = ["genuine", "fabricated", "altered", "ambiguous", "tolerated"] as const;
   const cases = categories.flatMap((category) =>
     manifest[category][split].map((item) => ({ ...item, category })),
   );
@@ -150,6 +156,14 @@ async function runSplit(
       if (actual.identity !== "found" || actual.accuracy !== "matches") {
         miss = true;
         reason = `genuine reference expected found/matches, got ${actual.identity}/${actual.accuracy}`;
+      }
+    } else if (item.category === "tolerated") {
+      const flagged =
+        actual.identity !== "found" ||
+        !["matches", "minor_differences"].includes(actual.accuracy);
+      if (flagged) {
+        miss = true;
+        reason = `tolerated case was flagged as ${actual.identity}/${actual.accuracy}`;
       }
     } else if (actual.identity !== item.expected.identity) {
       miss = true;
@@ -206,14 +220,26 @@ async function runSplit(
   const foundWorks = results.filter((result) => result.actual.identity === "found");
   const foundWithAbstract = foundWorks.filter((result) => result.actual.evidenceScope === "abstract_only").length;
 
+  const tolerated = results.filter((result) => result.category === "tolerated");
+  const toleratedFalseAlarms = tolerated.filter(
+    (result) =>
+      result.actual.identity !== "found" ||
+      !["matches", "minor_differences"].includes(result.actual.accuracy),
+  ).length;
+
   const providerFailures: Record<string, number> = {};
+  let providerRequests = 0;
+  const databases = new Set<string>();
   for (const result of results) {
     for (const outcome of result.actual.providerOutcomes) {
+      providerRequests += 1;
+      databases.add(outcome.provider);
       if (outcome.status === "failed") {
         providerFailures[outcome.provider] = (providerFailures[outcome.provider] ?? 0) + 1;
       }
     }
   }
+  const totalProviderFailures = Object.values(providerFailures).reduce((sum, value) => sum + value, 0);
 
   return {
     cases: results.length,
@@ -222,9 +248,14 @@ async function runSplit(
     falseAlarms,
     alteredDetected: ratio(alteredDetected, altered.length),
     alteredFields,
+    toleratedFalseAlarms,
+    toleratedFalseAlarmRate: ratio(toleratedFalseAlarms, tolerated.length),
     ambiguousHandled: ratio(ambiguousHandled, ambiguous.length),
     foundWithAbstract: ratio(foundWithAbstract, foundWorks.length),
+    databasesSearched: [...databases].sort(),
+    providerRequests,
     providerFailures,
+    providerFailureRate: ratio(totalProviderFailures, providerRequests),
     results,
     misses: results.filter((result) => result.miss),
   };
@@ -239,10 +270,36 @@ async function main() {
     generatedAt: new Date().toISOString(),
     commit: getCommit(),
     script: "bench/scripts/resolve-bench.ts",
+    openAlexKeyPresent: Boolean(process.env.OPENALEX_API_KEY),
   };
 
   if (split === "dev" || split === "all") output.dev = await runSplit(manifest, "dev");
   if (split === "test" || split === "all") output.test = await runSplit(manifest, "test");
+
+  const metricsList = [output.dev, output.test].filter(
+    (value): value is SplitMetrics => value !== undefined,
+  );
+  const totalRequests = metricsList.reduce((sum, metrics) => sum + metrics.providerRequests, 0);
+  const totalFailures = metricsList.reduce(
+    (sum, metrics) =>
+      sum + Object.values(metrics.providerFailures).reduce((inner, value) => inner + value, 0),
+    0,
+  );
+  const overallFailureRate = totalRequests === 0 ? 0 : totalFailures / totalRequests;
+  const warnings: string[] = [];
+  if (!process.env.OPENALEX_API_KEY) {
+    warnings.push(
+      "OPENALEX_API_KEY is missing; the full-chain benchmark is not valid until it is run with the key.",
+    );
+  }
+  if (overallFailureRate > 0.2) {
+    warnings.push(
+      `Provider failure rate is ${(overallFailureRate * 100).toFixed(1)}% (over 20%); results are not valid.`,
+    );
+  }
+  output.valid = warnings.length === 0;
+  output.warnings = warnings;
+  output.overallProviderFailureRate = Number(overallFailureRate.toFixed(4));
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
@@ -252,8 +309,13 @@ async function main() {
   for (const [name, metrics] of Object.entries({ dev, test })) {
     if (!metrics) continue;
     console.log(
-      `${name}: genuine recall ${metrics.genuineRecall ?? "n/a"}, fabricated flagged ${metrics.fabricatedFlagged ?? "n/a"}, false alarms ${metrics.falseAlarms}, altered detected ${metrics.alteredDetected ?? "n/a"}, ambiguous handled ${metrics.ambiguousHandled ?? "n/a"}, found with abstract ${metrics.foundWithAbstract ?? "n/a"}, misses ${metrics.misses.length}`,
+      `${name}: genuine recall ${metrics.genuineRecall ?? "n/a"}, fabricated flagged ${metrics.fabricatedFlagged ?? "n/a"}, false alarms ${metrics.falseAlarms}, altered detected ${metrics.alteredDetected ?? "n/a"}, tolerated false alarms ${metrics.toleratedFalseAlarms} (${metrics.toleratedFalseAlarmRate ?? "n/a"}), ambiguous handled ${metrics.ambiguousHandled ?? "n/a"}, found with abstract ${metrics.foundWithAbstract ?? "n/a"}, databases ${metrics.databasesSearched.join(",")}, failures ${JSON.stringify(metrics.providerFailures)}, misses ${metrics.misses.length}`,
     );
+  }
+  if (!output.valid) {
+    console.warn("\n!!! RESOLVE BENCHMARK INVALID !!!");
+    for (const warning of warnings) console.warn(`!!! ${warning}`);
+    console.warn("!!! Do not report these numbers as valid until fixed.\n");
   }
   console.log(`wrote ${path.relative(root, outputPath)}`);
 }

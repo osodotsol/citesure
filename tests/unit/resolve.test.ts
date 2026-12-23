@@ -44,6 +44,23 @@ describe("matching", () => {
     expect(titleSimilarity("Attention is all you need", "Attention is all you need")).toBe(1);
     expect(titleSimilarity("Attention is all you need", "Attention is all we need")).toBeGreaterThan(0.75);
     expect(titleSimilarity("Attention is all you need", "Random other title")).toBeLessThan(0.25);
+    expect(
+      titleSimilarity("LoRA learns less and forgets less", "LoRA forgets less and learns less"),
+    ).toBeLessThan(0.92);
+  });
+
+  it("flags a wrong first author even when a co-author surname is shared", () => {
+    const reference = ref({
+      title: "Attention is all you need",
+      authors: ["Smith, A.", "Vaswani, A."],
+    });
+    const work = candidate({
+      title: "Attention is all you need",
+      authors: ["Ashish Vaswani", "Noam Shazeer"],
+    });
+    const score = scoreCandidate(reference, work);
+    expect(score.authorOverlap).toBe(1);
+    expect(differsFields(reference, work, score)).toContain("authors");
   });
 
   it("extracts surnames from APA and full names", () => {

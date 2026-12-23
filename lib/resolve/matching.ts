@@ -36,9 +36,7 @@ function tokenize(title: string): string[] {
 }
 
 /** Multiset Dice coefficient; 1 for identical token bags. */
-export function titleSimilarity(left: string, right: string): number {
-  const a = tokenize(left);
-  const b = tokenize(right);
+function bagDice(a: string[], b: string[]): number {
   if (a.length === 0 || b.length === 0) return 0;
   const counts = new Map<string, number>();
   for (const token of a) counts.set(token, (counts.get(token) ?? 0) + 1);
@@ -51,6 +49,34 @@ export function titleSimilarity(left: string, right: string): number {
     }
   }
   return (2 * intersection) / (a.length + b.length);
+}
+
+function tokenSequenceSimilarity(a: string[], b: string[]): number {
+  const maxLength = Math.max(a.length, b.length);
+  if (maxLength === 0) return 0;
+  const previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    let diagonal = previous[0];
+    previous[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const above = previous[j];
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      previous[j] = Math.min(previous[j] + 1, previous[j - 1] + 1, diagonal + cost);
+      diagonal = above;
+    }
+  }
+  return 1 - previous[b.length] / maxLength;
+}
+
+/**
+ * Title similarity: mostly multiset token overlap, with a sequence component
+ * so reordered words do not look identical.
+ */
+export function titleSimilarity(left: string, right: string): number {
+  const a = tokenize(left);
+  const b = tokenize(right);
+  if (a.length === 0 || b.length === 0) return 0;
+  return 0.7 * bagDice(a, b) + 0.3 * tokenSequenceSimilarity(a, b);
 }
 
 export function surnameOf(author: string): string {
@@ -130,7 +156,11 @@ export function differsFields(
 ): DiffersField[] {
   const fields: DiffersField[] = [];
   if (score.title < MATCH_THRESHOLDS.foundTitle) fields.push("title");
-  if (score.authorOverlap === 0) fields.push("authors");
+  const referenceFirstSurname = reference.authors[0] ? surnameOf(reference.authors[0]) : "";
+  const firstAuthorShared =
+    referenceFirstSurname === "" ||
+    candidate.authors.some((author) => surnameOf(author) === referenceFirstSurname);
+  if (score.authorOverlap === 0 || !firstAuthorShared) fields.push("authors");
   if (score.yearDelta !== null && score.yearDelta > MATCH_THRESHOLDS.yearTolerance) {
     fields.push("year");
   }
