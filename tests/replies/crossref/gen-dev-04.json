@@ -1,0 +1,1653 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 1072790,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                12
+              ]
+            ],
+            "date-time": "2026-12-12T17:07:02Z",
+            "timestamp": 1797095222257,
+            "version": "4.11.3"
+          },
+          "publisher-location": "Cham",
+          "reference-count": 41,
+          "publisher": "Springer Nature Switzerland",
+          "isbn-type": [
+            {
+              "value": "9783031857461",
+              "type": "print"
+            },
+            {
+              "value": "9783031857478",
+              "type": "electronic"
+            }
+          ],
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2025-01-01T00:00:00Z",
+                "timestamp": 1735689600000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2025-01-01T00:00:00Z",
+                "timestamp": 1735689600000
+              },
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+            }
+          ],
+          "content-domain": {
+            "domain": [
+              "link.springer.com"
+            ],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "DOI": "10.1007/978-3-031-85747-8_4",
+          "type": "book-chapter",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                7,
+                3
+              ]
+            ],
+            "date-time": "2025-07-03T23:23:49Z",
+            "timestamp": 1751585029000
+          },
+          "page": "49-65",
+          "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+          "source": "Crossref",
+          "is-referenced-by-count": 20,
+          "title": [
+            "KronA: Parameter-Efficient Tuning with Kronecker Adapter"
+          ],
+          "prefix": "10.1007",
+          "author": [
+            {
+              "given": "Ali",
+              "family": "Edalati",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Marzieh",
+              "family": "Tahaei",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Ivan",
+              "family": "Kobyzev",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Vahid Partovi",
+              "family": "Nia",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "James J.",
+              "family": "Clark",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Mehdi",
+              "family": "Rezagholizadeh",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "297",
+          "published-online": {
+            "date-parts": [
+              [
+                2025,
+                7,
+                5
+              ]
+            ]
+          },
+          "reference": [
+            {
+              "key": "4_CR1",
+              "unstructured": "Agarap AF (2018) Deep learning using rectified linear units (relu). arXiv preprint arXiv:1803.08375"
+            },
+            {
+              "key": "4_CR2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Bar-Haim R, Dagan I, Dolan B, Ferro L, Giampiccolo D, Magnini B, Szpektor I (2006) The second pascal recognising textual entailment challenge. In: Proceedings of the second PASCAL challenges workshop on recognising textual entailment, vol 1",
+              "DOI": "10.3115/1654536.1654538"
+            },
+            {
+              "key": "4_CR3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ben Zaken E, Goldberg Y, Ravfogel S (2022) BitFit: Simple parameter-efficient fine-tuning for transformer-based masked language-models. In: Proceedings of the 60th annual meeting of the association for computational linguistics (Volume 2: Short papers), Dublin, Ireland, pp 1–9. https://aclanthology.org/2022.acl-short.1",
+              "DOI": "10.18653/v1/2022.acl-short.1"
+            },
+            {
+              "key": "4_CR4",
+              "unstructured": "Bentivogli L, Magnini B, Dagan I, Dang HT, Giampiccolo D (2009) The fifth PASCAL recognizing textual entailment challenge. In: Proceedings of the second text analysis conference, TAC 2009, Gaithersburg, Maryland, USA, November 16–17, 2009, NIST"
+            },
+            {
+              "key": "4_CR5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Cer D, Diab M, Agirre E, Lopez-Gazpio I, Specia L (2017) SemEval-2017 task 1: semantic textual similarity multilingual and crosslingual focused evaluation. In: Proceedings of the 11th international workshop on semantic evaluation (SemEval-2017), Vancouver, Canada, pp 1–14",
+              "DOI": "10.18653/v1/S17-2001"
+            },
+            {
+              "key": "4_CR6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Dagan I, Glickman O, Magnini B (2006) The PASCAL recognising textual entailment challenge. In: Machine learning challenges. evaluating predictive uncertainty, visual object classification, and recognising textual entailment. Springer, Berlin, pp 177–190",
+              "DOI": "10.1007/11736790_9"
+            },
+            {
+              "key": "4_CR7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Devlin J, Chang MW, Lee K, Toutanova K (2019) BERT: pre-training of deep bidirectional transformers for language understanding. In: Proceedings of the 2019 conference of the North American chapter of the association for computational linguistics (ACL): human language technologies, vol 1 (Long and Short Papers), pp 4171–4186",
+              "DOI": "10.18653/v1/N19-1423"
+            },
+            {
+              "key": "4_CR8",
+              "unstructured": "Dolan WB, Brockett C (2005) Automatically constructing a corpus of sentential paraphrases. In: Proceedings of the third international workshop on paraphrasing (IWP2005)"
+            },
+            {
+              "key": "4_CR9",
+              "unstructured": "Dosovitskiy A, Beyer L, Kolesnikov A, Weissenborn D, Zhai X, Unterthiner T, Dehghani M, Minderer M, Heigold G, Gelly S, Uszkoreit J, Houlsby N (2021) An image is worth 16x16 words: transformers for image recognition at scale. In: International conference on learning representations (ICLR)"
+            },
+            {
+              "key": "4_CR10",
+              "unstructured": "Edalati A (2023) The Kronecker product for efficient natural language processing. Master’s thesis, McGill University (Canada)"
+            },
+            {
+              "key": "4_CR11",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Edalati A, Tahaei M, Rashid A, Nia V, Clark J, Rezagholizadeh M (2022) Kronecker decomposition for GPT compression. In: Proceedings of the 60th annual meeting of the association for computational linguistics (Volume 2: Short papers), Dublin, Ireland, pp 219–226. https://aclanthology.org/2022.acl-short.24",
+              "DOI": "10.18653/v1/2022.acl-short.24"
+            },
+            {
+              "key": "4_CR12",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Edalati A, Abdel Hameed MG, Mosleh A (2023) Generalized Kronecker-based adapters for parameter-efficient fine-tuning of vision transformers. In: 2023 20th conference on robots and vision (CRV), pp 97–104",
+              "DOI": "10.1109/CRV60082.2023.00020"
+            },
+            {
+              "key": "4_CR13",
+              "doi-asserted-by": "publisher",
+              "first-page": "3",
+              "DOI": "10.1016/j.neunet.2017.12.012",
+              "volume": "107",
+              "author": "S Elfwing",
+              "year": "2018",
+              "unstructured": "Elfwing S, Uchibe E, Doya K (2018) Sigmoid-weighted linear units for neural network function approximation in reinforcement learning. Neural Netw: Official J Int Neural Netw Soc 107:3–11",
+              "journal-title": "Neural Netw: Official J Int Neural Netw Soc"
+            },
+            {
+              "key": "4_CR14",
+              "doi-asserted-by": "publisher",
+              "first-page": "3",
+              "DOI": "10.1016/j.neunet.2017.12.012",
+              "volume": "107",
+              "author": "S Elfwing",
+              "year": "2018",
+              "unstructured": "Elfwing S, Uchibe E, Doya K (2018) Sigmoid-weighted linear units for neural network function approximation in reinforcement learning. Neural Netw: Official J Int Neural Netw Soc 107:3–11",
+              "journal-title": "Neural Netw: Official J Int Neural Netw Soc"
+            },
+            {
+              "key": "4_CR15",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Giampiccolo D, Magnini B, Dagan I, Dolan B (2007) The third PASCAL recognizing textual entailment challenge. In: Proceedings of the ACL-PASCAL workshop on textual entailment and paraphrasing, Prague, pp 1–9",
+              "DOI": "10.3115/1654536.1654538"
+            },
+            {
+              "key": "4_CR16",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Hameed MGA, Tahaei MS, Mosleh A, Nia VP (2022) Convolutional neural network compression through generalized Kronecker product decomposition. In: Thirty-Sixth AAAI conference on artificial intelligence, AAAI 2022, thirty-fourth conference on innovative applications of artificial intelligence, IAAI 2022, the twelveth symposium on educational advances in artificial intelligence, EAAI 2022 Virtual Event, February 22 - March 1, 2022. AAAI Press, pp 771–779",
+              "DOI": "10.1609/aaai.v36i1.19958"
+            },
+            {
+              "key": "4_CR17",
+              "unstructured": "He J, Zhou C, Ma X, Berg-Kirkpatrick T, Neubig G (2022) Towards a unified view of parameter-efficient transfer learning. In: International conference on learning representations (ICLR)"
+            },
+            {
+              "key": "4_CR18",
+              "doi-asserted-by": "crossref",
+              "unstructured": "He K, Zhang X, Ren S, Sun J (2015) Delving deep into rectifiers: Surpassing human-level performance on imagenet classification. In: Proceedings of the IEEE international conference on computer vision, pp 1026–1034",
+              "DOI": "10.1109/ICCV.2015.123"
+            },
+            {
+              "issue": "1",
+              "key": "4_CR19",
+              "first-page": "817",
+              "volume": "37",
+              "author": "X He",
+              "year": "2023",
+              "unstructured": "He X, Li C, Zhang P, Yang J, Wang XE (2023) Parameter-efficient model adaptation for vision transformers. Proc AAAI Conf Artif Intell 37(1):817–825",
+              "journal-title": "Proc AAAI Conf Artif Intell"
+            },
+            {
+              "key": "4_CR20",
+              "doi-asserted-by": "publisher",
+              "first-page": "113",
+              "DOI": "10.1080/03081088308817548",
+              "volume": "14",
+              "author": "HV Henderson",
+              "year": "1983",
+              "unstructured": "Henderson HV, Pukelsheim F, Searle SR (1983) On the history of the Kronecker product. Linear Multilinear Algebra 14:113–120",
+              "journal-title": "Linear Multilinear Algebra"
+            },
+            {
+              "key": "4_CR21",
+              "unstructured": "Hendrycks D, Gimpel K (2016) Gaussian error linear units (gelus). arXiv preprint arXiv:1606.08415"
+            },
+            {
+              "key": "4_CR22",
+              "unstructured": "Houlsby N, Giurgiu A, Jastrzebski S, Morrone B, De Laroussilhe Q, Gesmundo A, Attariyan M, Gelly S (2019) Parameter-efficient transfer learning for nlp. In: International conference on machine learning, PMLR, pp 2790–2799"
+            },
+            {
+              "key": "4_CR23",
+              "unstructured": "Hu EJ, yelong shen, Wallis P, Allen-Zhu Z, Li Y, Wang S, Wang L, Chen W (2022) LoRA: low-rank adaptation of large language models. In: International conference on learning representations (ICLR). https://openreview.net/forum?id=nZeVKeeFYf9"
+            },
+            {
+              "key": "4_CR24",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lester B, Al-Rfou R, Constant N (2021) The power of scale for parameter-efficient prompt tuning. In: Proceedings of the 2021 conference on empirical methods in natural language processing, Online and Punta Cana, Dominican Republic, pp 3045–3059. https://aclanthology.org/2021.emnlp-main.243",
+              "DOI": "10.18653/v1/2021.emnlp-main.243"
+            },
+            {
+              "key": "4_CR25",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Li XL, Liang P (2021) Prefix-tuning: Optimizing continuous prompts for generation. In: Proceedings of the 59th annual meeting of the association for computational linguistics and the 11th international joint conference on natural language processing (vol 1: Long Papers), pp 4582–4597. https://aclanthology.org/2021.acl-long.353",
+              "DOI": "10.18653/v1/2021.acl-long.353"
+            },
+            {
+              "key": "4_CR26",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Liu H, Tam D, Muqeeth M, Mohta J, Huang T, Bansal M, Raffel CA (2022) Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning. In: Advances in neural information processing systems. Curran Associates, Inc., vol 35, pp 1950–1965. https://proceedings.neurips.cc/paper_files/paper/2022/file/0cde695b83bd186c1fd456302888454c-Paper-Conference.pdf",
+              "DOI": "10.52202/068431-0142"
+            },
+            {
+              "key": "4_CR27",
+              "unstructured": "Mahabadi RK, Henderson J, Ruder S (2021) Compacter: efficient low-rank hypercomplex adapter layers. In: Advances in neural information processing systems 34: annual conference on neural information processing systems 2021, NeurIPS, pp 1022–1035. https://dblp.org/rec/conf/nips/MahabadiHR21.bib"
+            },
+            {
+              "key": "4_CR28",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Matthews B (1975) Comparison of the predicted and observed secondary structure of t4 phage lysozyme. Biochimica et Biophysica Acta (BBA) - Protein Struct 405(2):442–451",
+              "DOI": "10.1016/0005-2795(75)90109-9"
+            },
+            {
+              "key": "4_CR29",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Misra D (2020) Mish: a self regularized non-monotonic activation function. In: 31st British machine vision conference 2020, BMVC 2020, Virtual Event, UK, September 7–10, 2020. BMVA Press",
+              "DOI": "10.5244/C.34.191"
+            },
+            {
+              "key": "4_CR30",
+              "unstructured": "Radford A, Wu J, Child R, Luan D, Amodei D, Sutskever I et al (2019) Language models are unsupervised multitask learners, p 9"
+            },
+            {
+              "issue": "1",
+              "key": "4_CR31",
+              "first-page": "5485",
+              "volume": "21",
+              "author": "C Raffel",
+              "year": "2020",
+              "unstructured": "Raffel C, Shazeer N, Roberts A, Lee K, Narang S, Matena M, Zhou Y, Li W, Liu PJ (2020) Exploring the limits of transfer learning with a unified text-to-text transformer. J Mach Learn Res 21(1):5485–5551",
+              "journal-title": "J Mach Learn Res"
+            },
+            {
+              "key": "4_CR32",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Rajpurkar P, Zhang J, Lopyrev K, Liang P (2016) SQuAD: 100,000+ questions for machine comprehension of text. In: Proceedings of the 2016 conference on empirical methods in natural language processing, Austin, Texas, pp 2383–2392",
+              "DOI": "10.18653/v1/D16-1264"
+            },
+            {
+              "key": "4_CR33",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Socher R, Perelygin A, Wu J, Chuang J, Manning CD, Ng A, Potts C (2013) Recursive deep models for semantic compositionality over a sentiment treebank. In: Proceedings of the 2013 conference on empirical methods in natural language processing, Seattle, Washington, USA, pp 1631–1642",
+              "DOI": "10.18653/v1/D13-1170"
+            },
+            {
+              "key": "4_CR34",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Tahaei M, Charlaix E, Nia V, Ghodsi A, Rezagholizadeh M (2022) KroneckerBERT: significant compression of pre-trained language models through Kronecker decomposition and knowledge distillation. In: Proceedings of the 2022 conference of the North American chapter of the association for computational linguistics: human language technologies, Seattle, United States, pp 2116–2127. https://aclanthology.org/2022.naacl-main.154",
+              "DOI": "10.18653/v1/2022.naacl-main.154"
+            },
+            {
+              "key": "4_CR35",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Thakker U, Fedorov I, Beu J, Gope D, Zhou C, Dasika G, Mattina M (2019) Pushing the limits of rnn compression. In: 2019 fifth workshop on energy efficient machine learning and cognitive computing-NeurIPS edition (EMC2-NIPS). IEEE, pp 18–21",
+              "DOI": "10.1109/EMC2-NIPS53020.2019.00012"
+            },
+            {
+              "key": "4_CR36",
+              "unstructured": "Vaswani A, Shazeer NM, Parmar N, Uszkoreit J, Jones L, Gomez AN, Kaiser L, Polosukhin I (2017) Attention is all you need. In: Neural information processing systems. https://api.semanticscholar.org/CorpusID:13756489"
+            },
+            {
+              "key": "4_CR37",
+              "unstructured": "Wang A, Singh A, Michael J, Hill F, Levy O, Bowman SR (2019) GLUE: a multi-task benchmark and analysis platform for natural language understanding. In: 7th international conference on learning representations, ICLR 2019, New Orleans, LA, USA, May 6–9, 2019, OpenReview.net"
+            },
+            {
+              "key": "4_CR38",
+              "doi-asserted-by": "publisher",
+              "first-page": "625",
+              "DOI": "10.1162/tacl_a_00290",
+              "volume": "7",
+              "author": "A Warstadt",
+              "year": "2019",
+              "unstructured": "Warstadt A, Singh A, Bowman SR (2019) Neural network acceptability judgments. Trans Assoc Comput Linguist 7:625–641",
+              "journal-title": "Trans Assoc Comput Linguist"
+            },
+            {
+              "key": "4_CR39",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Williams A, Nangia N, Bowman S (2018) A broad-coverage challenge corpus for sentence understanding through inference. In: Proceedings of the 2018 conference of the North American chapter of the association for computational linguistics: human language technologies, vol 1 (Long papers), New Orleans, Louisiana, pp 1112–1122",
+              "DOI": "10.18653/v1/N18-1101"
+            },
+            {
+              "key": "4_CR40",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Wolf T, Debut L, Sanh V, Chaumond J, Delangue C, Moi A, Cistac P, Rault T, Louf R, Funtowicz M, Davison J, Shleifer S, von Platen P, Ma C, Jernite Y, Plu J, Xu C, Le Scao T, Gugger S, Drame M, Lhoest Q, Rush A (2020) Transformers: state-of-the-art natural language processing. In: Proceedings of the 2020 conference on empirical methods in natural language processing: system demonstrations, pp 38–45. https://aclanthology.org/2020.emnlp-demos.6",
+              "DOI": "10.18653/v1/2020.emnlp-demos.6"
+            },
+            {
+              "key": "4_CR41",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zhang Z, Guo W, Meng X, Wang Y, Wang Y, Jiang X, Liu Q, Yang Z (2023) HyperPELT: unified parameter-efficient language model tuning for both language and vision-and-language tasks. In: Findings of the association for computational linguistics: ACL 2023, Toronto, Canada, pp 11442–11453. https://aclanthology.org/2023.findings-acl.725",
+              "DOI": "10.18653/v1/2023.findings-acl.725"
+            }
+          ],
+          "container-title": [
+            "Machine Translation: Technologies and Applications",
+            "Enhancing LLM Performance"
+          ],
+          "language": "en",
+          "link": [
+            {
+              "URL": "https://link.springer.com/content/pdf/10.1007/978-3-031-85747-8_4",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                14
+              ]
+            ],
+            "date-time": "2026-05-14T19:06:34Z",
+            "timestamp": 1778785594000
+          },
+          "score": 51.57338,
+          "resource": {
+            "primary": {
+              "URL": "https://link.springer.com/10.1007/978-3-031-85747-8_4"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "ISBN": [
+            "9783031857461",
+            "9783031857478"
+          ],
+          "references-count": 41,
+          "URL": "https://doi.org/10.1007/978-3-031-85747-8_4",
+          "relation": {
+            "is-part-of": [
+              {
+                "id-type": "doi",
+                "id": "https://doi.org/10.1007/978-3-031-85747-8",
+                "asserted-by": "object"
+              }
+            ]
+          },
+          "ISSN": [
+            "2522-8021",
+            "2522-803X"
+          ],
+          "issn-type": [
+            {
+              "value": "2522-8021",
+              "type": "print"
+            },
+            {
+              "value": "2522-803X",
+              "type": "electronic"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "assertion": [
+            {
+              "value": "5 July 2025",
+              "order": 1,
+              "name": "first_online",
+              "label": "First Online",
+              "group": {
+                "name": "ChapterHistory",
+                "label": "Chapter History"
+              }
+            }
+          ]
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                7,
+                20
+              ]
+            ],
+            "date-time": "2026-07-20T09:06:47Z",
+            "timestamp": 1784538407663,
+            "version": "3.55.0"
+          },
+          "reference-count": 0,
+          "publisher": "SCITEPRESS - Science and Technology Publications",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "DOI": "10.5220/0015067400004103",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                7,
+                20
+              ]
+            ],
+            "date-time": "2026-07-20T08:38:51Z",
+            "timestamp": 1784536731000
+          },
+          "page": "1097-1105",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "HRes-Adapter: A Hierarchical Residual Parameter-Efficient Fine-Tuning Framework for Code Vulnerability Detection"
+          ],
+          "prefix": "10.5220",
+          "author": [
+            {
+              "given": "Alfredo",
+              "family": "Cuzzocrea",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "iDEA Lab, University of Calabria, Rende, Italy"
+                },
+                {
+                  "name": "Department of Computer Science LIPADE, University of Paris City, Paris, France"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Md.",
+              "family": "Sultan",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Department of Computer Science and Engineering, Oakland University, Rochester, MI, U.S.A."
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Mst.",
+              "family": "Akter",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Department of Computer Science and Engineering, Oakland University, Rochester, MI, U.S.A."
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "3171",
+          "event": {
+            "name": "23rd International Conference on Security and Cryptography",
+            "location": "Porto, Portugal",
+            "start": {
+              "date-parts": [
+                [
+                  2026,
+                  7,
+                  16
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2026,
+                  7,
+                  18
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "Proceedings of the 23rd International Conference on Security and Cryptography"
+          ],
+          "original-title": [
+            "HRes-Adapter: A Hierarchical Residual Parameter-Efficient Fine-Tuning Framework for Code Vulnerability Detection"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                7,
+                20
+              ]
+            ],
+            "date-time": "2026-07-20T08:38:52Z",
+            "timestamp": 1784536732000
+          },
+          "score": 36.928608,
+          "resource": {
+            "primary": {
+              "URL": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0015067400004103"
+            }
+          },
+          "subtitle": [
+            ""
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.5220/0015067400004103",
+          "published": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                12
+              ]
+            ],
+            "date-time": "2026-12-12T08:00:50Z",
+            "timestamp": 1797062450783,
+            "version": "4.11.3"
+          },
+          "reference-count": 45,
+          "publisher": "Elsevier BV",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.elsevier.com/legal/tdmrep-license"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-017"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-012"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-004"
+            }
+          ],
+          "funder": [
+            {
+              "DOI": "10.13039/501100008868",
+              "name": "Jiangsu Province Department of Science and Technology",
+              "doi-asserted-by": "publisher",
+              "id": [
+                {
+                  "id": "10.13039/501100008868",
+                  "id-type": "DOI",
+                  "asserted-by": "publisher"
+                }
+              ]
+            },
+            {
+              "DOI": "10.13039/501100007166",
+              "name": "JIangsu Education Department",
+              "doi-asserted-by": "publisher",
+              "id": [
+                {
+                  "id": "10.13039/501100007166",
+                  "id-type": "DOI",
+                  "asserted-by": "publisher"
+                }
+              ]
+            }
+          ],
+          "content-domain": {
+            "domain": [
+              "elsevier.com",
+              "sciencedirect.com"
+            ],
+            "crossmark-restriction": true
+          },
+          "short-container-title": [
+            "Neurocomputing"
+          ],
+          "published-print": {
+            "date-parts": [
+              [
+                2027,
+                2
+              ]
+            ]
+          },
+          "DOI": "10.1016/j.neucom.2026.135922",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                7
+              ]
+            ],
+            "date-time": "2026-12-07T16:51:44Z",
+            "timestamp": 1796662304000
+          },
+          "page": "135922",
+          "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "special_numbering": "C",
+          "title": [
+            "Parameter-efficient adapter tuning for tabular-image multimodal learning"
+          ],
+          "prefix": "10.1016",
+          "volume": "715",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0000-0001-6903-8515",
+              "authenticated-orcid": false,
+              "given": "Jiaqi",
+              "family": "Luo",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "78",
+          "reference": [
+            {
+              "issue": "9",
+              "key": "10.1016/j.neucom.2026.135922_bib0005",
+              "doi-asserted-by": "crossref",
+              "first-page": "1773",
+              "DOI": "10.1038/s41591-022-01981-2",
+              "article-title": "Multimodal biomedical AI",
+              "volume": "28",
+              "author": "Acosta",
+              "year": "2022",
+              "journal-title": "Nat. Med."
+            },
+            {
+              "issue": "1",
+              "key": "10.1016/j.neucom.2026.135922_bib0010",
+              "doi-asserted-by": "crossref",
+              "first-page": "136",
+              "DOI": "10.1038/s41746-020-00341-z",
+              "article-title": "Fusion of medical imaging and electronic health records using deep learning: a systematic review and implementation guidelines",
+              "volume": "3",
+              "author": "Huang",
+              "year": "2020",
+              "journal-title": "NPJ Digit. Med."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0015",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.artmed.2023.102719",
+              "article-title": "Predicting stroke outcome: a case for multimodal deep learning methods with tabular and CT perfusion data",
+              "volume": "147",
+              "author": "Borsos",
+              "year": "2024",
+              "journal-title": "Artif. Intell. Med."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0020",
+              "series-title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+              "first-page": "23924",
+              "article-title": "Best of both worlds: multimodal contrastive learning with tabular and imaging data",
+              "author": "Hager",
+              "year": "2023"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0025",
+              "series-title": "European Conference on Computer Vision",
+              "first-page": "478",
+              "article-title": "TIP: tabular-image pre-training for multimodal classification with incomplete data",
+              "author": "Du",
+              "year": "2024"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0030",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.neucom.2026.134975",
+              "article-title": "TIMF: TabPFN-integrated multimodal framework for robust tabular-image learning",
+              "author": "Luo",
+              "year": "2026",
+              "journal-title": "Neurocomputing"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0035",
+              "series-title": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+              "first-page": "770",
+              "article-title": "Deep residual learning for image recognition",
+              "author": "He",
+              "year": "2016"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0040",
+              "author": "Hollmann"
+            },
+            {
+              "issue": "8045",
+              "key": "10.1016/j.neucom.2026.135922_bib0045",
+              "doi-asserted-by": "crossref",
+              "first-page": "319",
+              "DOI": "10.1038/s41586-024-08328-6",
+              "article-title": "Accurate predictions on small data with a tabular foundation model",
+              "volume": "637",
+              "author": "Hollmann",
+              "year": "2025",
+              "journal-title": "Nature"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0050",
+              "author": "Grinsztajn"
+            },
+            {
+              "issue": "6",
+              "key": "10.1016/j.neucom.2026.135922_bib0055",
+              "doi-asserted-by": "crossref",
+              "first-page": "6107",
+              "DOI": "10.1109/TPAMI.2026.3657354",
+              "article-title": "Parameter-efficient fine-tuning methods for pretrained language models: a critical review and assessment",
+              "volume": "48",
+              "author": "Xu",
+              "year": "2026",
+              "journal-title": "IEEE Trans. Pattern Anal. Mach. Intell."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0060",
+              "author": "Xin"
+            },
+            {
+              "issue": "2",
+              "key": "10.1016/j.neucom.2026.135922_bib0065",
+              "doi-asserted-by": "crossref",
+              "first-page": "581",
+              "DOI": "10.1007/s11263-023-01891-x",
+              "article-title": "Clip-adapter: better vision-language models with feature adapters",
+              "volume": "132",
+              "author": "Gao",
+              "year": "2024",
+              "journal-title": "Int. J. Comput. Vis."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0070",
+              "series-title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+              "first-page": "1551",
+              "article-title": "Conv-adapter: exploring parameter efficient transfer learning for convnets",
+              "author": "Chen",
+              "year": "2024"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0075",
+              "author": "Dosovitskiy"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0080",
+              "first-page": "18932",
+              "article-title": "Revisiting deep learning models for tabular data",
+              "volume": "34",
+              "author": "Gorishniy",
+              "year": "2021",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0085",
+              "series-title": "Forty-First International Conference on Machine Learning",
+              "article-title": "Tabular insights, visual impacts: transferring expertise from tables to images",
+              "author": "Jiang",
+              "year": "2024"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0090",
+              "series-title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+              "first-page": "403",
+              "article-title": "Clip-lung: textual knowledge-guided lung nodule malignancy prediction",
+              "author": "Lei",
+              "year": "2023"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0095",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.compbiomed.2024.108505",
+              "article-title": "Nodule-CLIP: lung nodule classification based on multi-modal contrastive learning",
+              "volume": "175",
+              "author": "Sun",
+              "year": "2024",
+              "journal-title": "Comput. Biol. Med."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0100",
+              "doi-asserted-by": "crossref",
+              "first-page": "276",
+              "DOI": "10.1016/j.neuroimage.2019.01.031",
+              "article-title": "A parameter-efficient deep learning approach to predict conversion from mild cognitive impairment to Alzheimer’s disease",
+              "volume": "189",
+              "author": "Spasov",
+              "year": "2019",
+              "journal-title": "Neuroimage"
+            },
+            {
+              "issue": "9",
+              "key": "10.1016/j.neucom.2026.135922_bib0105",
+              "doi-asserted-by": "crossref",
+              "first-page": "2316",
+              "DOI": "10.1161/STROKEAHA.123.044072",
+              "article-title": "Functional outcome prediction in acute ischemic stroke using a fused imaging and clinical deep learning model",
+              "volume": "54",
+              "author": "Liu",
+              "year": "2023",
+              "journal-title": "Stroke"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0110",
+              "series-title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+              "first-page": "234",
+              "article-title": "Multi-transsp: multimodal transformer for survival prediction of nasopharyngeal carcinoma patients",
+              "author": "Zheng",
+              "year": "2022"
+            },
+            {
+              "issue": "10",
+              "key": "10.1016/j.neucom.2026.135922_bib0115",
+              "doi-asserted-by": "crossref",
+              "first-page": "2977",
+              "DOI": "10.1038/s41591-024-03118-z",
+              "article-title": "AI-based differential diagnosis of dementia etiologies on multimodal data",
+              "volume": "30",
+              "author": "Xue",
+              "year": "2024",
+              "journal-title": "Nat. Med."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0120",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.neuroimage.2022.119505",
+              "article-title": "DAFT: a universal module to interweave tabular data and 3D images in CNNs",
+              "volume": "260",
+              "author": "Wolf",
+              "year": "2022",
+              "journal-title": "Neuroimage"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0125",
+              "doi-asserted-by": "crossref",
+              "first-page": "161",
+              "DOI": "10.1016/j.inffus.2022.07.019",
+              "article-title": "Improving the performance of lung nodule classification by fusing structured and unstructured data",
+              "volume": "88",
+              "author": "Tang",
+              "year": "2022",
+              "journal-title": "Inf. Fusion"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0130",
+              "series-title": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+              "first-page": "3294",
+              "article-title": "End-to-end learning of fused image and non-image features for improved breast cancer classification from MRI",
+              "author": "Holste",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0135",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.engappai.2026.113941",
+              "article-title": "Prior knowledge-guided adaptive multi-scale deep learning for surface-enhanced Raman spectroscopy-based liver disease classification",
+              "volume": "167",
+              "author": "Lv",
+              "year": "2026",
+              "journal-title": "Eng. Appl. Artif. Intell."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0140",
+              "author": "Luo"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0145",
+              "series-title": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+              "first-page": "785",
+              "article-title": "XGBoost: a scalable tree boosting system",
+              "author": "Chen",
+              "year": "2016"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0150",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.patcog.2024.110578",
+              "article-title": "NCART: neural classification and regression tree for tabular data",
+              "volume": "154",
+              "author": "Luo",
+              "year": "2024",
+              "journal-title": "Pattern Recognit."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0155",
+              "series-title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+              "first-page": "30357",
+              "article-title": "MultiModalPFN: extending prior-data fitted networks for multimodal tabular learning",
+              "author": "Kim",
+              "year": "2026"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0160",
+              "series-title": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+              "first-page": "2473",
+              "article-title": "Multimodal contrastive learning and tabular attention for automated Alzheimer’s disease prediction",
+              "author": "Huang",
+              "year": "2023"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0165",
+              "series-title": "Proceedings of the Computer Vision and Pattern Recognition Conference",
+              "first-page": "15549",
+              "article-title": "Stil: semi-supervised tabular-image learning for comprehensive task-relevant information exploration in multimodal classification",
+              "author": "Du",
+              "year": "2025"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0170",
+              "series-title": "International Conference on Machine Learning",
+              "first-page": "2790",
+              "article-title": "Parameter-efficient transfer learning for NLP",
+              "author": "Houlsby",
+              "year": "2019"
+            },
+            {
+              "issue": "2",
+              "key": "10.1016/j.neucom.2026.135922_bib0175",
+              "first-page": "3",
+              "article-title": "LoRA: low-rank adaptation of large language models",
+              "volume": "1",
+              "author": "Hu",
+              "year": "2022",
+              "journal-title": "Iclr"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0180",
+              "author": "Zhang"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0185",
+              "article-title": "Auxiliary domain joint adaptation and selection for cross-domain few-shot object detection",
+              "author": "Zeng",
+              "year": "2026",
+              "journal-title": "Neurocomputing"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0190",
+              "series-title": "Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)",
+              "first-page": "4582",
+              "article-title": "Prefix-tuning: optimizing continuous prompts for generation",
+              "author": "Li",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0195",
+              "series-title": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+              "first-page": "3045",
+              "article-title": "The power of scale for parameter-efficient prompt tuning",
+              "author": "Lester",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0200",
+              "author": "Zhang"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0205",
+              "doi-asserted-by": "crossref",
+              "first-page": "10088",
+              "DOI": "10.52202/075280-0441",
+              "article-title": "QLoRA: efficient finetuning of quantized LLMs",
+              "volume": "36",
+              "author": "Dettmers",
+              "year": "2023",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0210",
+              "author": "Arazi"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0215",
+              "author": "Chen"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0220",
+              "series-title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+              "first-page": "5536",
+              "article-title": "Time-memory-and parameter-efficient visual adaptation",
+              "author": "Mercea",
+              "year": "2024"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135922_bib0225",
+              "first-page": "127740",
+              "article-title": "Correlated low-rank adaptation for convnets",
+              "volume": "38",
+              "author": "Ran",
+              "year": "2026",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            }
+          ],
+          "container-title": [
+            "Neurocomputing"
+          ],
+          "language": "en",
+          "link": [
+            {
+              "URL": "https://api.elsevier.com/content/article/PII:S0925231226033205?httpAccept=text/xml",
+              "content-type": "text/xml",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://api.elsevier.com/content/article/PII:S0925231226033205?httpAccept=text/plain",
+              "content-type": "text/plain",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                12
+              ]
+            ],
+            "date-time": "2026-12-12T07:04:14Z",
+            "timestamp": 1797059054000
+          },
+          "score": 36.18841,
+          "resource": {
+            "primary": {
+              "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0925231226033205"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2027,
+                2
+              ]
+            ]
+          },
+          "references-count": 45,
+          "alternative-id": [
+            "S0925231226033205"
+          ],
+          "URL": "https://doi.org/10.1016/j.neucom.2026.135922",
+          "ISSN": [
+            "0925-2312"
+          ],
+          "issn-type": [
+            {
+              "value": "0925-2312",
+              "type": "print"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2027,
+                2
+              ]
+            ]
+          },
+          "assertion": [
+            {
+              "value": "Elsevier",
+              "name": "publisher",
+              "label": "This article is maintained by"
+            },
+            {
+              "value": "Parameter-efficient adapter tuning for tabular-image multimodal learning",
+              "name": "articletitle",
+              "label": "Article Title"
+            },
+            {
+              "value": "Neurocomputing",
+              "name": "journaltitle",
+              "label": "Journal Title"
+            },
+            {
+              "value": "https://doi.org/10.1016/j.neucom.2026.135922",
+              "name": "articlelink",
+              "label": "CrossRef DOI link to publisher maintained version"
+            },
+            {
+              "value": "article",
+              "name": "content_type",
+              "label": "Content Type"
+            },
+            {
+              "value": "© 2026 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+              "name": "copyright",
+              "label": "Copyright"
+            }
+          ],
+          "article-number": "135922"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                7
+              ]
+            ],
+            "date-time": "2026-11-07T07:29:27Z",
+            "timestamp": 1794036567011,
+            "version": "4.8.0"
+          },
+          "reference-count": 0,
+          "publisher": "European Language Resources Association (ELRA) and ICCL",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.63317/3k92gvmuggt7",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                27
+              ]
+            ],
+            "date-time": "2026-02-27T11:34:42Z",
+            "timestamp": 1772192082000
+          },
+          "page": "350-357",
+          "source": "Crossref",
+          "is-referenced-by-count": 3,
+          "title": [
+            "AdaKron: An Adapter-based Parameter Efficient Model Tuning with Kronecker Product"
+          ],
+          "prefix": "10.63317",
+          "author": [
+            {
+              "given": "Marco",
+              "family": "Braga",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Alessandro",
+              "family": "Raganato",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Gabriella",
+              "family": "Pasi",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "52678",
+          "published-online": {
+            "date-parts": [
+              [
+                2024,
+                5
+              ]
+            ]
+          },
+          "event": {
+            "name": "Joint International Conference on Computational Linguistics, Language Resources and Evaluation",
+            "location": "Turin, Italy",
+            "acronym": "LREC-COLING",
+            "number": "14",
+            "start": {
+              "date-parts": [
+                [
+                  2024,
+                  5,
+                  20
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2024,
+                  5,
+                  25
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "Proceedings of the Language Resources and Evaluation Conference",
+            "Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                5
+              ]
+            ],
+            "date-time": "2026-05-05T12:25:19Z",
+            "timestamp": 1777983919000
+          },
+          "score": 35.115154,
+          "resource": {
+            "primary": {
+              "URL": "https://lrec.elra.info/lrec2024-main-0032"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2024,
+                5
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.63317/3k92gvmuggt7",
+          "ISSN": [
+            "2522-2686"
+          ],
+          "issn-type": [
+            {
+              "value": "2522-2686",
+              "type": "electronic"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2024,
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                5
+              ]
+            ],
+            "date-time": "2025-11-05T18:57:45Z",
+            "timestamp": 1762369065185,
+            "version": "build-2065373602"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "group-title": "SSRN",
+          "reference-count": 0,
+          "publisher": "Elsevier BV",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.2139/ssrn.5575097",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                5
+              ]
+            ],
+            "date-time": "2025-11-05T18:51:59Z",
+            "timestamp": 1762368719000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "The \"Mind-Soul\" Architecture: Scalable Personality Simulation via a Hybrid Foundation-Adapter Model with Parameter-Efficient Fine-Tuning"
+          ],
+          "prefix": "10.2139",
+          "author": [
+            {
+              "given": "Rodion",
+              "family": "Sorokin",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Serhii",
+              "family": "Nikolaichuk",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "78",
+          "deposited": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                5
+              ]
+            ],
+            "date-time": "2025-11-05T18:51:59Z",
+            "timestamp": 1762368719000
+          },
+          "score": 33.54944,
+          "resource": {
+            "primary": {
+              "URL": "https://www.ssrn.com/abstract=5575097"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.2139/ssrn.5575097",
+          "published": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

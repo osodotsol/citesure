@@ -1,0 +1,6195 @@
+{
+  "status": 200,
+  "body": {
+    "meta": {
+      "count": 177,
+      "db_response_time_ms": 103,
+      "page": 1,
+      "per_page": 5,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works with (SLoRA: Federated parameter efficient fine-tuning of language models) in the title, abstract, or full text",
+        "x_new_oql": "get works with (SLoRA: Federated parameter efficient fine-tuning of language models) in the title, abstract, or full text",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "fulltext.search",
+              "value": "SLoRA: Federated parameter efficient fine-tuning of language models",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=fulltext.search:SLoRA: Federated parameter efficient fine-tuning of language models&per_page=5",
+        "order": "best matches first",
+        "order_default": true
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W4385848613",
+        "doi": "https://doi.org/10.48550/arxiv.2308.06522",
+        "title": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+        "display_name": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+        "alternate_titles": [],
+        "relevance_score": 543.2352,
+        "publication_year": 2023,
+        "publication_date": "2023-08-12",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W4385848613",
+          "doi": "https://doi.org/10.48550/arxiv.2308.06522",
+          "arxiv": "https://arxiv.org/abs/2308.06522"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "pmh:oai:arXiv.org:2308.06522",
+          "doi": "https://doi.org/10.48550/arxiv.2308.06522",
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/2308.06522",
+          "pdf_url": "https://arxiv.org/pdf/2308.06522",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4402554005",
+            "host_organization_name": "arXiv",
+            "host_organization_lineage": [
+              "https://openalex.org/I4402554005"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W4385848613"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "preprint",
+        "is_traditional": true,
+        "indexed_in": [
+          "arxiv",
+          "datacite"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://arxiv.org/pdf/2308.06522",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5061117202",
+              "display_name": "Sara Babakniya",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I1174212",
+                "display_name": "University of Southern California",
+                "ror": "https://ror.org/03taz7m60",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I1174212"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Babakniya, Sara",
+            "raw_affiliation_strings": [
+              "University of Southern California ,"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Southern California ,",
+                "institution_ids": [
+                  "https://openalex.org/I1174212"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5083855675",
+              "display_name": "Ahmed Roushdy Elkordy",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-6090-1789",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-6090-1789"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I1174212",
+                "display_name": "University of Southern California",
+                "ror": "https://ror.org/03taz7m60",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I1174212"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Elkordy, Ahmed Roushdy",
+            "raw_affiliation_strings": [
+              "University of Southern California ,"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Southern California ,",
+                "institution_ids": [
+                  "https://openalex.org/I1174212"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5005778563",
+              "display_name": "Yahya H. Ezzeldin",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-4238-5362",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-4238-5362"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I1174212",
+                "display_name": "University of Southern California",
+                "ror": "https://ror.org/03taz7m60",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I1174212"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ezzeldin, Yahya H.",
+            "raw_affiliation_strings": [
+              "University of Southern California ,"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Southern California ,",
+                "institution_ids": [
+                  "https://openalex.org/I1174212"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5100349220",
+              "display_name": "Qingfeng Liu",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-8857-6677",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-8857-6677"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I2250650973",
+                "display_name": "Samsung (South Korea)",
+                "ror": "https://ror.org/04w3jy968",
+                "country_code": "KR",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I2250650973"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4405260962",
+                "display_name": "Samsung Semiconductor (United States)",
+                "ror": "https://ror.org/04hr9sz71",
+                "country_code": "US",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I2250650973",
+                  "https://openalex.org/I4405259277",
+                  "https://openalex.org/I4405260962"
+                ]
+              }
+            ],
+            "countries": [
+              "KR",
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Liu, Qingfeng",
+            "raw_affiliation_strings": [
+              "SoC R&D Samsung Semiconductor Inc "
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "SoC R&D Samsung Semiconductor Inc ",
+                "institution_ids": [
+                  "https://openalex.org/I2250650973",
+                  "https://openalex.org/I4405260962"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5113919277",
+              "display_name": "Kee-Bong Song",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I2250650973",
+                "display_name": "Samsung (South Korea)",
+                "ror": "https://ror.org/04w3jy968",
+                "country_code": "KR",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I2250650973"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4405260962",
+                "display_name": "Samsung Semiconductor (United States)",
+                "ror": "https://ror.org/04hr9sz71",
+                "country_code": "US",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I2250650973",
+                  "https://openalex.org/I4405259277",
+                  "https://openalex.org/I4405260962"
+                ]
+              }
+            ],
+            "countries": [
+              "KR",
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Song, Kee-Bong",
+            "raw_affiliation_strings": [
+              "SoC R&D Samsung Semiconductor Inc "
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "SoC R&D Samsung Semiconductor Inc ",
+                "institution_ids": [
+                  "https://openalex.org/I2250650973",
+                  "https://openalex.org/I4405260962"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5022805456",
+              "display_name": "Mostafa El‐Khamy",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9421-6037",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9421-6037"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I2250650973",
+                "display_name": "Samsung (South Korea)",
+                "ror": "https://ror.org/04w3jy968",
+                "country_code": "KR",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I2250650973"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4405260962",
+                "display_name": "Samsung Semiconductor (United States)",
+                "ror": "https://ror.org/04hr9sz71",
+                "country_code": "US",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I2250650973",
+                  "https://openalex.org/I4405259277",
+                  "https://openalex.org/I4405260962"
+                ]
+              }
+            ],
+            "countries": [
+              "KR",
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "El-Khamy, Mostafa",
+            "raw_affiliation_strings": [
+              "SoC R&D Samsung Semiconductor Inc "
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "SoC R&D Samsung Semiconductor Inc ",
+                "institution_ids": [
+                  "https://openalex.org/I2250650973",
+                  "https://openalex.org/I4405260962"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5112726818",
+              "display_name": "Salman Avestimehr",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-3102-0867",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-3102-0867"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I1174212",
+                "display_name": "University of Southern California",
+                "ror": "https://ror.org/03taz7m60",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I1174212"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Avestimehr, Salman",
+            "raw_affiliation_strings": [
+              "University of Southern California ,"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Southern California ,",
+                "institution_ids": [
+                  "https://openalex.org/I1174212"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 2,
+        "institutions_distinct_count": 3,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": null,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 202,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": null,
+        "cited_by_percentile_year": {
+          "min": 99,
+          "max": 100
+        },
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10764",
+          "display_name": "Privacy-Preserving Technologies in Data",
+          "score": 0.9868000149726868,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10764",
+            "display_name": "Privacy-Preserving Technologies in Data",
+            "score": 0.9868000149726868,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11307",
+            "display_name": "Domain Adaptation and Few-Shot Learning",
+            "score": 0.008799999952316284,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10028",
+            "display_name": "Topic Modeling",
+            "score": 0.0019000000320374966,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/federated-learning",
+            "display_name": "federated learning",
+            "score": 0.8190000057220459
+          },
+          {
+            "id": "https://openalex.org/keywords/parameter-efficient-fine-tuning",
+            "display_name": "parameter-efficient fine-tuning",
+            "score": 0.9929999709129333
+          },
+          {
+            "id": "https://openalex.org/keywords/lora",
+            "display_name": "LoRa",
+            "score": 0.8820000290870667
+          },
+          {
+            "id": "https://openalex.org/keywords/language-model-fine-tuning",
+            "display_name": "language model fine-tuning",
+            "score": 0.824999988079071
+          },
+          {
+            "id": "https://openalex.org/keywords/data-heterogeneity",
+            "display_name": "data heterogeneity",
+            "score": 0.7379999756813049
+          },
+          {
+            "id": "https://openalex.org/keywords/edge-devices",
+            "display_name": "edge devices",
+            "score": 0.8209999799728394
+          },
+          {
+            "id": "https://openalex.org/keywords/transfer-learning",
+            "display_name": "transfer learning",
+            "score": 0.5849999785423279
+          },
+          {
+            "id": "https://openalex.org/keywords/transformer",
+            "display_name": "transformer models",
+            "score": 0.6060000061988831
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.8199560046195984
+          },
+          {
+            "id": "https://openalex.org/C114466953",
+            "wikidata": "https://www.wikidata.org/wiki/Q6034165",
+            "display_name": "Initialization",
+            "level": 2,
+            "score": 0.7266979217529297
+          },
+          {
+            "id": "https://openalex.org/C66322947",
+            "wikidata": "https://www.wikidata.org/wiki/Q11658",
+            "display_name": "Transformer",
+            "level": 3,
+            "score": 0.6853622198104858
+          },
+          {
+            "id": "https://openalex.org/C157524613",
+            "wikidata": "https://www.wikidata.org/wiki/Q2828883",
+            "display_name": "Fine-tuning",
+            "level": 2,
+            "score": 0.6566907167434692
+          },
+          {
+            "id": "https://openalex.org/C45374587",
+            "wikidata": "https://www.wikidata.org/wiki/Q12525525",
+            "display_name": "Computation",
+            "level": 2,
+            "score": 0.571128785610199
+          },
+          {
+            "id": "https://openalex.org/C2992525071",
+            "wikidata": "https://www.wikidata.org/wiki/Q50818671",
+            "display_name": "Federated learning",
+            "level": 2,
+            "score": 0.5695627331733704
+          },
+          {
+            "id": "https://openalex.org/C137293760",
+            "wikidata": "https://www.wikidata.org/wiki/Q3621696",
+            "display_name": "Language model",
+            "level": 2,
+            "score": 0.5574166774749756
+          },
+          {
+            "id": "https://openalex.org/C138236772",
+            "wikidata": "https://www.wikidata.org/wiki/Q25098575",
+            "display_name": "Edge device",
+            "level": 3,
+            "score": 0.5366747975349426
+          },
+          {
+            "id": "https://openalex.org/C51632099",
+            "wikidata": "https://www.wikidata.org/wiki/Q3985153",
+            "display_name": "Training set",
+            "level": 2,
+            "score": 0.5257459878921509
+          },
+          {
+            "id": "https://openalex.org/C26517878",
+            "wikidata": "https://www.wikidata.org/wiki/Q228039",
+            "display_name": "Key (lock)",
+            "level": 2,
+            "score": 0.4890028238296509
+          },
+          {
+            "id": "https://openalex.org/C162307627",
+            "wikidata": "https://www.wikidata.org/wiki/Q204833",
+            "display_name": "Enhanced Data Rates for GSM Evolution",
+            "level": 2,
+            "score": 0.4818904995918274
+          },
+          {
+            "id": "https://openalex.org/C2777138346",
+            "wikidata": "https://www.wikidata.org/wiki/Q1714153",
+            "display_name": "Performance tuning",
+            "level": 2,
+            "score": 0.4650740623474121
+          },
+          {
+            "id": "https://openalex.org/C100776233",
+            "wikidata": "https://www.wikidata.org/wiki/Q2532492",
+            "display_name": "Bridge (graph theory)",
+            "level": 2,
+            "score": 0.43900808691978455
+          },
+          {
+            "id": "https://openalex.org/C160920958",
+            "wikidata": "https://www.wikidata.org/wiki/Q7662746",
+            "display_name": "Synthetic data",
+            "level": 2,
+            "score": 0.4214383363723755
+          },
+          {
+            "id": "https://openalex.org/C119857082",
+            "wikidata": "https://www.wikidata.org/wiki/Q2539",
+            "display_name": "Machine learning",
+            "level": 1,
+            "score": 0.36358821392059326
+          },
+          {
+            "id": "https://openalex.org/C120314980",
+            "wikidata": "https://www.wikidata.org/wiki/Q180634",
+            "display_name": "Distributed computing",
+            "level": 1,
+            "score": 0.3567540943622589
+          },
+          {
+            "id": "https://openalex.org/C154945302",
+            "wikidata": "https://www.wikidata.org/wiki/Q11660",
+            "display_name": "Artificial intelligence",
+            "level": 1,
+            "score": 0.3549390435218811
+          },
+          {
+            "id": "https://openalex.org/C11413529",
+            "wikidata": "https://www.wikidata.org/wiki/Q8366",
+            "display_name": "Algorithm",
+            "level": 1,
+            "score": 0.12201762199401855
+          },
+          {
+            "id": "https://openalex.org/C111919701",
+            "wikidata": "https://www.wikidata.org/wiki/Q9135",
+            "display_name": "Operating system",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C62520636",
+            "wikidata": "https://www.wikidata.org/wiki/Q944",
+            "display_name": "Quantum mechanics",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C199360897",
+            "wikidata": "https://www.wikidata.org/wiki/Q9143",
+            "display_name": "Programming language",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C121332964",
+            "wikidata": "https://www.wikidata.org/wiki/Q413",
+            "display_name": "Physics",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C79974875",
+            "wikidata": "https://www.wikidata.org/wiki/Q483639",
+            "display_name": "Cloud computing",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C126322002",
+            "wikidata": "https://www.wikidata.org/wiki/Q11180",
+            "display_name": "Internal medicine",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C165801399",
+            "wikidata": "https://www.wikidata.org/wiki/Q25428",
+            "display_name": "Voltage",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C38652104",
+            "wikidata": "https://www.wikidata.org/wiki/Q3510521",
+            "display_name": "Computer security",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C71924100",
+            "wikidata": "https://www.wikidata.org/wiki/Q11190",
+            "display_name": "Medicine",
+            "level": 0,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 1,
+        "locations": [
+          {
+            "id": "pmh:oai:arXiv.org:2308.06522",
+            "doi": "https://doi.org/10.48550/arxiv.2308.06522",
+            "is_oa": true,
+            "landing_page_url": "http://arxiv.org/abs/2308.06522",
+            "pdf_url": "https://arxiv.org/pdf/2308.06522",
+            "source": {
+              "id": "https://openalex.org/S4306400194",
+              "display_name": "arXiv",
+              "issn_l": "2331-8422",
+              "issn": [
+                "2331-8422"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I4402554005",
+              "host_organization_name": "arXiv",
+              "host_organization_lineage": [
+                "https://openalex.org/I4402554005"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "text"
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:arXiv.org:2308.06522",
+          "doi": "https://doi.org/10.48550/arxiv.2308.06522",
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/2308.06522",
+          "pdf_url": "https://arxiv.org/pdf/2308.06522",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4402554005",
+            "host_organization_name": "arXiv",
+            "host_organization_lineage": [
+              "https://openalex.org/I4402554005"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W4385848613.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W4385848613.grobid-xml"
+        },
+        "referenced_works_count": 32,
+        "referenced_works": [
+          "https://openalex.org/W1493526108",
+          "https://openalex.org/W2535838896",
+          "https://openalex.org/W2541884796",
+          "https://openalex.org/W2913946806",
+          "https://openalex.org/W2975059944",
+          "https://openalex.org/W2978017171",
+          "https://openalex.org/W2995022099",
+          "https://openalex.org/W2997710335",
+          "https://openalex.org/W3006403513",
+          "https://openalex.org/W3008187686",
+          "https://openalex.org/W3021654819",
+          "https://openalex.org/W3090393599",
+          "https://openalex.org/W3134509799",
+          "https://openalex.org/W3152956381",
+          "https://openalex.org/W3168867926",
+          "https://openalex.org/W3174702398",
+          "https://openalex.org/W3174770825",
+          "https://openalex.org/W3205949070",
+          "https://openalex.org/W3206907172",
+          "https://openalex.org/W3214721897",
+          "https://openalex.org/W4225796852",
+          "https://openalex.org/W4281643738",
+          "https://openalex.org/W4287117014",
+          "https://openalex.org/W4287890953",
+          "https://openalex.org/W4290059224",
+          "https://openalex.org/W4293787753",
+          "https://openalex.org/W4293790340",
+          "https://openalex.org/W4312090913",
+          "https://openalex.org/W4313484599",
+          "https://openalex.org/W4396680888",
+          "https://openalex.org/W4406458349",
+          "https://openalex.org/W7133242255"
+        ],
+        "related_works": [
+          "https://openalex.org/W4405255007",
+          "https://openalex.org/W4403160045",
+          "https://openalex.org/W4396821290",
+          "https://openalex.org/W4404406418",
+          "https://openalex.org/W4412491339",
+          "https://openalex.org/W4412944644",
+          "https://openalex.org/W4309208182",
+          "https://openalex.org/W7155065271",
+          "https://openalex.org/W4417526941"
+        ],
+        "abstract_inverted_index": {
+          "Transfer": [
+            0
+          ],
+          "learning": [
+            1
+          ],
+          "via": [
+            2
+          ],
+          "fine-tuning": [
+            3,
+            64,
+            84,
+            111
+          ],
+          "pre-trained": [
+            4
+          ],
+          "transformer": [
+            5,
+            61
+          ],
+          "models": [
+            6
+          ],
+          "has": [
+            7
+          ],
+          "gained": [
+            8
+          ],
+          "significant": [
+            9,
+            161
+          ],
+          "success": [
+            10
+          ],
+          "in": [
+            11,
+            87,
+            137
+          ],
+          "delivering": [
+            12
+          ],
+          "state-of-the-art": [
+            13
+          ],
+          "results": [
+            14,
+            150
+          ],
+          "across": [
+            15,
+            102
+          ],
+          "various": [
+            16
+          ],
+          "NLP": [
+            17
+          ],
+          "tasks.": [
+            18,
+            93
+          ],
+          "In": [
+            19
+          ],
+          "the": [
+            20,
+            36,
+            45,
+            56,
+            75,
+            100,
+            107,
+            112,
+            132
+          ],
+          "absence": [
+            21
+          ],
+          "of": [
+            22,
+            35,
+            52,
+            59,
+            135
+          ],
+          "centralized": [
+            23
+          ],
+          "data,": [
+            24
+          ],
+          "Federated": [
+            25
+          ],
+          "Learning": [
+            26
+          ],
+          "(FL)": [
+            27
+          ],
+          "can": [
+            28
+          ],
+          "benefit": [
+            29
+          ],
+          "from": [
+            30
+          ],
+          "distributed": [
+            31
+          ],
+          "and": [
+            32,
+            49,
+            55,
+            77,
+            114
+          ],
+          "private": [
+            33
+          ],
+          "data": [
+            34,
+            101,
+            140
+          ],
+          "FL": [
+            37,
+            89
+          ],
+          "edge": [
+            38,
+            53
+          ],
+          "clients": [
+            39
+          ],
+          "for": [
+            40,
+            91
+          ],
+          "fine-tuning.": [
+            41
+          ],
+          "However,": [
+            42
+          ],
+          "due": [
+            43
+          ],
+          "to": [
+            44,
+            67,
+            157,
+            175
+          ],
+          "limited": [
+            46
+          ],
+          "communication,": [
+            47
+          ],
+          "computation,": [
+            48
+          ],
+          "storage": [
+            50
+          ],
+          "capabilities": [
+            51
+          ],
+          "devices": [
+            54
+          ],
+          "huge": [
+            57
+          ],
+          "sizes": [
+            58
+          ],
+          "popular": [
+            60
+          ],
+          "models,": [
+            62
+          ],
+          "efficient": [
+            63,
+            83
+          ],
+          "is": [
+            65
+          ],
+          "crucial": [
+            66
+          ],
+          "make": [
+            68
+          ],
+          "federated": [
+            69
+          ],
+          "training": [
+            70,
+            171
+          ],
+          "feasible.": [
+            71
+          ],
+          "This": [
+            72
+          ],
+          "work": [
+            73
+          ],
+          "explores": [
+            74
+          ],
+          "opportunities": [
+            76
+          ],
+          "challenges": [
+            78
+          ],
+          "associated": [
+            79
+          ],
+          "with": [
+            80,
+            160,
+            164
+          ],
+          "applying": [
+            81
+          ],
+          "parameter": [
+            82
+          ],
+          "(PEFT)": [
+            85
+          ],
+          "methods": [
+            86,
+            117
+          ],
+          "different": [
+            88
+          ],
+          "settings": [
+            90
+          ],
+          "language": [
+            92
+          ],
+          "Specifically,": [
+            94
+          ],
+          "our": [
+            95
+          ],
+          "investigation": [
+            96
+          ],
+          "reveals": [
+            97
+          ],
+          "that": [
+            98,
+            152
+          ],
+          "as": [
+            99
+          ],
+          "users": [
+            103
+          ],
+          "becomes": [
+            104
+          ],
+          "more": [
+            105
+          ],
+          "diverse,": [
+            106
+          ],
+          "gap": [
+            108
+          ],
+          "between": [
+            109
+          ],
+          "fully": [
+            110
+          ],
+          "model": [
+            113
+          ],
+          "employing": [
+            115
+          ],
+          "PEFT": [
+            116
+          ],
+          "widens.": [
+            118
+          ],
+          "To": [
+            119
+          ],
+          "bridge": [
+            120
+          ],
+          "this": [
+            121
+          ],
+          "performance": [
+            122,
+            155
+          ],
+          "gap,": [
+            123
+          ],
+          "we": [
+            124
+          ],
+          "propose": [
+            125
+          ],
+          "a": [
+            126,
+            143
+          ],
+          "method": [
+            127
+          ],
+          "called": [
+            128
+          ],
+          "SLoRA,": [
+            129
+          ],
+          "which": [
+            130
+          ],
+          "overcomes": [
+            131
+          ],
+          "key": [
+            133
+          ],
+          "limitations": [
+            134
+          ],
+          "LoRA": [
+            136
+          ],
+          "high": [
+            138
+          ],
+          "heterogeneous": [
+            139
+          ],
+          "scenarios": [
+            141
+          ],
+          "through": [
+            142
+          ],
+          "novel": [
+            144
+          ],
+          "data-driven": [
+            145
+          ],
+          "initialization": [
+            146
+          ],
+          "technique.": [
+            147
+          ],
+          "Our": [
+            148
+          ],
+          "experimental": [
+            149
+          ],
+          "demonstrate": [
+            151
+          ],
+          "SLoRA": [
+            153
+          ],
+          "achieves": [
+            154
+          ],
+          "comparable": [
+            156
+          ],
+          "full": [
+            158
+          ],
+          "fine-tuning,": [
+            159
+          ],
+          "sparse": [
+            162
+          ],
+          "updates": [
+            163
+          ],
+          "approximately": [
+            165
+          ],
+          "$\\sim": [
+            166
+          ],
+          "1\\%$": [
+            167
+          ],
+          "density": [
+            168
+          ],
+          "while": [
+            169
+          ],
+          "reducing": [
+            170
+          ],
+          "time": [
+            172
+          ],
+          "by": [
+            173
+          ],
+          "up": [
+            174
+          ],
+          "$90\\%$.": [
+            176
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4385848613",
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 80
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 80
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 41
+          },
+          {
+            "year": 2023,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-20T07:20:27.704170",
+        "created_date": "2023-08-16T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W4412944644",
+        "doi": "https://doi.org/10.18653/v1/2025.findings-acl.1241",
+        "title": "Communication-Efficient and Tensorized Federated Fine-Tuning of Large Language Models",
+        "display_name": "Communication-Efficient and Tensorized Federated Fine-Tuning of Large Language Models",
+        "alternate_titles": [],
+        "relevance_score": 76.678764,
+        "publication_year": 2025,
+        "publication_date": "2025-01-01",
+        "publication_date_precision": "year",
+        "ids": {
+          "openalex": "https://openalex.org/W4412944644",
+          "doi": "https://doi.org/10.18653/v1/2025.findings-acl.1241",
+          "arxiv": "https://arxiv.org/abs/2410.13097"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.18653/v1/2025.findings-acl.1241",
+          "doi": "https://doi.org/10.18653/v1/2025.findings-acl.1241",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.18653/v1/2025.findings-acl.1241",
+          "pdf_url": "https://aclanthology.org/2025.findings-acl.1241.pdf",
+          "source": {
+            "id": "https://openalex.org/S4363605144",
+            "display_name": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/P4310320244",
+            "host_organization_name": "Association for Computational Linguistics",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320244"
+            ],
+            "host_organization_lineage_names": [
+              "Association for Computational Linguistics"
+            ],
+            "type": "conference"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Findings of the Association for Computational Linguistics: ACL 2025",
+          "raw_type": "proceedings-article"
+        },
+        "parent_works": [
+          {
+            "id": "https://openalex.org/W4412888943",
+            "display_name": "Findings of the Association for Computational Linguistics: ACL 2025",
+            "link_type": "subwork"
+          }
+        ],
+        "lineage": [
+          "https://openalex.org/W4412944644",
+          "https://openalex.org/W4412888943"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "conference-paper",
+        "is_traditional": true,
+        "indexed_in": [
+          "arxiv",
+          "crossref",
+          "datacite"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "diamond",
+          "oa_url": "https://aclanthology.org/2025.findings-acl.1241.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5096149097",
+              "display_name": "Sajjad Ghiasvand",
+              "type": null,
+              "orcid": "https://orcid.org/0009-0005-3834-7418",
+              "observed_orcids": [
+                "https://orcid.org/0009-0005-3834-7418"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I154570441",
+                "display_name": "University of California, Santa Barbara",
+                "ror": "https://ror.org/02t274463",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Sajjad Ghiasvand",
+            "raw_affiliation_strings": [
+              "Electrical and Computer Engineering Department , UC Santa Barbara"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Electrical and Computer Engineering Department , UC Santa Barbara",
+                "institution_ids": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": null,
+              "display_name": "Yifan Yang",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I154570441",
+                "display_name": "University of California, Santa Barbara",
+                "ror": "https://ror.org/02t274463",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Yifan Yang",
+            "raw_affiliation_strings": [
+              "Computer Science Department , UC Santa Barbara"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Computer Science Department , UC Santa Barbara",
+                "institution_ids": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5040852802",
+              "display_name": "Zhiyu Xue",
+              "type": null,
+              "orcid": "https://orcid.org/0009-0009-1389-0499",
+              "observed_orcids": [
+                "https://orcid.org/0009-0009-1389-0499"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I154570441",
+                "display_name": "University of California, Santa Barbara",
+                "ror": "https://ror.org/02t274463",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Zhiyu Xue",
+            "raw_affiliation_strings": [
+              "Electrical and Computer Engineering Department , UC Santa Barbara"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Electrical and Computer Engineering Department , UC Santa Barbara",
+                "institution_ids": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5051392196",
+              "display_name": "Mahnoosh Alizadeh",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-3369-3846",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-3369-3846"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I154570441",
+                "display_name": "University of California, Santa Barbara",
+                "ror": "https://ror.org/02t274463",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mahnoosh Alizadeh",
+            "raw_affiliation_strings": [
+              "Electrical and Computer Engineering Department , UC Santa Barbara"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Electrical and Computer Engineering Department , UC Santa Barbara",
+                "institution_ids": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5100459107",
+              "display_name": "Zheng Zhang",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-2292-0030",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-2292-0030"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I154570441",
+                "display_name": "University of California, Santa Barbara",
+                "ror": "https://ror.org/02t274463",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Zheng Zhang",
+            "raw_affiliation_strings": [
+              "Electrical and Computer Engineering Department , UC Santa Barbara"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Electrical and Computer Engineering Department , UC Santa Barbara",
+                "institution_ids": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5040270189",
+              "display_name": "Ramtin Pedarsani",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-1126-0292",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-1126-0292",
+                "https://orcid.org/0000-0003-0786-2132"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I154570441",
+                "display_name": "University of California, Santa Barbara",
+                "ror": "https://ror.org/02t274463",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ramtin Pedarsani",
+            "raw_affiliation_strings": [
+              "Electrical and Computer Engineering Department , UC Santa Barbara"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Electrical and Computer Engineering Department , UC Santa Barbara",
+                "institution_ids": [
+                  "https://openalex.org/I154570441"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 1,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I154570441"
+        ],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 5.0984,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 42,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.96593916,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": true
+        },
+        "cited_by_percentile_year": {
+          "min": 98,
+          "max": 99
+        },
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": "24192",
+          "last_page": "24207"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10764",
+          "display_name": "Privacy-Preserving Technologies in Data",
+          "score": 0.9970999956130981,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10764",
+            "display_name": "Privacy-Preserving Technologies in Data",
+            "score": 0.9970999956130981,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11307",
+            "display_name": "Domain Adaptation and Few-Shot Learning",
+            "score": 0.0017000000225380063,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10028",
+            "display_name": "Topic Modeling",
+            "score": 0.0003000000142492354,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/federated-learning",
+            "display_name": "federated learning",
+            "score": 0.9100000262260437
+          },
+          {
+            "id": "https://openalex.org/keywords/parameter-efficient-fine-tuning",
+            "display_name": "parameter-efficient fine-tuning",
+            "score": 0.9729999899864197
+          },
+          {
+            "id": "https://openalex.org/keywords/large-language-models",
+            "display_name": "large language models",
+            "score": 0.9789999723434448
+          },
+          {
+            "id": "https://openalex.org/keywords/communication-efficiency",
+            "display_name": "communication efficiency",
+            "score": 0.8420000076293945
+          },
+          {
+            "id": "https://openalex.org/keywords/data-heterogeneity",
+            "display_name": "data heterogeneity",
+            "score": 0.9800000190734863
+          },
+          {
+            "id": "https://openalex.org/keywords/cross-silo-federated-learning",
+            "display_name": "cross-silo federated learning",
+            "score": 0.968999981880188
+          },
+          {
+            "id": "https://openalex.org/keywords/cross-device-federated-learning",
+            "display_name": "cross-device federated learning",
+            "score": 0.9700000286102295
+          },
+          {
+            "id": "https://openalex.org/keywords/llama",
+            "display_name": "llamas",
+            "score": 0.6320000290870667
+          },
+          {
+            "id": "https://openalex.org/keywords/bert",
+            "display_name": "BERT",
+            "score": 0.9950000047683716
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.7866002917289734
+          },
+          {
+            "id": "https://openalex.org/C137293760",
+            "wikidata": "https://www.wikidata.org/wiki/Q3621696",
+            "display_name": "Language model",
+            "level": 2,
+            "score": 0.4343525767326355
+          },
+          {
+            "id": "https://openalex.org/C120314980",
+            "wikidata": "https://www.wikidata.org/wiki/Q180634",
+            "display_name": "Distributed computing",
+            "level": 1,
+            "score": 0.32912972569465637
+          },
+          {
+            "id": "https://openalex.org/C204321447",
+            "wikidata": "https://www.wikidata.org/wiki/Q30642",
+            "display_name": "Natural language processing",
+            "level": 1,
+            "score": 0.23587638139724731
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "doi:10.18653/v1/2025.findings-acl.1241",
+            "doi": "https://doi.org/10.18653/v1/2025.findings-acl.1241",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.18653/v1/2025.findings-acl.1241",
+            "pdf_url": "https://aclanthology.org/2025.findings-acl.1241.pdf",
+            "source": {
+              "id": "https://openalex.org/S4363605144",
+              "display_name": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310320244",
+              "host_organization_name": "Association for Computational Linguistics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320244"
+              ],
+              "host_organization_lineage_names": [
+                "Association for Computational Linguistics"
+              ],
+              "type": "conference"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Findings of the Association for Computational Linguistics: ACL 2025",
+            "raw_type": "proceedings-article"
+          },
+          {
+            "id": "pmh:oai:arXiv.org:2410.13097",
+            "doi": "https://doi.org/10.48550/arxiv.2410.13097",
+            "is_oa": true,
+            "landing_page_url": "http://arxiv.org/abs/2410.13097",
+            "pdf_url": "https://arxiv.org/pdf/2410.13097",
+            "source": {
+              "id": "https://openalex.org/S4306400194",
+              "display_name": "arXiv",
+              "issn_l": "2331-8422",
+              "issn": [
+                "2331-8422"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I4402554005",
+              "host_organization_name": "arXiv",
+              "host_organization_lineage": [
+                "https://openalex.org/I4402554005"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "text"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.18653/v1/2025.findings-acl.1241",
+          "doi": "https://doi.org/10.18653/v1/2025.findings-acl.1241",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.18653/v1/2025.findings-acl.1241",
+          "pdf_url": "https://aclanthology.org/2025.findings-acl.1241.pdf",
+          "source": {
+            "id": "https://openalex.org/S4363605144",
+            "display_name": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/P4310320244",
+            "host_organization_name": "Association for Computational Linguistics",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320244"
+            ],
+            "host_organization_lineage_names": [
+              "Association for Computational Linguistics"
+            ],
+            "type": "conference"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Findings of the Association for Computational Linguistics: ACL 2025",
+          "raw_type": "proceedings-article"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [
+          {
+            "id": "https://openalex.org/G122673668",
+            "display_name": null,
+            "funder_award_id": "DE–AC02–05CH11231",
+            "funder_id": "https://openalex.org/F4320317220",
+            "funder_display_name": "National Energy Research Scientific Computing Center"
+          },
+          {
+            "id": "https://openalex.org/G1286236842",
+            "display_name": null,
+            "funder_award_id": "-AC02-05CH11231",
+            "funder_id": "https://openalex.org/F4320306084",
+            "funder_display_name": "U.S. Department of Energy"
+          },
+          {
+            "id": "https://openalex.org/G1677143136",
+            "display_name": null,
+            "funder_award_id": "05CH11231",
+            "funder_id": "https://openalex.org/F4320317220",
+            "funder_display_name": "National Energy Research Scientific Computing Center"
+          },
+          {
+            "id": "https://openalex.org/G1799333409",
+            "display_name": null,
+            "funder_award_id": "DE-AC02-05CH11231",
+            "funder_id": "https://openalex.org/F4320337506",
+            "funder_display_name": "Advanced Scientific Computing Research"
+          },
+          {
+            "id": "https://openalex.org/G3083819904",
+            "display_name": null,
+            "funder_award_id": "05CH11231",
+            "funder_id": "https://openalex.org/F4320306084",
+            "funder_display_name": "U.S. Department of Energy"
+          },
+          {
+            "id": "https://openalex.org/G3136028036",
+            "display_name": null,
+            "funder_award_id": "AC02-05CH11231",
+            "funder_id": "https://openalex.org/F4320337506",
+            "funder_display_name": "Advanced Scientific Computing Research"
+          },
+          {
+            "id": "https://openalex.org/G3662856300",
+            "display_name": "Fair Acquisition of Private Data in Multi-agent Systems",
+            "funder_award_id": "2419982",
+            "funder_id": "https://openalex.org/F4320306076",
+            "funder_display_name": "National Science Foundation"
+          },
+          {
+            "id": "https://openalex.org/G3876709226",
+            "display_name": "NSF-NSERC: Fairness Fundamentals: Geometry-inspired Algorithms and Long-term Implications",
+            "funder_award_id": "2342253",
+            "funder_id": "https://openalex.org/F4320306076",
+            "funder_display_name": "National Science Foundation"
+          },
+          {
+            "id": "https://openalex.org/G419881185",
+            "display_name": null,
+            "funder_award_id": "DEAC02–05CH11231",
+            "funder_id": "https://openalex.org/F4320332359",
+            "funder_display_name": "Office of Science"
+          },
+          {
+            "id": "https://openalex.org/G42916606",
+            "display_name": null,
+            "funder_award_id": "DE AC02 05CH11231",
+            "funder_id": "https://openalex.org/F4320306084",
+            "funder_display_name": "U.S. Department of Energy"
+          },
+          {
+            "id": "https://openalex.org/G4501827968",
+            "display_name": null,
+            "funder_award_id": "AC02-05CH11231",
+            "funder_id": "https://openalex.org/F4320332359",
+            "funder_display_name": "Office of Science"
+          },
+          {
+            "id": "https://openalex.org/G5076365615",
+            "display_name": null,
+            "funder_award_id": "AC02-05CH11231",
+            "funder_id": "https://openalex.org/F4320317220",
+            "funder_display_name": "National Energy Research Scientific Computing Center"
+          },
+          {
+            "id": "https://openalex.org/G6652958823",
+            "display_name": null,
+            "funder_award_id": "05CH11231",
+            "funder_id": "https://openalex.org/F4320332359",
+            "funder_display_name": "Office of Science"
+          }
+        ],
+        "funders": [
+          {
+            "id": "https://openalex.org/F4320306076",
+            "display_name": "National Science Foundation",
+            "ror": "https://ror.org/021nxhr62"
+          },
+          {
+            "id": "https://openalex.org/F4320306084",
+            "display_name": "U.S. Department of Energy",
+            "ror": "https://ror.org/01bj3aw27"
+          },
+          {
+            "id": "https://openalex.org/F4320317220",
+            "display_name": "National Energy Research Scientific Computing Center",
+            "ror": "https://ror.org/05v3mvq14"
+          },
+          {
+            "id": "https://openalex.org/F4320332359",
+            "display_name": "Office of Science",
+            "ror": "https://ror.org/00mmn6b08"
+          },
+          {
+            "id": "https://openalex.org/F4320337506",
+            "display_name": "Advanced Scientific Computing Research",
+            "ror": "https://ror.org/0012c7r22"
+          }
+        ],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W4412944644.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W4412944644.grobid-xml"
+        },
+        "referenced_works_count": 63,
+        "referenced_works": [
+          "https://openalex.org/W1873763122",
+          "https://openalex.org/W1993482030",
+          "https://openalex.org/W2130158090",
+          "https://openalex.org/W2251939518",
+          "https://openalex.org/W2473418344",
+          "https://openalex.org/W2541884796",
+          "https://openalex.org/W2607892599",
+          "https://openalex.org/W2784621220",
+          "https://openalex.org/W2798812533",
+          "https://openalex.org/W2908510526",
+          "https://openalex.org/W2913946806",
+          "https://openalex.org/W2923014074",
+          "https://openalex.org/W2963323070",
+          "https://openalex.org/W2963341956",
+          "https://openalex.org/W2963748441",
+          "https://openalex.org/W2965373594",
+          "https://openalex.org/W2978110818",
+          "https://openalex.org/W2990704537",
+          "https://openalex.org/W2995022099",
+          "https://openalex.org/W3015535799",
+          "https://openalex.org/W3112689365",
+          "https://openalex.org/W3122890974",
+          "https://openalex.org/W3152956381",
+          "https://openalex.org/W3168867926",
+          "https://openalex.org/W3174770825",
+          "https://openalex.org/W3195577433",
+          "https://openalex.org/W3203254411",
+          "https://openalex.org/W3209564325",
+          "https://openalex.org/W4212876053",
+          "https://openalex.org/W4287117014",
+          "https://openalex.org/W4309397898",
+          "https://openalex.org/W4322718191",
+          "https://openalex.org/W4322766882",
+          "https://openalex.org/W4327810158",
+          "https://openalex.org/W4372260089",
+          "https://openalex.org/W4385570587",
+          "https://openalex.org/W4385570815",
+          "https://openalex.org/W4385572063",
+          "https://openalex.org/W4385573520",
+          "https://openalex.org/W4385848613",
+          "https://openalex.org/W4387724821",
+          "https://openalex.org/W4389520700",
+          "https://openalex.org/W4391871574",
+          "https://openalex.org/W4393027113",
+          "https://openalex.org/W4393138529",
+          "https://openalex.org/W4396821290",
+          "https://openalex.org/W4401042806",
+          "https://openalex.org/W4402264275",
+          "https://openalex.org/W4403160045",
+          "https://openalex.org/W4403482987",
+          "https://openalex.org/W4403664165",
+          "https://openalex.org/W4403674467",
+          "https://openalex.org/W4403885185",
+          "https://openalex.org/W4404782226",
+          "https://openalex.org/W4404783269",
+          "https://openalex.org/W4408565627",
+          "https://openalex.org/W4409311612",
+          "https://openalex.org/W4411985537",
+          "https://openalex.org/W4415795436",
+          "https://openalex.org/W4415796788",
+          "https://openalex.org/W4415798667",
+          "https://openalex.org/W7133183334",
+          "https://openalex.org/W7162146639"
+        ],
+        "related_works": [
+          "https://openalex.org/W7105574164",
+          "https://openalex.org/W4417526941",
+          "https://openalex.org/W7130322963",
+          "https://openalex.org/W4403819013",
+          "https://openalex.org/W4407246933",
+          "https://openalex.org/W7162292387",
+          "https://openalex.org/W4408402059",
+          "https://openalex.org/W4403620401",
+          "https://openalex.org/W7134916225",
+          "https://openalex.org/W7130704398"
+        ],
+        "abstract_inverted_index": {
+          "Parameter-efficient": [
+            0
+          ],
+          "fine-tuning": [
+            1,
+            26
+          ],
+          "(PEFT)": [
+            2
+          ],
+          "methods": [
+            3,
+            59,
+            79,
+            145
+          ],
+          "typically": [
+            4
+          ],
+          "assume": [
+            5
+          ],
+          "that": [
+            6,
+            142
+          ],
+          "Large": [
+            7
+          ],
+          "Language": [
+            8
+          ],
+          "Models": [
+            9
+          ],
+          "(LLMs)": [
+            10
+          ],
+          "are": [
+            11
+          ],
+          "trained": [
+            12
+          ],
+          "on": [
+            13,
+            29,
+            51,
+            136,
+            153
+          ],
+          "data": [
+            14,
+            31,
+            49,
+            69,
+            119,
+            148
+          ],
+          "from": [
+            15
+          ],
+          "a": [
+            16
+          ],
+          "single": [
+            17
+          ],
+          "device": [
+            18
+          ],
+          "or": [
+            19,
+            155
+          ],
+          "client.": [
+            20
+          ],
+          "However,": [
+            21
+          ],
+          "real-world": [
+            22
+          ],
+          "scenarios": [
+            23
+          ],
+          "often": [
+            24
+          ],
+          "require": [
+            25
+          ],
+          "these": [
+            27
+          ],
+          "models": [
+            28,
+            140
+          ],
+          "private": [
+            30
+          ],
+          "distributed": [
+            32
+          ],
+          "across": [
+            33
+          ],
+          "multiple": [
+            34
+          ],
+          "devices.": [
+            35
+          ],
+          "Federated": [
+            36
+          ],
+          "Learning": [
+            37
+          ],
+          "(FL)": [
+            38
+          ],
+          "offers": [
+            39
+          ],
+          "an": [
+            40,
+            108
+          ],
+          "appealing": [
+            41
+          ],
+          "solution": [
+            42
+          ],
+          "by": [
+            43,
+            83,
+            121
+          ],
+          "preserving": [
+            44
+          ],
+          "user": [
+            45
+          ],
+          "privacy,": [
+            46
+          ],
+          "as": [
+            47
+          ],
+          "sensitive": [
+            48
+          ],
+          "remains": [
+            50
+          ],
+          "local": [
+            52
+          ],
+          "devices": [
+            53
+          ],
+          "during": [
+            54
+          ],
+          "training.": [
+            55
+          ],
+          "Nonetheless,": [
+            56
+          ],
+          "integrating": [
+            57,
+            84
+          ],
+          "PEFT": [
+            58,
+            161
+          ],
+          "into": [
+            60,
+            87
+          ],
+          "FL": [
+            61,
+            102
+          ],
+          "introduces": [
+            62
+          ],
+          "two": [
+            63
+          ],
+          "main": [
+            64
+          ],
+          "challenges:": [
+            65
+          ],
+          "communication": [
+            66,
+            170
+          ],
+          "overhead": [
+            67
+          ],
+          "and": [
+            68,
+            77,
+            95,
+            103,
+            138,
+            151
+          ],
+          "heterogeneity.": [
+            70
+          ],
+          "In": [
+            71
+          ],
+          "this": [
+            72
+          ],
+          "paper,": [
+            73
+          ],
+          "we": [
+            74
+          ],
+          "introduce": [
+            75
+          ],
+          "FedTT": [
+            76,
+            92,
+            111
+          ],
+          "FedTT+,": [
+            78,
+            107
+          ],
+          "for": [
+            80,
+            113
+          ],
+          "adapting": [
+            81
+          ],
+          "LLMs": [
+            82
+          ],
+          "tensorized": [
+            85
+          ],
+          "adapters": [
+            86
+          ],
+          "client-side": [
+            88
+          ],
+          "models’": [
+            89
+          ],
+          "encoder/decoder": [
+            90
+          ],
+          "blocks.": [
+            91
+          ],
+          "is": [
+            93
+          ],
+          "versatile": [
+            94
+          ],
+          "can": [
+            96
+          ],
+          "be": [
+            97
+          ],
+          "applied": [
+            98
+          ],
+          "to": [
+            99,
+            166
+          ],
+          "both": [
+            100
+          ],
+          "cross-silo": [
+            101,
+            114
+          ],
+          "large-scale": [
+            104
+          ],
+          "cross-device": [
+            105
+          ],
+          "FL.": [
+            106
+          ],
+          "extension": [
+            109
+          ],
+          "of": [
+            110,
+            125,
+            132
+          ],
+          "tailored": [
+            112
+          ],
+          "FL,": [
+            115
+          ],
+          "enhances": [
+            116
+          ],
+          "robustness": [
+            117
+          ],
+          "against": [
+            118
+          ],
+          "heterogeneity": [
+            120,
+            149
+          ],
+          "adaptively": [
+            122
+          ],
+          "freezing": [
+            123
+          ],
+          "portions": [
+            124
+          ],
+          "tensor": [
+            126
+          ],
+          "factors,": [
+            127
+          ],
+          "further": [
+            128
+          ],
+          "reducing": [
+            129
+          ],
+          "the": [
+            130
+          ],
+          "number": [
+            131
+          ],
+          "trainable": [
+            133
+          ],
+          "parameters.": [
+            134
+          ],
+          "Experiments": [
+            135
+          ],
+          "BERT": [
+            137
+          ],
+          "LLaMA": [
+            139
+          ],
+          "demonstrate": [
+            141
+          ],
+          "our": [
+            143
+          ],
+          "proposed": [
+            144
+          ],
+          "successfully": [
+            146
+          ],
+          "address": [
+            147
+          ],
+          "challenges": [
+            150
+          ],
+          "perform": [
+            152
+          ],
+          "par": [
+            154
+          ],
+          "even": [
+            156
+          ],
+          "better": [
+            157
+          ],
+          "than": [
+            158
+          ],
+          "existing": [
+            159
+          ],
+          "federated": [
+            160
+          ],
+          "approaches": [
+            162
+          ],
+          "while": [
+            163
+          ],
+          "achieving": [
+            164
+          ],
+          "up": [
+            165
+          ],
+          "10×": [
+            167
+          ],
+          "reduction": [
+            168
+          ],
+          "in": [
+            169
+          ],
+          "cost.": [
+            171
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4412944644",
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 30
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 11
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-22T07:20:16.147310",
+        "created_date": "2025-10-10T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W4415798667",
+        "doi": "https://doi.org/10.52202/079017-0461",
+        "title": "Federated Fine-tuning of Large Language Models under Heterogeneous Tasks and Client Resources",
+        "display_name": "Federated Fine-tuning of Large Language Models under Heterogeneous Tasks and Client Resources",
+        "alternate_titles": [],
+        "relevance_score": 76.3908,
+        "publication_year": 2024,
+        "publication_date": "2024-01-01",
+        "publication_date_precision": "year",
+        "ids": {
+          "openalex": "https://openalex.org/W4415798667",
+          "doi": "https://doi.org/10.52202/079017-0461",
+          "arxiv": "https://arxiv.org/abs/2402.11505"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.52202/079017-0461",
+          "doi": "https://doi.org/10.52202/079017-0461",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.52202/079017-0461",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4363606243",
+            "display_name": "neural information processing systems",
+            "issn_l": "1049-5258",
+            "issn": [
+              "1049-5258"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "norway-2"
+            ],
+            "host_organization": "https://openalex.org/P4404678063",
+            "host_organization_name": "Neural Information Processing Systems Foundation",
+            "host_organization_lineage": [
+              "https://openalex.org/P4404678063"
+            ],
+            "host_organization_lineage_names": [
+              "Neural Information Processing Systems Foundation"
+            ],
+            "type": "conference"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Advances in Neural Information Processing Systems 37",
+          "raw_type": "proceedings-article"
+        },
+        "parent_works": [
+          {
+            "id": "https://openalex.org/W1994530392",
+            "display_name": "Advances in Neural Information Processing Systems 37",
+            "link_type": "subwork"
+          }
+        ],
+        "lineage": [
+          "https://openalex.org/W4415798667",
+          "https://openalex.org/W1994530392"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "conference-paper",
+        "is_traditional": true,
+        "indexed_in": [
+          "arxiv",
+          "crossref",
+          "datacite"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "diamond",
+          "oa_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/1a134b50202088aa8c595cc99b310e5a-Paper-Conference.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5101307712",
+              "display_name": "Jiamu Bai",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I130769515",
+                "display_name": "Pennsylvania State University",
+                "ror": "https://ror.org/04p491231",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I130769515"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Jiamu Bai",
+            "raw_affiliation_strings": [
+              "Pennsylvania State University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Pennsylvania State University",
+                "institution_ids": [
+                  "https://openalex.org/I130769515"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5090695897",
+              "display_name": "Daoyuan Chen",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-8015-2121",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-8015-2121"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I45928872",
+                "display_name": "Alibaba Group (China)",
+                "ror": "https://ror.org/00k642b80",
+                "country_code": "CN",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I45928872"
+                ]
+              }
+            ],
+            "countries": [
+              "CN"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Daoyuan Chen",
+            "raw_affiliation_strings": [
+              "Alibaba Group"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Alibaba Group",
+                "institution_ids": [
+                  "https://openalex.org/I45928872"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5092741836",
+              "display_name": "Bingchen Qian",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I45928872",
+                "display_name": "Alibaba Group (China)",
+                "ror": "https://ror.org/00k642b80",
+                "country_code": "CN",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I45928872"
+                ]
+              }
+            ],
+            "countries": [
+              "CN"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Bingchen Qian",
+            "raw_affiliation_strings": [
+              "Alibaba Group"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Alibaba Group",
+                "institution_ids": [
+                  "https://openalex.org/I45928872"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5032616889",
+              "display_name": "Liuyi Yao",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-3828-796X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-3828-796X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I45928872",
+                "display_name": "Alibaba Group (China)",
+                "ror": "https://ror.org/00k642b80",
+                "country_code": "CN",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I45928872"
+                ]
+              }
+            ],
+            "countries": [
+              "CN"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Liuyi Yao",
+            "raw_affiliation_strings": [
+              "Alibaba Group"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Alibaba Group",
+                "institution_ids": [
+                  "https://openalex.org/I45928872"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5046576694",
+              "display_name": "Yaliang Li",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-4204-6096",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-4204-6096"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I45928872",
+                "display_name": "Alibaba Group (China)",
+                "ror": "https://ror.org/00k642b80",
+                "country_code": "CN",
+                "type": "company",
+                "lineage": [
+                  "https://openalex.org/I45928872"
+                ]
+              }
+            ],
+            "countries": [
+              "CN"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Yaliang Li",
+            "raw_affiliation_strings": [
+              "Alibaba Group"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Alibaba Group",
+                "institution_ids": [
+                  "https://openalex.org/I45928872"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 2,
+        "institutions_distinct_count": 2,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 16.1855,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 277,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.99186097,
+          "is_in_top_1_percent": true,
+          "is_in_top_10_percent": true
+        },
+        "cited_by_percentile_year": {
+          "min": 99,
+          "max": 100
+        },
+        "biblio": {
+          "volume": "37",
+          "issue": null,
+          "first_page": "14457",
+          "last_page": "14483"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10764",
+          "display_name": "Privacy-Preserving Technologies in Data",
+          "score": 0.9990000128746033,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10764",
+            "display_name": "Privacy-Preserving Technologies in Data",
+            "score": 0.9990000128746033,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11307",
+            "display_name": "Domain Adaptation and Few-Shot Learning",
+            "score": 0.0005000000237487257,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10028",
+            "display_name": "Topic Modeling",
+            "score": 0.00009999999747378752,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/federated-learning",
+            "display_name": "federated learning",
+            "score": 0.9120000004768372
+          },
+          {
+            "id": "https://openalex.org/keywords/large-language-models",
+            "display_name": "large language models",
+            "score": 0.9340000152587891
+          },
+          {
+            "id": "https://openalex.org/keywords/parameter-efficient-fine-tuning",
+            "display_name": "parameter-efficient fine-tuning",
+            "score": 0.9110000133514404
+          },
+          {
+            "id": "https://openalex.org/keywords/lora",
+            "display_name": "LoRa",
+            "score": 0.972000002861023
+          },
+          {
+            "id": "https://openalex.org/keywords/weight-aggregation",
+            "display_name": "weight aggregation",
+            "score": 0.6620000004768372
+          },
+          {
+            "id": "https://openalex.org/keywords/singular-value-decomposition",
+            "display_name": "singular value decomposition",
+            "score": 0.968999981880188
+          },
+          {
+            "id": "https://openalex.org/keywords/cross-device-federated-learning",
+            "display_name": "cross-device federated learning",
+            "score": 0.8119999766349792
+          },
+          {
+            "id": "https://openalex.org/keywords/privacy-preserving-federated-learning",
+            "display_name": "privacy-preserving federated learning",
+            "score": 0.7829999923706055
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.7303000092506409
+          },
+          {
+            "id": "https://openalex.org/C137293760",
+            "wikidata": "https://www.wikidata.org/wiki/Q3621696",
+            "display_name": "Language model",
+            "level": 2,
+            "score": 0.3228999972343445
+          },
+          {
+            "id": "https://openalex.org/C168167062",
+            "wikidata": "https://www.wikidata.org/wiki/Q1117970",
+            "display_name": "Component (thermodynamics)",
+            "level": 2,
+            "score": 0.31459999084472656
+          },
+          {
+            "id": "https://openalex.org/C20136886",
+            "wikidata": "https://www.wikidata.org/wiki/Q749647",
+            "display_name": "Interoperability",
+            "level": 2,
+            "score": 0.3025999963283539
+          },
+          {
+            "id": "https://openalex.org/C67186912",
+            "wikidata": "https://www.wikidata.org/wiki/Q367664",
+            "display_name": "Data modeling",
+            "level": 2,
+            "score": 0.2971000075340271
+          },
+          {
+            "id": "https://openalex.org/C136764020",
+            "wikidata": "https://www.wikidata.org/wiki/Q466",
+            "display_name": "World Wide Web",
+            "level": 1,
+            "score": 0.2955000102519989
+          },
+          {
+            "id": "https://openalex.org/C9652623",
+            "wikidata": "https://www.wikidata.org/wiki/Q190109",
+            "display_name": "Field (mathematics)",
+            "level": 2,
+            "score": 0.2881999909877777
+          },
+          {
+            "id": "https://openalex.org/C179603123",
+            "wikidata": "https://www.wikidata.org/wiki/Q1941921",
+            "display_name": "Modeling language",
+            "level": 3,
+            "score": 0.2865999937057495
+          },
+          {
+            "id": "https://openalex.org/C2776401178",
+            "wikidata": "https://www.wikidata.org/wiki/Q12050496",
+            "display_name": "Feature (linguistics)",
+            "level": 2,
+            "score": 0.2815000116825104
+          },
+          {
+            "id": "https://openalex.org/C154945302",
+            "wikidata": "https://www.wikidata.org/wiki/Q11660",
+            "display_name": "Artificial intelligence",
+            "level": 1,
+            "score": 0.28049999475479126
+          },
+          {
+            "id": "https://openalex.org/C184337299",
+            "wikidata": "https://www.wikidata.org/wiki/Q1437428",
+            "display_name": "Semantics (computer science)",
+            "level": 2,
+            "score": 0.2782999873161316
+          },
+          {
+            "id": "https://openalex.org/C195324797",
+            "wikidata": "https://www.wikidata.org/wiki/Q33742",
+            "display_name": "Natural language",
+            "level": 2,
+            "score": 0.2727999985218048
+          },
+          {
+            "id": "https://openalex.org/C26517878",
+            "wikidata": "https://www.wikidata.org/wiki/Q228039",
+            "display_name": "Key (lock)",
+            "level": 2,
+            "score": 0.2694000005722046
+          },
+          {
+            "id": "https://openalex.org/C192028432",
+            "wikidata": "https://www.wikidata.org/wiki/Q845739",
+            "display_name": "Query language",
+            "level": 2,
+            "score": 0.26840001344680786
+          },
+          {
+            "id": "https://openalex.org/C77088390",
+            "wikidata": "https://www.wikidata.org/wiki/Q8513",
+            "display_name": "Database",
+            "level": 1,
+            "score": 0.26669999957084656
+          },
+          {
+            "id": "https://openalex.org/C5655090",
+            "wikidata": "https://www.wikidata.org/wiki/Q192588",
+            "display_name": "Relational database",
+            "level": 2,
+            "score": 0.265500009059906
+          },
+          {
+            "id": "https://openalex.org/C36503486",
+            "wikidata": "https://www.wikidata.org/wiki/Q11235244",
+            "display_name": "Domain (mathematical analysis)",
+            "level": 2,
+            "score": 0.2581000030040741
+          },
+          {
+            "id": "https://openalex.org/C18762648",
+            "wikidata": "https://www.wikidata.org/wiki/Q42213",
+            "display_name": "Work (physics)",
+            "level": 2,
+            "score": 0.25290000438690186
+          },
+          {
+            "id": "https://openalex.org/C180198813",
+            "wikidata": "https://www.wikidata.org/wiki/Q121182",
+            "display_name": "Information system",
+            "level": 2,
+            "score": 0.2524000108242035
+          },
+          {
+            "id": "https://openalex.org/C2780451532",
+            "wikidata": "https://www.wikidata.org/wiki/Q759676",
+            "display_name": "Task (project management)",
+            "level": 2,
+            "score": 0.25130000710487366
+          }
+        ],
+        "mesh": [],
+        "locations_count": 3,
+        "locations": [
+          {
+            "id": "doi:10.52202/079017-0461",
+            "doi": "https://doi.org/10.52202/079017-0461",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.52202/079017-0461",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4363606243",
+              "display_name": "neural information processing systems",
+              "issn_l": "1049-5258",
+              "issn": [
+                "1049-5258"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "norway-2"
+              ],
+              "host_organization": "https://openalex.org/P4404678063",
+              "host_organization_name": "Neural Information Processing Systems Foundation",
+              "host_organization_lineage": [
+                "https://openalex.org/P4404678063"
+              ],
+              "host_organization_lineage_names": [
+                "Neural Information Processing Systems Foundation"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Advances in Neural Information Processing Systems 37",
+            "raw_type": "proceedings-article"
+          },
+          {
+            "id": "pmh:oai:proceedings.neurips.cc:2024/1a134b50202088aa8c595cc99b310e5a",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/1a134b50202088aa8c595cc99b310e5a-Abstract-Conference.html",
+            "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/1a134b50202088aa8c595cc99b310e5a-Paper-Conference.pdf",
+            "source": {
+              "id": "https://openalex.org/S4363606243",
+              "display_name": "neural information processing systems",
+              "issn_l": "1049-5258",
+              "issn": [
+                "1049-5258"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "norway-2"
+              ],
+              "host_organization": "https://openalex.org/P4404678063",
+              "host_organization_name": "Neural Information Processing Systems Foundation",
+              "host_organization_lineage": [
+                "https://openalex.org/P4404678063"
+              ],
+              "host_organization_lineage_names": [
+                "Neural Information Processing Systems Foundation"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Advances in Neural Information Processing Systems 37",
+            "raw_type": "info:eu-repo/semantics/conferenceObject"
+          },
+          {
+            "id": "pmh:oai:arXiv.org:2402.11505",
+            "doi": "https://doi.org/10.48550/arxiv.2402.11505",
+            "is_oa": true,
+            "landing_page_url": "http://arxiv.org/abs/2402.11505",
+            "pdf_url": "https://arxiv.org/pdf/2402.11505",
+            "source": {
+              "id": "https://openalex.org/S4306400194",
+              "display_name": "arXiv",
+              "issn_l": "2331-8422",
+              "issn": [
+                "2331-8422"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I4402554005",
+              "host_organization_name": "arXiv",
+              "host_organization_lineage": [
+                "https://openalex.org/I4402554005"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "text"
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:proceedings.neurips.cc:2024/1a134b50202088aa8c595cc99b310e5a",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/1a134b50202088aa8c595cc99b310e5a-Abstract-Conference.html",
+          "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/1a134b50202088aa8c595cc99b310e5a-Paper-Conference.pdf",
+          "source": {
+            "id": "https://openalex.org/S4363606243",
+            "display_name": "neural information processing systems",
+            "issn_l": "1049-5258",
+            "issn": [
+              "1049-5258"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "norway-2"
+            ],
+            "host_organization": "https://openalex.org/P4404678063",
+            "host_organization_name": "Neural Information Processing Systems Foundation",
+            "host_organization_lineage": [
+              "https://openalex.org/P4404678063"
+            ],
+            "host_organization_lineage_names": [
+              "Neural Information Processing Systems Foundation"
+            ],
+            "type": "conference"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Advances in Neural Information Processing Systems 37",
+          "raw_type": "info:eu-repo/semantics/conferenceObject"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W4415798667.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W4415798667.grobid-xml"
+        },
+        "referenced_works_count": 43,
+        "referenced_works": [
+          "https://openalex.org/W2151554678",
+          "https://openalex.org/W2162888803",
+          "https://openalex.org/W2541884796",
+          "https://openalex.org/W2616957565",
+          "https://openalex.org/W2913946806",
+          "https://openalex.org/W2949377959",
+          "https://openalex.org/W2981852735",
+          "https://openalex.org/W2995653155",
+          "https://openalex.org/W3021654819",
+          "https://openalex.org/W3035453001",
+          "https://openalex.org/W3090393599",
+          "https://openalex.org/W3118216348",
+          "https://openalex.org/W3134235895",
+          "https://openalex.org/W3168867926",
+          "https://openalex.org/W3174770825",
+          "https://openalex.org/W3205949070",
+          "https://openalex.org/W4282945631",
+          "https://openalex.org/W4318142141",
+          "https://openalex.org/W4322718191",
+          "https://openalex.org/W4322766882",
+          "https://openalex.org/W4362515116",
+          "https://openalex.org/W4372279172",
+          "https://openalex.org/W4372349720",
+          "https://openalex.org/W4384263459",
+          "https://openalex.org/W4385292177",
+          "https://openalex.org/W4385567870",
+          "https://openalex.org/W4385572063",
+          "https://openalex.org/W4385572845",
+          "https://openalex.org/W4385848613",
+          "https://openalex.org/W4389216598",
+          "https://openalex.org/W4389708319",
+          "https://openalex.org/W4392904059",
+          "https://openalex.org/W4393027113",
+          "https://openalex.org/W4395443808",
+          "https://openalex.org/W4396821290",
+          "https://openalex.org/W4398234485",
+          "https://openalex.org/W4401043467",
+          "https://openalex.org/W4401863415",
+          "https://openalex.org/W4401863753",
+          "https://openalex.org/W4404782226",
+          "https://openalex.org/W7133211372",
+          "https://openalex.org/W7133213197",
+          "https://openalex.org/W7133241261"
+        ],
+        "related_works": [
+          "https://openalex.org/W4415798642",
+          "https://openalex.org/W7130704398",
+          "https://openalex.org/W4414858665",
+          "https://openalex.org/W4417526941",
+          "https://openalex.org/W4407246933",
+          "https://openalex.org/W4412491339",
+          "https://openalex.org/W4415083411",
+          "https://openalex.org/W4414538657",
+          "https://openalex.org/W7164386753",
+          "https://openalex.org/W4417077787"
+        ],
+        "abstract_inverted_index": {
+          "Federated": [
+            0
+          ],
+          "Learning": [
+            1
+          ],
+          "(FL)": [
+            2
+          ],
+          "has": [
+            3
+          ],
+          "recently": [
+            4
+          ],
+          "been": [
+            5
+          ],
+          "applied": [
+            6
+          ],
+          "to": [
+            7,
+            23,
+            65
+          ],
+          "the": [
+            8,
+            24,
+            47,
+            55,
+            66,
+            69,
+            82,
+            133,
+            138
+          ],
+          "parameter-efficient": [
+            9
+          ],
+          "fine-tuning": [
+            10
+          ],
+          "of": [
+            11,
+            30,
+            57,
+            68,
+            77,
+            84,
+            121,
+            135
+          ],
+          "Large": [
+            12
+          ],
+          "Language": [
+            13
+          ],
+          "Models": [
+            14
+          ],
+          "(LLMs).": [
+            15
+          ],
+          "While": [
+            16
+          ],
+          "promising,": [
+            17
+          ],
+          "it": [
+            18
+          ],
+          "raises": [
+            19
+          ],
+          "significant": [
+            20
+          ],
+          "challenges": [
+            21
+          ],
+          "due": [
+            22
+          ],
+          "heterogeneous": [
+            25,
+            116,
+            124,
+            157
+          ],
+          "resources": [
+            26,
+            61
+          ],
+          "and": [
+            27,
+            104,
+            127,
+            168
+          ],
+          "data": [
+            28
+          ],
+          "distributions": [
+            29
+          ],
+          "clients.": [
+            31
+          ],
+          "This": [
+            32
+          ],
+          "study": [
+            33
+          ],
+          "introduces": [
+            34
+          ],
+          "FlexLoRA,": [
+            35,
+            136
+          ],
+          "a": [
+            36,
+            85,
+            96,
+            178
+          ],
+          "simple": [
+            37
+          ],
+          "yet": [
+            38
+          ],
+          "effective": [
+            39
+          ],
+          "aggregation": [
+            40
+          ],
+          "scheme": [
+            41
+          ],
+          "for": [
+            42,
+            74,
+            110,
+            185
+          ],
+          "LLM": [
+            43
+          ],
+          "fine-tuning,": [
+            44
+          ],
+          "which": [
+            45
+          ],
+          "mitigates": [
+            46
+          ],
+          "``bucket": [
+            48
+          ],
+          "effect''": [
+            49
+          ],
+          "in": [
+            50,
+            150
+          ],
+          "traditional": [
+            51
+          ],
+          "FL": [
+            52,
+            148,
+            175
+          ],
+          "that": [
+            53
+          ],
+          "restricts": [
+            54
+          ],
+          "potential": [
+            56
+          ],
+          "clients": [
+            58,
+            122
+          ],
+          "with": [
+            59,
+            89,
+            137,
+            172
+          ],
+          "ample": [
+            60
+          ],
+          "by": [
+            62,
+            164
+          ],
+          "tying": [
+            63
+          ],
+          "them": [
+            64
+          ],
+          "capabilities": [
+            67
+          ],
+          "least-resourced": [
+            70
+          ],
+          "participants.": [
+            71
+          ],
+          "FlexLoRA": [
+            72,
+            113
+          ],
+          "allows": [
+            73
+          ],
+          "dynamic": [
+            75
+          ],
+          "adjustment": [
+            76
+          ],
+          "local": [
+            78
+          ],
+          "LoRA": [
+            79,
+            98
+          ],
+          "ranks,": [
+            80
+          ],
+          "fostering": [
+            81
+          ],
+          "development": [
+            83
+          ],
+          "global": [
+            86,
+            140
+          ],
+          "model": [
+            87,
+            141
+          ],
+          "imbued": [
+            88
+          ],
+          "broader,": [
+            90
+          ],
+          "less": [
+            91
+          ],
+          "task-specific": [
+            92
+          ],
+          "knowledge.": [
+            93
+          ],
+          "By": [
+            94
+          ],
+          "synthesizing": [
+            95
+          ],
+          "full-size": [
+            97
+          ],
+          "weight": [
+            99,
+            111
+          ],
+          "from": [
+            100
+          ],
+          "individual": [
+            101
+          ],
+          "client": [
+            102,
+            117,
+            128
+          ],
+          "contributions": [
+            103
+          ],
+          "employing": [
+            105
+          ],
+          "Singular": [
+            106
+          ],
+          "Value": [
+            107
+          ],
+          "Decomposition": [
+            108
+          ],
+          "(SVD)": [
+            109
+          ],
+          "redistribution,": [
+            112
+          ],
+          "fully": [
+            114
+          ],
+          "leverages": [
+            115
+          ],
+          "resources.": [
+            118
+          ],
+          "Involving": [
+            119
+          ],
+          "thousands": [
+            120
+          ],
+          "performing": [
+            123
+          ],
+          "NLP": [
+            125,
+            152
+          ],
+          "tasks": [
+            126
+          ],
+          "resources,": [
+            129
+          ],
+          "our": [
+            130,
+            165
+          ],
+          "experiments": [
+            131
+          ],
+          "validate": [
+            132
+          ],
+          "efficacy": [
+            134
+          ],
+          "federated": [
+            139,
+            183
+          ],
+          "achieving": [
+            142
+          ],
+          "consistently": [
+            143
+          ],
+          "better": [
+            144
+          ],
+          "improvement": [
+            145
+          ],
+          "over": [
+            146
+          ],
+          "SOTA": [
+            147
+          ],
+          "methods": [
+            149
+          ],
+          "downstream": [
+            151
+          ],
+          "task": [
+            153
+          ],
+          "performance": [
+            154
+          ],
+          "across": [
+            155
+          ],
+          "various": [
+            156
+          ],
+          "distributions.": [
+            158
+          ],
+          "FlexLoRA's": [
+            159
+          ],
+          "practicality": [
+            160
+          ],
+          "is": [
+            161
+          ],
+          "further": [
+            162
+          ],
+          "underscored": [
+            163
+          ],
+          "theoretical": [
+            166
+          ],
+          "analysis": [
+            167
+          ],
+          "its": [
+            169
+          ],
+          "seamless": [
+            170
+          ],
+          "integration": [
+            171
+          ],
+          "existing": [
+            173
+          ],
+          "LoRA-based": [
+            174
+          ],
+          "methods,": [
+            176
+          ],
+          "offering": [
+            177
+          ],
+          "path": [
+            179
+          ],
+          "toward": [
+            180
+          ],
+          "cross-device,": [
+            181
+          ],
+          "privacy-preserving": [
+            182
+          ],
+          "tuning": [
+            184
+          ],
+          "LLMs.": [
+            186
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4415798667",
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 187
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 72
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 18
+          }
+        ],
+        "updated_date": "2026-12-22T07:20:16.147310",
+        "created_date": "2025-11-03T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W4406840989",
+        "doi": "https://doi.org/10.1109/tc.2026.3655161",
+        "title": "Adaptive Rank Allocation for Federated Parameter-Efficient Fine-Tuning of Language Models",
+        "display_name": "Adaptive Rank Allocation for Federated Parameter-Efficient Fine-Tuning of Language Models",
+        "alternate_titles": [],
+        "relevance_score": 75.991196,
+        "publication_year": 2026,
+        "publication_date": "2026-01-27",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W4406840989",
+          "doi": "https://doi.org/10.1109/tc.2026.3655161",
+          "arxiv": "https://arxiv.org/abs/2501.14406"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.1109/tc.2026.3655161",
+          "doi": "https://doi.org/10.1109/tc.2026.3655161",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1109/tc.2026.3655161",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S157670870",
+            "display_name": "IEEE Transactions on Computers",
+            "issn_l": "0018-9340",
+            "issn": [
+              "0018-9340",
+              "0016-9340",
+              "1557-9956",
+              "2326-3814"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "ccf-a",
+              "cwts-core",
+              "dongbi-a",
+              "jufo-3",
+              "norway-2",
+              "poland-140",
+              "russia-white-list-2"
+            ],
+            "host_organization": "https://openalex.org/P4310319808",
+            "host_organization_name": "Institute of Electrical and Electronics Engineers",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319808"
+            ],
+            "host_organization_lineage_names": [
+              "Institute of Electrical and Electronics Engineers"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "IEEE Transactions on Computers",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W4406840989"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "arxiv",
+          "crossref",
+          "datacite"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://arxiv.org/pdf/2501.14406",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": null,
+              "display_name": "Fei Wu",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-5149-1143",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-5149-1143"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I23923803",
+                "display_name": "University of Exeter",
+                "ror": "https://ror.org/03yghzc09",
+                "country_code": "GB",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I23923803"
+                ]
+              }
+            ],
+            "countries": [
+              "GB"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Fei Wu",
+            "raw_affiliation_strings": [
+              "Department of Computer Science, University of Exeter, Exeter, U.K"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0001-5149-1143",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Computer Science, University of Exeter, Exeter, U.K",
+                "institution_ids": [
+                  "https://openalex.org/I23923803"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5002896600",
+              "display_name": "Jia Wen Hu",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-5406-8420",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-5406-8420"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I23923803",
+                "display_name": "University of Exeter",
+                "ror": "https://ror.org/03yghzc09",
+                "country_code": "GB",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I23923803"
+                ]
+              }
+            ],
+            "countries": [
+              "GB"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Jia Hu",
+            "raw_affiliation_strings": [
+              "Department of Computer Science, University of Exeter, Exeter, U.K"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0001-5406-8420",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Computer Science, University of Exeter, Exeter, U.K",
+                "institution_ids": [
+                  "https://openalex.org/I23923803"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5100770003",
+              "display_name": "Geyong Min",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-1395-7314",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-1395-7314"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I23923803",
+                "display_name": "University of Exeter",
+                "ror": "https://ror.org/03yghzc09",
+                "country_code": "GB",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I23923803"
+                ]
+              }
+            ],
+            "countries": [
+              "GB"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Geyong Min",
+            "raw_affiliation_strings": [
+              "Department of Computer Science, University of Exeter, Exeter, U.K"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0003-1395-7314",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Computer Science, University of Exeter, Exeter, U.K",
+                "institution_ids": [
+                  "https://openalex.org/I23923803"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5100443968",
+              "display_name": "Shiqiang Wang",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-2090-5512",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-2090-5512"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I23923803",
+                "display_name": "University of Exeter",
+                "ror": "https://ror.org/03yghzc09",
+                "country_code": "GB",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I23923803"
+                ]
+              }
+            ],
+            "countries": [
+              "GB"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Shiqiang Wang",
+            "raw_affiliation_strings": [
+              "Department of Computer Science, University of Exeter, Exeter, U.K"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0003-2090-5512",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Computer Science, University of Exeter, Exeter, U.K",
+                "institution_ids": [
+                  "https://openalex.org/I23923803"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 1,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I23923803"
+        ],
+        "apc_list": {
+          "value": 2645,
+          "currency": "USD",
+          "value_usd": 2645
+        },
+        "apc_paid": null,
+        "fwci": 16.9966,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 22,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.99236714,
+          "is_in_top_1_percent": true,
+          "is_in_top_10_percent": true
+        },
+        "cited_by_percentile_year": {
+          "min": 99,
+          "max": 100
+        },
+        "biblio": {
+          "volume": "75",
+          "issue": "4",
+          "first_page": "1650",
+          "last_page": "1663"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10764",
+          "display_name": "Privacy-Preserving Technologies in Data",
+          "score": 0.9970999956130981,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10764",
+            "display_name": "Privacy-Preserving Technologies in Data",
+            "score": 0.9970999956130981,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11307",
+            "display_name": "Domain Adaptation and Few-Shot Learning",
+            "score": 0.0019000000320374966,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10028",
+            "display_name": "Topic Modeling",
+            "score": 0.00019999999494757503,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/federated-learning",
+            "display_name": "federated learning",
+            "score": 0.8840000033378601
+          },
+          {
+            "id": "https://openalex.org/keywords/parameter-efficient-fine-tuning",
+            "display_name": "parameter-efficient fine-tuning",
+            "score": 0.9919999837875366
+          },
+          {
+            "id": "https://openalex.org/keywords/low-rank-adaptation",
+            "display_name": "low-rank adaptation",
+            "score": 0.8690000176429749
+          },
+          {
+            "id": "https://openalex.org/keywords/data-heterogeneity",
+            "display_name": "data heterogeneity",
+            "score": 0.7879999876022339
+          },
+          {
+            "id": "https://openalex.org/keywords/truncated-singular-value-decomposition",
+            "display_name": "truncated singular value decomposition",
+            "score": 0.890999972820282
+          },
+          {
+            "id": "https://openalex.org/keywords/communication-efficiency",
+            "display_name": "communication efficiency",
+            "score": 0.8820000290870667
+          },
+          {
+            "id": "https://openalex.org/keywords/edge-devices",
+            "display_name": "edge devices",
+            "score": 0.7689999938011169
+          },
+          {
+            "id": "https://openalex.org/keywords/pre-trained-language-models",
+            "display_name": "pre-trained language models",
+            "score": 0.8190000057220459
+          },
+          {
+            "id": "https://openalex.org/keywords/energy-consumption",
+            "display_name": "energy consumption",
+            "score": 0.6060000061988831
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C164226766",
+            "wikidata": "https://www.wikidata.org/wiki/Q7293202",
+            "display_name": "Rank (graph theory)",
+            "level": 2,
+            "score": 0.7735925912857056
+          },
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.5963867902755737
+          },
+          {
+            "id": "https://openalex.org/C33923547",
+            "wikidata": "https://www.wikidata.org/wiki/Q395",
+            "display_name": "Mathematics",
+            "level": 0,
+            "score": 0.1956002116203308
+          },
+          {
+            "id": "https://openalex.org/C114614502",
+            "wikidata": "https://www.wikidata.org/wiki/Q76592",
+            "display_name": "Combinatorics",
+            "level": 1,
+            "score": 0.0988430380821228
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "doi:10.1109/tc.2026.3655161",
+            "doi": "https://doi.org/10.1109/tc.2026.3655161",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/tc.2026.3655161",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S157670870",
+              "display_name": "IEEE Transactions on Computers",
+              "issn_l": "0018-9340",
+              "issn": [
+                "0018-9340",
+                "0016-9340",
+                "1557-9956",
+                "2326-3814"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "ccf-a",
+                "cwts-core",
+                "dongbi-a",
+                "jufo-3",
+                "norway-2",
+                "poland-140",
+                "russia-white-list-2"
+              ],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "IEEE Transactions on Computers",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:arXiv.org:2501.14406",
+            "doi": "https://doi.org/10.48550/arxiv.2501.14406",
+            "is_oa": true,
+            "landing_page_url": "http://arxiv.org/abs/2501.14406",
+            "pdf_url": "https://arxiv.org/pdf/2501.14406",
+            "source": {
+              "id": "https://openalex.org/S4306400194",
+              "display_name": "arXiv",
+              "issn_l": "2331-8422",
+              "issn": [
+                "2331-8422"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I4402554005",
+              "host_organization_name": "arXiv",
+              "host_organization_lineage": [
+                "https://openalex.org/I4402554005"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "text"
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:arXiv.org:2501.14406",
+          "doi": "https://doi.org/10.48550/arxiv.2501.14406",
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/2501.14406",
+          "pdf_url": "https://arxiv.org/pdf/2501.14406",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4402554005",
+            "host_organization_name": "arXiv",
+            "host_organization_lineage": [
+              "https://openalex.org/I4402554005"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [
+          {
+            "id": "https://openalex.org/G2816639508",
+            "display_name": "Real-time Fine-grained Air Quality Monitoring with Intelligent and Robust Multi-UAV Networks",
+            "funder_award_id": "101129910",
+            "funder_id": "https://openalex.org/F4320338438",
+            "funder_display_name": "HORIZON EUROPE Marie Sklodowska-Curie Actions"
+          },
+          {
+            "id": "https://openalex.org/G7032785482",
+            "display_name": "Real-Time Federated Learning at the Wireless Edge via Algorithm-Hardware Co-Design",
+            "funder_award_id": "EP/X019160/1",
+            "funder_id": "https://openalex.org/F4320334627",
+            "funder_display_name": "Engineering and Physical Sciences Research Council"
+          }
+        ],
+        "funders": [
+          {
+            "id": "https://openalex.org/F4320334322",
+            "display_name": "HORIZON EUROPE Framework Programme",
+            "ror": null
+          },
+          {
+            "id": "https://openalex.org/F4320334627",
+            "display_name": "Engineering and Physical Sciences Research Council",
+            "ror": "https://ror.org/0439y7842"
+          },
+          {
+            "id": "https://openalex.org/F4320338438",
+            "display_name": "HORIZON EUROPE Marie Sklodowska-Curie Actions",
+            "ror": null
+          }
+        ],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W4406840989.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W4406840989.grobid-xml"
+        },
+        "referenced_works_count": 47,
+        "referenced_works": [
+          "https://openalex.org/W1493526108",
+          "https://openalex.org/W1544827683",
+          "https://openalex.org/W2099779943",
+          "https://openalex.org/W2154652894",
+          "https://openalex.org/W2155894447",
+          "https://openalex.org/W2170240176",
+          "https://openalex.org/W2541884796",
+          "https://openalex.org/W2626778328",
+          "https://openalex.org/W2913946806",
+          "https://openalex.org/W2963341956",
+          "https://openalex.org/W2978017171",
+          "https://openalex.org/W2982399380",
+          "https://openalex.org/W3006555759",
+          "https://openalex.org/W3023528699",
+          "https://openalex.org/W3030163527",
+          "https://openalex.org/W3152956381",
+          "https://openalex.org/W3168867926",
+          "https://openalex.org/W3174770825",
+          "https://openalex.org/W3194232738",
+          "https://openalex.org/W4253028564",
+          "https://openalex.org/W4297165521",
+          "https://openalex.org/W4330338093",
+          "https://openalex.org/W4384080248",
+          "https://openalex.org/W4385338532",
+          "https://openalex.org/W4385567870",
+          "https://openalex.org/W4385570973",
+          "https://openalex.org/W4385681736",
+          "https://openalex.org/W4385848613",
+          "https://openalex.org/W4386608426",
+          "https://openalex.org/W4386767075",
+          "https://openalex.org/W4387156572",
+          "https://openalex.org/W4387212306",
+          "https://openalex.org/W4390970447",
+          "https://openalex.org/W4392270483",
+          "https://openalex.org/W4392904059",
+          "https://openalex.org/W4393027113",
+          "https://openalex.org/W4396821290",
+          "https://openalex.org/W4396987434",
+          "https://openalex.org/W4398173942",
+          "https://openalex.org/W4399117352",
+          "https://openalex.org/W4401306886",
+          "https://openalex.org/W4401863415",
+          "https://openalex.org/W4404781224",
+          "https://openalex.org/W4415798642",
+          "https://openalex.org/W4415798667",
+          "https://openalex.org/W4416310693",
+          "https://openalex.org/W7133233472"
+        ],
+        "related_works": [
+          "https://openalex.org/W4396821290",
+          "https://openalex.org/W4412081530",
+          "https://openalex.org/W7130704398",
+          "https://openalex.org/W4416112007",
+          "https://openalex.org/W4417526941",
+          "https://openalex.org/W4412886904",
+          "https://openalex.org/W4417095970",
+          "https://openalex.org/W4385572063",
+          "https://openalex.org/W4411119142",
+          "https://openalex.org/W7213396470"
+        ],
+        "abstract_inverted_index": {
+          "Pre-trained": [
+            0
+          ],
+          "Language": [
+            1,
+            13
+          ],
+          "Models": [
+            2
+          ],
+          "(PLMs)": [
+            3
+          ],
+          "have": [
+            4
+          ],
+          "demonstrated": [
+            5
+          ],
+          "their": [
+            6
+          ],
+          "superiority": [
+            7
+          ],
+          "and": [
+            8,
+            38,
+            69,
+            153,
+            179,
+            204,
+            211
+          ],
+          "versatility": [
+            9
+          ],
+          "in": [
+            10,
+            41,
+            75,
+            156,
+            200
+          ],
+          "modern": [
+            11
+          ],
+          "Natural": [
+            12
+          ],
+          "Processing": [
+            14
+          ],
+          "(NLP),": [
+            15
+          ],
+          "effectively": [
+            16,
+            133
+          ],
+          "adapting": [
+            17
+          ],
+          "to": [
+            18,
+            35,
+            107,
+            128,
+            143,
+            174,
+            209
+          ],
+          "various": [
+            19,
+            177,
+            194
+          ],
+          "downstream": [
+            20
+          ],
+          "tasks": [
+            21
+          ],
+          "through": [
+            22
+          ],
+          "further": [
+            23
+          ],
+          "fine-tuning.": [
+            24
+          ],
+          "Federated": [
+            25
+          ],
+          "Parameter-Efficient": [
+            26
+          ],
+          "Fine-Tuning": [
+            27
+          ],
+          "(FedPEFT)": [
+            28
+          ],
+          "has": [
+            29
+          ],
+          "emerged": [
+            30
+          ],
+          "as": [
+            31
+          ],
+          "a": [
+            32,
+            70,
+            85
+          ],
+          "promising": [
+            33
+          ],
+          "solution": [
+            34
+          ],
+          "address": [
+            36
+          ],
+          "privacy": [
+            37
+          ],
+          "efficiency": [
+            39,
+            188
+          ],
+          "challenges": [
+            40
+          ],
+          "distributed": [
+            42
+          ],
+          "training": [
+            43,
+            202
+          ],
+          "for": [
+            44,
+            91
+          ],
+          "PLMs": [
+            45
+          ],
+          "on": [
+            46,
+            193
+          ],
+          "resource-constrained": [
+            47
+          ],
+          "local": [
+            48,
+            150
+          ],
+          "devices.": [
+            49
+          ],
+          "However,": [
+            50
+          ],
+          "our": [
+            51
+          ],
+          "measurements": [
+            52
+          ],
+          "reveal": [
+            53
+          ],
+          "two": [
+            54
+          ],
+          "key": [
+            55
+          ],
+          "limitations": [
+            56
+          ],
+          "of": [
+            57,
+            66,
+            95,
+            119,
+            172
+          ],
+          "FedPEFT:": [
+            58
+          ],
+          "heterogeneous": [
+            59,
+            182
+          ],
+          "data": [
+            60,
+            120,
+            183
+          ],
+          "across": [
+            61,
+            112,
+            176
+          ],
+          "devices": [
+            62,
+            196
+          ],
+          "exacerbates": [
+            63
+          ],
+          "performance": [
+            64
+          ],
+          "degradation": [
+            65
+          ],
+          "low-rank": [
+            67
+          ],
+          "adaptation,": [
+            68
+          ],
+          "fixed": [
+            71
+          ],
+          "parameter": [
+            72
+          ],
+          "configuration": [
+            73
+          ],
+          "results": [
+            74
+          ],
+          "communication": [
+            76,
+            135,
+            187
+          ],
+          "inefficiency.": [
+            77
+          ],
+          "To": [
+            78
+          ],
+          "overcome": [
+            79
+          ],
+          "these": [
+            80
+          ],
+          "limitations,": [
+            81
+          ],
+          "we": [
+            82
+          ],
+          "propose": [
+            83
+          ],
+          "FedARA,": [
+            84
+          ],
+          "novel": [
+            86
+          ],
+          "Adaptive": [
+            87
+          ],
+          "Rank": [
+            88
+          ],
+          "Allocation": [
+            89
+          ],
+          "framework": [
+            90
+          ],
+          "federated": [
+            92,
+            158
+          ],
+          "parameter-efficient": [
+            93
+          ],
+          "fine-tuning": [
+            94
+          ],
+          "language": [
+            96
+          ],
+          "models.": [
+            97
+          ],
+          "Specifically,": [
+            98
+          ],
+          "FedARA": [
+            99,
+            165
+          ],
+          "employs": [
+            100
+          ],
+          "truncated": [
+            101
+          ],
+          "Singular": [
+            102
+          ],
+          "Value": [
+            103
+          ],
+          "Decomposition": [
+            104
+          ],
+          "(SVD)": [
+            105
+          ],
+          "adaptation": [
+            106
+          ],
+          "enhance": [
+            108
+          ],
+          "similar": [
+            109
+          ],
+          "feature": [
+            110
+          ],
+          "representation": [
+            111
+          ],
+          "clients,": [
+            113
+          ],
+          "significantly": [
+            114,
+            185
+          ],
+          "mitigating": [
+            115
+          ],
+          "the": [
+            116
+          ],
+          "adverse": [
+            117
+          ],
+          "effects": [
+            118
+          ],
+          "heterogeneity.": [
+            121
+          ],
+          "Subsequently,": [
+            122
+          ],
+          "it": [
+            123,
+            138
+          ],
+          "utilizes": [
+            124
+          ],
+          "dynamic": [
+            125
+          ],
+          "rank": [
+            126
+          ],
+          "allocation": [
+            127
+          ],
+          "progressively": [
+            129
+          ],
+          "identify": [
+            130
+          ],
+          "critical": [
+            131
+          ],
+          "ranks,": [
+            132
+          ],
+          "improving": [
+            134,
+            186
+          ],
+          "efficiency.": [
+            136
+          ],
+          "Lastly,": [
+            137
+          ],
+          "leverages": [
+            139
+          ],
+          "rank-based": [
+            140
+          ],
+          "module": [
+            141
+          ],
+          "pruning": [
+            142
+          ],
+          "automatically": [
+            144
+          ],
+          "remove": [
+            145
+          ],
+          "inactive": [
+            146
+          ],
+          "modules,": [
+            147
+          ],
+          "steadily": [
+            148
+          ],
+          "reducing": [
+            149
+          ],
+          "computational": [
+            151
+          ],
+          "cost": [
+            152
+          ],
+          "memory": [
+            154
+          ],
+          "usage": [
+            155
+          ],
+          "each": [
+            157
+          ],
+          "learning": [
+            159
+          ],
+          "round.": [
+            160
+          ],
+          "Extensive": [
+            161
+          ],
+          "experiments": [
+            162,
+            192
+          ],
+          "show": [
+            163
+          ],
+          "that": [
+            164
+          ],
+          "consistently": [
+            166
+          ],
+          "outperforms": [
+            167
+          ],
+          "baselines": [
+            168
+          ],
+          "by": [
+            169,
+            189,
+            207
+          ],
+          "an": [
+            170
+          ],
+          "average": [
+            171
+          ],
+          "6.95%": [
+            173
+          ],
+          "8.49%": [
+            175
+          ],
+          "datasets": [
+            178
+          ],
+          "models": [
+            180
+          ],
+          "under": [
+            181
+          ],
+          "while": [
+            184
+          ],
+          "2.40×.": [
+            190
+          ],
+          "Moreover,": [
+            191
+          ],
+          "edge": [
+            195
+          ],
+          "demonstrate": [
+            197
+          ],
+          "substantial": [
+            198
+          ],
+          "decreases": [
+            199
+          ],
+          "total": [
+            201
+          ],
+          "time": [
+            203
+          ],
+          "energy": [
+            205
+          ],
+          "consumption": [
+            206
+          ],
+          "up": [
+            208
+          ],
+          "48.90%": [
+            210
+          ],
+          "46.95%,": [
+            212
+          ],
+          "respectively.": [
+            213
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4406840989",
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 21
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-20T07:20:27.704170",
+        "created_date": "2025-01-28T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W4412886745",
+        "doi": "https://doi.org/10.18653/v1/2025.acl-long.67",
+        "title": "FedEx-LoRA: Exact Aggregation for Federated and Efficient Fine-Tuning of Large Language Models",
+        "display_name": "FedEx-LoRA: Exact Aggregation for Federated and Efficient Fine-Tuning of Large Language Models",
+        "alternate_titles": [],
+        "relevance_score": 74.94147,
+        "publication_year": 2025,
+        "publication_date": "2025-01-01",
+        "publication_date_precision": "year",
+        "ids": {
+          "openalex": "https://openalex.org/W4412886745",
+          "doi": "https://doi.org/10.18653/v1/2025.acl-long.67",
+          "arxiv": "https://arxiv.org/abs/2410.09432"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.18653/v1/2025.acl-long.67",
+          "doi": "https://doi.org/10.18653/v1/2025.acl-long.67",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.18653/v1/2025.acl-long.67",
+          "pdf_url": "https://aclanthology.org/2025.acl-long.67.pdf",
+          "source": {
+            "id": "https://openalex.org/S4393915740",
+            "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+            "issn_l": "0736-587X",
+            "issn": [
+              "0736-587X"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/P4310320244",
+            "host_organization_name": "Association for Computational Linguistics",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320244"
+            ],
+            "host_organization_lineage_names": [
+              "Association for Computational Linguistics"
+            ],
+            "type": "conference"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+          "raw_type": "proceedings-article"
+        },
+        "parent_works": [
+          {
+            "id": "https://openalex.org/W4412886888",
+            "display_name": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+            "link_type": "subwork"
+          }
+        ],
+        "lineage": [
+          "https://openalex.org/W4412886745",
+          "https://openalex.org/W4412886888"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "conference-paper",
+        "is_traditional": true,
+        "indexed_in": [
+          "arxiv",
+          "crossref",
+          "datacite"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "diamond",
+          "oa_url": "https://aclanthology.org/2025.acl-long.67.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5114331669",
+              "display_name": "Raghav Singhal",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210113480",
+                "display_name": "Mohamed bin Zayed University of Artificial Intelligence",
+                "ror": "https://ror.org/0258gkt32",
+                "country_code": "AE",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I4210113480"
+                ]
+              }
+            ],
+            "countries": [
+              "AE"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Raghav Singhal",
+            "raw_affiliation_strings": [
+              "Mohamed bin Zayed University of Artificial Intelligence , UAE"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Mohamed bin Zayed University of Artificial Intelligence , UAE",
+                "institution_ids": [
+                  "https://openalex.org/I4210113480"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5114331670",
+              "display_name": "Kaustubh Ponkshe",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210113480",
+                "display_name": "Mohamed bin Zayed University of Artificial Intelligence",
+                "ror": "https://ror.org/0258gkt32",
+                "country_code": "AE",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I4210113480"
+                ]
+              }
+            ],
+            "countries": [
+              "AE"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Kaustubh Ponkshe",
+            "raw_affiliation_strings": [
+              "Mohamed bin Zayed University of Artificial Intelligence , UAE"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Mohamed bin Zayed University of Artificial Intelligence , UAE",
+                "institution_ids": [
+                  "https://openalex.org/I4210113480"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5022815450",
+              "display_name": "Praneeth Vepakomma",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-2296-9296",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-2296-9296"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I63966007",
+                "display_name": "Massachusetts Institute of Technology",
+                "ror": "https://ror.org/042nb2s44",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I63966007"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Praneeth Vepakomma",
+            "raw_affiliation_strings": [
+              "Massachusetts Institute of Technology , USA"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Massachusetts Institute of Technology , USA",
+                "institution_ids": [
+                  "https://openalex.org/I63966007"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 2,
+        "institutions_distinct_count": 2,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 10.7613,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 88,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.98687722,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": true
+        },
+        "cited_by_percentile_year": {
+          "min": 99,
+          "max": 100
+        },
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": "1316",
+          "last_page": "1336"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10764",
+          "display_name": "Privacy-Preserving Technologies in Data",
+          "score": 0.6557999849319458,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10764",
+            "display_name": "Privacy-Preserving Technologies in Data",
+            "score": 0.6557999849319458,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11307",
+            "display_name": "Domain Adaptation and Few-Shot Learning",
+            "score": 0.29170000553131104,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10028",
+            "display_name": "Topic Modeling",
+            "score": 0.02630000002682209,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/low-rank-adaptation",
+            "display_name": "low-rank adaptation",
+            "score": 0.8989999890327454
+          },
+          {
+            "id": "https://openalex.org/keywords/federated-learning",
+            "display_name": "federated learning",
+            "score": 0.9359999895095825
+          },
+          {
+            "id": "https://openalex.org/keywords/exact-aggregation",
+            "display_name": "exact aggregation",
+            "score": 0.7570000290870667
+          },
+          {
+            "id": "https://openalex.org/keywords/lora-adapters",
+            "display_name": "LoRA adapters",
+            "score": 0.6570000052452087
+          },
+          {
+            "id": "https://openalex.org/keywords/federated-fine-tuning",
+            "display_name": "federated fine-tuning",
+            "score": 0.7799999713897705
+          },
+          {
+            "id": "https://openalex.org/keywords/large-language-models",
+            "display_name": "large language models",
+            "score": 0.9490000009536743
+          },
+          {
+            "id": "https://openalex.org/keywords/communication-efficiency",
+            "display_name": "communication efficiency",
+            "score": 0.6589999794960022
+          },
+          {
+            "id": "https://openalex.org/keywords/foundation-models",
+            "display_name": "foundation models",
+            "score": 0.5040000081062317
+          },
+          {
+            "id": "https://openalex.org/keywords/arithmetic-reasoning",
+            "display_name": "arithmetic reasoning",
+            "score": 0.777999997138977
+          },
+          {
+            "id": "https://openalex.org/keywords/commonsense-reasoning",
+            "display_name": "commonsense reasoning",
+            "score": 0.9449999928474426
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.7210211753845215
+          },
+          {
+            "id": "https://openalex.org/C137293760",
+            "wikidata": "https://www.wikidata.org/wiki/Q3621696",
+            "display_name": "Language model",
+            "level": 2,
+            "score": 0.464922696352005
+          },
+          {
+            "id": "https://openalex.org/C120314980",
+            "wikidata": "https://www.wikidata.org/wiki/Q180634",
+            "display_name": "Distributed computing",
+            "level": 1,
+            "score": 0.35534682869911194
+          },
+          {
+            "id": "https://openalex.org/C154945302",
+            "wikidata": "https://www.wikidata.org/wiki/Q11660",
+            "display_name": "Artificial intelligence",
+            "level": 1,
+            "score": 0.2621825337409973
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "doi:10.18653/v1/2025.acl-long.67",
+            "doi": "https://doi.org/10.18653/v1/2025.acl-long.67",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.18653/v1/2025.acl-long.67",
+            "pdf_url": "https://aclanthology.org/2025.acl-long.67.pdf",
+            "source": {
+              "id": "https://openalex.org/S4393915740",
+              "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+              "issn_l": "0736-587X",
+              "issn": [
+                "0736-587X"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "norway-1"
+              ],
+              "host_organization": "https://openalex.org/P4310320244",
+              "host_organization_name": "Association for Computational Linguistics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320244"
+              ],
+              "host_organization_lineage_names": [
+                "Association for Computational Linguistics"
+              ],
+              "type": "conference"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+            "raw_type": "proceedings-article"
+          },
+          {
+            "id": "pmh:oai:arXiv.org:2410.09432",
+            "doi": "https://doi.org/10.48550/arxiv.2410.09432",
+            "is_oa": true,
+            "landing_page_url": "http://arxiv.org/abs/2410.09432",
+            "pdf_url": "https://arxiv.org/pdf/2410.09432",
+            "source": {
+              "id": "https://openalex.org/S4306400194",
+              "display_name": "arXiv",
+              "issn_l": "2331-8422",
+              "issn": [
+                "2331-8422"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I4402554005",
+              "host_organization_name": "arXiv",
+              "host_organization_lineage": [
+                "https://openalex.org/I4402554005"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "text"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.18653/v1/2025.acl-long.67",
+          "doi": "https://doi.org/10.18653/v1/2025.acl-long.67",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.18653/v1/2025.acl-long.67",
+          "pdf_url": "https://aclanthology.org/2025.acl-long.67.pdf",
+          "source": {
+            "id": "https://openalex.org/S4393915740",
+            "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+            "issn_l": "0736-587X",
+            "issn": [
+              "0736-587X"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/P4310320244",
+            "host_organization_name": "Association for Computational Linguistics",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320244"
+            ],
+            "host_organization_lineage_names": [
+              "Association for Computational Linguistics"
+            ],
+            "type": "conference"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+          "raw_type": "proceedings-article"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [
+          {
+            "id": "https://openalex.org/F4320325295",
+            "display_name": "Zayed University",
+            "ror": "https://ror.org/03snqfa66"
+          }
+        ],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W4412886745.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W4412886745.grobid-xml"
+        },
+        "referenced_works_count": 60,
+        "referenced_works": [
+          "https://openalex.org/W131533222",
+          "https://openalex.org/W2004026774",
+          "https://openalex.org/W2251939518",
+          "https://openalex.org/W2535838896",
+          "https://openalex.org/W2541884796",
+          "https://openalex.org/W2732004306",
+          "https://openalex.org/W2739351760",
+          "https://openalex.org/W2794325560",
+          "https://openalex.org/W2806120502",
+          "https://openalex.org/W2807006176",
+          "https://openalex.org/W2890894339",
+          "https://openalex.org/W2908510526",
+          "https://openalex.org/W2913570153",
+          "https://openalex.org/W2913946806",
+          "https://openalex.org/W2923014074",
+          "https://openalex.org/W2936262349",
+          "https://openalex.org/W2950700477",
+          "https://openalex.org/W2953271402",
+          "https://openalex.org/W2955213239",
+          "https://openalex.org/W2963323070",
+          "https://openalex.org/W2965373594",
+          "https://openalex.org/W2970971581",
+          "https://openalex.org/W2979826702",
+          "https://openalex.org/W2981852735",
+          "https://openalex.org/W2989588035",
+          "https://openalex.org/W2995022099",
+          "https://openalex.org/W3044211235",
+          "https://openalex.org/W3123459983",
+          "https://openalex.org/W3134642945",
+          "https://openalex.org/W3152956381",
+          "https://openalex.org/W3168867926",
+          "https://openalex.org/W3174770825",
+          "https://openalex.org/W3194676777",
+          "https://openalex.org/W3209564325",
+          "https://openalex.org/W3210904070",
+          "https://openalex.org/W4214607237",
+          "https://openalex.org/W4303443398",
+          "https://openalex.org/W4312090913",
+          "https://openalex.org/W4327810158",
+          "https://openalex.org/W4330338093",
+          "https://openalex.org/W4384918448",
+          "https://openalex.org/W4385573569",
+          "https://openalex.org/W4385681736",
+          "https://openalex.org/W4385848613",
+          "https://openalex.org/W4386978016",
+          "https://openalex.org/W4387561528",
+          "https://openalex.org/W4389524317",
+          "https://openalex.org/W4390041933",
+          "https://openalex.org/W4391136507",
+          "https://openalex.org/W4392271030",
+          "https://openalex.org/W4392904059",
+          "https://openalex.org/W4393027113",
+          "https://openalex.org/W4401306886",
+          "https://openalex.org/W4401306979",
+          "https://openalex.org/W4401597540",
+          "https://openalex.org/W4401863415",
+          "https://openalex.org/W4404782226",
+          "https://openalex.org/W4415799070",
+          "https://openalex.org/W7103374186",
+          "https://openalex.org/W7133233472"
+        ],
+        "related_works": [
+          "https://openalex.org/W7166840892",
+          "https://openalex.org/W7214720422",
+          "https://openalex.org/W7140073338",
+          "https://openalex.org/W7203590359",
+          "https://openalex.org/W4414813458",
+          "https://openalex.org/W7162814219",
+          "https://openalex.org/W4414858665",
+          "https://openalex.org/W7131107056",
+          "https://openalex.org/W6967015484"
+        ],
+        "abstract_inverted_index": {
+          "Low-Rank": [
+            0
+          ],
+          "Adaptation": [
+            1
+          ],
+          "(LoRA)": [
+            2
+          ],
+          "is": [
+            3,
+            22
+          ],
+          "a": [
+            4,
+            56,
+            142
+          ],
+          "popular": [
+            5
+          ],
+          "technique": [
+            6
+          ],
+          "for": [
+            7,
+            129,
+            145
+          ],
+          "efficient": [
+            8
+          ],
+          "fine-tuning": [
+            9,
+            150
+          ],
+          "of": [
+            10,
+            37,
+            151
+          ],
+          "foundation": [
+            11,
+            152
+          ],
+          "models.": [
+            12,
+            153
+          ],
+          "However,": [
+            13
+          ],
+          "applying": [
+            14
+          ],
+          "LoRA": [
+            15,
+            38
+          ],
+          "in": [
+            16,
+            41,
+            118
+          ],
+          "federated": [
+            17,
+            35,
+            149
+          ],
+          "learning": [
+            18
+          ],
+          "environments,": [
+            19
+          ],
+          "where": [
+            20
+          ],
+          "data": [
+            21
+          ],
+          "distributed": [
+            23
+          ],
+          "across": [
+            24,
+            87,
+            107
+          ],
+          "multiple": [
+            25,
+            108
+          ],
+          "clients,": [
+            26
+          ],
+          "presents": [
+            27
+          ],
+          "unique": [
+            28
+          ],
+          "challenges.": [
+            29
+          ],
+          "Existing": [
+            30
+          ],
+          "methods": [
+            31,
+            106
+          ],
+          "rely": [
+            32
+          ],
+          "on": [
+            33,
+            84
+          ],
+          "traditional": [
+            34
+          ],
+          "averaging": [
+            36
+          ],
+          "adapters,": [
+            39
+          ],
+          "resulting": [
+            40
+          ],
+          "inexact": [
+            42
+          ],
+          "updates.": [
+            43
+          ],
+          "To": [
+            44
+          ],
+          "address": [
+            45
+          ],
+          "this,": [
+            46
+          ],
+          "we": [
+            47,
+            113
+          ],
+          "propose": [
+            48
+          ],
+          "Federated": [
+            49
+          ],
+          "Exact": [
+            50
+          ],
+          "LoRA,": [
+            51
+          ],
+          "or": [
+            52
+          ],
+          "FedEx-LoRA,": [
+            53
+          ],
+          "which": [
+            54
+          ],
+          "adds": [
+            55
+          ],
+          "residual": [
+            57
+          ],
+          "error": [
+            58
+          ],
+          "term": [
+            59
+          ],
+          "to": [
+            60
+          ],
+          "the": [
+            61,
+            82,
+            116,
+            121,
+            127
+          ],
+          "pre-trained": [
+            62
+          ],
+          "frozen": [
+            63
+          ],
+          "weight": [
+            64
+          ],
+          "matrix.": [
+            65
+          ],
+          "Our": [
+            66,
+            132
+          ],
+          "approach": [
+            67
+          ],
+          "achieves": [
+            68
+          ],
+          "exact": [
+            69,
+            130
+          ],
+          "updates": [
+            70,
+            119
+          ],
+          "with": [
+            71
+          ],
+          "minimal": [
+            72
+          ],
+          "computational": [
+            73
+          ],
+          "and": [
+            74,
+            95,
+            136,
+            147
+          ],
+          "communication": [
+            75
+          ],
+          "overhead,": [
+            76
+          ],
+          "preserving": [
+            77
+          ],
+          "LoRA’s": [
+            78
+          ],
+          "efficiency.": [
+            79
+          ],
+          "We": [
+            80
+          ],
+          "evaluate": [
+            81
+          ],
+          "method": [
+            83
+          ],
+          "various": [
+            85
+          ],
+          "models": [
+            86
+          ],
+          "arithmetic": [
+            88
+          ],
+          "reasoning,": [
+            89,
+            91
+          ],
+          "commonsense": [
+            90
+          ],
+          "natural": [
+            92,
+            96
+          ],
+          "language": [
+            93,
+            97
+          ],
+          "understanding": [
+            94
+          ],
+          "generation": [
+            98
+          ],
+          "tasks,": [
+            99
+          ],
+          "showing": [
+            100
+          ],
+          "consistent": [
+            101
+          ],
+          "performance": [
+            102
+          ],
+          "gains": [
+            103
+          ],
+          "over": [
+            104
+          ],
+          "state-of-the-art": [
+            105
+          ],
+          "settings.": [
+            109
+          ],
+          "Through": [
+            110
+          ],
+          "extensive": [
+            111
+          ],
+          "analysis,": [
+            112
+          ],
+          "quantify": [
+            114
+          ],
+          "that": [
+            115
+          ],
+          "deviations": [
+            117
+          ],
+          "from": [
+            120
+          ],
+          "ideal": [
+            122
+          ],
+          "solution": [
+            123,
+            144
+          ],
+          "are": [
+            124
+          ],
+          "significant,": [
+            125
+          ],
+          "highlighting": [
+            126
+          ],
+          "need": [
+            128
+          ],
+          "aggregation.": [
+            131
+          ],
+          "method’s": [
+            133
+          ],
+          "simplicity,": [
+            134
+          ],
+          "efficiency,": [
+            135
+          ],
+          "broad": [
+            137
+          ],
+          "applicability": [
+            138
+          ],
+          "position": [
+            139
+          ],
+          "it": [
+            140
+          ],
+          "as": [
+            141
+          ],
+          "promising": [
+            143
+          ],
+          "accurate": [
+            146
+          ],
+          "effective": [
+            148
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4412886745",
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 75
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 12
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-23T07:11:59.697180",
+        "created_date": "2025-10-10T00:00:00"
+      }
+    ],
+    "group_by": []
+  }
+}

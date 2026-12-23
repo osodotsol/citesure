@@ -1,0 +1,1946 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 124239,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                8,
+                11
+              ]
+            ],
+            "date-time": "2026-08-11T11:28:28Z",
+            "timestamp": 1786447708014,
+            "version": "build-2736575974"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2002
+              ]
+            ]
+          },
+          "group-title": "SSRN",
+          "reference-count": 83,
+          "publisher": "Elsevier BV",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>One central claim for the value of democratic elections has been their potential for civic education.  This paper is designed to understand how and under what conditions people learn about public affairs from different channels of communication provided by the news media and parties. In particular, much of the previous American literature assumes that newspapers are more effective channels of political information than television news. This poses three questions: (i) Is this also the case in other countries where the press and television differ systematically from the American model? (ii) What are the effects of new media that blend print and visual components like party websites? And (iii) do any learning effects vary by type of voter?\r\n\r\nThe Campaign Learning Study uses large-scale experiments involving over 900 participants in the June 2001 British general election campaign. Learning about the government's record and party policies is monitored following exposure to campaign coverage in five outlets: tabloid and broadsheet newspapers, television news, election broadcasts by the major parties, and party websites. Using a typology based on voter's prior cognitive mobilization and strength of partisanship, voters are classified into four major types: apoliticals, ritual partisans, deliberators and cognitive partisans. \r\n\r\nThe results confirm that: (i) in the midst of the campaign, prior to the experiments, British voters displayed widespread ignorance about party policies on some of the key issues in the campaign, such as Europe, asylum seekers, and taxation; (ii) after brief exposure to the media, there were substantial gains in knowledge about prospective party policies and, to a lesser extent, about the government's retrospective record; (iii) the knowledge gains about party policy were similar across TV news, broadsheet and tabloid papers, and party websites (although not party election broadcasts) even after applying the standard battery of social controls; (iv) the learning effects were fairly evenly divided among different types of voters, and; (v) the knowledge gains persisted well after the experiments ended. The conclusion considers the implications of the results for theories of the function of the news media as a civic forum in democratic elections.</jats:p>",
+          "DOI": "10.2139/ssrn.297158",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2005,
+                8,
+                19
+              ]
+            ],
+            "date-time": "2005-08-19T17:08:50Z",
+            "timestamp": 1124471330000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 3,
+          "title": [
+            "Knows Little, Learns Less? An Experimental Study of the Impact of the Media on Learning"
+          ],
+          "prefix": "10.2139",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0000-0001-8632-4636",
+              "authenticated-orcid": true,
+              "given": "Pippa",
+              "family": "Norris",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "David",
+              "family": "Sanders",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "78",
+          "reference": [
+            {
+              "key": "ref1",
+              "journal-title": "Note: The Campaign Learning Study was funded by the Economic and Social Research Council of the UK (ESRC Grant No.R000239333) and administered from the University of Essex under"
+            },
+            {
+              "issue": "1",
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "first-page": "21",
+              "DOI": "10.1080/105846000198495",
+              "article-title": "Patterns of Internet and Traditional News Media Use in a Networked Community",
+              "volume": "17",
+              "author": "Scott L Althaus",
+              "year": "2000",
+              "journal-title": "Political Communication"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1093/parlij/54.4.590",
+              "author": "Judith Bara",
+              "year": "2001",
+              "journal-title": "Party Policy and Ideology: Still New Labour?' In Britain Votes"
+            },
+            {
+              "key": "ref4",
+              "author": "Stephen Bennett"
+            },
+            {
+              "issue": "2",
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "first-page": "1",
+              "DOI": "10.1177/1081180x96001002003",
+              "article-title": "Citizen's Knowledge of Foreign Affairs",
+              "volume": "1",
+              "author": "Bennett",
+              "year": "1996",
+              "journal-title": "The Harvard International Journal of Press-Politics"
+            },
+            {
+              "issue": "2",
+              "key": "ref6",
+              "first-page": "476",
+              "article-title": "Know-Nothings Revisited -The Meaning of Political Ignorance Today",
+              "volume": "69",
+              "author": "Stephen Bennett",
+              "year": "1988",
+              "journal-title": "Social Science Quarterly"
+            },
+            {
+              "issue": "4",
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "first-page": "422",
+              "DOI": "10.1177/004478089017004005",
+              "article-title": "Trends in American Political Information",
+              "volume": "17",
+              "author": "Stephen Bennett",
+              "year": "1967",
+              "journal-title": "American Politics Quarterly"
+            },
+            {
+              "issue": "3",
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "first-page": "697",
+              "DOI": "10.1177/107769908906600324",
+              "article-title": "Political Knowledge and Communication Resources",
+              "volume": "66",
+              "author": "D Berkowitz",
+              "year": "1989",
+              "journal-title": "Journalism Quarterly"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "publisher",
+              "first-page": "409",
+              "DOI": "10.1080/105846099198569",
+              "article-title": "The Internet and Citizen Communication with Government: Does the Medium Matter?",
+              "volume": "16",
+              "author": "Bruce Bimber",
+              "year": "1999",
+              "journal-title": "Political Communication"
+            },
+            {
+              "key": "ref10",
+              "author": "Jay G Blumler",
+              "year": "1968",
+              "journal-title": "Television in Politics: Its Uses and Influence"
+            },
+            {
+              "issue": "1",
+              "key": "ref11",
+              "doi-asserted-by": "publisher",
+              "first-page": "172",
+              "DOI": "10.2307/2111699",
+              "article-title": "Campaign Issue Knowledge And Salience: Comparing Reception From TV Commercials, TV News, And Newspapers",
+              "volume": "40",
+              "author": "C Brians",
+              "year": "1996",
+              "journal-title": "American Journal of Political Science"
+            },
+            {
+              "key": "ref12",
+              "doi-asserted-by": "publisher",
+              "first-page": "350",
+              "DOI": "10.1177/107769907805500223",
+              "article-title": "A comparison of factual recall from film and print stimuli",
+              "volume": "55",
+              "author": "K Brown",
+              "year": "1978",
+              "journal-title": "Journalism Quarterly"
+            },
+            {
+              "key": "ref13",
+              "author": "Michael X Carpini",
+              "year": "1996",
+              "journal-title": "What Americans Know about Politics and Why it Matters"
+            },
+            {
+              "issue": "4",
+              "key": "ref14",
+              "doi-asserted-by": "publisher",
+              "first-page": "583",
+              "DOI": "10.1086/269283",
+              "article-title": "Stability and Change in the United-States Publics Knowledge of Politics",
+              "volume": "55",
+              "author": "Michael X Carpini",
+              "year": "1991",
+              "journal-title": "Public Opinion Quarterly"
+            },
+            {
+              "issue": "4",
+              "key": "ref15",
+              "doi-asserted-by": "publisher",
+              "first-page": "1179",
+              "DOI": "10.2307/2111549",
+              "article-title": "Measuring Political Knowledge -Putting 1st Things 1 st",
+              "volume": "37",
+              "author": "Michael X Carpini",
+              "year": "1993",
+              "journal-title": "American Journal of Political Science"
+            },
+            {
+              "key": "ref16",
+              "doi-asserted-by": "publisher",
+              "first-page": "48",
+              "DOI": "10.1177/0002716296546001005",
+              "article-title": "How Americans get political information: Print versus broadcast news",
+              "volume": "546",
+              "author": "Steven H Chaffee",
+              "year": "1996",
+              "journal-title": "The Annals of the American Academy of Political and Social Science"
+            },
+            {
+              "key": "ref17",
+              "author": "Knows Little",
+              "year": "2001"
+            },
+            {
+              "key": "ref18",
+              "doi-asserted-by": "publisher",
+              "first-page": "76",
+              "DOI": "10.1111/j.1468-2958.1986.tb00096.x",
+              "article-title": "Measurement and effects of attention to media news",
+              "volume": "13",
+              "author": "Steven H Chaffee",
+              "year": "1986",
+              "journal-title": "Human Communication Research"
+            },
+            {
+              "issue": "3",
+              "key": "ref19",
+              "doi-asserted-by": "publisher",
+              "first-page": "305",
+              "DOI": "10.1177/009365094021003004",
+              "article-title": "Political Knowledge and the Campaign Media of 1992",
+              "volume": "21",
+              "author": "Steven H Chaffee",
+              "year": "1994",
+              "journal-title": "Communication Research"
+            },
+            {
+              "issue": "4",
+              "key": "ref20",
+              "doi-asserted-by": "publisher",
+              "first-page": "421",
+              "DOI": "10.1080/105846097199218",
+              "article-title": "Learning Politics from the Mass Media",
+              "volume": "14",
+              "author": "Steven H Chaffee",
+              "year": "1997",
+              "journal-title": "Political Communication"
+            },
+            {
+              "key": "ref21",
+              "doi-asserted-by": "publisher",
+              "first-page": "445",
+              "DOI": "10.3102/00346543053004445",
+              "article-title": "Reconsidering research on learning from the media",
+              "volume": "53",
+              "author": "R E Clark",
+              "year": "1983",
+              "journal-title": "Review of Educational Research"
+            },
+            {
+              "key": "ref22",
+              "doi-asserted-by": "publisher",
+              "first-page": "579",
+              "DOI": "10.1177/009365086013004004",
+              "article-title": "How media use and reliance affect knowledge level",
+              "volume": "13",
+              "author": "Hugh Culbertson",
+              "year": "1986",
+              "journal-title": "Communication Research"
+            },
+            {
+              "issue": "1",
+              "key": "ref23",
+              "doi-asserted-by": "publisher",
+              "first-page": "264",
+              "DOI": "10.2307/2130444",
+              "article-title": "Cognitive Mobilization and Partisan Dealignment in Advanced Industrial Democracies",
+              "volume": "46",
+              "author": "Russell Dalton",
+              "year": "1984",
+              "journal-title": "The Journal of Politics"
+            },
+            {
+              "key": "ref24",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1093/oso/9780195120608.001.0001",
+              "author": "Richard Davis",
+              "year": "1998",
+              "journal-title": "New Media and American Politics"
+            },
+            {
+              "key": "ref25",
+              "article-title": "Press and Broadcasting",
+              "author": "David Deacon",
+              "year": "2001",
+              "journal-title": "Britain Votes"
+            },
+            {
+              "issue": "4",
+              "key": "ref26",
+              "doi-asserted-by": "publisher",
+              "first-page": "1010",
+              "DOI": "10.1177/107769909206900419",
+              "article-title": "Audience Recall of News Stories Presented by Newspaper, Computer, Television and Radio",
+              "volume": "69",
+              "author": "M Defleur",
+              "year": "1992",
+              "journal-title": "Journalism Quarterly"
+            },
+            {
+              "key": "ref27",
+              "doi-asserted-by": "publisher",
+              "first-page": "17",
+              "DOI": "10.1177/0002716200572001004",
+              "article-title": "Knowledge In The 2000 Primary Elections",
+              "volume": "572",
+              "author": "D Dutwin",
+              "year": "2000",
+              "journal-title": "Annals of The American Academy of Political and Social Science"
+            },
+            {
+              "issue": "3",
+              "key": "ref28",
+              "doi-asserted-by": "publisher",
+              "first-page": "215",
+              "DOI": "10.1080/105846000414250",
+              "article-title": "Connecting News Media Use with Gaps in Knowledge and Participation",
+              "volume": "17",
+              "author": "W P Eveland",
+              "year": "2000",
+              "journal-title": "Political Communication"
+            },
+            {
+              "issue": "1",
+              "key": "ref29",
+              "doi-asserted-by": "publisher",
+              "first-page": "48",
+              "DOI": "10.1177/009365001028001002",
+              "article-title": "User Control and Structural Isomorphism or Disorientation and Cognitive Load? Learning From the Web Versus Print",
+              "volume": "28",
+              "author": "William P Eveland",
+              "year": "2001",
+              "journal-title": "Communication Research"
+            },
+            {
+              "key": "ref30",
+              "doi-asserted-by": "publisher",
+              "first-page": "203",
+              "DOI": "10.1002/acp.2350040305",
+              "article-title": "Remembering science: The recall of factual information as a function of the channel of communication",
+              "volume": "4",
+              "author": "A Furnham",
+              "year": "1990",
+              "journal-title": "Applied Cognitive Psychology"
+            },
+            {
+              "key": "ref31",
+              "doi-asserted-by": "publisher",
+              "first-page": "305",
+              "DOI": "10.1080/00221309.1989.9917764",
+              "article-title": "The primacy of print: Immediate cued recall of news as a function of the channel of communication",
+              "volume": "116",
+              "author": "A Furnham",
+              "year": "1989",
+              "journal-title": "Journal of General Psychology"
+            },
+            {
+              "key": "ref32",
+              "first-page": "265",
+              "volume": "3",
+              "author": "B Gunter",
+              "year": "1984",
+              "journal-title": "Memory for the news as a function of the channel of communication"
+            },
+            {
+              "key": "ref33",
+              "author": "Doris Graber",
+              "year": "1988",
+              "journal-title": "Processing the News: How People Tame the Information Tide"
+            },
+            {
+              "key": "ref34",
+              "doi-asserted-by": "publisher",
+              "first-page": "331",
+              "DOI": "10.1080/10584609.1994.9963044",
+              "volume": "11",
+              "author": "Doris Graber",
+              "year": "1994",
+              "journal-title": "Why Voters Fail Information Tests: Can the Hurdles be Overcome?' Political Communication"
+            },
+            {
+              "key": "ref35",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.7208/chicago/9780226924762.001.0001",
+              "author": "Doris Graber",
+              "year": "2001",
+              "journal-title": "Processing Politics. Learning from Television in the Internet Age"
+            },
+            {
+              "key": "ref36",
+              "author": "Barrie Gunter",
+              "year": "1993",
+              "journal-title": "Television and the Public's View"
+            },
+            {
+              "key": "ref37",
+              "author": "Barrie Gunter",
+              "year": "1987",
+              "journal-title": "Poor Reception: Misunderstanding and Forgetting News"
+            },
+            {
+              "issue": "1",
+              "key": "ref38",
+              "doi-asserted-by": "publisher",
+              "first-page": "25",
+              "DOI": "10.1093/ijpor/10.1.25",
+              "article-title": "Medium or Message? Predicting Dimensions of Political Sophistication",
+              "volume": "10",
+              "author": "Z S Guo",
+              "year": "1998",
+              "journal-title": "International Journal of Public Opinion Research"
+            },
+            {
+              "key": "ref39",
+              "article-title": "The impact of different operationalizations of the media on political knowledge and ignorance: a meta-analytic review",
+              "author": "D H Halpern",
+              "year": "1997",
+              "journal-title": "ICA annual meeting"
+            },
+            {
+              "key": "ref40",
+              "article-title": "To entertain, inform, and educate': Still the Role of Public Television in the 1990s",
+              "author": "Christina Holtz-Bacha",
+              "year": "2001",
+              "journal-title": "Political Communication. XX(X): XX-XX"
+            },
+            {
+              "issue": "1",
+              "key": "ref41",
+              "doi-asserted-by": "publisher",
+              "first-page": "3",
+              "DOI": "10.1037/1076-898x.5.1.3",
+              "article-title": "Negative Political Advertising And Choice Conflict",
+              "volume": "5",
+              "author": "D A Houston",
+              "year": "1999",
+              "journal-title": "Journal of Experimental Psychology-Applied"
+            },
+            {
+              "issue": "1",
+              "key": "ref42",
+              "doi-asserted-by": "publisher",
+              "first-page": "8",
+              "DOI": "10.1037/h0042210",
+              "article-title": "Reconciling Conflicting Results Derived From Experimental and Survey Studies of Attitude-Change",
+              "volume": "14",
+              "author": "C I Hovland",
+              "year": "1959",
+              "journal-title": "American Psychologist"
+            },
+            {
+              "key": "ref43",
+              "doi-asserted-by": "publisher",
+              "first-page": "412",
+              "DOI": "10.1093/poq/11.3.412",
+              "article-title": "Some reasons why information campaigns fail",
+              "volume": "11",
+              "author": "Herbert Hyman",
+              "year": "1947",
+              "journal-title": "Public Opinion Quarterly"
+            },
+            {
+              "key": "ref44",
+              "doi-asserted-by": "publisher",
+              "first-page": "149",
+              "DOI": "10.1146/annurev.psych.51.1.149",
+              "article-title": "New Perspectives and Evidence on Political Communication and Campaign Effects",
+              "volume": "51",
+              "author": "Shanto Iyengar",
+              "year": "2000",
+              "journal-title": "Annual Review of Psychology"
+            },
+            {
+              "issue": "2",
+              "key": "ref45",
+              "doi-asserted-by": "publisher",
+              "first-page": "228",
+              "DOI": "10.1086/297749",
+              "article-title": "Political Knowledge Over Time and Across Generations",
+              "volume": "60",
+              "author": "M Jennings",
+              "year": "1996",
+              "journal-title": "Public Opinion Quarterly"
+            },
+            {
+              "issue": "1",
+              "key": "ref46",
+              "doi-asserted-by": "publisher",
+              "first-page": "99",
+              "DOI": "10.1177/107769909907600108",
+              "article-title": "Doing The Traditional Media Sidestep: Comparing The Effects of The Internet And Other Nontraditional Media With Traditional Media In The 1996 Presidential Campaign",
+              "volume": "76",
+              "author": "T J Johnson",
+              "year": "1999",
+              "journal-title": "Journalism & Mass Communication Quarterly"
+            },
+            {
+              "key": "ref47",
+              "author": "Marion R Just",
+              "year": "1996",
+              "journal-title": "Crosstalk: Citizens, Candidates and the Media in a Presidential Campaign"
+            },
+            {
+              "issue": "4",
+              "key": "ref48",
+              "doi-asserted-by": "publisher",
+              "first-page": "877",
+              "DOI": "10.2307/2586118",
+              "article-title": "Do Negative Campaigns Mobilize Or Suppress Turnout? Clarifying the Relationship Between Negativity and Participation",
+              "volume": "93",
+              "author": "Kim Kahn",
+              "year": "1999",
+              "journal-title": "American Political Science Review"
+            },
+            {
+              "issue": "3",
+              "key": "ref49",
+              "doi-asserted-by": "publisher",
+              "first-page": "790",
+              "DOI": "10.1111/0022-3816.00033",
+              "article-title": "Misinformation and the Currency of Democratic Citizenship",
+              "volume": "62",
+              "author": "J H Kuklinski",
+              "year": "2000",
+              "journal-title": "Journal of Politics"
+            },
+            {
+              "key": "ref50",
+              "author": "Paul F Lazarsfeld",
+              "year": "1944",
+              "journal-title": "The People's Choice: How the Voter Makes Up His Mind in a Presidential Campaign"
+            },
+            {
+              "issue": "2",
+              "key": "ref51",
+              "doi-asserted-by": "publisher",
+              "first-page": "309",
+              "DOI": "10.2307/2082427",
+              "article-title": "The Responsive Voter: Campaign information and the dynamics of candidate evaluation",
+              "volume": "89",
+              "author": "M Lodge",
+              "year": "1995",
+              "journal-title": "American Political Science Review"
+            },
+            {
+              "issue": "1",
+              "key": "ref52",
+              "doi-asserted-by": "crossref",
+              "first-page": "63",
+              "DOI": "10.2307/2944882",
+              "article-title": "Shortcuts Versus Encyclopedias -Information And Voting-Behavior In California Insurance Reform Elections",
+              "volume": "88",
+              "author": "Lupia Arthur",
+              "year": "1994",
+              "journal-title": "American Political Science Review"
+            },
+            {
+              "key": "ref53",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1111/1541-1338.t01-1-00011",
+              "author": "Arthur Lupia",
+              "year": "1998",
+              "journal-title": "The Democratic Dilemma"
+            },
+            {
+              "issue": "1",
+              "key": "ref54",
+              "doi-asserted-by": "publisher",
+              "first-page": "65",
+              "DOI": "10.1007/bf01053366",
+              "article-title": "The Effect of Information On Voting-Behavior and Electoral Outcomes: An Experimental-Study of Direct Legislation",
+              "volume": "78",
+              "author": "Arthur Lupia",
+              "year": "1994",
+              "journal-title": "Public Choice"
+            },
+            {
+              "issue": "2",
+              "key": "ref55",
+              "doi-asserted-by": "publisher",
+              "first-page": "208",
+              "DOI": "10.1111/j.1467-923x.1987.tb02837.x",
+              "article-title": "Political Knowledge and Political Ignorance -A Re-examination",
+              "volume": "58",
+              "author": "G Mardle",
+              "year": "1987",
+              "journal-title": "Political Quarterly"
+            },
+            {
+              "issue": "1",
+              "key": "ref56",
+              "doi-asserted-by": "publisher",
+              "first-page": "18",
+              "DOI": "10.1177/107769909507200103",
+              "article-title": "Measuring New-Voter Learning Via Three Channels of Political Information",
+              "volume": "72",
+              "author": "K A Martinelli",
+              "year": "1995",
+              "journal-title": "Journalism & Mass Communication Quarterly"
+            },
+            {
+              "issue": "3",
+              "key": "ref57",
+              "doi-asserted-by": "publisher",
+              "first-page": "315",
+              "DOI": "10.1080/105846099198659",
+              "article-title": "Community, Communication, and Participation: The Role of Mass Media and Interpersonal Discussion in Local Political Participation",
+              "volume": "16",
+              "author": "J M Mcleod",
+              "year": "1999",
+              "journal-title": "Political Communication"
+            },
+            {
+              "key": "ref58",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.4135/9781452233406",
+              "author": "Denis Mcquail",
+              "year": "1997",
+              "journal-title": "Audience Analysis"
+            },
+            {
+              "key": "ref59",
+              "author": "William L Miller",
+              "year": "1991",
+              "journal-title": "Media and Voters Oxford"
+            },
+            {
+              "issue": "1",
+              "key": "ref60",
+              "doi-asserted-by": "publisher",
+              "first-page": "224",
+              "DOI": "10.2307/2669369",
+              "article-title": "Developing Valid Knowledge Scales",
+              "volume": "45",
+              "author": "J J Mondak",
+              "year": "2001",
+              "journal-title": "American Journal of Political Science"
+            },
+            {
+              "issue": "2",
+              "key": "ref61",
+              "doi-asserted-by": "publisher",
+              "first-page": "513",
+              "DOI": "10.2307/2111623",
+              "article-title": "Newspapers and Political Awareness",
+              "volume": "39",
+              "author": "J J Mondak",
+              "year": "1995",
+              "journal-title": "American Journal of Political Science"
+            },
+            {
+              "key": "ref62",
+              "author": "Nicholas Negroponte",
+              "year": "1995",
+              "journal-title": "Being Digital"
+            },
+            {
+              "key": "ref63",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.7208/chicago/9780226161174.001.0001",
+              "author": "W Neuman",
+              "year": "1992",
+              "journal-title": "Common Knowledge"
+            },
+            {
+              "issue": "3",
+              "key": "ref64",
+              "first-page": "444",
+              "article-title": "Political Knowledge -Comparison of Impact of Print and Broadcast News Media",
+              "volume": "38",
+              "author": "W Neuman",
+              "year": "1974",
+              "journal-title": "Public Opinion Quarterly"
+            },
+            {
+              "key": "ref65",
+              "article-title": "Politics and the News Media: Mobilisation or Videomalaise?",
+              "volume": "8",
+              "author": "Kenneth Newton",
+              "year": "1997",
+              "journal-title": "In British Social Attitudes: the 14th Report"
+            },
+            {
+              "key": "ref66",
+              "author": "Pippa Norris",
+              "year": "1999"
+            },
+            {
+              "key": "ref67",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1017/CBO9780511609343",
+              "author": "Pippa Norris",
+              "year": "2000",
+              "journal-title": "A Virtuous Circle: Political Communication in Post-Industrial Democracies"
+            },
+            {
+              "key": "ref68",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1017/CBO9781139164887",
+              "author": "Pippa Norris",
+              "year": "2001",
+              "journal-title": "Digital Divide: Civic Engagement, Information Poverty and the Internet Worldwide"
+            },
+            {
+              "key": "ref69",
+              "author": "Pippa Norris",
+              "year": "2001",
+              "journal-title": "Apathetic Landslide.' In Britain Votes"
+            },
+            {
+              "issue": "3",
+              "key": "ref70",
+              "doi-asserted-by": "publisher",
+              "first-page": "265",
+              "DOI": "10.1177/009365088015003003",
+              "article-title": "The Interaction of The Individuals Social-Environment, Attention and Interest, and Public Affairs Media Use on Political Knowledge Holding",
+              "volume": "15",
+              "author": "G R Pettey",
+              "year": "1988",
+              "journal-title": "Communication Research"
+            },
+            {
+              "issue": "3",
+              "key": "ref71",
+              "doi-asserted-by": "publisher",
+              "first-page": "214",
+              "DOI": "10.1080/10570319609374544",
+              "article-title": "Influence of Traditional and Non-Traditional News Media in the 1992 Election Campaign",
+              "volume": "60",
+              "author": "M Pfau",
+              "year": "1996",
+              "journal-title": "Western Journal of Communication"
+            },
+            {
+              "issue": "2",
+              "key": "ref72",
+              "doi-asserted-by": "crossref",
+              "first-page": "133",
+              "DOI": "10.1086/269363",
+              "article-title": "Who Gets the News -Alternative Measures of News Reception and their Implications for Research",
+              "volume": "57",
+              "author": "Samuel Popkin",
+              "year": "1993",
+              "journal-title": "Public Opinion Quarterly"
+            },
+            {
+              "issue": "2",
+              "key": "ref73",
+              "doi-asserted-by": "publisher",
+              "first-page": "55",
+              "DOI": "10.1111/j.1460-2466.1996.tb01474.x",
+              "article-title": "Modeling Patterns of News Recognition And Recall",
+              "volume": "46",
+              "author": "Price",
+              "year": "1996",
+              "journal-title": "Journal of Communication"
+            },
+            {
+              "key": "ref74",
+              "author": "J R Robinson",
+              "year": "1986",
+              "journal-title": "The Main Source: Learning from TV News"
+            },
+            {
+              "key": "ref75",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1080/13689889808413010",
+              "article-title": "Does Negative News Matter? The Effects of Television News on Party Images in the 1997 British General Election",
+              "author": "David Sanders",
+              "year": "1998",
+              "journal-title": "British Elections and Parties Yearbook"
+            },
+            {
+              "key": "ref76",
+              "author": "Paul Sniderman",
+              "year": "1992",
+              "journal-title": "Reasoning and Choice: Explorations in Political Psychology"
+            },
+            {
+              "key": "ref77",
+              "doi-asserted-by": "publisher",
+              "first-page": "253",
+              "DOI": "10.1080/08838158109386449",
+              "article-title": "Recall and learning from broadcast news: Is print better",
+              "volume": "25",
+              "author": "J Stauffer",
+              "year": "1981",
+              "journal-title": "Journal of Broadcasting"
+            },
+            {
+              "issue": "1",
+              "key": "ref78",
+              "doi-asserted-by": "crossref",
+              "first-page": "4",
+              "DOI": "10.1177/009365099026001002",
+              "article-title": "Differences In How We Watch The News -The Impact of Processing Goals and Expertise On Evaluations of Political Actors",
+              "volume": "26",
+              "author": "D Tewksbury",
+              "year": "1999",
+              "journal-title": "Communication Research"
+            },
+            {
+              "issue": "3",
+              "key": "ref79",
+              "doi-asserted-by": "publisher",
+              "first-page": "457",
+              "DOI": "10.1177/107769900007700301",
+              "article-title": "Differences In Knowledge Acquisition Among Readers of the Paper and Online Versions of a National Newspaper",
+              "volume": "77",
+              "author": "D Tewksbury",
+              "year": "2000",
+              "journal-title": "Journalism & Mass Communication Quarterly"
+            },
+            {
+              "key": "ref80",
+              "doi-asserted-by": "publisher",
+              "first-page": "34",
+              "DOI": "10.1177/0002716296546001004",
+              "article-title": "What Voters Learn from Media",
+              "volume": "546",
+              "author": "David Weaver",
+              "journal-title": "The Annals of the American Academy of Political and Social Science: The Media and Politics Ed"
+            },
+            {
+              "key": "ref81",
+              "doi-asserted-by": "publisher",
+              "first-page": "111",
+              "DOI": "10.1177/107769907405100118",
+              "article-title": "The effect of medium on loss of information",
+              "volume": "51",
+              "author": "C E Wilson",
+              "year": "1974",
+              "journal-title": "Journalism Quarterly"
+            },
+            {
+              "key": "ref82",
+              "author": "John Zaller",
+              "year": "1993",
+              "journal-title": "The Nature and Origins of Mass Opinion"
+            },
+            {
+              "issue": "1",
+              "key": "ref83",
+              "doi-asserted-by": "publisher",
+              "first-page": "72",
+              "DOI": "10.1177/107769909507200106",
+              "article-title": "Measurement Effects In Comparing Voter Learning From Television-News and Campaign Advertisements",
+              "volume": "72",
+              "author": "Zhao",
+              "year": "1995",
+              "journal-title": "Journalism & Mass Communication Quarterly"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                8,
+                11
+              ]
+            ],
+            "date-time": "2026-08-11T10:31:56Z",
+            "timestamp": 1786444316000
+          },
+          "score": 30.465506,
+          "resource": {
+            "primary": {
+              "URL": "https://www.ssrn.com/abstract=297158"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2002
+              ]
+            ]
+          },
+          "references-count": 83,
+          "URL": "https://doi.org/10.2139/ssrn.297158",
+          "published": {
+            "date-parts": [
+              [
+                2002
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                14
+              ]
+            ],
+            "date-time": "2026-11-14T16:15:34Z",
+            "timestamp": 1794672934459,
+            "version": "4.9.1"
+          },
+          "reference-count": 53,
+          "publisher": "IntechOpen",
+          "isbn-type": [
+            {
+              "value": "9781839693557",
+              "type": "print"
+            },
+            {
+              "value": "9781839693564",
+              "type": "electronic"
+            }
+          ],
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2021,
+                    12,
+                    15
+                  ]
+                ],
+                "date-time": "2021-12-15T00:00:00Z",
+                "timestamp": 1639526400000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://creativecommons.org/licenses/by/3.0/legalcode"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>Advanced-Metering-Infrastructure (AMI) is an integral part of Smart-Grids (SGs). It enables accurate consumer billing in presence of dynamic pricing, and improves efficiency and reliability of electricity distribution in presence of distributed generation. Value-added features of AMI such as diagnostics and maintenance service can identify the anomalous power consumption patterns of appliances at the end of their life cycle. Water and gas utility distribution networks in smart cities will incorporate AMI as an application of Internet-of-Things (IoT). The communication infrastructure plays a crucial role in enabling two-way communication between Smart-Meters (SMs) and the utility. AMI’s bi-directional communication facility supports precise modeling of load information and data management system facilitating demand-response applications to reduce energy wastage. Researchers have investigated the role of wireless technologies in Home-Area-Networks (HANs), Neighborhood-Area-Networks (NANs) and Wide-Area-Networks (WANs) in AMI. The arrival of new Low-Power-Wide-Area-Networks (LPWANs) technologies has opened up new technology integration possibilities in AMI. However, it is essential to understand the AMI architecture, envisioned application types, network requirements, features and limitations of existing technologies to determine a technology’s integration suitability in an application for smart metering technology. This chapter discusses LoRa for smart metering in infrastructure-less environments and the possible use of our multi-hop routing scheme.</jats:p>",
+          "DOI": "10.5772/intechopen.97147",
+          "type": "book-chapter",
+          "created": {
+            "date-parts": [
+              [
+                2021,
+                4,
+                16
+              ]
+            ],
+            "date-time": "2021-04-16T10:42:18Z",
+            "timestamp": 1618569738000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 2,
+          "title": [
+            "Smart Metering in Infrastructure-Less Communication Environments and Applicability of LoRa Technology"
+          ],
+          "prefix": "10.5772",
+          "author": [
+            {
+              "given": "Biswajit",
+              "family": "Paul",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Rajesh",
+              "family": "Palit",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "3774",
+          "published-online": {
+            "date-parts": [
+              [
+                2021,
+                12,
+                15
+              ]
+            ]
+          },
+          "reference": [
+            {
+              "key": "ref=1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Leiva J, Palacios A, Aguado JA. Smart metering trends, implications and necessities: A policy review. Renewable and sustainable energy reviews. 2016 Mar 1;55:227-233. DOI: 10.1016/j.rser.2015.11.002",
+              "DOI": "10.1016/j.rser.2015.11.002"
+            },
+            {
+              "key": "ref=2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Alahakoon D, Yu X. Smart electricity meter data intelligence for future energy systems: A survey. IEEE Transactions on Industrial Informatics. 2015 Mar 18;12(1):425-436. DOI: 10.1109/TII.2015.2414355",
+              "DOI": "10.1109/TII.2015.2414355"
+            },
+            {
+              "key": "ref=3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ancillotti E, Bruno R, Conti M. The role of the RPL routing protocol for smart grid communications. IEEE Communications Magazine. 2013 Jan 4;51(1):75-83. DOI: 10.1109/MCOM.2013.6400442",
+              "DOI": "10.1109/MCOM.2013.6400442"
+            },
+            {
+              "key": "ref=4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Bou-Harb E, Fachkha C, Pourzandi M, Debbabi M, Assi C. Communication security for smart grid distribution networks. IEEE Communications Magazine. 2013 Jan 4;51(1):42-49. DOI: 10.1109/MCOM.2013.6400437",
+              "DOI": "10.1109/MCOM.2013.6400437"
+            },
+            {
+              "key": "ref=5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Moslehi K, Kumar R. A reliability perspective of the smart grid. IEEE transactions on smart grid. 2010 May 27;1(1):57-64. DOI: 10.1109/TSG.2010.2046346",
+              "DOI": "10.1109/TSG.2010.2046346"
+            },
+            {
+              "key": "ref=6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Kumar P, Lin Y, Bai G, Paverd A, Dong JS, Martin A. Smart grid metering networks: A survey on security, privacy and open research issues. IEEE Communications Surveys & Tutorials. 2019 Feb 14;21(3):2886-2927. DOI: 10.1109/COMST.2019.2899354",
+              "DOI": "10.1109/COMST.2019.2899354"
+            },
+            {
+              "key": "ref=7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Uslar M, Rohjans S, Neureiter C, Pröstl Andrén F, Velasquez J, Steinbrink C, Efthymiou V, Migliavacca G, Horsmanheimo S, Brunner H, Strasser TI. Applying the smart grid architecture model for designing and validating system-of-systems in the power and energy domain: A European perspective. Energies. 2019 Jan;12(2):258. DOI: 10.3390/en12020258",
+              "DOI": "10.3390/en12020258"
+            },
+            {
+              "key": "ref=8",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ghasempour A. Internet of things in smart grid: Architecture, applications, services, key technologies, and challenges. Inventions. 2019 Mar;4(1):22. DOI: 10.3390/inventions4010022",
+              "DOI": "10.3390/inventions4010022"
+            },
+            {
+              "key": "ref=9",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Nielsen JJ, Madueño GC, Pratas NK, Sørensen RB, Stefanovic C, Popovski P. What can wireless cellular technologies do about the upcoming smart metering traffic?. IEEE Communications Magazine. 2015 Sep 16;53(9):41-47. DOI: 10.1109/MCOM.2015.7263371",
+              "DOI": "10.1109/MCOM.2015.7263371"
+            },
+            {
+              "key": "ref=10",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Akpakwu GA, Silva BJ, Hancke GP, Abu-Mahfouz AM. A survey on 5G networks for the Internet of Things: Communication technologies and challenges. IEEE access. 2017 Dec 4;6:3619-3647. DOI: 10.1109/JIOT.2019.2948888",
+              "DOI": "10.1109/ACCESS.2017.2779844"
+            },
+            {
+              "key": "ref=11",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Inga E, Cespedes S, Hincapie R, Cardenas CA. Scalable route map for advanced metering infrastructure based on optimal routing of wireless heterogeneous networks. IEEE Wireless Communications. 2017 Apr 24;24(2):26-33. DOI: 10.1109/MWC.2017.1600255",
+              "DOI": "10.1109/MWC.2017.1600255"
+            },
+            {
+              "key": "ref=12",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Nandi S, Thota S, Nag A, Divyasukhananda S, Goswami P, Aravindakshan A, Rodriguez R, Mukherjee B. Computing for rural empowerment: enabled by last-mile telecommunications. IEEE Communications Magazine. 2016 Jun 23;54(6):102-109. DOI: 10.1109/MCOM.2016.7498095",
+              "DOI": "10.1109/MCOM.2016.7498095"
+            },
+            {
+              "key": "ref=13",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Bao L, Wei L, Jiang C, Miao W, Guo B, Li W, Cheng X, Liu R, Zou J. Coverage analysis on NB-IoT and LoRa in power wireless private network. Procedia computer science. 2018 Jan 1;131:1032-1038. DOI: 10.1016/j.procs.2018.04.252",
+              "DOI": "10.1016/j.procs.2018.04.252"
+            },
+            {
+              "key": "ref=14",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Raza U, Kulkarni P, Sooriyabandara M. Low power wide area networks: An overview. IEEE Communications Surveys & Tutorials. 2017 Jan 16;19(2):855-873. DOI: 10.1109/COMST.2017.2652320",
+              "DOI": "10.1109/COMST.2017.2652320"
+            },
+            {
+              "key": "ref=15",
+              "unstructured": "Rafi MN, Muaaz M. Performance Evaluation of the LoRa Protocol in the context of Smart Meter. arXiv preprint arXiv:1907.12355. 2019 Jul 4."
+            },
+            {
+              "key": "ref=16",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Cano-Ortega A, Sánchez-Sutil F. Monitoring of the efficiency and conditions of induction motor operations by smart meter prototype based on a LoRa wireless network. Electronics. 2019 Sep;8(9):1040. DOI: 10.3390/electronics8091040",
+              "DOI": "10.3390/electronics8091040"
+            },
+            {
+              "key": "ref=17",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Xia Z, Zhou H, Gu K, Yin B, Zeng Y, Xu M. Secure session key management scheme for meter-reading system based on lora technology. IEEE Access. 2018 Nov 27;6:75015-75024. DOI: 10.1109/ACCESS.2018.2883657",
+              "DOI": "10.1109/ACCESS.2018.2883657"
+            },
+            {
+              "key": "ref=18",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zacarias I, Gaspary LP, Kohl A, Fernandes RQ, Stocchero JM, de Freitas EP. Combining software-defined and delay-tolerant approaches in last-mile tactical edge networking. IEEE Communications Magazine. 2017 Oct 13;55(10):22-29. DOI: 10.1109/MCOM.2017.1700239",
+              "DOI": "10.1109/MCOM.2017.1700239"
+            },
+            {
+              "key": "ref=19",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Paul B. A Novel Energy-Efficient Routing Scheme for LoRa Networks. IEEE Sensors Journal. 2020 Mar 27;20(15):8858-8866. DOI: 10.1109/JSEN.2020.2983765",
+              "DOI": "10.1109/JSEN.2020.2983765"
+            },
+            {
+              "key": "ref=20",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ye F, Qian Y, Hu RQ, Das SK. Reliable energy-efficient uplink transmission for neighborhood area networks in smart grid. IEEE Transactions on Smart Grid. 2015 Feb 5;6(5):2179-2188. DOI: 10.1109/TSG.2015.2392130",
+              "DOI": "10.1109/TSG.2015.2392130"
+            },
+            {
+              "key": "ref=21",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Komninos N, Philippou E, Pitsillides A. Survey in smart grid and smart home security: Issues, challenges and countermeasures. IEEE Communications Surveys & Tutorials. 2014 Apr 24;16(4):1933-1954. DOI: 10.1109/COMST.2014.2320093",
+              "DOI": "10.1109/COMST.2014.2320093"
+            },
+            {
+              "key": "ref=22",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Tan S, De D, Song WZ, Yang J, Das SK. Survey of security advances in smart grid: A data driven approach. IEEE Communications Surveys & Tutorials. 2016 Oct 11;19(1):397-422. DOI: 10.1109/COMST.2016.2616442",
+              "DOI": "10.1109/COMST.2016.2616442"
+            },
+            {
+              "key": "ref=23",
+              "doi-asserted-by": "crossref",
+              "unstructured": "He H, Yan J. Cyber-physical attacks and defences in the smart grid: a survey. IET Cyber-Physical Systems: Theory & Applications. 2016 Dec 1;1(1):13-27. DOI: 10.1049/iet-cps.2016.0019",
+              "DOI": "10.1049/iet-cps.2016.0019"
+            },
+            {
+              "key": "ref=24",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Stellios I, Kotzanikolaou P, Psarakis M, Alcaraz C, Lopez J. A survey of iot-enabled cyberattacks: Assessing attack paths to critical infrastructures and services. IEEE Communications Surveys & Tutorials. 2018 Jul 12;20(4):3453-3495. DOI: 10.1109/COMST.2018.2855563",
+              "DOI": "10.1109/COMST.2018.2855563"
+            },
+            {
+              "key": "ref=25",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Asghar MR, Dán G, Miorandi D, Chlamtac I. Smart meter data privacy: A survey. IEEE Communications Surveys & Tutorials. 2017 Jun 27;19(4):2820-2835. DOI: 10.1109/COMST.2017.2720195",
+              "DOI": "10.1109/COMST.2017.2720195"
+            },
+            {
+              "key": "ref=26",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Giaconi G, Gündüz D, Poor HV. Smart meter privacy with renewable energy and an energy storage device. IEEE Transactions on Information Forensics and Security. 2017 Aug 24;13(1):129-142. DOI: 10.1109/TIFS.2017.2744601",
+              "DOI": "10.1109/TIFS.2017.2744601"
+            },
+            {
+              "key": "ref=27",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Hong Y, Liu WM, Wang L. Privacy preserving smart meter streaming against information leakage of appliance status. IEEE transactions on information forensics and security. 2017 May 16;12(9):2227-2241. DOI: 10.1109/TIFS.2017.2704904",
+              "DOI": "10.1109/TIFS.2017.2704904"
+            },
+            {
+              "key": "ref=28",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Sun Y, Lampe L, Wong VW. Smart meter privacy: Exploiting the potential of household energy storage units. IEEE Internet of Things Journal. 2017 Nov 9;5(1):69-78. DOI: 10.1109/JIOT.2017.2771370",
+              "DOI": "10.1109/JIOT.2017.2771370"
+            },
+            {
+              "key": "ref=29",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zhou J, Hu RQ, Qian Y. Scalable distributed communication architectures to support advanced metering infrastructure in smart grid. IEEE transactions on parallel and distributed systems. 2012 Jan 31;23(9):1632-1642. DOI: 10.1109/TPDS.2012.53",
+              "DOI": "10.1109/TPDS.2012.53"
+            },
+            {
+              "key": "ref=30",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ma S, Zhang H, Xing X. Scalability for Smart Infrastructure System in Smart Grid: A Survey. Wireless Personal Communications. 2018 Mar;99(1):161-184. DOI: 10.1007/s11277-017-5045-y",
+              "DOI": "10.1007/s11277-017-5045-y"
+            },
+            {
+              "key": "ref=31",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Tsado Y, Gamage KA, Adebisi B, Lund D, Rabie KM, Ikpehai A. Improving the reliability of optimised link state routing in a smart grid neighbour area network based wireless mesh network using multiple metrics. Energies. 2017 Mar;10(3):287. DOI: 10.3390/en10030287",
+              "DOI": "10.3390/en10030287"
+            },
+            {
+              "key": "ref=32",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Saputro N, Akkaya K. Investigation of smart meter data reporting strategies for optimized performance in smart grid AMI networks. IEEE Internet of Things Journal. 2017 May 3;4(4):894-904. DOI: 10.1109/JIOT.2017.2701205",
+              "DOI": "10.1109/JIOT.2017.2701205"
+            },
+            {
+              "key": "ref=33",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Bera S, Misra S, Obaidat MS. Energy-efficient smart metering for green smart grid communication. In2014 IEEE Global Communications Conference 2014 Dec 8 (pp. 2466-2471). IEEE. DOI: 10.1109/GLOCOM.2014.7037178",
+              "DOI": "10.1109/GLOCOM.2014.7037178"
+            },
+            {
+              "key": "ref=34",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Yang Z, Han R, Chen Y, Wang X. Green-RPL: An energy-efficient protocol for cognitive radio enabled AMI network in smart grid. IEEE Access. 2018 Mar 6;6:18335-18344. DOI: 10.1109/ACCESS.2018.2812191",
+              "DOI": "10.1109/ACCESS.2018.2812191"
+            },
+            {
+              "key": "ref=35",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Anjana KR, Shaji RS. A review on the features and technologies for energy efficiency of smart grid. International Journal of Energy Research. 2018 Mar 10;42(3):936-952. DOI: 10.1002/er.3852",
+              "DOI": "10.1002/er.3852"
+            },
+            {
+              "key": "ref=36",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Chen KL, Chen YR, Tsai YP, Chen N. A novel wireless multifunctional electronic current transformer based on ZigBee-based communication. IEEE Transactions on Smart Grid. 2016 Mar 22;8(4):1888-1897. DOI: 10.1109/TSG.2015.2510325",
+              "DOI": "10.1109/TSG.2015.2510325"
+            },
+            {
+              "key": "ref=37",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Aalamifar F, Lampe L. Optimized WiMAX profile configuration for smart grid communications. IEEE Transactions on Smart Grid. 2016 Mar 14;8(6):2723-2732. DOI: 10.1109/TSG.2016.2536145",
+              "DOI": "10.1109/TSG.2016.2536145"
+            },
+            {
+              "key": "ref=38",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Khan AA, Rehmani MH, Reisslein M. Cognitive radio for smart grids: Survey of architectures, spectrum sensing mechanisms, and networking protocols. IEEE Communications Surveys & Tutorials. 2015 Sep 24;18(1):860-898. DOI: 10.1109/COMST.2015.2481722",
+              "DOI": "10.1109/COMST.2015.2481722"
+            },
+            {
+              "key": "ref=39",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Meloni A, Atzori L. The role of satellite communications in the smart grid. IEEE Wireless Communications. 2017 Apr 24;24(2):50-56. DOI: 10.1109/MWC.2017.1600251",
+              "DOI": "10.1109/MWC.2017.1600251"
+            },
+            {
+              "key": "ref=40",
+              "unstructured": "Paul B. Impacts of Multi-Hop Routing and Channel/Transmission Configuration Planning on LoRa Networks (Doctoral dissertation, University of Saskatchewan)."
+            },
+            {
+              "key": "ref=41",
+              "unstructured": "Mikhaylov K, Petaejaejaervi J, Haenninen T. Analysis of capacity and scalability of the LoRa low power wide area network technology. InEuropean Wireless 2016; 22th European Wireless Conference 2016 May 18 (pp. 1-6). VDE. Print ISBN: 978-3-8007-4221-9"
+            },
+            {
+              "key": "ref=42",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Alsohaily A, Sousa E, Tenenbaum AJ, Maljevic I. LoRaWAN radio interface analysis for North American frequency band operation. In2017 IEEE 28th Annual International Symposium on Personal, Indoor, and Mobile Radio Communications (PIMRC) 2017 Oct 8 (pp. 1-6). IEEE. DOI: 10.1109/PIMRC.2017.8292414",
+              "DOI": "10.1109/PIMRC.2017.8292414"
+            },
+            {
+              "key": "ref=43",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Haxhibeqiri J, Van den Abeele F, Moerman I, Hoebeke J. LoRa scalability: A simulation model based on interference measurements. Sensors. 2017 Jun;17(6):1193. DOI: 10.3390/s17061193",
+              "DOI": "10.3390/s17061193"
+            },
+            {
+              "key": "ref=44",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Mikhaylov K, Petäjäjärvi J, Janhunen J. On LoRaWAN scalability: Empirical evaluation of susceptibility to inter-network interference. In2017 European Conference on Networks and Communications (EuCNC) 2017 Jun 12 (pp. 1-6). IEEE. DOI: 10.1109/EuCNC.2017.7980757",
+              "DOI": "10.1109/EuCNC.2017.7980757"
+            },
+            {
+              "key": "ref=45",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Liao CH, Zhu G, Kuwabara D, Suzuki M, Morikawa H. Multi-hop LoRa networks enabled by concurrent transmission. IEEE Access. 2017 Sep 22;5:21430-21446. DOI: 10.1109/ACCESS.2017.2755858",
+              "DOI": "10.1109/ACCESS.2017.2755858"
+            },
+            {
+              "key": "ref=46",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lam KH, Cheung CC, Lee WC. Rssi-based lora localization systems for large-scale indoor and outdoor environments. IEEE Transactions on Vehicular Technology. 2019 Sep 9;68(12):11778-11791. DOI: 10.1109/TVT.2019.2940272",
+              "DOI": "10.1109/TVT.2019.2940272"
+            },
+            {
+              "key": "ref=47",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lemic F, Behboodi A, Famaey J, Mathar R. Location-based discovery and vertical handover in heterogeneous low-power wide-area networks. IEEE Internet of Things Journal. 2019 Aug 16;6(6):10150-10165. DOI: 10.1109/JIOT.2019.2935804",
+              "DOI": "10.1109/JIOT.2019.2935804"
+            },
+            {
+              "key": "ref=48",
+              "doi-asserted-by": "crossref",
+              "unstructured": "de Castro Tomé M, Nardelli PH, Alves H. Long-range low-power wireless networks and sampling strategies in electricity metering. IEEE Transactions on Industrial Electronics. 2018 Mar 15;66(2):1629-1637.",
+              "DOI": "10.1109/TIE.2018.2816006"
+            },
+            {
+              "key": "ref=49",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Rizzi M, Ferrari P, Flammini A, Sisinni E. Evaluation of the IoT LoRaWAN solution for distributed measurement applications. IEEE Transactions on Instrumentation and Measurement. 2017 Sep 13;66(12):3340-3349.",
+              "DOI": "10.1109/TIM.2017.2746378"
+            },
+            {
+              "key": "ref=50",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Paul B. A Novel Mathematical Model to Evaluate the Impact of Packet Retransmissions in LoRaWAN. IEEE Sensors Letters. 2020 Apr 13;4(5):1-4. DOI: 10.1109/LSENS.2020.2986794",
+              "DOI": "10.1109/LSENS.2020.2986794"
+            },
+            {
+              "key": "ref=51",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Aref M, Sikora A. Free space range measurements with Semtech LoRa™ technology. In2014 2nd International Symposium on Wireless Systems within the Conferences on Intelligent Data Acquisition and Advanced Computing Systems 2014 Sep 11 (pp. 19-23). IEEE. DOI: 10.1109/IDAACS-SWS.2014.6954616",
+              "DOI": "10.1109/IDAACS-SWS.2014.6954616"
+            },
+            {
+              "key": "ref=52",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Paul B, “An Overview of LoRaWAN”, WSEAS TRANSACTIONS ON COMMUNICATIONS, vol. 19, pp. 231, 2021. DOI: 10.37394/23204.2020.19.27",
+              "DOI": "10.37394/23204.2020.19.27"
+            },
+            {
+              "key": "ref=53",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Paul B, Matin MA. Optimal geometrical sink location estimation for two-tiered wireless sensor networks. IET wireless sensor systems. 2011 Jun 1;1(2):74-84. DOI: 10.1049/iet-wss.2010.0073",
+              "DOI": "10.1049/iet-wss.2010.0073"
+            }
+          ],
+          "container-title": [
+            "Smart Metering Technologies"
+          ],
+          "language": "en",
+          "link": [
+            {
+              "URL": "http://www.intechopen.com/download/pdf/76191",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2021,
+                12,
+                15
+              ]
+            ],
+            "date-time": "2021-12-15T07:40:41Z",
+            "timestamp": 1639554041000
+          },
+          "score": 28.211704,
+          "resource": {
+            "primary": {
+              "URL": "https://www.intechopen.com/books/smart-metering-technologies/smart-metering-in-infrastructure-less-communication-environments-and-applicability-of-lora-technolog"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2021,
+                12,
+                15
+              ]
+            ]
+          },
+          "ISBN": [
+            "9781839693557",
+            "9781839693564"
+          ],
+          "references-count": 53,
+          "URL": "https://doi.org/10.5772/intechopen.97147",
+          "relation": {
+            "is-part-of": [
+              {
+                "id-type": "doi",
+                "id": "https://doi.org/10.5772/intechopen.91128",
+                "asserted-by": "object"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2021,
+                12,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                3,
+                10
+              ]
+            ],
+            "date-time": "2026-03-10T09:58:10Z",
+            "timestamp": 1773136690169,
+            "version": "3.50.1"
+          },
+          "reference-count": 13,
+          "publisher": "IEEE",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    10,
+                    12
+                  ]
+                ],
+                "date-time": "2025-10-12T00:00:00Z",
+                "timestamp": 1760227200000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    10,
+                    12
+                  ]
+                ],
+                "date-time": "2025-10-12T00:00:00Z",
+                "timestamp": 1760227200000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2025,
+                10,
+                12
+              ]
+            ]
+          },
+          "DOI": "10.1109/apccas67402.2025.11376716",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                19
+              ]
+            ],
+            "date-time": "2026-02-19T20:54:40Z",
+            "timestamp": 1771534480000
+          },
+          "page": "1-5",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Battery-Less and Sensor-Less LoRa Node for Water Turbidity Monitoring"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Arvin Raj",
+              "family": "Ramesh",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "Universiti Putra Malaysia,Faculty of Engineering,Dept. of Biological and Agricultural Eng.,Serdang,Malaysia"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Samsuzana Abd",
+              "family": "Aziz",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Universiti Putra Malaysia,Faculty of Engineering,Dept. of Biological and Agricultural Eng.,Serdang,Malaysia"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Norulhuda Mohamed",
+              "family": "Ramli",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Universiti Putra Malaysia,Faculty of Engineering,Dept. of Biological and Agricultural Eng.,Serdang,Malaysia"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Khairudin",
+              "family": "Nurulhuda",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Universiti Putra Malaysia,Faculty of Engineering,Dept. of Biological and Agricultural Eng.,Serdang,Malaysia"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Roberto La",
+              "family": "Rosa",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "STMicroelectronics,Catania,Italy,95121"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Orazio",
+              "family": "Aiello",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Genoa,Dept. of Electronic Eng. (DITEN),Genoa,Italy"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Fakhrul Zaman",
+              "family": "Rokhani",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Universiti Putra Malaysia,Faculty of Engineering,Dept. of Computer and Comm. System Eng.,Serdang,Malaysia"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1111/raq.12558"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.36877/aafrj.a0000492"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1371/journal.pone.0195862"
+            },
+            {
+              "key": "ref4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1111/are.13818"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.37934/araset.26.2.17"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.3390/s24134279"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/jsen.2018.2809683"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.rser.2015.11.010"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/jsen.2021.3068134"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/sensors47087.2021.9639712"
+            },
+            {
+              "key": "ref11",
+              "first-page": "18",
+              "article-title": "An innovative system capable to turn on any turned off electrical appliance by means of an efficient optical energy transfer",
+              "volume-title": "PCIM Europe 2014; International Exhibition and Conference for Power Electronics",
+              "author": "La Rosa"
+            },
+            {
+              "key": "ref12",
+              "article-title": "Information note, 14 Feb. 2017, Water quality and health: Review of turbidity",
+              "volume-title": "[Online]"
+            },
+            {
+              "key": "ref13",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1088/1755-1315/1359/1/012028"
+            }
+          ],
+          "event": {
+            "name": "2025 IEEE Asia Pacific Conference on Circuits and Systems (APCCAS)",
+            "location": "Busan, Korea, Republic of",
+            "start": {
+              "date-parts": [
+                [
+                  2025,
+                  10,
+                  12
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2025,
+                  10,
+                  15
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "2025 IEEE Asia Pacific Conference on Circuits and Systems (APCCAS)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx8/11373921/11376610/11376716.pdf?arnumber=11376716",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                3,
+                9
+              ]
+            ],
+            "date-time": "2026-03-09T19:54:34Z",
+            "timestamp": 1773086074000
+          },
+          "score": 27.405811,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/11376716/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                10,
+                12
+              ]
+            ]
+          },
+          "references-count": 13,
+          "URL": "https://doi.org/10.1109/apccas67402.2025.11376716",
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                10,
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2022,
+                4,
+                3
+              ]
+            ],
+            "date-time": "2022-04-03T07:55:34Z",
+            "timestamp": 1648972534743
+          },
+          "reference-count": 0,
+          "publisher": "Organisation for Economic Co-Operation and Development  (OECD)",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.1787/888933316362",
+          "type": "component",
+          "created": {
+            "date-parts": [
+              [
+                2015,
+                12,
+                22
+              ]
+            ],
+            "date-time": "2015-12-22T16:24:07Z",
+            "timestamp": 1450801447000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Figure 4.8. Less homework, less stress?"
+          ],
+          "prefix": "10.1787",
+          "member": "1963",
+          "deposited": {
+            "date-parts": [
+              [
+                2021,
+                9,
+                3
+              ]
+            ],
+            "date-time": "2021-09-03T23:46:45Z",
+            "timestamp": 1630712805000
+          },
+          "score": 26.675953,
+          "resource": {
+            "primary": {
+              "URL": "https://statlinks.oecdcode.org/962016011P1G038.XLS"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.1787/888933316362"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                12
+              ]
+            ],
+            "date-time": "2026-11-12T20:20:45Z",
+            "timestamp": 1794514845307,
+            "version": "4.9.1"
+          },
+          "publisher-location": "Princeton",
+          "reference-count": 0,
+          "publisher": "Princeton University Press",
+          "isbn-type": [
+            {
+              "value": "9781400831265",
+              "type": "electronic"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2009,
+                12,
+                31
+              ]
+            ]
+          },
+          "DOI": "10.1515/9781400831265-002",
+          "type": "book-chapter",
+          "created": {
+            "date-parts": [
+              [
+                2016,
+                3,
+                18
+              ]
+            ],
+            "date-time": "2016-03-18T19:04:29Z",
+            "timestamp": 1458327869000
+          },
+          "page": "1-7",
+          "source": "Crossref",
+          "is-referenced-by-count": 1,
+          "title": [
+            "Introduction. How to Have Less Crime and Less Punishment"
+          ],
+          "prefix": "10.1515",
+          "member": "374",
+          "container-title": [
+            "When Brute Force Fails"
+          ],
+          "link": [
+            {
+              "URL": "http://www.degruyter.com/view/books/9781400831265/9781400831265-002/9781400831265-002.xml",
+              "content-type": "text/html",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://www.degruyter.com/document/doi/10.1515/9781400831265-002/pdf",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2021,
+                4,
+                20
+              ]
+            ],
+            "date-time": "2021-04-20T05:25:26Z",
+            "timestamp": 1618896326000
+          },
+          "score": 26.367735,
+          "resource": {
+            "primary": {
+              "URL": "https://www.degruyter.com/document/doi/10.1515/9781400831265-002/html"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2009,
+                12,
+                31
+              ]
+            ]
+          },
+          "ISBN": [
+            "9781400831265"
+          ],
+          "references-count": 0,
+          "URL": "https://doi.org/10.1515/9781400831265-002",
+          "relation": {
+            "is-part-of": [
+              {
+                "id-type": "doi",
+                "id": "https://doi.org/10.1515/9781400831265",
+                "asserted-by": "object"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2009,
+                12,
+                31
+              ]
+            ]
+          }
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

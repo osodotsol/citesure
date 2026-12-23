@@ -1,0 +1,6934 @@
+{
+  "status": 200,
+  "body": {
+    "meta": {
+      "count": 1777,
+      "db_response_time_ms": 92,
+      "page": 1,
+      "per_page": 5,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works with (Nuo Lou \"and\" et al) in the title, abstract, or full text",
+        "x_new_oql": "get works with (Nuo Lou \"and\" et al) in the title, abstract, or full text",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "fulltext.search",
+              "value": "Nuo Lou and et al",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=fulltext.search:Nuo Lou and et al&per_page=5",
+        "order": "best matches first",
+        "order_default": true
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W7249141276",
+        "doi": null,
+        "title": "Tautinės savimonės žadintojai: nuo asmens iki partijos.",
+        "display_name": "Tautinės savimonės žadintojai: nuo asmens iki partijos.",
+        "alternate_titles": [],
+        "relevance_score": 23.548315,
+        "publication_year": 1990,
+        "publication_date": "1990-01-01",
+        "publication_date_precision": "year",
+        "ids": {
+          "openalex": "https://openalex.org/W7249141276"
+        },
+        "language": "lt",
+        "primary_location": {
+          "id": "pmh:oai:lituanistika.lt:LT-LDB-0001:B.03~1990~1752258719293",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://www.lituanistika.lt/content/116332",
+          "pdf_url": "https://www5015.vu.lt/data/public/uploads/2021/09/lietuviu-atgimimo-istorijos-studijos.-t.-1.pdf",
+          "source": {
+            "id": "https://openalex.org/S7407155786",
+            "display_name": "Lituanistika",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "other-oa",
+          "license_id": "https://openalex.org/licenses/other-oa",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "info:eu-repo/semantics/book"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W7249141276"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "book",
+        "is_traditional": true,
+        "indexed_in": [],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://www5015.vu.lt/data/public/uploads/2021/09/lietuviu-atgimimo-istorijos-studijos.-t.-1.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5167537639",
+              "display_name": "Indeterminate",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Indeterminate",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 0,
+        "institutions_distinct_count": 0,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5167537639"
+        ],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T12686",
+          "display_name": "Central European national history",
+          "score": 0.7529000043869019,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3312",
+            "display_name": "Sociology and Political Science"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T12686",
+            "display_name": "Central European national history",
+            "score": 0.7529000043869019,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3312",
+              "display_name": "Sociology and Political Science"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13863",
+            "display_name": "Cultural History and Identity Formation",
+            "score": 0.05310000106692314,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1202",
+              "display_name": "History"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/12",
+              "display_name": "Arts and Humanities"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13914",
+            "display_name": "European Cultural and National Identity",
+            "score": 0.038100000470876694,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3312",
+              "display_name": "Sociology and Political Science"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/lithuanian-national-revival",
+            "display_name": "Lithuanian national revival",
+            "score": 0.7139999866485596
+          },
+          {
+            "id": "https://openalex.org/keywords/national-revival",
+            "display_name": "national awakening",
+            "score": 0.4410000145435333
+          },
+          {
+            "id": "https://openalex.org/keywords/simonas-daukantas",
+            "display_name": "Simonas Daukantas",
+            "score": 0.7139999866485596
+          },
+          {
+            "id": "https://openalex.org/keywords/lithuanian-press",
+            "display_name": "Lithuanian-language press",
+            "score": 0.5320000052452087
+          },
+          {
+            "id": "https://openalex.org/keywords/lithuanian-education",
+            "display_name": "Lithuanian education",
+            "score": 0.5350000262260437
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C71924100",
+            "wikidata": "https://www.wikidata.org/wiki/Q11190",
+            "display_name": "Medicine",
+            "level": 0,
+            "score": 0.26919999718666077
+          },
+          {
+            "id": "https://openalex.org/C27206212",
+            "wikidata": "https://www.wikidata.org/wiki/Q34178",
+            "display_name": "Theology",
+            "level": 1,
+            "score": 0.2619999945163727
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0.1923000067472458
+          },
+          {
+            "id": "https://openalex.org/C95457728",
+            "wikidata": "https://www.wikidata.org/wiki/Q309",
+            "display_name": "History",
+            "level": 0,
+            "score": 0.18389999866485596
+          },
+          {
+            "id": "https://openalex.org/C2778137410",
+            "wikidata": "https://www.wikidata.org/wiki/Q2732820",
+            "display_name": "Government (linguistics)",
+            "level": 2,
+            "score": 0.1809999942779541
+          },
+          {
+            "id": "https://openalex.org/C2777855551",
+            "wikidata": "https://www.wikidata.org/wiki/Q12310021",
+            "display_name": "Subject (documents)",
+            "level": 2,
+            "score": 0.17319999635219574
+          },
+          {
+            "id": "https://openalex.org/C2908647359",
+            "wikidata": "https://www.wikidata.org/wiki/Q2625603",
+            "display_name": "Population",
+            "level": 2,
+            "score": 0.16619999706745148
+          },
+          {
+            "id": "https://openalex.org/C198352243",
+            "wikidata": "https://www.wikidata.org/wiki/Q37105",
+            "display_name": "Line (geometry)",
+            "level": 2,
+            "score": 0.16130000352859497
+          },
+          {
+            "id": "https://openalex.org/C15708023",
+            "wikidata": "https://www.wikidata.org/wiki/Q80083",
+            "display_name": "Humanities",
+            "level": 1,
+            "score": 0.1582999974489212
+          },
+          {
+            "id": "https://openalex.org/C195244886",
+            "wikidata": "https://www.wikidata.org/wiki/Q41493",
+            "display_name": "Ancient history",
+            "level": 1,
+            "score": 0.15729999542236328
+          }
+        ],
+        "mesh": [],
+        "locations_count": 1,
+        "locations": [
+          {
+            "id": "pmh:oai:lituanistika.lt:LT-LDB-0001:B.03~1990~1752258719293",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://www.lituanistika.lt/content/116332",
+            "pdf_url": "https://www5015.vu.lt/data/public/uploads/2021/09/lietuviu-atgimimo-istorijos-studijos.-t.-1.pdf",
+            "source": {
+              "id": "https://openalex.org/S7407155786",
+              "display_name": "Lituanistika",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "other-oa",
+            "license_id": "https://openalex.org/licenses/other-oa",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "info:eu-repo/semantics/book"
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:lituanistika.lt:LT-LDB-0001:B.03~1990~1752258719293",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://www.lituanistika.lt/content/116332",
+          "pdf_url": "https://www5015.vu.lt/data/public/uploads/2021/09/lietuviu-atgimimo-istorijos-studijos.-t.-1.pdf",
+          "source": {
+            "id": "https://openalex.org/S7407155786",
+            "display_name": "Lituanistika",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "other-oa",
+          "license_id": "https://openalex.org/licenses/other-oa",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "info:eu-repo/semantics/book"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W7249141276.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W7249141276.grobid-xml"
+        },
+        "referenced_works_count": 0,
+        "referenced_works": [],
+        "related_works": [
+          "https://openalex.org/W7249047163",
+          "https://openalex.org/W3180471366",
+          "https://openalex.org/W7248525467",
+          "https://openalex.org/W7249317450",
+          "https://openalex.org/W7248929180",
+          "https://openalex.org/W7248508416",
+          "https://openalex.org/W3209477391",
+          "https://openalex.org/W3168060670",
+          "https://openalex.org/W7248209692",
+          "https://openalex.org/W7248019832"
+        ],
+        "abstract_inverted_index": {
+          "Pratarmė": [
+            0
+          ],
+          "--": [
+            1,
+            70,
+            128
+          ],
+          "1.": [
+            2
+          ],
+          "STRAIPSNIAI.": [
+            3
+          ],
+          "STUDIJOS:": [
+            4
+          ],
+          "Kazimieras": [
+            5
+          ],
+          "Kontrimas": [
+            6
+          ],
+          "ir": [
+            7,
+            26,
+            45,
+            83
+          ],
+          "lituanistinis": [
+            8
+          ],
+          "sąjūdis": [
+            9
+          ],
+          "XIX": [
+            10,
+            119
+          ],
+          "a.": [
+            11,
+            120
+          ],
+          "pradžioje": [
+            12
+          ],
+          "/": [
+            13,
+            19,
+            30,
+            38,
+            47,
+            59,
+            67,
+            87,
+            94,
+            101,
+            110,
+            116,
+            125,
+            138,
+            147
+          ],
+          "Egidijus": [
+            14,
+            62,
+            102
+          ],
+          "Aleksandravičius;": [
+            15,
+            103
+          ],
+          "Simono": [
+            16
+          ],
+          "Daukanto": [
+            17
+          ],
+          "žodynai": [
+            18
+          ],
+          "Giedrius": [
+            20
+          ],
+          "Subačius;": [
+            21
+          ],
+          "A.": [
+            22
+          ],
+          "H.": [
+            23
+          ],
+          "Kirkoro": [
+            24
+          ],
+          "spaustuvė": [
+            25,
+            66
+          ],
+          "\"Liaudies": [
+            27
+          ],
+          "bibliotekėlės\"": [
+            28
+          ],
+          "leidimas": [
+            29
+          ],
+          "Zita": [
+            31
+          ],
+          "Medišauskienė;": [
+            32
+          ],
+          "Slaptas": [
+            33
+          ],
+          "lietuvių": [
+            34,
+            51,
+            84,
+            98,
+            121,
+            143
+          ],
+          "mokymas": [
+            35
+          ],
+          "1862-1906": [
+            36
+          ],
+          "metais": [
+            37
+          ],
+          "Antanas": [
+            39,
+            88,
+            95
+          ],
+          "Tyla;": [
+            40,
+            96
+          ],
+          "P.": [
+            41,
+            133
+          ],
+          "Vileišis": [
+            42
+          ],
+          "-": [
+            43,
+            55
+          ],
+          "amžininkams": [
+            44
+          ],
+          "mums": [
+            46
+          ],
+          "Žilvinas": [
+            48
+          ],
+          "Norkūnas;": [
+            49,
+            141
+          ],
+          "Tautiškoji": [
+            50
+          ],
+          "demokratų": [
+            52,
+            144
+          ],
+          "partija:": [
+            53
+          ],
+          "idėjinės": [
+            54
+          ],
+          "politinės": [
+            56
+          ],
+          "kūrimosi": [
+            57
+          ],
+          "aplinkybės": [
+            58
+          ],
+          "Rimantas": [
+            60
+          ],
+          "Miknys,": [
+            61,
+            150
+          ],
+          "Motieka;": [
+            63
+          ],
+          "Saliamono": [
+            64
+          ],
+          "Banaičio": [
+            65
+          ],
+          "Vilius": [
+            68
+          ],
+          "Užtupas": [
+            69
+          ],
+          "2.": [
+            71
+          ],
+          "SVARSTOME": [
+            72
+          ],
+          "PROBLEMĄ:": [
+            73
+          ],
+          "Atgimimo": [
+            74,
+            92,
+            123
+          ],
+          "koncepcija:": [
+            75
+          ],
+          "Apie": [
+            76
+          ],
+          "tautinio": [
+            77,
+            107,
+            122
+          ],
+          "atgimimo": [
+            78,
+            99,
+            108
+          ],
+          "sąvoką,": [
+            79
+          ],
+          "tautinių": [
+            80
+          ],
+          "sąjūdžių": [
+            81
+          ],
+          "epochą": [
+            82
+          ],
+          "tautinį": [
+            85
+          ],
+          "atgimimą": [
+            86
+          ],
+          "Kulakauskas;": [
+            89
+          ],
+          "Kas": [
+            90,
+            113
+          ],
+          "atmirė": [
+            91
+          ],
+          "metu?": [
+            93
+          ],
+          "Prie": [
+            97
+          ],
+          "ištakų": [
+            100
+          ],
+          "Replika": [
+            104
+          ],
+          "polemikoje": [
+            105
+          ],
+          "dėl": [
+            106
+          ],
+          "sampratos": [
+            109
+          ],
+          "Darius": [
+            111
+          ],
+          "Kuolys;": [
+            112
+          ],
+          "yra": [
+            114
+          ],
+          "atgimimas?": [
+            115
+          ],
+          "Arvydas": [
+            117
+          ],
+          "Šliogeris;": [
+            118
+          ],
+          "klausimų": [
+            124
+          ],
+          "Vytautas": [
+            126
+          ],
+          "Radžvilas": [
+            127
+          ],
+          "3.": [
+            129
+          ],
+          "IŠ": [
+            130
+          ],
+          "ARCHYVŲ:": [
+            131
+          ],
+          "Penki": [
+            132
+          ],
+          "Vileišio": [
+            134
+          ],
+          "laiškai": [
+            135
+          ],
+          "J.": [
+            136
+          ],
+          "Šliūpui": [
+            137
+          ],
+          "parengė": [
+            139,
+            148
+          ],
+          "Ž.": [
+            140
+          ],
+          "Tautiškosios": [
+            142
+          ],
+          "partijos": [
+            145
+          ],
+          "Dokumentai": [
+            146
+          ],
+          "R.": [
+            149
+          ],
+          "E.": [
+            151
+          ],
+          "Motieka.": [
+            152
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7249141276",
+        "counts_by_year": [],
+        "updated_date": "2026-12-11T08:11:17.765722",
+        "created_date": "2026-12-09T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W3116162381",
+        "doi": null,
+        "title": "Metabolinio sindromo korekcijos poreikio įvertinimas priklausomai nuo jo ryšio su išemine širdies liga ir prevencijos modelio pasiūlymas",
+        "display_name": "Metabolinio sindromo korekcijos poreikio įvertinimas priklausomai nuo jo ryšio su išemine širdies liga ir prevencijos modelio pasiūlymas",
+        "alternate_titles": [],
+        "relevance_score": 16.758862,
+        "publication_year": 2006,
+        "publication_date": "2006-01-01",
+        "publication_date_precision": null,
+        "ids": {
+          "openalex": "https://openalex.org/W3116162381",
+          "mag": "3116162381"
+        },
+        "language": "lt",
+        "primary_location": {
+          "id": "pmh:oai:elaba.lt:LT-eLABa-0001:E.02~2006~D_20060606_101209-74408",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "http://vddb.library.lt/fedora/get/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408/DS.005.0.02.ETD",
+          "pdf_url": "http://vddb.library.lt/fedora/get/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408/DS.005.0.02.ETD",
+          "source": {
+            "id": "https://openalex.org/S4306401980",
+            "display_name": "Laba (Lietuvos akademinių bibliotekų direktorių asociacija)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I188730046",
+            "host_organization_name": "Vytautas Magnus University",
+            "host_organization_lineage": [
+              "https://openalex.org/I188730046"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "http://vddb.library.lt/obj/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408",
+          "raw_type": "Master thesis"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W3116162381"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "dissertation",
+        "is_traditional": true,
+        "indexed_in": [],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "http://vddb.library.lt/fedora/get/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408/DS.005.0.02.ETD",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5071230370",
+              "display_name": "Dalia Lukšienė",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-7157-4090",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-7157-4090"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Dalia Lukšienė",
+            "raw_affiliation_strings": [
+              "VISUOMENĖS SVEIKATOS FAKULTETAS, PROFILAKTINĖS MEDICINOS KATEDRA, KAUNO MEDICINOS UNIVERSITETAS"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "VISUOMENĖS SVEIKATOS FAKULTETAS, PROFILAKTINĖS MEDICINOS KATEDRA, KAUNO MEDICINOS UNIVERSITETAS",
+                "institution_ids": []
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 0,
+        "institutions_distinct_count": 0,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5071230370"
+        ],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": null,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": null,
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10027",
+          "display_name": "Diabetes, Cardiovascular Risks, and Lipoproteins",
+          "score": 0.9926999807357788,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2712",
+            "display_name": "Endocrinology, Diabetes and Metabolism"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10027",
+            "display_name": "Diabetes, Cardiovascular Risks, and Lipoproteins",
+            "score": 0.9926999807357788,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2712",
+              "display_name": "Endocrinology, Diabetes and Metabolism"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13522",
+            "display_name": "Cardiovascular Health and Risk Factors",
+            "score": 0.0031999999191612005,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2705",
+              "display_name": "Cardiology and Cardiovascular Medicine"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T12935",
+            "display_name": "Healthcare Systems and Public Health",
+            "score": 0.0017000000225380063,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2713",
+              "display_name": "Epidemiology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/ischemic-heart-disease",
+            "display_name": "ischemic heart disease",
+            "score": 0.9980000257492065
+          },
+          {
+            "id": "https://openalex.org/keywords/prevalence-of-metabolic-syndrome",
+            "display_name": "metabolic syndrome prevalence",
+            "score": 0.6349999904632568
+          },
+          {
+            "id": "https://openalex.org/keywords/hypertension",
+            "display_name": "hypertension",
+            "score": 0.5540000200271606
+          },
+          {
+            "id": "https://openalex.org/keywords/abdominal-obesity",
+            "display_name": "abdominal obesity",
+            "score": 0.5889999866485596
+          },
+          {
+            "id": "https://openalex.org/keywords/dyslipidemia",
+            "display_name": "dyslipidemia",
+            "score": 0.7099999785423279
+          },
+          {
+            "id": "https://openalex.org/keywords/smoking",
+            "display_name": "smoking",
+            "score": 0.42500001192092896
+          },
+          {
+            "id": "https://openalex.org/keywords/physical-inactivity",
+            "display_name": "physical inactivity",
+            "score": 0.8140000104904175
+          },
+          {
+            "id": "https://openalex.org/keywords/fat-intake",
+            "display_name": "dietary fat intake",
+            "score": 0.675000011920929
+          },
+          {
+            "id": "https://openalex.org/keywords/bread-fat-content",
+            "display_name": "bread fat content",
+            "score": 0.4269999861717224
+          },
+          {
+            "id": "https://openalex.org/keywords/middle-aged-adults",
+            "display_name": "middle-aged adults",
+            "score": 0.5899999737739563
+          },
+          {
+            "id": "https://openalex.org/keywords/cardiovascular-risk",
+            "display_name": "cardiovascular risk",
+            "score": 0.4620000123977661
+          },
+          {
+            "id": "https://openalex.org/keywords/prevention-model",
+            "display_name": "prevention model",
+            "score": 0.5910000205039978
+          },
+          {
+            "id": "https://openalex.org/keywords/monica-study",
+            "display_name": "MONICA study",
+            "score": 0.7229999899864197
+          },
+          {
+            "id": "https://openalex.org/keywords/kaunas-population",
+            "display_name": "Kaunas population",
+            "score": 0.7950000166893005
+          },
+          {
+            "id": "https://openalex.org/keywords/sex-differences",
+            "display_name": "sex differences",
+            "score": 0.9110000133514404
+          },
+          {
+            "id": "https://openalex.org/keywords/lifestyle-habits",
+            "display_name": "lifestyle habits",
+            "score": 0.5070000290870667
+          },
+          {
+            "id": "https://openalex.org/keywords/cardiovascular-disease-prevention",
+            "display_name": "cardiovascular disease prevention",
+            "score": 0.33000001311302185
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C145695476",
+            "wikidata": "https://www.wikidata.org/wiki/Q1638483",
+            "display_name": "LIGA",
+            "level": 4,
+            "score": 0.693607747554779
+          },
+          {
+            "id": "https://openalex.org/C121332964",
+            "wikidata": "https://www.wikidata.org/wiki/Q413",
+            "display_name": "Physics",
+            "level": 0,
+            "score": 0.3980008065700531
+          },
+          {
+            "id": "https://openalex.org/C71924100",
+            "wikidata": "https://www.wikidata.org/wiki/Q11190",
+            "display_name": "Medicine",
+            "level": 0,
+            "score": 0.1031680703163147
+          },
+          {
+            "id": "https://openalex.org/C142724271",
+            "wikidata": "https://www.wikidata.org/wiki/Q7208",
+            "display_name": "Pathology",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C136525101",
+            "wikidata": "https://www.wikidata.org/wiki/Q5428139",
+            "display_name": "Fabrication",
+            "level": 3,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C204787440",
+            "wikidata": "https://www.wikidata.org/wiki/Q188504",
+            "display_name": "Alternative medicine",
+            "level": 2,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 3,
+        "locations": [
+          {
+            "id": "pmh:oai:elaba.lt:LT-eLABa-0001:E.02~2006~D_20060606_101209-74408",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "http://vddb.library.lt/fedora/get/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408/DS.005.0.02.ETD",
+            "pdf_url": "http://vddb.library.lt/fedora/get/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408/DS.005.0.02.ETD",
+            "source": {
+              "id": "https://openalex.org/S4306401980",
+              "display_name": "Laba (Lietuvos akademinių bibliotekų direktorių asociacija)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I188730046",
+              "host_organization_name": "Vytautas Magnus University",
+              "host_organization_lineage": [
+                "https://openalex.org/I188730046"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "http://vddb.library.lt/obj/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408",
+            "raw_type": "Master thesis"
+          },
+          {
+            "id": "pmh:oai:lsmu.lt:20.500.12512/101565",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://hdl.handle.net/20.500.12512/101565",
+            "pdf_url": "https://lsmu.lt/cris/bitstreams/79339420-7773-4c76-868c-1ae5bbf79aa5/download",
+            "source": {
+              "id": "https://openalex.org/S7407055191",
+              "display_name": "Lithuanian University of Health Sciences",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "other-oa",
+            "license_id": "https://openalex.org/licenses/other-oa",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "master thesis"
+          },
+          {
+            "id": "mag:3116162381",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://publications.lsmuni.lt/object/elaba:1801892/1801892.pdf",
+            "pdf_url": null,
+            "source": null,
+            "license": null,
+            "license_id": null,
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": null
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:elaba.lt:LT-eLABa-0001:E.02~2006~D_20060606_101209-74408",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "http://vddb.library.lt/fedora/get/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408/DS.005.0.02.ETD",
+          "pdf_url": "http://vddb.library.lt/fedora/get/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408/DS.005.0.02.ETD",
+          "source": {
+            "id": "https://openalex.org/S4306401980",
+            "display_name": "Laba (Lietuvos akademinių bibliotekų direktorių asociacija)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I188730046",
+            "host_organization_name": "Vytautas Magnus University",
+            "host_organization_lineage": [
+              "https://openalex.org/I188730046"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "http://vddb.library.lt/obj/LT-eLABa-0001:E.02~2006~D_20060606_101209-74408",
+          "raw_type": "Master thesis"
+        },
+        "sustainable_development_goals": [
+          {
+            "id": "https://metadata.un.org/sdg/3",
+            "score": 1,
+            "display_name": "Good health and well-being"
+          }
+        ],
+        "study_designs": [
+          {
+            "id": "https://openalex.org/study-designs/observational-study",
+            "display_name": "Observational Study"
+          }
+        ],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W3116162381.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W3116162381.grobid-xml"
+        },
+        "referenced_works_count": 45,
+        "referenced_works": [
+          "https://openalex.org/W38531137",
+          "https://openalex.org/W139753494",
+          "https://openalex.org/W629637854",
+          "https://openalex.org/W1503796692",
+          "https://openalex.org/W1607855941",
+          "https://openalex.org/W1972849744",
+          "https://openalex.org/W1981181096",
+          "https://openalex.org/W1985928121",
+          "https://openalex.org/W1986349550",
+          "https://openalex.org/W1988802742",
+          "https://openalex.org/W1996564597",
+          "https://openalex.org/W1999223458",
+          "https://openalex.org/W1999633953",
+          "https://openalex.org/W2008736090",
+          "https://openalex.org/W2019423671",
+          "https://openalex.org/W2020922372",
+          "https://openalex.org/W2024144186",
+          "https://openalex.org/W2025840130",
+          "https://openalex.org/W2026664265",
+          "https://openalex.org/W2044855408",
+          "https://openalex.org/W2045180255",
+          "https://openalex.org/W2045749584",
+          "https://openalex.org/W2060449981",
+          "https://openalex.org/W2067251782",
+          "https://openalex.org/W2078807483",
+          "https://openalex.org/W2084016774",
+          "https://openalex.org/W2096773810",
+          "https://openalex.org/W2103484632",
+          "https://openalex.org/W2105099865",
+          "https://openalex.org/W2109751567",
+          "https://openalex.org/W2113421374",
+          "https://openalex.org/W2119760750",
+          "https://openalex.org/W2127990230",
+          "https://openalex.org/W2129244743",
+          "https://openalex.org/W2131121626",
+          "https://openalex.org/W2149992443",
+          "https://openalex.org/W2151152924",
+          "https://openalex.org/W2159793865",
+          "https://openalex.org/W2273666913",
+          "https://openalex.org/W2410635502",
+          "https://openalex.org/W3014478659",
+          "https://openalex.org/W3176519808",
+          "https://openalex.org/W4210956151",
+          "https://openalex.org/W4230870013",
+          "https://openalex.org/W6987499637"
+        ],
+        "related_works": [
+          "https://openalex.org/W2416069577",
+          "https://openalex.org/W2408977751",
+          "https://openalex.org/W2413048465",
+          "https://openalex.org/W7132332112",
+          "https://openalex.org/W2041563482",
+          "https://openalex.org/W8848618",
+          "https://openalex.org/W4414063251",
+          "https://openalex.org/W2114651979",
+          "https://openalex.org/W2940601739"
+        ],
+        "abstract_inverted_index": {
+          "85": [
+            113
+          ],
+          "733": [
+            48
+          ],
+          "1336": [
+            40
+          ],
+          "The": [
+            0,
+            136,
+            199,
+            254
+          ],
+          "aim": [
+            1,
+            412
+          ],
+          "of": [
+            2,
+            10,
+            31,
+            53,
+            79,
+            144,
+            156,
+            173,
+            188,
+            201,
+            214,
+            257,
+            266,
+            271,
+            282,
+            284,
+            287,
+            299,
+            331,
+            402,
+            404,
+            427,
+            435,
+            439
+          ],
+          "this": [
+            3
+          ],
+          "work": [
+            4
+          ],
+          "-": [
+            5,
+            50
+          ],
+          "to": [
+            6,
+            24,
+            62,
+            222,
+            276,
+            389,
+            414
+          ],
+          "estimate": [
+            7
+          ],
+          "an": [
+            8
+          ],
+          "association": [
+            9
+          ],
+          "metabolic": [
+            11
+          ],
+          "syndrome": [
+            12
+          ],
+          "(MS)": [
+            13
+          ],
+          "with": [
+            14,
+            180,
+            218,
+            280,
+            381
+          ],
+          "ischemic": [
+            15,
+            125
+          ],
+          "heart": [
+            16
+          ],
+          "disease": [
+            17
+          ],
+          "(IHD)": [
+            18
+          ],
+          "in": [
+            19,
+            127,
+            142,
+            158,
+            216,
+            220,
+            292,
+            308,
+            339,
+            354,
+            364,
+            383,
+            455
+          ],
+          "middle-aged": [
+            20,
+            293
+          ],
+          "Kaunas": [
+            21
+          ],
+          "population": [
+            22,
+            161,
+            294
+          ],
+          "and": [
+            23,
+            34,
+            47,
+            140,
+            146,
+            167,
+            177,
+            194,
+            208,
+            237,
+            251,
+            268,
+            289,
+            311,
+            316,
+            342,
+            347,
+            396,
+            419,
+            446,
+            449
+          ],
+          "propose": [
+            25
+          ],
+          "the": [
+            26,
+            51,
+            63,
+            77,
+            159,
+            184,
+            297,
+            329,
+            392
+          ],
+          "model": [
+            27,
+            401
+          ],
+          "for": [
+            28,
+            39,
+            76,
+            165,
+            170,
+            192,
+            197,
+            206,
+            211,
+            235,
+            245,
+            261,
+            407,
+            433
+          ],
+          "preventing": [
+            29
+          ],
+          "prevalence": [
+            30
+          ],
+          "MS.": [
+            32
+          ],
+          "Material": [
+            33
+          ],
+          "methods.": [
+            35
+          ],
+          "Analysis": [
+            36
+          ],
+          "was": [
+            37,
+            68,
+            116,
+            149,
+            162,
+            183,
+            203,
+            226,
+            259,
+            278,
+            323,
+            379
+          ],
+          "performed": [
+            38
+          ],
+          "persons": [
+            41,
+            262,
+            302,
+            334,
+            410
+          ],
+          "aged": [
+            42,
+            385
+          ],
+          "35-64": [
+            43,
+            386
+          ],
+          "years": [
+            44
+          ],
+          "(603": [
+            45
+          ],
+          "men": [
+            46,
+            166,
+            176,
+            193,
+            207,
+            236,
+            355,
+            384
+          ],
+          "women)": [
+            49
+          ],
+          "participants": [
+            52
+          ],
+          "health": [
+            54,
+            457
+          ],
+          "survey": [
+            55
+          ],
+          "which": [
+            56,
+            411,
+            451
+          ],
+          "has": [
+            57,
+            398
+          ],
+          "been": [
+            58
+          ],
+          "carried": [
+            59
+          ],
+          "out": [
+            60
+          ],
+          "according": [
+            61
+          ],
+          "MONICA": [
+            64
+          ],
+          "study": [
+            65,
+            160
+          ],
+          "protocol.": [
+            66
+          ],
+          "MS": [
+            67,
+            139,
+            157,
+            174,
+            189,
+            219,
+            225,
+            267,
+            272,
+            288,
+            300,
+            332,
+            378,
+            395,
+            405,
+            418,
+            428,
+            440
+          ],
+          "defined": [
+            69
+          ],
+          "by": [
+            70,
+            249,
+            429
+          ],
+          "Adult": [
+            71
+          ],
+          "Treatment": [
+            72
+          ],
+          "Panel": [
+            73
+          ],
+          "III": [
+            74
+          ],
+          "criteria": [
+            75
+          ],
+          "presence": [
+            78
+          ],
+          "three": [
+            80
+          ],
+          "or": [
+            81,
+            124,
+            424
+          ],
+          "more": [
+            82,
+            425
+          ],
+          "from": [
+            83,
+            274
+          ],
+          "five": [
+            84,
+            277
+          ],
+          "components:": [
+            85
+          ],
+          "central": [
+            86
+          ],
+          "obesity": [
+            87
+          ],
+          "(waist": [
+            88
+          ],
+          "circumference": [
+            89
+          ],
+          ">102/88": [
+            90
+          ],
+          "cm": [
+            91
+          ],
+          "(men/women));": [
+            92
+          ],
+          "fasting": [
+            93
+          ],
+          "plasma": [
+            94
+          ],
+          "glucose": [
+            95
+          ],
+          "≥6.1": [
+            96
+          ],
+          "mmol/l;": [
+            97,
+            100
+          ],
+          "triglycerides": [
+            98
+          ],
+          "≥1.7": [
+            99
+          ],
+          "high": [
+            101
+          ],
+          "density": [
+            102
+          ],
+          "lipoprotein": [
+            103
+          ],
+          "cholesterol": [
+            104
+          ],
+          "<1.04/1.3": [
+            105
+          ],
+          "mmol/l": [
+            106
+          ],
+          "(men/women);": [
+            107
+          ],
+          "systolic/diastolic": [
+            108
+          ],
+          "blood": [
+            109
+          ],
+          "pressure": [
+            110
+          ],
+          "≥130": [
+            111
+          ],
+          "and/or": [
+            112
+          ],
+          "mmHg.": [
+            114
+          ],
+          "IHD": [
+            115,
+            141,
+            202,
+            215,
+            258,
+            382,
+            397
+          ],
+          "diagnosed": [
+            117
+          ],
+          "as": [
+            118
+          ],
+          "previous": [
+            119
+          ],
+          "myocardial": [
+            120
+          ],
+          "infarction,": [
+            121
+          ],
+          "angina": [
+            122
+          ],
+          "pectoris": [
+            123
+          ],
+          "changes": [
+            126
+          ],
+          "electrocardiogram.": [
+            128
+          ],
+          "Lifestyle": [
+            129
+          ],
+          "habits": [
+            130,
+            148,
+            291
+          ],
+          "were": [
+            131,
+            304,
+            336
+          ],
+          "evaluated": [
+            132
+          ],
+          "using": [
+            133,
+            151
+          ],
+          "frequency": [
+            134
+          ],
+          "questionnaire.": [
+            135
+          ],
+          "relationship": [
+            137,
+            393
+          ],
+          "between": [
+            138,
+            394
+          ],
+          "consideration": [
+            143
+          ],
+          "age": [
+            145,
+            250,
+            409
+          ],
+          "smoking": [
+            147,
+            252
+          ],
+          "estimated": [
+            150
+          ],
+          "logistic": [
+            152
+          ],
+          "regression.": [
+            153
+          ],
+          "Results.": [
+            154
+          ],
+          "Prevalence": [
+            155,
+            172
+          ],
+          "19.4": [
+            163,
+            209
+          ],
+          "percent": [
+            164,
+            169,
+            191,
+            205,
+            210,
+            232,
+            242,
+            361,
+            371
+          ],
+          "26.3": [
+            168
+          ],
+          "women.": [
+            171,
+            212
+          ],
+          "among": [
+            175,
+            301,
+            333
+          ],
+          "women": [
+            178,
+            246,
+            365
+          ],
+          "increased": [
+            179
+          ],
+          "age.": [
+            181
+          ],
+          "Hypertension": [
+            182
+          ],
+          "most": [
+            185
+          ],
+          "frequent": [
+            186
+          ],
+          "component": [
+            187,
+            265
+          ],
+          "(64.1": [
+            190
+          ],
+          "54.2": [
+            195
+          ],
+          "percent.": [
+            196
+          ],
+          "women).": [
+            198
+          ],
+          "rate": [
+            200,
+            256,
+            283,
+            298,
+            330
+          ],
+          "14.3": [
+            204
+          ],
+          "Risk": [
+            213
+          ],
+          "subjects": [
+            217,
+            223
+          ],
+          "comparing": [
+            221
+          ],
+          "without": [
+            224,
+            263,
+            417
+          ],
+          "higher:": [
+            227
+          ],
+          "odds": [
+            228,
+            238,
+            357,
+            367
+          ],
+          "ratio": [
+            229,
+            239,
+            358,
+            368
+          ],
+          "1.98": [
+            230
+          ],
+          "(95": [
+            231,
+            241,
+            360,
+            370
+          ],
+          "CI": [
+            233,
+            243,
+            362,
+            372
+          ],
+          "1.18-3.32)": [
+            234
+          ],
+          "1.28": [
+            240
+          ],
+          "0.84-1.93)": [
+            244
+          ],
+          "(data": [
+            247
+          ],
+          "adjusted": [
+            248
+          ],
+          "status).": [
+            253
+          ],
+          "lowest": [
+            255
+          ],
+          "determined": [
+            260
+          ],
+          "any": [
+            264
+          ],
+          "increasing": [
+            269
+          ],
+          "number": [
+            270
+          ],
+          "components": [
+            273,
+            406,
+            426
+          ],
+          "one": [
+            275,
+            423
+          ],
+          "associated": [
+            279,
+            380
+          ],
+          "increase": [
+            281
+          ],
+          "IHD.": [
+            285
+          ],
+          "Investigation": [
+            286
+          ],
+          "lifestyle": [
+            290
+          ],
+          "demonstrated": [
+            295
+          ],
+          "that": [
+            296,
+            377
+          ],
+          "who": [
+            303,
+            335,
+            421
+          ],
+          "not": [
+            305,
+            326
+          ],
+          "physical": [
+            306,
+            337
+          ],
+          "active": [
+            307,
+            338
+          ],
+          "leisure": [
+            309,
+            340
+          ],
+          "time": [
+            310,
+            341
+          ],
+          "consumed": [
+            312,
+            344
+          ],
+          "rare": [
+            313
+          ],
+          "cooked": [
+            314,
+            345
+          ],
+          "cereals": [
+            315,
+            346
+          ],
+          "had": [
+            317,
+            348
+          ],
+          "spread": [
+            318,
+            349
+          ],
+          "fat": [
+            319,
+            350
+          ],
+          "on": [
+            320,
+            351,
+            444
+          ],
+          "bread": [
+            321,
+            352
+          ],
+          "much": [
+            322
+          ],
+          "higher": [
+            324
+          ],
+          "although": [
+            325
+          ],
+          "significantly": [
+            327
+          ],
+          "than": [
+            328
+          ],
+          "often": [
+            343
+          ],
+          "little:": [
+            353
+          ],
+          "group": [
+            356,
+            366
+          ],
+          "4.12": [
+            359
+          ],
+          "0.84-27.4),": [
+            363
+          ],
+          "2.37": [
+            369
+          ],
+          "0.98-5.89).": [
+            373
+          ],
+          "Conclusions.": [
+            374
+          ],
+          "Data": [
+            375
+          ],
+          "showed": [
+            376
+          ],
+          "years.": [
+            387
+          ],
+          "Referring": [
+            388
+          ],
+          "data": [
+            390
+          ],
+          "about": [
+            391
+          ],
+          "formed": [
+            399
+          ],
+          "a": [
+            400
+          ],
+          "correction": [
+            403,
+            441
+          ],
+          "middle": [
+            408
+          ],
+          "is": [
+            413,
+            442
+          ],
+          "encourage": [
+            415
+          ],
+          "people": [
+            416,
+            420
+          ],
+          "have": [
+            422
+          ],
+          "taking": [
+            430
+          ],
+          "decision": [
+            431
+          ],
+          "enabled": [
+            432
+          ],
+          "improvement": [
+            434
+          ],
+          "their": [
+            436
+          ],
+          "health.": [
+            437
+          ],
+          "Model": [
+            438
+          ],
+          "based": [
+            443
+          ],
+          "specific": [
+            445
+          ],
+          "actual": [
+            447
+          ],
+          "aims": [
+            448
+          ],
+          "methods": [
+            450
+          ],
+          "might": [
+            452
+          ],
+          "be": [
+            453
+          ],
+          "introduced": [
+            454
+          ],
+          "primary": [
+            456
+          ],
+          "care": [
+            458
+          ],
+          "centers.": [
+            459
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3116162381",
+        "counts_by_year": [],
+        "updated_date": "2026-12-11T08:11:17.765722",
+        "created_date": "2021-01-05T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W2109521287",
+        "doi": "https://doi.org/10.1186/1471-2377-12-110",
+        "title": "Prevalence of essential tremor in urban Lagos, Nigeria: a door-to-door community-based study",
+        "display_name": "Prevalence of essential tremor in urban Lagos, Nigeria: a door-to-door community-based study",
+        "alternate_titles": [],
+        "relevance_score": 8.37538,
+        "publication_year": 2012,
+        "publication_date": "2012-09-27",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W2109521287",
+          "doi": "https://doi.org/10.1186/1471-2377-12-110",
+          "mag": "2109521287",
+          "pmid": "https://pubmed.ncbi.nlm.nih.gov/23017021",
+          "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/3488469"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.1186/1471-2377-12-110",
+          "doi": "https://doi.org/10.1186/1471-2377-12-110",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1186/1471-2377-12-110",
+          "pdf_url": "https://bmcneurol.biomedcentral.com/counter/pdf/10.1186/1471-2377-12-110",
+          "source": {
+            "id": "https://openalex.org/S120289491",
+            "display_name": "BMC Neurology",
+            "issn_l": "1471-2377",
+            "issn": [
+              "1471-2377"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "anvur-scientific",
+              "cwts-core",
+              "doaj",
+              "dongbi-c",
+              "doyens",
+              "jufo-1",
+              "ki-jl-1",
+              "medline",
+              "norway-1",
+              "oarl",
+              "poland-70",
+              "russia-white-list-2",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310320256",
+            "host_organization_name": "BioMed Central",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320256",
+              "https://openalex.org/P4310319965"
+            ],
+            "host_organization_lineage_names": [
+              "BioMed Central",
+              "Springer Nature"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "BMC Neurology",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W2109521287"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref",
+          "doaj",
+          "pubmed"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "gold",
+          "oa_url": "https://bmcneurol.biomedcentral.com/counter/pdf/10.1186/1471-2377-12-110",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5081815660",
+              "display_name": "Njideka Ulunma Okubadejo",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-2975-8803",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-2975-8803"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I197610006",
+                "display_name": "University of Lagos",
+                "ror": "https://ror.org/05rk03822",
+                "country_code": "NG",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I197610006"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I2800848520",
+                "display_name": "Lagos University Teaching Hospital",
+                "ror": "https://ror.org/00gkd5869",
+                "country_code": "NG",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I2800848520"
+                ]
+              }
+            ],
+            "countries": [
+              "NG"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Njideka U Okubadejo",
+            "raw_affiliation_strings": [
+              "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria. njide_okubadejo@yahoo.com",
+              "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria. njide_okubadejo@yahoo.com",
+                "institution_ids": [
+                  "https://openalex.org/I197610006",
+                  "https://openalex.org/I2800848520"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria",
+                "institution_ids": [
+                  "https://openalex.org/I197610006",
+                  "https://openalex.org/I2800848520"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5112105481",
+              "display_name": "Idowu A. Bankole",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210153016",
+                "display_name": "Irrua Specialist Teaching Hospital",
+                "ror": "https://ror.org/04em8c151",
+                "country_code": "NG",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I4210153016"
+                ]
+              }
+            ],
+            "countries": [
+              "NG"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Idowu A Bankole",
+            "raw_affiliation_strings": [
+              "Department of Medicine, Irrua Specialist Hospital, Irrua, Edo State, Nigeria",
+              "Department of Medicine, Irrua Specialist Hospital, Irrua, Nigeria"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Medicine, Irrua Specialist Hospital, Irrua, Edo State, Nigeria",
+                "institution_ids": [
+                  "https://openalex.org/I4210153016"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Department of Medicine, Irrua Specialist Hospital, Irrua, Nigeria",
+                "institution_ids": [
+                  "https://openalex.org/I4210153016"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5054206729",
+              "display_name": "Oluwadamilola Omolara Ojo",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-6461-2653",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-6461-2653"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I197610006",
+                "display_name": "University of Lagos",
+                "ror": "https://ror.org/05rk03822",
+                "country_code": "NG",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I197610006"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I2800848520",
+                "display_name": "Lagos University Teaching Hospital",
+                "ror": "https://ror.org/00gkd5869",
+                "country_code": "NG",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I2800848520"
+                ]
+              }
+            ],
+            "countries": [
+              "NG"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Oluwadamilola O Ojo",
+            "raw_affiliation_strings": [
+              "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria",
+              "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Nigeria"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria",
+                "institution_ids": [
+                  "https://openalex.org/I197610006",
+                  "https://openalex.org/I2800848520"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Nigeria",
+                "institution_ids": [
+                  "https://openalex.org/I197610006",
+                  "https://openalex.org/I2800848520"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5088316746",
+              "display_name": "Francis Ibe Ojini",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-4108-4995",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-4108-4995"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I197610006",
+                "display_name": "University of Lagos",
+                "ror": "https://ror.org/05rk03822",
+                "country_code": "NG",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I197610006"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I2800848520",
+                "display_name": "Lagos University Teaching Hospital",
+                "ror": "https://ror.org/00gkd5869",
+                "country_code": "NG",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I2800848520"
+                ]
+              }
+            ],
+            "countries": [
+              "NG"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Frank I Ojini",
+            "raw_affiliation_strings": [
+              "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria",
+              "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Nigeria"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria",
+                "institution_ids": [
+                  "https://openalex.org/I197610006",
+                  "https://openalex.org/I2800848520"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Nigeria",
+                "institution_ids": [
+                  "https://openalex.org/I197610006",
+                  "https://openalex.org/I2800848520"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5111687877",
+              "display_name": "Mustapha Abudu Danesi",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I197610006",
+                "display_name": "University of Lagos",
+                "ror": "https://ror.org/05rk03822",
+                "country_code": "NG",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I197610006"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I2800848520",
+                "display_name": "Lagos University Teaching Hospital",
+                "ror": "https://ror.org/00gkd5869",
+                "country_code": "NG",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I2800848520"
+                ]
+              }
+            ],
+            "countries": [
+              "NG"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mustapha A Danesi",
+            "raw_affiliation_strings": [
+              "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria",
+              "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Nigeria"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Lagos State, Nigeria",
+                "institution_ids": [
+                  "https://openalex.org/I197610006",
+                  "https://openalex.org/I2800848520"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Neurology Unit, College of Medicine, University of Lagos and Lagos University Teaching Hospital, Idi Araba, Nigeria",
+                "institution_ids": [
+                  "https://openalex.org/I197610006",
+                  "https://openalex.org/I2800848520"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 3,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5081815660"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I197610006",
+          "https://openalex.org/I2800848520"
+        ],
+        "apc_list": {
+          "value": 3190,
+          "currency": "USD",
+          "value_usd": 3190
+        },
+        "apc_paid": {
+          "value": 3190,
+          "currency": "USD",
+          "value_usd": 3190
+        },
+        "fwci": 0.3535,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 16,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.58741476,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": {
+          "min": 85,
+          "max": 86
+        },
+        "biblio": {
+          "volume": "12",
+          "issue": "1",
+          "first_page": "110",
+          "last_page": "110"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10919",
+          "display_name": "Deep Brain Stimulation and Movement Disorders",
+          "score": 0.9872999787330627,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2728",
+            "display_name": "Clinical Neurology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10919",
+            "display_name": "Deep Brain Stimulation and Movement Disorders",
+            "score": 0.9872999787330627,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2728",
+              "display_name": "Clinical Neurology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10085",
+            "display_name": "Parkinson's Disease Mechanisms and Treatments",
+            "score": 0.0044999998062849045,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2728",
+              "display_name": "Clinical Neurology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13966",
+            "display_name": "Neurological and metabolic disorders",
+            "score": 0.003100000089034438,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2728",
+              "display_name": "Clinical Neurology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/essential-tremor",
+            "display_name": "essential tremor",
+            "score": 1
+          },
+          {
+            "id": "https://openalex.org/keywords/prevalence",
+            "display_name": "prevalence",
+            "score": 0.9369999766349792
+          },
+          {
+            "id": "https://openalex.org/keywords/movement-disorders",
+            "display_name": "movement disorders",
+            "score": 0.9850000143051147
+          },
+          {
+            "id": "https://openalex.org/keywords/lagos",
+            "display_name": "Lagos",
+            "score": 0.5529999732971191
+          },
+          {
+            "id": "https://openalex.org/keywords/urban-population",
+            "display_name": "urban population",
+            "score": 0.7590000033378601
+          },
+          {
+            "id": "https://openalex.org/keywords/age-related-prevalence",
+            "display_name": "age-related prevalence",
+            "score": 0.6570000052452087
+          },
+          {
+            "id": "https://openalex.org/keywords/sex-differences",
+            "display_name": "sex differences",
+            "score": 0.9290000200271606
+          },
+          {
+            "id": "https://openalex.org/keywords/sub-saharan-africa",
+            "display_name": "sub-Saharan Africa",
+            "score": 0.6269999742507935
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C71924100",
+            "wikidata": "https://www.wikidata.org/wiki/Q11190",
+            "display_name": "Medicine",
+            "level": 0,
+            "score": 0.8076475262641907
+          },
+          {
+            "id": "https://openalex.org/C2780112193",
+            "wikidata": "https://www.wikidata.org/wiki/Q693519",
+            "display_name": "Essential tremor",
+            "level": 2,
+            "score": 0.6655510663986206
+          },
+          {
+            "id": "https://openalex.org/C186079640",
+            "wikidata": "https://www.wikidata.org/wiki/Q719602",
+            "display_name": "Prevalence",
+            "level": 3,
+            "score": 0.5354234576225281
+          },
+          {
+            "id": "https://openalex.org/C107130276",
+            "wikidata": "https://www.wikidata.org/wiki/Q133805",
+            "display_name": "Epidemiology",
+            "level": 2,
+            "score": 0.508693516254425
+          },
+          {
+            "id": "https://openalex.org/C2908647359",
+            "wikidata": "https://www.wikidata.org/wiki/Q2625603",
+            "display_name": "Population",
+            "level": 2,
+            "score": 0.4809555113315582
+          },
+          {
+            "id": "https://openalex.org/C16568411",
+            "wikidata": "https://www.wikidata.org/wiki/Q83042",
+            "display_name": "Neurology",
+            "level": 2,
+            "score": 0.4331696927547455
+          },
+          {
+            "id": "https://openalex.org/C149923435",
+            "wikidata": "https://www.wikidata.org/wiki/Q37732",
+            "display_name": "Demography",
+            "level": 1,
+            "score": 0.40948206186294556
+          },
+          {
+            "id": "https://openalex.org/C187212893",
+            "wikidata": "https://www.wikidata.org/wiki/Q123028",
+            "display_name": "Pediatrics",
+            "level": 1,
+            "score": 0.3594543933868408
+          },
+          {
+            "id": "https://openalex.org/C99454951",
+            "wikidata": "https://www.wikidata.org/wiki/Q932068",
+            "display_name": "Environmental health",
+            "level": 1,
+            "score": 0.27316558361053467
+          },
+          {
+            "id": "https://openalex.org/C118552586",
+            "wikidata": "https://www.wikidata.org/wiki/Q7867",
+            "display_name": "Psychiatry",
+            "level": 1,
+            "score": 0.1849849820137024
+          },
+          {
+            "id": "https://openalex.org/C142724271",
+            "wikidata": "https://www.wikidata.org/wiki/Q7208",
+            "display_name": "Pathology",
+            "level": 1,
+            "score": 0.10504746437072754
+          },
+          {
+            "id": "https://openalex.org/C144024400",
+            "wikidata": "https://www.wikidata.org/wiki/Q21201",
+            "display_name": "Sociology",
+            "level": 0,
+            "score": 0
+          }
+        ],
+        "mesh": [
+          {
+            "descriptor_ui": "D000293",
+            "descriptor_name": "Adolescent",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D000328",
+            "descriptor_name": "Adult",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D000368",
+            "descriptor_name": "Aged",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D000369",
+            "descriptor_name": "Aged, 80 and over",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D002648",
+            "descriptor_name": "Child",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D003625",
+            "descriptor_name": "Data Collection",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D005260",
+            "descriptor_name": "Female",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D006801",
+            "descriptor_name": "Humans",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D008297",
+            "descriptor_name": "Male",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D008875",
+            "descriptor_name": "Middle Aged",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D009549",
+            "descriptor_name": "Nigeria",
+            "qualifier_ui": "Q000453",
+            "qualifier_name": "epidemiology",
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D012307",
+            "descriptor_name": "Risk Factors",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D014505",
+            "descriptor_name": "Urban Population",
+            "qualifier_ui": "Q000706",
+            "qualifier_name": "statistics & numerical data",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D015995",
+            "descriptor_name": "Prevalence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D017677",
+            "descriptor_name": "Age Distribution",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D017678",
+            "descriptor_name": "Sex Distribution",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D020329",
+            "descriptor_name": "Essential Tremor",
+            "qualifier_ui": "Q000453",
+            "qualifier_name": "epidemiology",
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D055815",
+            "descriptor_name": "Young Adult",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          }
+        ],
+        "locations_count": 4,
+        "locations": [
+          {
+            "id": "doi:10.1186/1471-2377-12-110",
+            "doi": "https://doi.org/10.1186/1471-2377-12-110",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.1186/1471-2377-12-110",
+            "pdf_url": "https://bmcneurol.biomedcentral.com/counter/pdf/10.1186/1471-2377-12-110",
+            "source": {
+              "id": "https://openalex.org/S120289491",
+              "display_name": "BMC Neurology",
+              "issn_l": "1471-2377",
+              "issn": [
+                "1471-2377"
+              ],
+              "is_oa": true,
+              "is_in_doaj": true,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-scientific",
+                "cwts-core",
+                "doaj",
+                "dongbi-c",
+                "doyens",
+                "jufo-1",
+                "ki-jl-1",
+                "medline",
+                "norway-1",
+                "oarl",
+                "poland-70",
+                "russia-white-list-2",
+                "vabb-shw"
+              ],
+              "host_organization": "https://openalex.org/P4310320256",
+              "host_organization_name": "BioMed Central",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320256",
+                "https://openalex.org/P4310319965"
+              ],
+              "host_organization_lineage_names": [
+                "BioMed Central",
+                "Springer Nature"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "BMC Neurology",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:pubmedcentral.nih.gov:3488469",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3488469/",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S2764455111",
+              "display_name": "PubMed Central",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1299303238",
+              "host_organization_name": "National Institutes of Health",
+              "host_organization_lineage": [
+                "https://openalex.org/I1299303238"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "BMC Neurol",
+            "raw_type": "Text"
+          },
+          {
+            "id": "pmid:23017021",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/23017021",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306525036",
+              "display_name": "PubMed",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1299303238",
+              "host_organization_name": "National Institutes of Health",
+              "host_organization_lineage": [
+                "https://openalex.org/I1299303238"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "BMC neurology",
+            "raw_type": "Journal Article"
+          },
+          {
+            "id": "pmh:oai:doaj.org/article:ca77029ec656426b837b3303e6374eb5",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://doaj.org/article/ca77029ec656426b837b3303e6374eb5",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306401280",
+              "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "BMC Neurology, Vol 12, Iss 1, p 110 (2012)",
+            "raw_type": "article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.1186/1471-2377-12-110",
+          "doi": "https://doi.org/10.1186/1471-2377-12-110",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1186/1471-2377-12-110",
+          "pdf_url": "https://bmcneurol.biomedcentral.com/counter/pdf/10.1186/1471-2377-12-110",
+          "source": {
+            "id": "https://openalex.org/S120289491",
+            "display_name": "BMC Neurology",
+            "issn_l": "1471-2377",
+            "issn": [
+              "1471-2377"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "anvur-scientific",
+              "cwts-core",
+              "doaj",
+              "dongbi-c",
+              "doyens",
+              "jufo-1",
+              "ki-jl-1",
+              "medline",
+              "norway-1",
+              "oarl",
+              "poland-70",
+              "russia-white-list-2",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310320256",
+            "host_organization_name": "BioMed Central",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320256",
+              "https://openalex.org/P4310319965"
+            ],
+            "host_organization_lineage_names": [
+              "BioMed Central",
+              "Springer Nature"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "BMC Neurology",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [
+          {
+            "id": "https://metadata.un.org/sdg/3",
+            "score": 1,
+            "display_name": "Good health and well-being"
+          }
+        ],
+        "study_designs": [
+          {
+            "id": "https://openalex.org/study-designs/observational-study",
+            "display_name": "Observational Study"
+          }
+        ],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W2109521287.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W2109521287.grobid-xml"
+        },
+        "referenced_works_count": 30,
+        "referenced_works": [
+          "https://openalex.org/W7693540",
+          "https://openalex.org/W87674256",
+          "https://openalex.org/W1963531171",
+          "https://openalex.org/W1974300485",
+          "https://openalex.org/W1980305179",
+          "https://openalex.org/W1983504027",
+          "https://openalex.org/W1984260233",
+          "https://openalex.org/W1986097834",
+          "https://openalex.org/W1990294480",
+          "https://openalex.org/W1995366178",
+          "https://openalex.org/W1996864976",
+          "https://openalex.org/W1997800372",
+          "https://openalex.org/W2005759301",
+          "https://openalex.org/W2008476249",
+          "https://openalex.org/W2009649171",
+          "https://openalex.org/W2033607243",
+          "https://openalex.org/W2035862578",
+          "https://openalex.org/W2040979373",
+          "https://openalex.org/W2057508030",
+          "https://openalex.org/W2059484613",
+          "https://openalex.org/W2063380813",
+          "https://openalex.org/W2083430045",
+          "https://openalex.org/W2102050558",
+          "https://openalex.org/W2106756100",
+          "https://openalex.org/W2131211741",
+          "https://openalex.org/W2153079367",
+          "https://openalex.org/W2159544064",
+          "https://openalex.org/W2413638063",
+          "https://openalex.org/W2414176439",
+          "https://openalex.org/W2442270170"
+        ],
+        "related_works": [
+          "https://openalex.org/W2159544064",
+          "https://openalex.org/W2103903707",
+          "https://openalex.org/W2107902339",
+          "https://openalex.org/W1983504027",
+          "https://openalex.org/W1991963090",
+          "https://openalex.org/W2048741625",
+          "https://openalex.org/W3179092049",
+          "https://openalex.org/W2063380813",
+          "https://openalex.org/W435876810",
+          "https://openalex.org/W2064263377"
+        ],
+        "abstract_inverted_index": {
+          "12": [
+            143
+          ],
+          "17": [
+            130
+          ],
+          "36": [
+            126
+          ],
+          "234": [
+            74
+          ],
+          "1000": [
+            145
+          ],
+          "3000": [
+            52,
+            114
+          ],
+          "BACKGROUND:": [
+            0
+          ],
+          "Essential": [
+            1
+          ],
+          "tremor": [
+            2
+          ],
+          "(ET)": [
+            3
+          ],
+          "is": [
+            4,
+            17
+          ],
+          "one": [
+            5
+          ],
+          "of": [
+            6,
+            19,
+            34,
+            56,
+            71,
+            81,
+            96,
+            124,
+            136,
+            142,
+            190
+          ],
+          "the": [
+            7,
+            12,
+            32,
+            101,
+            113,
+            120
+          ],
+          "commonest": [
+            8
+          ],
+          "movement": [
+            9,
+            72
+          ],
+          "disorders": [
+            10
+          ],
+          "though": [
+            11
+          ],
+          "prevalence": [
+            13,
+            23,
+            33,
+            141,
+            153,
+            165,
+            175,
+            189,
+            198
+          ],
+          "varies": [
+            14
+          ],
+          "globally.": [
+            15
+          ],
+          "There": [
+            16
+          ],
+          "paucity": [
+            18
+          ],
+          "data": [
+            20
+          ],
+          "on": [
+            21,
+            100
+          ],
+          "ET": [
+            22,
+            35,
+            97,
+            121,
+            191
+          ],
+          "in": [
+            24,
+            36,
+            46,
+            60,
+            157,
+            161,
+            170,
+            192,
+            205
+          ],
+          "sub-Saharan": [
+            25
+          ],
+          "Africa.": [
+            26
+          ],
+          "The": [
+            27
+          ],
+          "study": [
+            28
+          ],
+          "aimed": [
+            29
+          ],
+          "to": [
+            30,
+            68,
+            119
+          ],
+          "determine": [
+            31
+          ],
+          "a": [
+            37,
+            66,
+            89,
+            133,
+            139,
+            187
+          ],
+          "Nigerian": [
+            38
+          ],
+          "community.": [
+            39
+          ],
+          "METHODS:": [
+            40
+          ],
+          "This": [
+            41
+          ],
+          "door-to-door": [
+            42
+          ],
+          "survey": [
+            43
+          ],
+          "was": [
+            44,
+            98,
+            154,
+            180
+          ],
+          "conducted": [
+            45
+          ],
+          "two": [
+            47
+          ],
+          "stages.": [
+            48
+          ],
+          "In": [
+            49
+          ],
+          "Stage": [
+            50
+          ],
+          "1,": [
+            51
+          ],
+          "randomly": [
+            53
+          ],
+          "selected": [
+            54
+          ],
+          "residents": [
+            55
+          ],
+          "an": [
+            57,
+            86
+          ],
+          "urban": [
+            58
+          ],
+          "centre": [
+            59
+          ],
+          "Lagos,": [
+            61
+          ],
+          "Nigeria,": [
+            62
+          ],
+          "were": [
+            63,
+            83
+          ],
+          "screened": [
+            64
+          ],
+          "using": [
+            65,
+            85
+          ],
+          "questionnaire": [
+            67
+          ],
+          "detect": [
+            69
+          ],
+          "symptoms": [
+            70
+          ],
+          "disorder.": [
+            73
+          ],
+          "participants": [
+            75
+          ],
+          "who": [
+            76
+          ],
+          "responded": [
+            77,
+            117
+          ],
+          "positively": [
+            78,
+            118
+          ],
+          "regarding": [
+            79
+          ],
+          "presence": [
+            80
+          ],
+          "tremors": [
+            82
+          ],
+          "rescreened": [
+            84
+          ],
+          "ET-specific": [
+            87
+          ],
+          "questionnaire,": [
+            88,
+            123
+          ],
+          "face-to-face": [
+            90
+          ],
+          "interview": [
+            91
+          ],
+          "and": [
+            92,
+            129,
+            159
+          ],
+          "neurological": [
+            93
+          ],
+          "examination.": [
+            94
+          ],
+          "Diagnosis": [
+            95
+          ],
+          "based": [
+            99
+          ],
+          "Movement": [
+            102
+          ],
+          "Disorders": [
+            103
+          ],
+          "Society": [
+            104
+          ],
+          "(MDS)": [
+            105
+          ],
+          "consensus": [
+            106
+          ],
+          "diagnostic": [
+            107
+          ],
+          "criteria": [
+            108
+          ],
+          "for": [
+            109
+          ],
+          "ET.": [
+            110
+          ],
+          "RESULTS:": [
+            111
+          ],
+          "Of": [
+            112
+          ],
+          "participants,": [
+            115
+          ],
+          "forty": [
+            116
+          ],
+          "screening": [
+            122
+          ],
+          "which": [
+            125
+          ],
+          "(19": [
+            127
+          ],
+          "females": [
+            128
+          ],
+          "males)": [
+            131
+          ],
+          "had": [
+            132
+          ],
+          "final": [
+            134
+          ],
+          "diagnosis": [
+            135
+          ],
+          "ET,": [
+            137
+          ],
+          "giving": [
+            138
+          ],
+          "crude": [
+            140
+          ],
+          "per": [
+            144,
+            182
+          ],
+          "(95%": [
+            146
+          ],
+          "CI": [
+            147
+          ],
+          "=": [
+            148
+          ],
+          "8.1-": [
+            149
+          ],
+          "15.9).": [
+            150
+          ],
+          "Gender": [
+            151
+          ],
+          "specific": [
+            152,
+            164
+          ],
+          "10.3": [
+            155
+          ],
+          "/1000": [
+            156
+          ],
+          "males": [
+            158
+          ],
+          "14.3/1000": [
+            160
+          ],
+          "females.": [
+            162
+          ],
+          "Age": [
+            163,
+            173
+          ],
+          "increased": [
+            166
+          ],
+          "with": [
+            167,
+            195,
+            199
+          ],
+          "advancing": [
+            168,
+            200
+          ],
+          "age": [
+            169,
+            201
+          ],
+          "both": [
+            171
+          ],
+          "sexes.": [
+            172
+          ],
+          "adjusted": [
+            174
+          ],
+          "(WHO": [
+            176
+          ],
+          "New": [
+            177
+          ],
+          "world": [
+            178
+          ],
+          "population)": [
+            179
+          ],
+          "23.8": [
+            181
+          ],
+          "1000.": [
+            183
+          ],
+          "CONCLUSIONS:": [
+            184
+          ],
+          "We": [
+            185
+          ],
+          "documented": [
+            186
+          ],
+          "high": [
+            188
+          ],
+          "this": [
+            193
+          ],
+          "study,": [
+            194
+          ],
+          "typical": [
+            196
+          ],
+          "increasing": [
+            197
+          ],
+          "as": [
+            202
+          ],
+          "previously": [
+            203
+          ],
+          "reported": [
+            204
+          ],
+          "other": [
+            206
+          ],
+          "populations.": [
+            207
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2109521287",
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2023,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2022,
+            "cited_by_count": 3
+          },
+          {
+            "year": 2021,
+            "cited_by_count": 3
+          },
+          {
+            "year": 2020,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2018,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2017,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2015,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2014,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-13T07:27:06.082647",
+        "created_date": "2016-06-24T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W4224312672",
+        "doi": "https://doi.org/10.29014/ns.2021.27",
+        "title": "Psychological and neurocognitive aspects of essential tremor: a narrative review",
+        "display_name": "Psychological and neurocognitive aspects of essential tremor: a narrative review",
+        "alternate_titles": [
+          "Psichologiniai ir neurokognityviniai esencialinio tremoro aspektai: naratyvinė apžvalga"
+        ],
+        "relevance_score": 8.34743,
+        "publication_year": 2021,
+        "publication_date": "2021-12-30",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W4224312672",
+          "doi": "https://doi.org/10.29014/ns.2021.27"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.29014/ns.2021.27",
+          "doi": "https://doi.org/10.29014/ns.2021.27",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.29014/ns.2021.27",
+          "pdf_url": "http://www.neuroseminarai.lt/wp-content/uploads/2022/04/Neuro_2021_Nr4_202-206.pdf",
+          "source": {
+            "id": "https://openalex.org/S4210205835",
+            "display_name": "Neurologijos seminarai",
+            "issn_l": "1392-3064",
+            "issn": [
+              "1392-3064",
+              "2424-5917"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "ddh",
+              "doaj"
+            ],
+            "host_organization": "https://openalex.org/P4310317508",
+            "host_organization_name": "Vilnius University Press",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310317508"
+            ],
+            "host_organization_lineage_names": [
+              "Vilnius University Press"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Neurologijos seminarai",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W4224312672"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "review",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref",
+          "doaj"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "diamond",
+          "oa_url": "http://www.neuroseminarai.lt/wp-content/uploads/2022/04/Neuro_2021_Nr4_202-206.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5054811209",
+              "display_name": "Benediktas Kaminskas",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I131736796",
+                "display_name": "Lithuanian University of Health Sciences",
+                "ror": "https://ror.org/0069bkg23",
+                "country_code": "LT",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I131736796"
+                ]
+              }
+            ],
+            "countries": [
+              "LT"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "B. Kaminskas",
+            "raw_affiliation_strings": [
+              "Lietuvos sveikatos mokslø universitetas",
+              "Lietuvos sveikatos mokslø universitetas, Medicinos fakultetas, Neurologijos klinika",
+              "Lietuvos sveikatos mokslø universitetas, Neuromokslø institutas",
+              "Neuromokslø institutas; Lietuvos sveikatos mokslø universitetas, Visuomenës sveikatos fakultetas, Sveikatos psichologijos katedra *"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Lietuvos sveikatos mokslø universitetas",
+                "institution_ids": [
+                  "https://openalex.org/I131736796"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Lietuvos sveikatos mokslø universitetas, Medicinos fakultetas, Neurologijos klinika",
+                "institution_ids": [
+                  "https://openalex.org/I131736796"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Lietuvos sveikatos mokslø universitetas, Neuromokslø institutas",
+                "institution_ids": [
+                  "https://openalex.org/I131736796"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Neuromokslø institutas; Lietuvos sveikatos mokslø universitetas, Visuomenës sveikatos fakultetas, Sveikatos psichologijos katedra *",
+                "institution_ids": [
+                  "https://openalex.org/I131736796"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5042062383",
+              "display_name": "Giedrė Gelžinienė",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I131736796",
+                "display_name": "Lithuanian University of Health Sciences",
+                "ror": "https://ror.org/0069bkg23",
+                "country_code": "LT",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I131736796"
+                ]
+              }
+            ],
+            "countries": [
+              "LT"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "G. Gelžinienė",
+            "raw_affiliation_strings": [
+              "]. Lietuvos sveikatos mokslø universitetas, Neuromokslø institutas Eiveniø g. 4, LT-50161 Kaunas",
+              "tø þmo niø,"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "]. Lietuvos sveikatos mokslø universitetas, Neuromokslø institutas Eiveniø g. 4, LT-50161 Kaunas",
+                "institution_ids": [
+                  "https://openalex.org/I131736796"
+                ]
+              },
+              {
+                "raw_affiliation_string": "tø þmo niø,",
+                "institution_ids": []
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5067951612",
+              "display_name": "G. Pšemeneckienė",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I131736796",
+                "display_name": "Lithuanian University of Health Sciences",
+                "ror": "https://ror.org/0069bkg23",
+                "country_code": "LT",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I131736796"
+                ]
+              }
+            ],
+            "countries": [
+              "LT"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "G. Pšemeneckienė",
+            "raw_affiliation_strings": [
+              "]. Lietuvos sveikatos mokslø universitetas, Neuromokslø institutas Eiveniø g. 4, LT-50161 Kaunas",
+              "tø þmo niø,"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "]. Lietuvos sveikatos mokslø universitetas, Neuromokslø institutas Eiveniø g. 4, LT-50161 Kaunas",
+                "institution_ids": [
+                  "https://openalex.org/I131736796"
+                ]
+              },
+              {
+                "raw_affiliation_string": "tø þmo niø,",
+                "institution_ids": []
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5071984427",
+              "display_name": "A. Pranckevičienė",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I131736796",
+                "display_name": "Lithuanian University of Health Sciences",
+                "ror": "https://ror.org/0069bkg23",
+                "country_code": "LT",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I131736796"
+                ]
+              }
+            ],
+            "countries": [
+              "LT"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "A. Pranckevičienė",
+            "raw_affiliation_strings": [
+              "Lithuanian University of Health Sciences"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Lithuanian University of Health Sciences",
+                "institution_ids": [
+                  "https://openalex.org/I131736796"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 1,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5054811209"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I131736796"
+        ],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": "25",
+          "issue": "4(90)",
+          "first_page": "202",
+          "last_page": "206"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10919",
+          "display_name": "Deep Brain Stimulation and Movement Disorders",
+          "score": 0.9951000213623047,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2728",
+            "display_name": "Clinical Neurology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10919",
+            "display_name": "Deep Brain Stimulation and Movement Disorders",
+            "score": 0.9951000213623047,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2728",
+              "display_name": "Clinical Neurology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10982",
+            "display_name": "Motor Control and Adaptation",
+            "score": 0.0015999999595806003,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2805",
+              "display_name": "Cognitive Neuroscience"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/28",
+              "display_name": "Neuroscience"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/1",
+              "display_name": "Life Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11123",
+            "display_name": "Obsessive-Compulsive Spectrum Disorders",
+            "score": 0.0008999999845400453,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3203",
+              "display_name": "Clinical Psychology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/32",
+              "display_name": "Psychology"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/essential-tremor",
+            "display_name": "essential tremor",
+            "score": 0.9850000143051147
+          },
+          {
+            "id": "https://openalex.org/keywords/psychological-aspects",
+            "display_name": "psychological aspects",
+            "score": 0.4860000014305115
+          },
+          {
+            "id": "https://openalex.org/keywords/cognitive-impairment",
+            "display_name": "cognitive impairment",
+            "score": 0.5070000290870667
+          },
+          {
+            "id": "https://openalex.org/keywords/emotional-symptoms",
+            "display_name": "emotional symptoms",
+            "score": 0.4390000104904175
+          },
+          {
+            "id": "https://openalex.org/keywords/motor-symptoms",
+            "display_name": "motor symptoms",
+            "score": 0.3370000123977661
+          },
+          {
+            "id": "https://openalex.org/keywords/tremor-severity",
+            "display_name": "tremor severity",
+            "score": 0.460999995470047
+          },
+          {
+            "id": "https://openalex.org/keywords/quality-of-life",
+            "display_name": "quality of life",
+            "score": 0.5339999794960022
+          },
+          {
+            "id": "https://openalex.org/keywords/anxiety",
+            "display_name": "anxiety",
+            "score": 0.7379999756813049
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C172467417",
+            "wikidata": "https://www.wikidata.org/wiki/Q1670397",
+            "display_name": "Neurocognitive",
+            "level": 3,
+            "score": 0.8703649044036865
+          },
+          {
+            "id": "https://openalex.org/C199033989",
+            "wikidata": "https://www.wikidata.org/wiki/Q1318295",
+            "display_name": "Narrative",
+            "level": 2,
+            "score": 0.7798365354537964
+          },
+          {
+            "id": "https://openalex.org/C15744967",
+            "wikidata": "https://www.wikidata.org/wiki/Q9418",
+            "display_name": "Psychology",
+            "level": 0,
+            "score": 0.6196367144584656
+          },
+          {
+            "id": "https://openalex.org/C3020000205",
+            "wikidata": "https://www.wikidata.org/wiki/Q2412849",
+            "display_name": "Narrative review",
+            "level": 2,
+            "score": 0.5486142039299011
+          },
+          {
+            "id": "https://openalex.org/C2780112193",
+            "wikidata": "https://www.wikidata.org/wiki/Q693519",
+            "display_name": "Essential tremor",
+            "level": 2,
+            "score": 0.5083925127983093
+          },
+          {
+            "id": "https://openalex.org/C180747234",
+            "wikidata": "https://www.wikidata.org/wiki/Q23373",
+            "display_name": "Cognitive psychology",
+            "level": 1,
+            "score": 0.501814603805542
+          },
+          {
+            "id": "https://openalex.org/C188147891",
+            "wikidata": "https://www.wikidata.org/wiki/Q147638",
+            "display_name": "Cognitive science",
+            "level": 1,
+            "score": 0.3742234706878662
+          },
+          {
+            "id": "https://openalex.org/C542102704",
+            "wikidata": "https://www.wikidata.org/wiki/Q183257",
+            "display_name": "Psychotherapist",
+            "level": 1,
+            "score": 0.23968252539634705
+          },
+          {
+            "id": "https://openalex.org/C169760540",
+            "wikidata": "https://www.wikidata.org/wiki/Q207011",
+            "display_name": "Neuroscience",
+            "level": 1,
+            "score": 0.22244849801063538
+          },
+          {
+            "id": "https://openalex.org/C169900460",
+            "wikidata": "https://www.wikidata.org/wiki/Q2200417",
+            "display_name": "Cognition",
+            "level": 2,
+            "score": 0.217640221118927
+          },
+          {
+            "id": "https://openalex.org/C41895202",
+            "wikidata": "https://www.wikidata.org/wiki/Q8162",
+            "display_name": "Linguistics",
+            "level": 1,
+            "score": 0.12279167771339417
+          },
+          {
+            "id": "https://openalex.org/C138885662",
+            "wikidata": "https://www.wikidata.org/wiki/Q5891",
+            "display_name": "Philosophy",
+            "level": 0,
+            "score": 0.10829749703407288
+          }
+        ],
+        "mesh": [],
+        "locations_count": 4,
+        "locations": [
+          {
+            "id": "doi:10.29014/ns.2021.27",
+            "doi": "https://doi.org/10.29014/ns.2021.27",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.29014/ns.2021.27",
+            "pdf_url": "http://www.neuroseminarai.lt/wp-content/uploads/2022/04/Neuro_2021_Nr4_202-206.pdf",
+            "source": {
+              "id": "https://openalex.org/S4210205835",
+              "display_name": "Neurologijos seminarai",
+              "issn_l": "1392-3064",
+              "issn": [
+                "1392-3064",
+                "2424-5917"
+              ],
+              "is_oa": true,
+              "is_in_doaj": true,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "ddh",
+                "doaj"
+              ],
+              "host_organization": "https://openalex.org/P4310317508",
+              "host_organization_name": "Vilnius University Press",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310317508"
+              ],
+              "host_organization_lineage_names": [
+                "Vilnius University Press"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Neurologijos seminarai",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:ojs.www4063.vu.lt:article/27605",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://www.journals.vu.lt/neurologijos_seminarai/article/view/27605",
+            "pdf_url": "https://www.journals.vu.lt/neurologijos_seminarai/article/download/27605/26905",
+            "source": {
+              "id": "https://openalex.org/S4210205835",
+              "display_name": "Neurologijos seminarai",
+              "issn_l": "1392-3064",
+              "issn": [
+                "1392-3064",
+                "2424-5917"
+              ],
+              "is_oa": true,
+              "is_in_doaj": true,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "ddh",
+                "doaj"
+              ],
+              "host_organization": "https://openalex.org/P4310317508",
+              "host_organization_name": "Vilnius University Press",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310317508"
+              ],
+              "host_organization_lineage_names": [
+                "Vilnius University Press"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "1392-3064",
+            "raw_type": "info:eu-repo/semantics/article"
+          },
+          {
+            "id": "pmh:oai:doaj.org/article:9f91ca64a9e24472ab53c996049c3307",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://doaj.org/article/9f91ca64a9e24472ab53c996049c3307",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306401280",
+              "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Neurologijos seminarai, Vol 25, Iss 4(90) (2021)",
+            "raw_type": "article"
+          },
+          {
+            "id": "pmh:oai:lsmu.lt:20.500.12512/113626",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://hdl.handle.net/20.500.12512/113626",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407055191",
+              "display_name": "Lithuanian University of Health Sciences",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "research article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.29014/ns.2021.27",
+          "doi": "https://doi.org/10.29014/ns.2021.27",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.29014/ns.2021.27",
+          "pdf_url": "http://www.neuroseminarai.lt/wp-content/uploads/2022/04/Neuro_2021_Nr4_202-206.pdf",
+          "source": {
+            "id": "https://openalex.org/S4210205835",
+            "display_name": "Neurologijos seminarai",
+            "issn_l": "1392-3064",
+            "issn": [
+              "1392-3064",
+              "2424-5917"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "ddh",
+              "doaj"
+            ],
+            "host_organization": "https://openalex.org/P4310317508",
+            "host_organization_name": "Vilnius University Press",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310317508"
+            ],
+            "host_organization_lineage_names": [
+              "Vilnius University Press"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Neurologijos seminarai",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [
+          {
+            "id": "https://metadata.un.org/sdg/3",
+            "score": 0.9537000060081482,
+            "display_name": "Good health and well-being"
+          }
+        ],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W4224312672.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W4224312672.grobid-xml"
+        },
+        "referenced_works_count": 49,
+        "referenced_works": [
+          "https://openalex.org/W1504421204",
+          "https://openalex.org/W1546205360",
+          "https://openalex.org/W1569104097",
+          "https://openalex.org/W1585759947",
+          "https://openalex.org/W1919655909",
+          "https://openalex.org/W1968997433",
+          "https://openalex.org/W1990294480",
+          "https://openalex.org/W1997435420",
+          "https://openalex.org/W1997800372",
+          "https://openalex.org/W1998788675",
+          "https://openalex.org/W1999451345",
+          "https://openalex.org/W2003857567",
+          "https://openalex.org/W2017440739",
+          "https://openalex.org/W2019613511",
+          "https://openalex.org/W2023154705",
+          "https://openalex.org/W2032090553",
+          "https://openalex.org/W2045454211",
+          "https://openalex.org/W2057931238",
+          "https://openalex.org/W2063584320",
+          "https://openalex.org/W2087670369",
+          "https://openalex.org/W2088395870",
+          "https://openalex.org/W2089915655",
+          "https://openalex.org/W2103903707",
+          "https://openalex.org/W2121393176",
+          "https://openalex.org/W2136235944",
+          "https://openalex.org/W2150014159",
+          "https://openalex.org/W2153797376",
+          "https://openalex.org/W2156254978",
+          "https://openalex.org/W2461511158",
+          "https://openalex.org/W2463705373",
+          "https://openalex.org/W2568348434",
+          "https://openalex.org/W2591972406",
+          "https://openalex.org/W2605336108",
+          "https://openalex.org/W2620768635",
+          "https://openalex.org/W2773390988",
+          "https://openalex.org/W2793954088",
+          "https://openalex.org/W2808734665",
+          "https://openalex.org/W2904629066",
+          "https://openalex.org/W2919682357",
+          "https://openalex.org/W2937818062",
+          "https://openalex.org/W2964480588",
+          "https://openalex.org/W2989462999",
+          "https://openalex.org/W2990609095",
+          "https://openalex.org/W2995538846",
+          "https://openalex.org/W3016703873",
+          "https://openalex.org/W4229535070",
+          "https://openalex.org/W4231084487",
+          "https://openalex.org/W4241142306",
+          "https://openalex.org/W4251896878"
+        ],
+        "related_works": [
+          "https://openalex.org/W7131945300",
+          "https://openalex.org/W7058557872",
+          "https://openalex.org/W4403012461",
+          "https://openalex.org/W3205433957",
+          "https://openalex.org/W2012632847",
+          "https://openalex.org/W2137509148",
+          "https://openalex.org/W4220881557",
+          "https://openalex.org/W3023512954",
+          "https://openalex.org/W3206245670",
+          "https://openalex.org/W2745852027"
+        ],
+        "abstract_inverted_index": {
+          "1": [
+            139
+          ],
+          "6": [
+            153
+          ],
+          "60": [
+            158
+          ],
+          "Lietuvos": [
+            0
+          ],
+          "sveikatos": [
+            1
+          ],
+          "mokslø": [
+            2
+          ],
+          "universitetas,": [
+            3
+          ],
+          "Neuromokslø": [
+            4
+          ],
+          "institutas": [
+            5
+          ],
+          "ÁVADAS": [
+            6
+          ],
+          "Esen": [
+            7
+          ],
+          "cia": [
+            8,
+            296
+          ],
+          "li": [
+            9,
+            51,
+            70,
+            98,
+            183,
+            297,
+            336,
+            365
+          ],
+          "nis": [
+            10,
+            52,
+            79,
+            177
+          ],
+          "tre": [
+            11,
+            59,
+            84,
+            94,
+            220,
+            299
+          ],
+          "mo": [
+            12,
+            47,
+            60,
+            85,
+            95,
+            168,
+            211,
+            221,
+            233,
+            300,
+            385
+          ],
+          "ras": [
+            13,
+            61,
+            73,
+            86,
+            96
+          ],
+          "(ET)": [
+            14
+          ],
+          "yra": [
+            15,
+            118,
+            173,
+            215
+          ],
+          "ju": [
+            16,
+            128
+          ],
+          "de": [
+            17,
+            129,
+            309,
+            325
+          ],
+          "siø": [
+            18,
+            127,
+            130
+          ],
+          "su": [
+            19,
+            131,
+            165,
+            236,
+            357
+          ],
+          "tri": [
+            20,
+            132,
+            166,
+            237
+          ],
+          "ki": [
+            21,
+            40,
+            55,
+            133,
+            167,
+            238
+          ],
+          "mas,": [
+            22,
+            114,
+            392
+          ],
+          "ku": [
+            23,
+            116,
+            332
+          ],
+          "riam": [
+            24
+          ],
+          "bû": [
+            25,
+            366
+          ],
+          "din": [
+            26
+          ],
+          "gas": [
+            27
+          ],
+          "ran": [
+            28,
+            92
+          ],
+          "kø": [
+            29,
+            93
+          ],
+          "ir": [
+            30,
+            75,
+            151,
+            273,
+            348,
+            389,
+            409
+          ],
+          "pa": [
+            31,
+            124,
+            143,
+            169,
+            189,
+            196,
+            240,
+            246,
+            321,
+            395
+          ],
+          "pil": [
+            32
+          ],
+          "do": [
+            33
+          ],
+          "mas": [
+            34,
+            110,
+            172,
+            239
+          ],
+          "gal": [
+            35
+          ],
+          "vos,": [
+            36
+          ],
+          "bal": [
+            37
+          ],
+          "so": [
+            38,
+            142,
+            181,
+            341
+          ],
+          "ar": [
+            39,
+            53,
+            111,
+            200,
+            204
+          ],
+          "tø": [
+            41,
+            160,
+            191
+          ],
+          "kû": [
+            42
+          ],
+          "no": [
+            43,
+            182,
+            259
+          ],
+          "da": [
+            44
+          ],
+          "liø": [
+            45
+          ],
+          "veiks": [
+            46
+          ],
+          "(po": [
+            48
+          ],
+          "stu": [
+            49
+          ],
+          "ra": [
+            50,
+            81,
+            112
+          ],
+          "ba": [
+            54,
+            201,
+            205
+          ],
+          "ne": [
+            56,
+            265,
+            276,
+            361
+          ],
+          "ti": [
+            57,
+            74,
+            100,
+            171,
+            339,
+            367,
+            379,
+            399
+          ],
+          "nis)": [
+            58
+          ],
+          "[1].": [
+            62
+          ],
+          "Li": [
+            63
+          ],
+          "gai": [
+            64
+          ],
+          "pro": [
+            65,
+            390
+          ],
+          "gre": [
+            66
+          ],
+          "suo": [
+            67,
+            279
+          ],
+          "jant,": [
+            68
+          ],
+          "ga": [
+            69,
+            97,
+            137,
+            335,
+            362,
+            364
+          ],
+          "at": [
+            71,
+            216,
+            316
+          ],
+          "si": [
+            72,
+            78,
+            197,
+            241,
+            322,
+            381
+          ],
+          "in": [
+            76
+          ],
+          "ten": [
+            77,
+            386
+          ],
+          "bei": [
+            80
+          ],
+          "my": [
+            82
+          ],
+          "bës": [
+            83
+          ],
+          "[2,3].": [
+            87
+          ],
+          "Stip": [
+            88
+          ],
+          "rë": [
+            89
+          ],
+          "jan": [
+            90
+          ],
+          "tis": [
+            91
+          ],
+          "kel": [
+            99
+          ],
+          "kasdie": [
+            101
+          ],
+          "niø": [
+            102
+          ],
+          "veik": [
+            103
+          ],
+          "lø,": [
+            104
+          ],
+          "to": [
+            105,
+            194,
+            224,
+            269,
+            281,
+            353
+          ],
+          "kiø": [
+            106
+          ],
+          "kaip": [
+            107
+          ],
+          "val": [
+            108
+          ],
+          "gy": [
+            109,
+            208
+          ],
+          "ðy": [
+            113
+          ],
+          "sun": [
+            115
+          ],
+          "mø.ET": [
+            117
+          ],
+          "vie": [
+            119
+          ],
+          "nas": [
+            120
+          ],
+          "la": [
+            121
+          ],
+          "biau": [
+            122
+          ],
+          "siai": [
+            123
+          ],
+          "pli": [
+            125,
+            170
+          ],
+          "tu": [
+            126
+          ],
+          "mø;": [
+            134
+          ],
+          "juo": [
+            135
+          ],
+          "ser": [
+            136
+          ],
+          "apie": [
+            138,
+            152
+          ],
+          "%": [
+            140,
+            154
+          ],
+          "vi": [
+            141,
+            346,
+            384,
+            415
+          ],
+          "sau": [
+            144
+          ],
+          "lio": [
+            145
+          ],
+          "po": [
+            146,
+            206
+          ],
+          "pu": [
+            147
+          ],
+          "lia": [
+            148,
+            359,
+            363
+          ],
+          "ci": [
+            149,
+            350
+          ],
+          "jos": [
+            150
+          ],
+          "vy": [
+            155
+          ],
+          "resniø": [
+            156
+          ],
+          "nei": [
+            157,
+            178
+          ],
+          "me": [
+            159,
+            212,
+            311
+          ],
+          "þmo": [
+            161
+          ],
+          "niø,": [
+            162
+          ],
+          "tad": [
+            163
+          ],
+          "ðio": [
+            164
+          ],
+          "daug": [
+            174
+          ],
+          "di": [
+            175,
+            248,
+            286,
+            324
+          ],
+          "des": [
+            176
+          ],
+          "Par": [
+            179
+          ],
+          "kin": [
+            180
+          ],
+          "gos": [
+            184,
+            374
+          ],
+          "[4].": [
+            185
+          ],
+          "Dau": [
+            186
+          ],
+          "gu": [
+            187
+          ],
+          "mai": [
+            188,
+            195,
+            225,
+            315
+          ],
+          "cien": [
+            190
+          ],
+          "ET": [
+            192,
+            262,
+            320,
+            356,
+            417
+          ],
+          "simp": [
+            193,
+            223,
+            352
+          ],
+          "reið": [
+            198
+          ],
+          "kia": [
+            199,
+            267
+          ],
+          "iki": [
+            202
+          ],
+          "20-øjø": [
+            203
+          ],
+          "40-øjø": [
+            207
+          ],
+          "ve": [
+            209,
+            217
+          ],
+          "ni": [
+            210,
+            413
+          ],
+          "tø,": [
+            213
+          ],
+          "nors": [
+            214
+          ],
+          "jø,": [
+            218
+          ],
+          "kai": [
+            219
+          ],
+          "ro": [
+            222,
+            271,
+            329,
+            401,
+            411
+          ],
+          "ste": [
+            226
+          ],
+          "bi": [
+            227,
+            290
+          ],
+          "mi": [
+            228,
+            232,
+            243,
+            293,
+            369
+          ],
+          "nuo": [
+            229
+          ],
+          "pat": [
+            230
+          ],
+          "gi": [
+            231,
+            403,
+            407
+          ],
+          "[5,6].": [
+            234
+          ],
+          "Ðis": [
+            235
+          ],
+          "þy": [
+            242,
+            368
+          ],
+          "dide": [
+            244
+          ],
+          "liu": [
+            245,
+            326
+          ],
+          "vel": [
+            247
+          ],
+          "mu": [
+            249,
+            250
+          ],
+          "[7].": [
+            251
+          ],
+          "Il": [
+            252
+          ],
+          "gà": [
+            253
+          ],
+          "lai": [
+            254
+          ],
+          "kà": [
+            255
+          ],
+          "bu": [
+            256,
+            283
+          ],
+          "vo": [
+            257,
+            284
+          ],
+          "ma": [
+            258,
+            360
+          ],
+          "ma,": [
+            260
+          ],
+          "kad": [
+            261,
+            319
+          ],
+          "smar": [
+            263
+          ],
+          "kiau": [
+            264
+          ],
+          "vei": [
+            266
+          ],
+          "pacien": [
+            268
+          ],
+          "ge": [
+            270,
+            288,
+            330
+          ],
+          "vës": [
+            272
+          ],
+          "stip": [
+            274
+          ],
+          "riai": [
+            275
+          ],
+          "prog": [
+            277
+          ],
+          "re": [
+            278
+          ],
+          "ja,": [
+            280
+          ],
+          "dël": [
+            282
+          ],
+          "va": [
+            285
+          ],
+          "namas": [
+            287
+          ],
+          "ry": [
+            289
+          ],
+          "niu": [
+            291,
+            294,
+            298
+          ],
+          "ðei": [
+            292
+          ],
+          "esen": [
+            295
+          ],
+          "ru": [
+            301
+          ],
+          "[1,8].": [
+            302
+          ],
+          "Ta": [
+            303
+          ],
+          "èiau": [
+            304,
+            394
+          ],
+          "pas": [
+            305
+          ],
+          "ta": [
+            306
+          ],
+          "rø": [
+            307
+          ],
+          "jø": [
+            308
+          ],
+          "ðimt": [
+            310
+          ],
+          "èiø": [
+            312
+          ],
+          "ty": [
+            313,
+            345,
+            396,
+            414
+          ],
+          "ri": [
+            314,
+            342,
+            397
+          ],
+          "sklei": [
+            317
+          ],
+          "dþia,": [
+            318
+          ],
+          "þymi": [
+            323
+          ],
+          "he": [
+            327
+          ],
+          "te": [
+            328
+          ],
+          "nið": [
+            331
+          ],
+          "mu,": [
+            333
+          ],
+          "já": [
+            334
+          ],
+          "ly": [
+            337
+          ],
+          "dë": [
+            338
+          ],
+          "sen": [
+            340
+          ],
+          "niai,": [
+            343
+          ],
+          "kogni": [
+            344
+          ],
+          "niai": [
+            347,
+            351
+          ],
+          "emo": [
+            349
+          ],
+          "mai,": [
+            354
+          ],
+          "o": [
+            355
+          ],
+          "ke": [
+            358
+          ],
+          "[8].": [
+            370
+          ],
+          "Ðios": [
+            371
+          ],
+          "ap": [
+            372
+          ],
+          "þval": [
+            373
+          ],
+          "tiks": [
+            375
+          ],
+          "las": [
+            376
+          ],
+          "-ap": [
+            377
+          ],
+          "tar": [
+            378
+          ],
+          "kla": [
+            380
+          ],
+          "fi": [
+            382
+          ],
+          "ka": [
+            383
+          ],
+          "den": [
+            387
+          ],
+          "cijas": [
+            388
+          ],
+          "ble": [
+            391
+          ],
+          "pla": [
+            393
+          ],
+          "në": [
+            398
+          ],
+          "neu": [
+            400,
+            410
+          ],
+          "lo": [
+            402
+          ],
+          "nius,": [
+            404
+          ],
+          "psi": [
+            405
+          ],
+          "cholo": [
+            406
+          ],
+          "nius": [
+            408,
+            416
+          ],
+          "kog": [
+            412
+          ],
+          "as": [
+            418
+          ],
+          "pek": [
+            419
+          ],
+          "tus.": [
+            420
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4224312672",
+        "counts_by_year": [],
+        "updated_date": "2026-12-22T07:20:16.147310",
+        "created_date": "2022-04-26T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W2272551083",
+        "doi": "https://doi.org/10.58335/textesetcontextes.310",
+        "title": "Unitarisme, conscience identitaire et résistance dans l’Aragon franquiste : discours et réalités",
+        "display_name": "Unitarisme, conscience identitaire et résistance dans l’Aragon franquiste : discours et réalités",
+        "alternate_titles": [
+          "Unitarianism, Identity Awareness and Resistance in Franco’s Aragon: Discourses and Realities"
+        ],
+        "relevance_score": 7.488472,
+        "publication_year": 2011,
+        "publication_date": "2011-12-01",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W2272551083",
+          "doi": "https://doi.org/10.58335/textesetcontextes.310",
+          "mag": "2272551083"
+        },
+        "language": "fr",
+        "primary_location": {
+          "id": "doi:10.58335/textesetcontextes.310",
+          "doi": "https://doi.org/10.58335/textesetcontextes.310",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.58335/textesetcontextes.310",
+          "pdf_url": "http://preo.u-bourgogne.fr/textesetcontextes/?do=_pdfgen_get&document=310&lang=en",
+          "source": {
+            "id": "https://openalex.org/S4387292601",
+            "display_name": "Textes et contextes",
+            "issn_l": "1961-991X",
+            "issn": [
+              "1961-991X"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "ddh",
+              "doaj",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/I4405253280",
+            "host_organization_name": "Université Bourgogne Europe",
+            "host_organization_lineage": [
+              "https://openalex.org/I4405253280"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Textes et contextes",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W2272551083"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref",
+          "doaj"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "diamond",
+          "oa_url": "http://preo.u-bourgogne.fr/textesetcontextes/?do=_pdfgen_get&document=310&lang=en",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5037427213",
+              "display_name": "Fausto Garasa",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4405258628",
+                "display_name": "Interactions Culturelles et Discursives",
+                "ror": "https://ror.org/0109gxs86",
+                "country_code": "FR",
+                "type": "facility",
+                "lineage": [
+                  "https://openalex.org/I110017253",
+                  "https://openalex.org/I4405258628"
+                ]
+              }
+            ],
+            "countries": [
+              "FR"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Fausto Garasa",
+            "raw_affiliation_strings": [
+              "Interactions Culturelles et Discursives"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Interactions Culturelles et Discursives",
+                "institution_ids": [
+                  "https://openalex.org/I4405258628"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 1,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5037427213"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I4405258628"
+        ],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 4.6265,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 2,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.90657614,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": true
+        },
+        "cited_by_percentile_year": {
+          "min": 65,
+          "max": 70
+        },
+        "biblio": {
+          "volume": null,
+          "issue": "6",
+          "first_page": "https://preo.u",
+          "last_page": "bourgogne.fr/textesetcontextes/index.php?id=310"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T13006",
+          "display_name": "Spanish History and Politics",
+          "score": 0.9940999746322632,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1202",
+            "display_name": "History"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/12",
+            "display_name": "Arts and Humanities"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T13006",
+            "display_name": "Spanish History and Politics",
+            "score": 0.9940999746322632,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1202",
+              "display_name": "History"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/12",
+              "display_name": "Arts and Humanities"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T12743",
+            "display_name": "Spanish Culture and Identity",
+            "score": 0.004900000058114529,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3316",
+              "display_name": "Cultural Studies"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13392",
+            "display_name": "History of Education in Spain",
+            "score": 0.00019999999494757503,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1202",
+              "display_name": "History"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/12",
+              "display_name": "Arts and Humanities"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/francoism",
+            "display_name": "Francoism",
+            "score": 0.8140000104904175
+          },
+          {
+            "id": "https://openalex.org/keywords/unitarism",
+            "display_name": "unitarism",
+            "score": 0.6899999976158142
+          },
+          {
+            "id": "https://openalex.org/keywords/regional-identity",
+            "display_name": "regional identity",
+            "score": 0.593999981880188
+          },
+          {
+            "id": "https://openalex.org/keywords/aragon",
+            "display_name": "Aragon",
+            "score": 0.6639999747276306
+          },
+          {
+            "id": "https://openalex.org/keywords/francoist-propaganda",
+            "display_name": "Francoist propaganda",
+            "score": 0.6579999923706055
+          },
+          {
+            "id": "https://openalex.org/keywords/regionalism",
+            "display_name": "regionalism",
+            "score": 0.640999972820282
+          },
+          {
+            "id": "https://openalex.org/keywords/repression",
+            "display_name": "repression",
+            "score": 0.4020000100135803
+          },
+          {
+            "id": "https://openalex.org/keywords/separatism",
+            "display_name": "separatism",
+            "score": 0.5080000162124634
+          },
+          {
+            "id": "https://openalex.org/keywords/nuclear-energy",
+            "display_name": "nuclear energy",
+            "score": 0.6389999985694885
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C15708023",
+            "wikidata": "https://www.wikidata.org/wiki/Q80083",
+            "display_name": "Humanities",
+            "level": 1,
+            "score": 0.6760716438293457
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0.48424622416496277
+          },
+          {
+            "id": "https://openalex.org/C142362112",
+            "wikidata": "https://www.wikidata.org/wiki/Q735",
+            "display_name": "Art",
+            "level": 0,
+            "score": 0.46040213108062744
+          },
+          {
+            "id": "https://openalex.org/C138885662",
+            "wikidata": "https://www.wikidata.org/wiki/Q5891",
+            "display_name": "Philosophy",
+            "level": 0,
+            "score": 0.3723444938659668
+          }
+        ],
+        "mesh": [],
+        "locations_count": 4,
+        "locations": [
+          {
+            "id": "doi:10.58335/textesetcontextes.310",
+            "doi": "https://doi.org/10.58335/textesetcontextes.310",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.58335/textesetcontextes.310",
+            "pdf_url": "http://preo.u-bourgogne.fr/textesetcontextes/?do=_pdfgen_get&document=310&lang=en",
+            "source": {
+              "id": "https://openalex.org/S4387292601",
+              "display_name": "Textes et contextes",
+              "issn_l": "1961-991X",
+              "issn": [
+                "1961-991X"
+              ],
+              "is_oa": true,
+              "is_in_doaj": true,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "ddh",
+                "doaj",
+                "vabb-shw"
+              ],
+              "host_organization": "https://openalex.org/I4405253280",
+              "host_organization_name": "Université Bourgogne Europe",
+              "host_organization_lineage": [
+                "https://openalex.org/I4405253280"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "journal"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Textes et contextes",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:HAL:halshs-00682091v1",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://shs.hal.science/halshs-00682091v1/document",
+            "pdf_url": "https://halshs.archives-ouvertes.fr/halshs-00682091/document",
+            "source": {
+              "id": "https://openalex.org/S4306402512",
+              "display_name": "HAL",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I4405252976",
+              "host_organization_name": "Centre pour la Communication Scientifique Directe",
+              "host_organization_lineage": [
+                "https://openalex.org/I4405252976"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "other-oa",
+            "license_id": "https://openalex.org/licenses/other-oa",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "https://preo.u-bourgogne.fr/textesetcontextes/",
+            "raw_type": "info:eu-repo/semantics/article"
+          },
+          {
+            "id": "pmh:oai:doaj.org/article:5e93d9a2a07f401bbfa572f0dc01d9d3",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://doaj.org/article/5e93d9a2a07f401bbfa572f0dc01d9d3",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306401280",
+              "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Textes & Contextes, Iss 6 (2011)",
+            "raw_type": "article"
+          },
+          {
+            "id": "mag:2272551083",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "http://revuesshs.u-bourgogne.fr/textes&contextes/document.php?id=1443",
+            "pdf_url": null,
+            "source": null,
+            "license": null,
+            "license_id": null,
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Textes et contextes",
+            "raw_type": null
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.58335/textesetcontextes.310",
+          "doi": "https://doi.org/10.58335/textesetcontextes.310",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.58335/textesetcontextes.310",
+          "pdf_url": "http://preo.u-bourgogne.fr/textesetcontextes/?do=_pdfgen_get&document=310&lang=en",
+          "source": {
+            "id": "https://openalex.org/S4387292601",
+            "display_name": "Textes et contextes",
+            "issn_l": "1961-991X",
+            "issn": [
+              "1961-991X"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "ddh",
+              "doaj",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/I4405253280",
+            "host_organization_name": "Université Bourgogne Europe",
+            "host_organization_lineage": [
+              "https://openalex.org/I4405253280"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Textes et contextes",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [
+          {
+            "id": "https://metadata.un.org/sdg/16",
+            "score": 0.6601999998092651,
+            "display_name": "Peace, justice, and strong institutions"
+          }
+        ],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W2272551083.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W2272551083.grobid-xml"
+        },
+        "referenced_works_count": 3,
+        "referenced_works": [
+          "https://openalex.org/W2062468545",
+          "https://openalex.org/W2104935061",
+          "https://openalex.org/W2763622059"
+        ],
+        "related_works": [
+          "https://openalex.org/W3200711912",
+          "https://openalex.org/W2745769313",
+          "https://openalex.org/W2234491544",
+          "https://openalex.org/W167366413",
+          "https://openalex.org/W2053117975",
+          "https://openalex.org/W2799704945",
+          "https://openalex.org/W3138593240",
+          "https://openalex.org/W4214902186",
+          "https://openalex.org/W38993781"
+        ],
+        "abstract_inverted_index": {
+          "60": [
+            197
+          ],
+          "Le": [
+            0,
+            161
+          ],
+          "discours": [
+            1,
+            44,
+            79,
+            185,
+            378
+          ],
+          "franquiste": [
+            2,
+            81,
+            135
+          ],
+          "se": [
+            3,
+            27,
+            319,
+            341,
+            367
+          ],
+          "caractérisait": [
+            4
+          ],
+          "par": [
+            5,
+            52,
+            63,
+            167,
+            258,
+            264,
+            353,
+            361,
+            388,
+            410
+          ],
+          "l‘affirmation": [
+            6
+          ],
+          "d’un": [
+            7
+          ],
+          "nationalisme": [
+            8
+          ],
+          "unitaire.": [
+            9
+          ],
+          "Malgré": [
+            10
+          ],
+          "l’influence": [
+            11
+          ],
+          "des": [
+            12,
+            96,
+            99,
+            195,
+            203,
+            206,
+            253,
+            273,
+            345
+          ],
+          "droites": [
+            13
+          ],
+          "catholiques": [
+            14
+          ],
+          "et": [
+            15,
+            26,
+            33,
+            48,
+            84,
+            98,
+            136,
+            171,
+            198,
+            209,
+            277,
+            299,
+            311,
+            334,
+            392,
+            396,
+            409
+          ],
+          "la": [
+            16,
+            94,
+            133,
+            193
+          ],
+          "phraséologie": [
+            17
+          ],
+          "empruntée": [
+            18
+          ],
+          "au": [
+            19
+          ],
+          "phalangisme,": [
+            20
+          ],
+          "il": [
+            21,
+            90,
+            148
+          ],
+          "était": [
+            22
+          ],
+          "avant": [
+            23
+          ],
+          "tout": [
+            24,
+            365
+          ],
+          "pragmatique": [
+            25
+          ],
+          "limitait": [
+            28
+          ],
+          "à": [
+            29,
+            141,
+            181,
+            205,
+            216,
+            375
+          ],
+          "légitimer": [
+            30
+          ],
+          "une": [
+            31,
+            137,
+            143,
+            228,
+            249,
+            260,
+            296,
+            322,
+            335,
+            348
+          ],
+          "guerre": [
+            32
+          ],
+          "un": [
+            34,
+            176,
+            241,
+            304,
+            377,
+            382,
+            393,
+            405
+          ],
+          "pouvoir.": [
+            35
+          ],
+          "L’Aragon,": [
+            36,
+            147
+          ],
+          "comme": [
+            37
+          ],
+          "les": [
+            38,
+            56,
+            113,
+            124,
+            224,
+            236,
+            265,
+            362
+          ],
+          "autres": [
+            39
+          ],
+          "régions": [
+            40
+          ],
+          "d’Espagne,": [
+            41
+          ],
+          "subit": [
+            42
+          ],
+          "ce": [
+            43,
+            182,
+            217
+          ],
+          "érigé": [
+            45
+          ],
+          "en": [
+            46,
+            50,
+            66,
+            73,
+            188,
+            366
+          ],
+          "propagande": [
+            47,
+            134
+          ],
+          "mis": [
+            49
+          ],
+          "scène": [
+            51
+          ],
+          "l’organisation": [
+            53
+          ],
+          "syndicale": [
+            54
+          ],
+          "unique,": [
+            55
+          ],
+          "cadres": [
+            57,
+            331
+          ],
+          "du": [
+            58,
+            212,
+            332
+          ],
+          "régime": [
+            59,
+            213,
+            333,
+            408
+          ],
+          "et,": [
+            60
+          ],
+          "bien": [
+            61,
+            344
+          ],
+          "entendu,": [
+            62
+          ],
+          "le": [
+            64,
+            78,
+            107,
+            121,
+            154,
+            184,
+            201,
+            245,
+            271,
+            283,
+            288,
+            354,
+            389
+          ],
+          "Caudillo": [
+            65
+          ],
+          "personne": [
+            67
+          ],
+          "lors": [
+            68
+          ],
+          "de": [
+            69,
+            157,
+            230,
+            232,
+            275,
+            279,
+            293,
+            312,
+            339,
+            369,
+            407
+          ],
+          "ses": [
+            70
+          ],
+          "visites": [
+            71
+          ],
+          "théâtrales": [
+            72
+          ],
+          "terres": [
+            74,
+            97
+          ],
+          "d’Aragon.": [
+            75
+          ],
+          "Bien": [
+            76
+          ],
+          "que": [
+            77,
+            132,
+            183,
+            222,
+            287,
+            403
+          ],
+          "unitariste": [
+            80
+          ],
+          "rejetât": [
+            82
+          ],
+          "division": [
+            83
+          ],
+          "séparatisme": [
+            85
+          ],
+          "associés": [
+            86
+          ],
+          "aux": [
+            87,
+            103,
+            326
+          ],
+          "particularismes": [
+            88
+          ],
+          "régionaux,": [
+            89
+          ],
+          "ne": [
+            91,
+            110,
+            151,
+            220,
+            398
+          ],
+          "put": [
+            92
+          ],
+          "nier": [
+            93
+          ],
+          "diversité": [
+            95
+          ],
+          "peuples": [
+            100
+          ],
+          "d’Espagne.": [
+            101
+          ],
+          "Confronté": [
+            102
+          ],
+          "réalités,": [
+            104
+          ],
+          "Franco,": [
+            105
+          ],
+          "pour": [
+            106,
+            244
+          ],
+          "moins": [
+            108,
+            130
+          ],
+          "pragmatique,": [
+            109
+          ],
+          "nia": [
+            111
+          ],
+          "pas": [
+            112,
+            129,
+            153
+          ],
+          "spécificités": [
+            114
+          ],
+          "locales": [
+            115
+          ],
+          "jugées": [
+            116
+          ],
+          "bénignes.": [
+            117
+          ],
+          "Il": [
+            118,
+            126
+          ],
+          "sut": [
+            119
+          ],
+          "même,": [
+            120
+          ],
+          "cas": [
+            122,
+            346
+          ],
+          "échéant,": [
+            123
+          ],
+          "instrumentaliser.": [
+            125
+          ],
+          "n’en": [
+            127
+          ],
+          "reste": [
+            128
+          ],
+          "vrai": [
+            131
+          ],
+          "indubitable": [
+            138
+          ],
+          "répression": [
+            139
+          ],
+          "mirent": [
+            140
+          ],
+          "mal": [
+            142
+          ],
+          "conscience": [
+            144,
+            323
+          ],
+          "identitaire": [
+            145
+          ],
+          "authentique.": [
+            146
+          ],
+          "est": [
+            149
+          ],
+          "vrai,": [
+            150
+          ],
+          "possédait": [
+            152
+          ],
+          "patrimoine": [
+            155
+          ],
+          "différentiel": [
+            156,
+            186
+          ],
+          "certaines": [
+            158
+          ],
+          "nationalités": [
+            159,
+            266
+          ],
+          "périphériques.": [
+            160,
+            267
+          ],
+          "régionalisme": [
+            162
+          ],
+          "aragonais": [
+            163
+          ],
+          "d’avant-guerre": [
+            164
+          ],
+          "avait": [
+            165
+          ],
+          "été": [
+            166
+          ],
+          "ailleurs": [
+            168
+          ],
+          "essentiellement": [
+            169
+          ],
+          "élitiste": [
+            170
+          ],
+          "donc": [
+            172
+          ],
+          "très": [
+            173
+          ],
+          "minoritaire.": [
+            174
+          ],
+          "Dans": [
+            175,
+            248
+          ],
+          "contexte": [
+            177
+          ],
+          "répressif,": [
+            178
+          ],
+          "rien": [
+            179
+          ],
+          "d’étonnant": [
+            180
+          ],
+          "fût": [
+            187
+          ],
+          "Aragon": [
+            189,
+            383
+          ],
+          "pratiquement": [
+            190
+          ],
+          "inexistant": [
+            191
+          ],
+          "jusqu’à": [
+            192
+          ],
+          "fin": [
+            194,
+            231
+          ],
+          "années": [
+            196,
+            225
+          ],
+          "réservé,": [
+            199
+          ],
+          "dans": [
+            200,
+            223,
+            227,
+            295,
+            343,
+            404
+          ],
+          "meilleur": [
+            202
+          ],
+          "cas,": [
+            204
+          ],
+          "élites": [
+            207
+          ],
+          "intellectuelles": [
+            208,
+            310
+          ],
+          "bourgeoises": [
+            210
+          ],
+          "proches": [
+            211
+          ],
+          "ou": [
+            214
+          ],
+          "inféodées": [
+            215
+          ],
+          "dernier.": [
+            218
+          ],
+          "Ce": [
+            219
+          ],
+          "fut": [
+            221
+          ],
+          "70,": [
+            226
+          ],
+          "atmosphère": [
+            229
+          ],
+          "règne,": [
+            233
+          ],
+          "qu’eurent": [
+            234
+          ],
+          "lieu": [
+            235
+          ],
+          "premières": [
+            237
+          ],
+          "manifestations": [
+            238
+          ],
+          "populaires": [
+            239
+          ],
+          "montrant": [
+            240
+          ],
+          "intérêt": [
+            242
+          ],
+          "sensible": [
+            243
+          ],
+          "fait": [
+            246
+          ],
+          "régional.": [
+            247
+          ],
+          "Espagne": [
+            250
+          ],
+          "qui": [
+            251
+          ],
+          "réclamait": [
+            252
+          ],
+          "changements": [
+            254,
+            327
+          ],
+          "politiques,": [
+            255
+          ],
+          "l’Aragon": [
+            256
+          ],
+          "finit": [
+            257
+          ],
+          "suivre": [
+            259
+          ],
+          "dynamique": [
+            261
+          ],
+          "déjà": [
+            262
+          ],
+          "amorcée": [
+            263
+          ],
+          "Les": [
+            268
+          ],
+          "luttes": [
+            269
+          ],
+          "contre": [
+            270
+          ],
+          "transvasement": [
+            272
+          ],
+          "eaux": [
+            274
+          ],
+          "l’Èbre": [
+            276
+          ],
+          "l’installation": [
+            278
+          ],
+          "centrales": [
+            280
+          ],
+          "nucléaires": [
+            281
+          ],
+          "sur": [
+            282
+          ],
+          "territoire": [
+            284
+          ],
+          "régional": [
+            285
+          ],
+          "ainsi": [
+            286
+          ],
+          "sentiment,": [
+            289
+          ],
+          "chez": [
+            290
+          ],
+          "certains": [
+            291,
+            330
+          ],
+          "Aragonais,": [
+            292
+          ],
+          "vivre": [
+            294
+          ],
+          "région": [
+            297
+          ],
+          "humainement": [
+            298
+          ],
+          "économiquement": [
+            300
+          ],
+          "spoliée": [
+            301
+          ],
+          "allaient": [
+            302
+          ],
+          "constituer": [
+            303
+          ],
+          "creuset": [
+            305
+          ],
+          "où,": [
+            306
+          ],
+          "sous": [
+            307
+          ],
+          "l’impulsion": [
+            308
+          ],
+          "d’élites": [
+            309
+          ],
+          "partis": [
+            313
+          ],
+          "politiques": [
+            314
+          ],
+          "encore": [
+            315
+          ],
+          "illégaux,": [
+            316
+          ],
+          "allait": [
+            317
+          ],
+          "«": [
+            318
+          ],
+          "façonner": [
+            320
+          ],
+          "»": [
+            321
+          ],
+          "régionale.": [
+            324
+          ],
+          "Face": [
+            325
+          ],
+          "apparemment": [
+            328
+          ],
+          "irréversibles,": [
+            329
+          ],
+          "droite": [
+            336
+          ],
+          "opportuniste": [
+            337
+          ],
+          "tentèrent": [
+            338
+          ],
+          "composer,": [
+            340
+          ],
+          "contentant": [
+            342
+          ],
+          "d’encourager": [
+            347
+          ],
+          "régionalisation": [
+            349
+          ],
+          "purement": [
+            350
+          ],
+          "technique": [
+            351
+          ],
+          "voulue": [
+            352
+          ],
+          "régime.": [
+            355
+          ],
+          "L’opposition": [
+            356
+          ],
+          "antifranquiste": [
+            357
+          ],
+          "multiforme,": [
+            358
+          ],
+          "mais": [
+            359
+          ],
+          "dominée": [
+            360
+          ],
+          "tendances": [
+            363
+          ],
+          "marxistes,": [
+            364
+          ],
+          "défendant": [
+            368
+          ],
+          "toute": [
+            370
+          ],
+          "visée": [
+            371
+          ],
+          "séparatiste,": [
+            372
+          ],
+          "adopta,": [
+            373
+          ],
+          "quant": [
+            374
+          ],
+          "elle,": [
+            376
+          ],
+          "éminemment": [
+            379
+          ],
+          "politique": [
+            380
+          ],
+          "où": [
+            381
+          ],
+          "victime,": [
+            384
+          ],
+          "colonisé,": [
+            385
+          ],
+          "exploité,": [
+            386
+          ],
+          "pillé": [
+            387
+          ],
+          "grand": [
+            390
+          ],
+          "capital": [
+            391
+          ],
+          "pouvoir": [
+            394
+          ],
+          "autoritaire": [
+            395
+          ],
+          "centralisé,": [
+            397
+          ],
+          "pouvait": [
+            399
+          ],
+          "trouver": [
+            400
+          ],
+          "son": [
+            401
+          ],
+          "salut": [
+            402
+          ],
+          "changement": [
+            406
+          ],
+          "l’acquisition": [
+            411
+          ],
+          "d’une": [
+            412
+          ],
+          "réelle": [
+            413
+          ],
+          "autonomie.": [
+            414
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2272551083",
+        "counts_by_year": [
+          {
+            "year": 2020,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2012,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-11T08:11:17.765722",
+        "created_date": "2016-06-24T00:00:00"
+      }
+    ],
+    "group_by": []
+  }
+}

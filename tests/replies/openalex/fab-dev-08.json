@@ -1,0 +1,4000 @@
+{
+  "status": 200,
+  "body": {
+    "meta": {
+      "count": 349810,
+      "db_response_time_ms": 256,
+      "page": 1,
+      "per_page": 5,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works with (Sheng Shi \"and\" et al) in the title, abstract, or full text",
+        "x_new_oql": "get works with (Sheng Shi \"and\" et al) in the title, abstract, or full text",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "fulltext.search",
+              "value": "Sheng Shi and et al",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=fulltext.search:Sheng Shi and et al&per_page=5",
+        "order": "best matches first",
+        "order_default": true
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W3015782770",
+        "doi": "https://doi.org/10.1038/s41431-020-0622-z",
+        "title": "Reply to Hsueh YP et al.",
+        "display_name": "Reply to Hsueh YP et al.",
+        "alternate_titles": [],
+        "relevance_score": 24.599205,
+        "publication_year": 2020,
+        "publication_date": "2020-04-09",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W3015782770",
+          "doi": "https://doi.org/10.1038/s41431-020-0622-z",
+          "mag": "3015782770",
+          "pmid": "https://pubmed.ncbi.nlm.nih.gov/32273581",
+          "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/7471462"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.1038/s41431-020-0622-z",
+          "doi": "https://doi.org/10.1038/s41431-020-0622-z",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1038/s41431-020-0622-z",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S121703463",
+            "display_name": "European Journal of Human Genetics",
+            "issn_l": "1018-4813",
+            "issn": [
+              "1018-4813",
+              "1476-5438"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "dongbi-b",
+              "doyens",
+              "jufo-2",
+              "ki-jl-1",
+              "medline",
+              "norway-1",
+              "poland-100",
+              "russia-white-list-1",
+              "vabb-shw",
+              "xinrui-top"
+            ],
+            "host_organization": "https://openalex.org/P4310319965",
+            "host_organization_name": "Springer Nature",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319965"
+            ],
+            "host_organization_lineage_names": [
+              "Springer Nature"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "European Journal of Human Genetics",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W3015782770"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "letter",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref",
+          "pubmed"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7471462/pdf/41431_2020_Article_622.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5075967263",
+              "display_name": "Sophie Nambot",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-9630-5049",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-9630-5049"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210116240",
+                "display_name": "CHU Dijon Bourgogne",
+                "ror": "https://ror.org/0377z4z10",
+                "country_code": "FR",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I4210116240"
+                ]
+              }
+            ],
+            "countries": [
+              "FR"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Sophie Nambot",
+            "raw_affiliation_strings": [
+              "Centre de Génétique et Centre de Référence Maladies Rares «Anomalies du Développement de l'Interrégion Est», Hôpital d'Enfants, CHU Dijon Bourgogne, Dijon, France. sophie.nambot@chu-dijon.fr",
+              "Centre de Génétique et Centre de Référence Maladies Rares «Anomalies du Développement de l’Interrégion Est», Hôpital d’Enfants, CHU Dijon Bourgogne, Dijon, France"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Centre de Génétique et Centre de Référence Maladies Rares «Anomalies du Développement de l'Interrégion Est», Hôpital d'Enfants, CHU Dijon Bourgogne, Dijon, France. sophie.nambot@chu-dijon.fr",
+                "institution_ids": [
+                  "https://openalex.org/I4210116240"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Centre de Génétique et Centre de Référence Maladies Rares «Anomalies du Développement de l’Interrégion Est», Hôpital d’Enfants, CHU Dijon Bourgogne, Dijon, France",
+                "institution_ids": [
+                  "https://openalex.org/I4210116240"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5041026882",
+              "display_name": "Robert F. Hevner",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-8441-1047",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-8441-1047"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4405262941",
+                "display_name": "Seattle Children's Research Institute",
+                "ror": "https://ror.org/00cz0md82",
+                "country_code": "US",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I1295499534",
+                  "https://openalex.org/I4405262941"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Robert F. Hevner",
+            "raw_affiliation_strings": [
+              "Department of Neurological Surgery, Center for Integrative Brain Research, Seattle Children's Research Institute, Seattle, WA, USA. rhevner@health.ucsd.edu",
+              "Department of Neurological Surgery, Center for Integrative Brain Research, Seattle Children’s Research Institute, Seattle, USA"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Neurological Surgery, Center for Integrative Brain Research, Seattle Children's Research Institute, Seattle, WA, USA. rhevner@health.ucsd.edu",
+                "institution_ids": [
+                  "https://openalex.org/I4405262941"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Department of Neurological Surgery, Center for Integrative Brain Research, Seattle Children’s Research Institute, Seattle, USA",
+                "institution_ids": [
+                  "https://openalex.org/I4405262941"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5057534469",
+              "display_name": "William B. Dobyns",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-7681-2844",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-7681-2844"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I201448701",
+                "display_name": "University of Washington",
+                "ror": "https://ror.org/00cvxb145",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I201448701"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4405262941",
+                "display_name": "Seattle Children's Research Institute",
+                "ror": "https://ror.org/00cz0md82",
+                "country_code": "US",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I1295499534",
+                  "https://openalex.org/I4405262941"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "William B. Dobyns",
+            "raw_affiliation_strings": [
+              "Department of Neurological Surgery, Center for Integrative Brain Research, Seattle Children's Research Institute, Seattle, WA, USA",
+              "Department of Pediatrics, Center for Integrative Brain Research, Seattle Children's Research Institute, University of Washington, Seattle, WA, USA",
+              "Department of Neurological Surgery, Center for Integrative Brain Research, Seattle Children’s Research Institute, Seattle, USA",
+              "Department of Pediatrics, Center for Integrative Brain Research, Seattle Children’s Research Institute, University of Washington, Seattle, USA"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Neurological Surgery, Center for Integrative Brain Research, Seattle Children's Research Institute, Seattle, WA, USA",
+                "institution_ids": [
+                  "https://openalex.org/I4405262941"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Department of Pediatrics, Center for Integrative Brain Research, Seattle Children's Research Institute, University of Washington, Seattle, WA, USA",
+                "institution_ids": [
+                  "https://openalex.org/I201448701",
+                  "https://openalex.org/I4405262941"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Department of Neurological Surgery, Center for Integrative Brain Research, Seattle Children’s Research Institute, Seattle, USA",
+                "institution_ids": [
+                  "https://openalex.org/I4405262941"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Department of Pediatrics, Center for Integrative Brain Research, Seattle Children’s Research Institute, University of Washington, Seattle, USA",
+                "institution_ids": [
+                  "https://openalex.org/I201448701",
+                  "https://openalex.org/I4405262941"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 2,
+        "institutions_distinct_count": 3,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5041026882",
+          "https://openalex.org/A5075967263"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I4210116240",
+          "https://openalex.org/I4405262941"
+        ],
+        "apc_list": {
+          "value": 2400,
+          "currency": "EUR",
+          "value_usd": 3000
+        },
+        "apc_paid": null,
+        "fwci": null,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": null,
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": "28",
+          "issue": "8",
+          "first_page": "999",
+          "last_page": "999"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T11772",
+          "display_name": "Genetics and Neurodevelopmental Disorders",
+          "score": 0.9961000084877014,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1311",
+            "display_name": "Genetics"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T11772",
+            "display_name": "Genetics and Neurodevelopmental Disorders",
+            "score": 0.9961000084877014,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1311",
+              "display_name": "Genetics"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/13",
+              "display_name": "Biochemistry, Genetics and Molecular Biology"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/1",
+              "display_name": "Life Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10106",
+            "display_name": "Autism Spectrum Disorder Research",
+            "score": 0.002199999988079071,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2805",
+              "display_name": "Cognitive Neuroscience"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/28",
+              "display_name": "Neuroscience"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/1",
+              "display_name": "Life Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11642",
+            "display_name": "Genomics and Rare Diseases",
+            "score": 0.0005000000237487257,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1311",
+              "display_name": "Genetics"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/13",
+              "display_name": "Biochemistry, Genetics and Molecular Biology"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/1",
+              "display_name": "Life Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/tbr1",
+            "display_name": "Tbr1",
+            "score": 0.9890000224113464
+          },
+          {
+            "id": "https://openalex.org/keywords/de-novo-mutations",
+            "display_name": "de novo mutations",
+            "score": 0.9520000219345093
+          },
+          {
+            "id": "https://openalex.org/keywords/intellectual-disability",
+            "display_name": "intellectual disability",
+            "score": 0.8690000176429749
+          },
+          {
+            "id": "https://openalex.org/keywords/autistic-traits",
+            "display_name": "autistic traits",
+            "score": 0.9179999828338623
+          },
+          {
+            "id": "https://openalex.org/keywords/neurocognitive-phenotype",
+            "display_name": "neurocognitive phenotype",
+            "score": 0.7319999933242798
+          },
+          {
+            "id": "https://openalex.org/keywords/haploinsufficiency",
+            "display_name": "haploinsufficiency",
+            "score": 0.9340000152587891
+          },
+          {
+            "id": "https://openalex.org/keywords/genetics-of-autism",
+            "display_name": "autism genetics",
+            "score": 0.36000001430511475
+          },
+          {
+            "id": "https://openalex.org/keywords/odor-discrimination",
+            "display_name": "odor discrimination",
+            "score": 0.6990000009536743
+          },
+          {
+            "id": "https://openalex.org/keywords/amygdala-projections",
+            "display_name": "amygdala projections",
+            "score": 0.6959999799728394
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C86803240",
+            "wikidata": "https://www.wikidata.org/wiki/Q420",
+            "display_name": "Biology",
+            "level": 0,
+            "score": 0.4328981041908264
+          },
+          {
+            "id": "https://openalex.org/C54355233",
+            "wikidata": "https://www.wikidata.org/wiki/Q7162",
+            "display_name": "Genetics",
+            "level": 1,
+            "score": 0.4002435803413391
+          },
+          {
+            "id": "https://openalex.org/C70721500",
+            "wikidata": "https://www.wikidata.org/wiki/Q177005",
+            "display_name": "Computational biology",
+            "level": 1,
+            "score": 0.3644983172416687
+          }
+        ],
+        "mesh": [
+          {
+            "descriptor_ui": "D001321",
+            "descriptor_name": "Autistic Disorder",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D006801",
+            "descriptor_name": "Humans",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D010641",
+            "descriptor_name": "Phenotype",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          }
+        ],
+        "locations_count": 4,
+        "locations": [
+          {
+            "id": "doi:10.1038/s41431-020-0622-z",
+            "doi": "https://doi.org/10.1038/s41431-020-0622-z",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1038/s41431-020-0622-z",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S121703463",
+              "display_name": "European Journal of Human Genetics",
+              "issn_l": "1018-4813",
+              "issn": [
+                "1018-4813",
+                "1476-5438"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-class-a",
+                "anvur-scientific",
+                "cwts-core",
+                "dongbi-b",
+                "doyens",
+                "jufo-2",
+                "ki-jl-1",
+                "medline",
+                "norway-1",
+                "poland-100",
+                "russia-white-list-1",
+                "vabb-shw",
+                "xinrui-top"
+              ],
+              "host_organization": "https://openalex.org/P4310319965",
+              "host_organization_name": "Springer Nature",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319965"
+              ],
+              "host_organization_lineage_names": [
+                "Springer Nature"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "European Journal of Human Genetics",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:pubmedcentral.nih.gov:7471462",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7471462/",
+            "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7471462/pdf/41431_2020_Article_622.pdf",
+            "source": {
+              "id": "https://openalex.org/S2764455111",
+              "display_name": "PubMed Central",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1299303238",
+              "host_organization_name": "National Institutes of Health",
+              "host_organization_lineage": [
+                "https://openalex.org/I1299303238"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Eur J Hum Genet",
+            "raw_type": "Text"
+          },
+          {
+            "id": "pmid:32273581",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/32273581",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306525036",
+              "display_name": "PubMed",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1299303238",
+              "host_organization_name": "National Institutes of Health",
+              "host_organization_lineage": [
+                "https://openalex.org/I1299303238"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "European journal of human genetics : EJHG",
+            "raw_type": "Letter"
+          },
+          {
+            "id": "pmh:oai:escholarship.org:ark:/13030/qt2ws5s0m5",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://escholarship.org/uc/item/2ws5s0m5",
+            "pdf_url": "https://escholarship.org/content/qt2ws5s0m5/qt2ws5s0m5.pdf",
+            "source": {
+              "id": "https://openalex.org/S4306400115",
+              "display_name": "eScholarship (California Digital Library)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I2801248553",
+              "host_organization_name": "California Digital Library",
+              "host_organization_lineage": [
+                "https://openalex.org/I2801248553"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "European Journal of Human Genetics, vol 28, iss 8",
+            "raw_type": "article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:pubmedcentral.nih.gov:7471462",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7471462/",
+          "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7471462/pdf/41431_2020_Article_622.pdf",
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Eur J Hum Genet",
+          "raw_type": "Text"
+        },
+        "sustainable_development_goals": [
+          {
+            "id": "https://metadata.un.org/sdg/3",
+            "display_name": "Good health and well-being",
+            "score": 0.9391000270843506
+          }
+        ],
+        "study_designs": [],
+        "awards": [
+          {
+            "id": "https://openalex.org/G2605192413",
+            "display_name": "Development and Malformations of the Dentate Gyrus",
+            "funder_award_id": "R01NS092339",
+            "funder_id": "https://openalex.org/F4320337359",
+            "funder_display_name": "National Institute of Neurological Disorders and Stroke"
+          }
+        ],
+        "funders": [
+          {
+            "id": "https://openalex.org/F4320337359",
+            "display_name": "National Institute of Neurological Disorders and Stroke",
+            "ror": "https://ror.org/01s5ya894"
+          }
+        ],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W3015782770.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W3015782770.grobid-xml"
+        },
+        "referenced_works_count": 4,
+        "referenced_works": [
+          "https://openalex.org/W2016532227",
+          "https://openalex.org/W2029245198",
+          "https://openalex.org/W2922080893",
+          "https://openalex.org/W3004386091"
+        ],
+        "related_works": [
+          "https://openalex.org/W2016532227",
+          "https://openalex.org/W3015689075",
+          "https://openalex.org/W4290779878",
+          "https://openalex.org/W2922080893",
+          "https://openalex.org/W2160547162",
+          "https://openalex.org/W2980116089",
+          "https://openalex.org/W4404445225",
+          "https://openalex.org/W2078696183",
+          "https://openalex.org/W2896715898",
+          "https://openalex.org/W7214578048"
+        ],
+        "abstract_inverted_index": null,
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3015782770",
+        "counts_by_year": [],
+        "updated_date": "2026-12-17T07:06:39.104651",
+        "created_date": "2020-04-17T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W7213314177",
+        "doi": "https://doi.org/10.55959/msu0320-8095-13-68-3-1",
+        "title": "Kang Sheng in Moscow (1933–1937)",
+        "display_name": "Kang Sheng in Moscow (1933–1937)",
+        "alternate_titles": [],
+        "relevance_score": 18.789574,
+        "publication_year": 2024,
+        "publication_date": "2024-12-06",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W7213314177",
+          "doi": "https://doi.org/10.55959/msu0320-8095-13-68-3-1"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.55959/msu0320-8095-13-68-3-1",
+          "doi": "https://doi.org/10.55959/msu0320-8095-13-68-3-1",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.55959/msu0320-8095-13-68-3-1",
+          "pdf_url": "https://oriental-msu.ru/upload/iblock/23e/8xravm631t12pwto0m4q7y3eazljjjpz/2024_3_01_pp005_035.pdf",
+          "source": {
+            "id": "https://openalex.org/S7407064888",
+            "display_name": "Vestnik Moskovskogo universiteta Seriya 13 Vostokovedenie",
+            "issn_l": "0320-8095",
+            "issn": [
+              "0320-8095"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "russia-white-list-3"
+            ],
+            "host_organization": "https://openalex.org/P4404680228",
+            "host_organization_name": "Moscow University Press",
+            "host_organization_lineage": [
+              "https://openalex.org/P4404680228"
+            ],
+            "host_organization_lineage_names": [
+              "Moscow University Press"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc",
+          "license_id": "https://openalex.org/licenses/cc-by-nc",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Vestnik Moskovskogo universiteta. Seriya 13. Vostokovedenie",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W7213314177"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "hybrid",
+          "oa_url": "https://oriental-msu.ru/upload/iblock/23e/8xravm631t12pwto0m4q7y3eazljjjpz/2024_3_01_pp005_035.pdf",
+          "any_repository_has_fulltext": false
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5007120863",
+              "display_name": "Alexander V. Pantsov",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I139787848",
+                "display_name": "Capital University",
+                "ror": "https://ror.org/00jy9e726",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I139787848"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Alexander V. Pantsov",
+            "raw_affiliation_strings": [
+              "Capital University , Columbus , USA;"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Capital University , Columbus , USA;",
+                "institution_ids": [
+                  "https://openalex.org/I139787848"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 1,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5007120863"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I139787848"
+        ],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": null,
+          "issue": "2024-3",
+          "first_page": "5",
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T11070",
+          "display_name": "Soviet and Russian History",
+          "score": 0.8500999808311462,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3320",
+            "display_name": "Political Science and International Relations"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T11070",
+            "display_name": "Soviet and Russian History",
+            "score": 0.8500999808311462,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3320",
+              "display_name": "Political Science and International Relations"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10893",
+            "display_name": "Chinese history and philosophy",
+            "score": 0.13269999623298645,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1202",
+              "display_name": "History"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/12",
+              "display_name": "Arts and Humanities"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13135",
+            "display_name": "Communism, Protests, Social Movements",
+            "score": 0.010200000368058681,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3312",
+              "display_name": "Sociology and Political Science"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/kang-sheng",
+            "display_name": "Kang Sheng",
+            "score": 1
+          },
+          {
+            "id": "https://openalex.org/keywords/comintern",
+            "display_name": "Comintern",
+            "score": 0.6919999718666077
+          },
+          {
+            "id": "https://openalex.org/keywords/communist-party-of-china",
+            "display_name": "Chinese Communist Party",
+            "score": 0.7379999756813049
+          },
+          {
+            "id": "https://openalex.org/keywords/wang-ming",
+            "display_name": "Wang Ming",
+            "score": 0.7059999704360962
+          },
+          {
+            "id": "https://openalex.org/keywords/political-repression",
+            "display_name": "political repression",
+            "score": 0.5260000228881836
+          },
+          {
+            "id": "https://openalex.org/keywords/comintern-executive-committee",
+            "display_name": "Comintern Executive Committee",
+            "score": 0.7559999823570251
+          },
+          {
+            "id": "https://openalex.org/keywords/sino-soviet-relations",
+            "display_name": "Sino-Soviet relations",
+            "score": 0.6330000162124634
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C86532276",
+            "wikidata": "https://www.wikidata.org/wiki/Q1184065",
+            "display_name": "Delegation",
+            "level": 2,
+            "score": 0.757099986076355
+          },
+          {
+            "id": "https://openalex.org/C94625758",
+            "wikidata": "https://www.wikidata.org/wiki/Q7163",
+            "display_name": "Politics",
+            "level": 2,
+            "score": 0.6154000163078308
+          },
+          {
+            "id": "https://openalex.org/C542948173",
+            "wikidata": "https://www.wikidata.org/wiki/Q6186",
+            "display_name": "Communism",
+            "level": 3,
+            "score": 0.555400013923645
+          },
+          {
+            "id": "https://openalex.org/C48103436",
+            "wikidata": "https://www.wikidata.org/wiki/Q599031",
+            "display_name": "State (computer science)",
+            "level": 2,
+            "score": 0.5537999868392944
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0.47360000014305115
+          },
+          {
+            "id": "https://openalex.org/C2778983918",
+            "wikidata": "https://www.wikidata.org/wiki/Q188830",
+            "display_name": "Wife",
+            "level": 2,
+            "score": 0.47130000591278076
+          },
+          {
+            "id": "https://openalex.org/C199539241",
+            "wikidata": "https://www.wikidata.org/wiki/Q7748",
+            "display_name": "Law",
+            "level": 1,
+            "score": 0.45559999346733093
+          },
+          {
+            "id": "https://openalex.org/C191935318",
+            "wikidata": "https://www.wikidata.org/wiki/Q148",
+            "display_name": "China",
+            "level": 2,
+            "score": 0.4311999976634979
+          },
+          {
+            "id": "https://openalex.org/C144024400",
+            "wikidata": "https://www.wikidata.org/wiki/Q21201",
+            "display_name": "Sociology",
+            "level": 0,
+            "score": 0.33820000290870667
+          },
+          {
+            "id": "https://openalex.org/C2780312720",
+            "wikidata": "https://www.wikidata.org/wiki/Q5689100",
+            "display_name": "Head (geology)",
+            "level": 2,
+            "score": 0.32429999113082886
+          },
+          {
+            "id": "https://openalex.org/C2778137410",
+            "wikidata": "https://www.wikidata.org/wiki/Q2732820",
+            "display_name": "Government (linguistics)",
+            "level": 2,
+            "score": 0.3222000002861023
+          },
+          {
+            "id": "https://openalex.org/C2781046721",
+            "wikidata": "https://www.wikidata.org/wiki/Q28108",
+            "display_name": "Political system",
+            "level": 4,
+            "score": 0.29670000076293945
+          },
+          {
+            "id": "https://openalex.org/C2992884035",
+            "wikidata": "https://www.wikidata.org/wiki/Q7551229",
+            "display_name": "Social life",
+            "level": 2,
+            "score": 0.26570001244544983
+          },
+          {
+            "id": "https://openalex.org/C2777189325",
+            "wikidata": "https://www.wikidata.org/wiki/Q61022630",
+            "display_name": "Officer",
+            "level": 2,
+            "score": 0.26080000400543213
+          },
+          {
+            "id": "https://openalex.org/C169093310",
+            "wikidata": "https://www.wikidata.org/wiki/Q3702971",
+            "display_name": "Personally identifiable information",
+            "level": 2,
+            "score": 0.2587999999523163
+          }
+        ],
+        "mesh": [],
+        "locations_count": 1,
+        "locations": [
+          {
+            "id": "doi:10.55959/msu0320-8095-13-68-3-1",
+            "doi": "https://doi.org/10.55959/msu0320-8095-13-68-3-1",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.55959/msu0320-8095-13-68-3-1",
+            "pdf_url": "https://oriental-msu.ru/upload/iblock/23e/8xravm631t12pwto0m4q7y3eazljjjpz/2024_3_01_pp005_035.pdf",
+            "source": {
+              "id": "https://openalex.org/S7407064888",
+              "display_name": "Vestnik Moskovskogo universiteta Seriya 13 Vostokovedenie",
+              "issn_l": "0320-8095",
+              "issn": [
+                "0320-8095"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "russia-white-list-3"
+              ],
+              "host_organization": "https://openalex.org/P4404680228",
+              "host_organization_name": "Moscow University Press",
+              "host_organization_lineage": [
+                "https://openalex.org/P4404680228"
+              ],
+              "host_organization_lineage_names": [
+                "Moscow University Press"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by-nc",
+            "license_id": "https://openalex.org/licenses/cc-by-nc",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Vestnik Moskovskogo universiteta. Seriya 13. Vostokovedenie",
+            "raw_type": "journal-article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.55959/msu0320-8095-13-68-3-1",
+          "doi": "https://doi.org/10.55959/msu0320-8095-13-68-3-1",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.55959/msu0320-8095-13-68-3-1",
+          "pdf_url": "https://oriental-msu.ru/upload/iblock/23e/8xravm631t12pwto0m4q7y3eazljjjpz/2024_3_01_pp005_035.pdf",
+          "source": {
+            "id": "https://openalex.org/S7407064888",
+            "display_name": "Vestnik Moskovskogo universiteta Seriya 13 Vostokovedenie",
+            "issn_l": "0320-8095",
+            "issn": [
+              "0320-8095"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "russia-white-list-3"
+            ],
+            "host_organization": "https://openalex.org/P4404680228",
+            "host_organization_name": "Moscow University Press",
+            "host_organization_lineage": [
+              "https://openalex.org/P4404680228"
+            ],
+            "host_organization_lineage_names": [
+              "Moscow University Press"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc",
+          "license_id": "https://openalex.org/licenses/cc-by-nc",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Vestnik Moskovskogo universiteta. Seriya 13. Vostokovedenie",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W7213314177.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W7213314177.grobid-xml"
+        },
+        "referenced_works_count": 4,
+        "referenced_works": [
+          "https://openalex.org/W597508990",
+          "https://openalex.org/W2914675732",
+          "https://openalex.org/W4322775218",
+          "https://openalex.org/W4388338711"
+        ],
+        "related_works": [
+          "https://openalex.org/W2202501261",
+          "https://openalex.org/W4410078266",
+          "https://openalex.org/W2354437596",
+          "https://openalex.org/W2936891832",
+          "https://openalex.org/W4327812263",
+          "https://openalex.org/W2036952430",
+          "https://openalex.org/W2078513364",
+          "https://openalex.org/W593989724",
+          "https://openalex.org/W2109025490",
+          "https://openalex.org/W7203796902"
+        ],
+        "abstract_inverted_index": {
+          "1933": [
+            40
+          ],
+          "The": [
+            0,
+            101,
+            187
+          ],
+          "head": [
+            1,
+            18,
+            150
+          ],
+          "of": [
+            2,
+            6,
+            19,
+            30,
+            33,
+            66,
+            112,
+            128,
+            136,
+            146
+          ],
+          "all": [
+            3
+          ],
+          "secret": [
+            4
+          ],
+          "services": [
+            5
+          ],
+          "the": [
+            7,
+            16,
+            20,
+            24,
+            31,
+            34,
+            53,
+            62,
+            109,
+            132,
+            143,
+            147,
+            152,
+            185
+          ],
+          "Chinese": [
+            8,
+            163,
+            181
+          ],
+          "Communist": [
+            9
+          ],
+          "Party,": [
+            10
+          ],
+          "Kang": [
+            11,
+            92,
+            113,
+            170,
+            200
+          ],
+          "Sheng": [
+            12,
+            171
+          ],
+          "(1898–1975),": [
+            13
+          ],
+          "served": [
+            14,
+            202
+          ],
+          "as": [
+            15,
+            27,
+            56,
+            122,
+            124,
+            203
+          ],
+          "deputy": [
+            17
+          ],
+          "CCP": [
+            21,
+            148
+          ],
+          "delegation": [
+            22,
+            149
+          ],
+          "to": [
+            23,
+            41,
+            73,
+            81,
+            84,
+            151
+          ],
+          "Comintern": [
+            25,
+            35,
+            153
+          ],
+          "and": [
+            26,
+            95,
+            138,
+            160
+          ],
+          "a": [
+            28,
+            126
+          ],
+          "member": [
+            29
+          ],
+          "Presidium": [
+            32
+          ],
+          "Executive": [
+            36
+          ],
+          "Committee": [
+            37
+          ],
+          "(ECCI)": [
+            38
+          ],
+          "from": [
+            39,
+            86,
+            108,
+            125
+          ],
+          "1937.": [
+            42
+          ],
+          "However,": [
+            43
+          ],
+          "until": [
+            44
+          ],
+          "recently,": [
+            45
+          ],
+          "little": [
+            46
+          ],
+          "was": [
+            47,
+            70,
+            172,
+            193
+          ],
+          "known": [
+            48
+          ],
+          "about": [
+            49
+          ],
+          "his": [
+            50,
+            57,
+            156,
+            204
+          ],
+          "life": [
+            51
+          ],
+          "in": [
+            52,
+            177,
+            184,
+            190
+          ],
+          "Soviet": [
+            54
+          ],
+          "Union,": [
+            55
+          ],
+          "personal": [
+            58,
+            110,
+            144
+          ],
+          "file,": [
+            59,
+            88
+          ],
+          "held": [
+            60
+          ],
+          "at": [
+            61,
+            120,
+            131
+          ],
+          "Russian": [
+            63,
+            133
+          ],
+          "State": [
+            64,
+            134
+          ],
+          "Archive": [
+            65,
+            135
+          ],
+          "Recent": [
+            67
+          ],
+          "History": [
+            68,
+            140
+          ],
+          "(RGANI),": [
+            69
+          ],
+          "not": [
+            71,
+            173
+          ],
+          "accessible": [
+            72
+          ],
+          "researchers.": [
+            74
+          ],
+          "Only": [
+            75
+          ],
+          "now": [
+            76
+          ],
+          "has": [
+            77
+          ],
+          "it": [
+            78
+          ],
+          "become": [
+            79
+          ],
+          "possible": [
+            80
+          ],
+          "introduce": [
+            82
+          ],
+          "readers": [
+            83
+          ],
+          "documents": [
+            85,
+            167
+          ],
+          "this": [
+            87
+          ],
+          "shedding": [
+            89
+          ],
+          "light": [
+            90
+          ],
+          "on": [
+            91
+          ],
+          "Sheng’s": [
+            93,
+            114
+          ],
+          "political": [
+            94
+          ],
+          "organizational": [
+            96
+          ],
+          "activities": [
+            97,
+            192
+          ],
+          "during": [
+            98
+          ],
+          "that": [
+            99,
+            169
+          ],
+          "period.": [
+            100
+          ],
+          "presented": [
+            102
+          ],
+          "information": [
+            103
+          ],
+          "is": [
+            104
+          ],
+          "complemented": [
+            105
+          ],
+          "by": [
+            106,
+            196
+          ],
+          "materials": [
+            107
+          ],
+          "file": [
+            111
+          ],
+          "wife,": [
+            115
+          ],
+          "Cao": [
+            116
+          ],
+          "Yi’ou,": [
+            117
+          ],
+          "also": [
+            118
+          ],
+          "housed": [
+            119
+          ],
+          "RGANI,": [
+            121
+          ],
+          "well": [
+            123
+          ],
+          "range": [
+            127
+          ],
+          "lesser-known": [
+            129
+          ],
+          "collections": [
+            130
+          ],
+          "Social": [
+            137
+          ],
+          "Political": [
+            139
+          ],
+          "(RGASPI),": [
+            141
+          ],
+          "including": [
+            142
+          ],
+          "files": [
+            145
+          ],
+          "Wang": [
+            154,
+            197
+          ],
+          "Ming,": [
+            155,
+            198
+          ],
+          "wife": [
+            157
+          ],
+          "Meng": [
+            158
+          ],
+          "Qingshu,": [
+            159
+          ],
+          "many": [
+            161
+          ],
+          "other": [
+            162
+          ],
+          "communists.": [
+            164
+          ],
+          "All": [
+            165
+          ],
+          "these": [
+            166
+          ],
+          "indicate": [
+            168
+          ],
+          "an": [
+            174
+          ],
+          "independent": [
+            175
+          ],
+          "figure": [
+            176
+          ],
+          "organizing": [
+            178
+          ],
+          "repressions": [
+            179
+          ],
+          "against": [
+            180
+          ],
+          "communists": [
+            182
+          ],
+          "working": [
+            183
+          ],
+          "USSR.": [
+            186
+          ],
+          "leading": [
+            188
+          ],
+          "role": [
+            189
+          ],
+          "such": [
+            191
+          ],
+          "undoubtedly": [
+            194
+          ],
+          "played": [
+            195
+          ],
+          "while": [
+            199
+          ],
+          "mostly": [
+            201
+          ],
+          "subordinate.": [
+            205
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7213314177",
+        "counts_by_year": [],
+        "updated_date": "2026-12-05T11:01:43.913822",
+        "created_date": "2026-09-16T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W2120616223",
+        "doi": "https://doi.org/10.1515/tlir.2008.012",
+        "title": "Shi … de focus clefts in Mandarin Chinese",
+        "display_name": "Shi … de focus clefts in Mandarin Chinese",
+        "alternate_titles": [],
+        "relevance_score": 18.045649,
+        "publication_year": 2008,
+        "publication_date": "2008-01-01",
+        "publication_date_precision": "month",
+        "ids": {
+          "openalex": "https://openalex.org/W2120616223",
+          "doi": "https://doi.org/10.1515/tlir.2008.012",
+          "mag": "2120616223"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.1515/tlir.2008.012",
+          "doi": "https://doi.org/10.1515/tlir.2008.012",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1515/tlir.2008.012",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S150241694",
+            "display_name": "The Linguistic Review",
+            "issn_l": "0167-6318",
+            "issn": [
+              "0167-6318",
+              "1613-3676"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "erih-plus",
+              "jufo-3",
+              "norway-2",
+              "poland-100",
+              "russia-white-list-2",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310313990",
+            "host_organization_name": "De Gruyter",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310313990"
+            ],
+            "host_organization_lineage_names": [
+              "De Gruyter"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "The Linguistic Review",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W2120616223"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://shs.hal.science/halshs-01574252v1/file/Cleft%20TLR%202008.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5043250278",
+              "display_name": "Waltraud Paul",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-6154-4536",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-6154-4536"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I1294671590",
+                "display_name": "Centre National de la Recherche Scientifique",
+                "ror": "https://ror.org/02feahw73",
+                "country_code": "FR",
+                "type": "government",
+                "lineage": [
+                  "https://openalex.org/I1294671590"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4210116870",
+                "display_name": "Centre de Recherches Linguistiques sur l'Asie Orientale",
+                "ror": "https://ror.org/026h43663",
+                "country_code": "FR",
+                "type": "facility",
+                "lineage": [
+                  "https://openalex.org/I1294671590",
+                  "https://openalex.org/I162346809",
+                  "https://openalex.org/I4210116870",
+                  "https://openalex.org/I4210150854",
+                  "https://openalex.org/I90669466"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I90669466",
+                "display_name": "École des hautes études en sciences sociales",
+                "ror": "https://ror.org/02d9dg697",
+                "country_code": "FR",
+                "type": "facility",
+                "lineage": [
+                  "https://openalex.org/I90669466"
+                ]
+              }
+            ],
+            "countries": [
+              "FR"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Waltraud Paul",
+            "raw_affiliation_strings": [
+              "CRLAO, EHESS-CNRS, Paris",
+              "Centre de Recherches Linguistiques sur l'Asie Orientale"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "CRLAO, EHESS-CNRS, Paris",
+                "institution_ids": [
+                  "https://openalex.org/I1294671590",
+                  "https://openalex.org/I4210116870",
+                  "https://openalex.org/I90669466"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Centre de Recherches Linguistiques sur l'Asie Orientale",
+                "institution_ids": [
+                  "https://openalex.org/I4210116870"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5108602774",
+              "display_name": "John Bradford Whitman",
+              "type": null,
+              "orcid": "https://orcid.org/0009-0008-4413-2511",
+              "observed_orcids": [
+                "https://orcid.org/0009-0008-4413-2511"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I205783295",
+                "display_name": "Cornell University",
+                "ror": "https://ror.org/05bnh6r87",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I205783295"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "John Whitman",
+            "raw_affiliation_strings": [
+              "Cornell University",
+              "Cornell University, New York"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Cornell University",
+                "institution_ids": [
+                  "https://openalex.org/I205783295"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Cornell University, New York",
+                "institution_ids": [
+                  "https://openalex.org/I205783295"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 2,
+        "institutions_distinct_count": 4,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [],
+        "apc_list": {
+          "value": 2400,
+          "currency": "EUR",
+          "value_usd": 2712
+        },
+        "apc_paid": null,
+        "fwci": 13.8612,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 198,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.98102225,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": true
+        },
+        "cited_by_percentile_year": {
+          "min": 98,
+          "max": 99
+        },
+        "biblio": {
+          "volume": "25",
+          "issue": "3-4",
+          "first_page": "413",
+          "last_page": "451"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10034",
+          "display_name": "Syntax, Semantics, Linguistic Variation",
+          "score": 0.9994999766349792,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1203",
+            "display_name": "Language and Linguistics"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/12",
+            "display_name": "Arts and Humanities"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10034",
+            "display_name": "Syntax, Semantics, Linguistic Variation",
+            "score": 0.9994999766349792,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1203",
+              "display_name": "Language and Linguistics"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/12",
+              "display_name": "Arts and Humanities"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10465",
+            "display_name": "Neurobiology of Language and Bilingualism",
+            "score": 0.00009999999747378752,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2805",
+              "display_name": "Cognitive Neuroscience"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/28",
+              "display_name": "Neuroscience"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/1",
+              "display_name": "Life Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T12694",
+            "display_name": "Categorization, perception, and language",
+            "score": 0,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3205",
+              "display_name": "Experimental and Cognitive Psychology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/32",
+              "display_name": "Psychology"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/cleft-constructions",
+            "display_name": "cleft constructions",
+            "score": 0.7670000195503235
+          },
+          {
+            "id": "https://openalex.org/keywords/mandarin-chinese",
+            "display_name": "Mandarin Chinese",
+            "score": 0.7929999828338623
+          },
+          {
+            "id": "https://openalex.org/keywords/a-movement",
+            "display_name": "A-movement",
+            "score": 0.6880000233650208
+          },
+          {
+            "id": "https://openalex.org/keywords/presupposition",
+            "display_name": "presupposition",
+            "score": 0.7350000143051147
+          },
+          {
+            "id": "https://openalex.org/keywords/negation",
+            "display_name": "negation",
+            "score": 0.6430000066757202
+          },
+          {
+            "id": "https://openalex.org/keywords/bipartitioning",
+            "display_name": "bipartitioning",
+            "score": 0.5789999961853027
+          },
+          {
+            "id": "https://openalex.org/keywords/syntax-semantics-interface",
+            "display_name": "syntax-semantics interface",
+            "score": 0.7390000224113464
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C138954614",
+            "wikidata": "https://www.wikidata.org/wiki/Q9192",
+            "display_name": "Mandarin Chinese",
+            "level": 2,
+            "score": 0.874309241771698
+          },
+          {
+            "id": "https://openalex.org/C192209626",
+            "wikidata": "https://www.wikidata.org/wiki/Q190909",
+            "display_name": "Focus (optics)",
+            "level": 2,
+            "score": 0.8254591226577759
+          },
+          {
+            "id": "https://openalex.org/C21190884",
+            "wikidata": "https://www.wikidata.org/wiki/Q1076131",
+            "display_name": "Presupposition",
+            "level": 2,
+            "score": 0.7472232580184937
+          },
+          {
+            "id": "https://openalex.org/C41895202",
+            "wikidata": "https://www.wikidata.org/wiki/Q8162",
+            "display_name": "Linguistics",
+            "level": 1,
+            "score": 0.713808536529541
+          },
+          {
+            "id": "https://openalex.org/C189950617",
+            "wikidata": "https://www.wikidata.org/wiki/Q937228",
+            "display_name": "Property (philosophy)",
+            "level": 2,
+            "score": 0.5718216896057129
+          },
+          {
+            "id": "https://openalex.org/C2185349",
+            "wikidata": "https://www.wikidata.org/wiki/Q190558",
+            "display_name": "Negation",
+            "level": 2,
+            "score": 0.5268781781196594
+          },
+          {
+            "id": "https://openalex.org/C198942812",
+            "wikidata": "https://www.wikidata.org/wiki/Q496618",
+            "display_name": "Semantic property",
+            "level": 2,
+            "score": 0.515738308429718
+          },
+          {
+            "id": "https://openalex.org/C138885662",
+            "wikidata": "https://www.wikidata.org/wiki/Q5891",
+            "display_name": "Philosophy",
+            "level": 0,
+            "score": 0.34021222591400146
+          },
+          {
+            "id": "https://openalex.org/C111472728",
+            "wikidata": "https://www.wikidata.org/wiki/Q9471",
+            "display_name": "Epistemology",
+            "level": 1,
+            "score": 0.06863361597061157
+          },
+          {
+            "id": "https://openalex.org/C120665830",
+            "wikidata": "https://www.wikidata.org/wiki/Q14620",
+            "display_name": "Optics",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C121332964",
+            "wikidata": "https://www.wikidata.org/wiki/Q413",
+            "display_name": "Physics",
+            "level": 0,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "doi:10.1515/tlir.2008.012",
+            "doi": "https://doi.org/10.1515/tlir.2008.012",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1515/tlir.2008.012",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S150241694",
+              "display_name": "The Linguistic Review",
+              "issn_l": "0167-6318",
+              "issn": [
+                "0167-6318",
+                "1613-3676"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-class-a",
+                "anvur-scientific",
+                "cwts-core",
+                "erih-plus",
+                "jufo-3",
+                "norway-2",
+                "poland-100",
+                "russia-white-list-2",
+                "vabb-shw"
+              ],
+              "host_organization": "https://openalex.org/P4310313990",
+              "host_organization_name": "De Gruyter",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310313990"
+              ],
+              "host_organization_lineage_names": [
+                "De Gruyter"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "The Linguistic Review",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:HAL:halshs-01574252v1",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://shs.hal.science/halshs-01574252",
+            "pdf_url": "https://shs.hal.science/halshs-01574252v1/file/Cleft%20TLR%202008.pdf",
+            "source": {
+              "id": "https://openalex.org/S4306402512",
+              "display_name": "HAL",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I4405252976",
+              "host_organization_name": "Centre pour la Communication Scientifique Directe",
+              "host_organization_lineage": [
+                "https://openalex.org/I4405252976"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "other-oa",
+            "license_id": "https://openalex.org/licenses/other-oa",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Linguistic Review, 2008, 25 (3-4), pp.413-451. &#x27E8;10.1515/TLIR.2008.012&#x27E9;",
+            "raw_type": "info:eu-repo/semantics/article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:HAL:halshs-01574252v1",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://shs.hal.science/halshs-01574252",
+          "pdf_url": "https://shs.hal.science/halshs-01574252v1/file/Cleft%20TLR%202008.pdf",
+          "source": {
+            "id": "https://openalex.org/S4306402512",
+            "display_name": "HAL",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4405252976",
+            "host_organization_name": "Centre pour la Communication Scientifique Directe",
+            "host_organization_lineage": [
+              "https://openalex.org/I4405252976"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "other-oa",
+          "license_id": "https://openalex.org/licenses/other-oa",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "Linguistic Review, 2008, 25 (3-4), pp.413-451. &#x27E8;10.1515/TLIR.2008.012&#x27E9;",
+          "raw_type": "info:eu-repo/semantics/article"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W2120616223.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W2120616223.grobid-xml"
+        },
+        "referenced_works_count": 27,
+        "referenced_works": [
+          "https://openalex.org/W8165376",
+          "https://openalex.org/W134116680",
+          "https://openalex.org/W135892308",
+          "https://openalex.org/W204397443",
+          "https://openalex.org/W1494885404",
+          "https://openalex.org/W1504955803",
+          "https://openalex.org/W1506034704",
+          "https://openalex.org/W1560466375",
+          "https://openalex.org/W1587609672",
+          "https://openalex.org/W1711163617",
+          "https://openalex.org/W1816642646",
+          "https://openalex.org/W1949474801",
+          "https://openalex.org/W1969996121",
+          "https://openalex.org/W1996353373",
+          "https://openalex.org/W1999201450",
+          "https://openalex.org/W1999381600",
+          "https://openalex.org/W2039140535",
+          "https://openalex.org/W2068297366",
+          "https://openalex.org/W2086140435",
+          "https://openalex.org/W2129088222",
+          "https://openalex.org/W2481237124",
+          "https://openalex.org/W2978143537",
+          "https://openalex.org/W3190898338",
+          "https://openalex.org/W4242793655",
+          "https://openalex.org/W4248440216",
+          "https://openalex.org/W4388346711",
+          "https://openalex.org/W7204616697"
+        ],
+        "related_works": [
+          "https://openalex.org/W4405209203",
+          "https://openalex.org/W1036866903",
+          "https://openalex.org/W4313551907",
+          "https://openalex.org/W2186418191",
+          "https://openalex.org/W7100528800",
+          "https://openalex.org/W2903673546",
+          "https://openalex.org/W7134273187",
+          "https://openalex.org/W4308124847",
+          "https://openalex.org/W122846078",
+          "https://openalex.org/W4310538914"
+        ],
+        "abstract_inverted_index": {
+          "The": [
+            0,
+            73,
+            139
+          ],
+          "shi": [
+            1,
+            27,
+            34,
+            48,
+            78,
+            100
+          ],
+          "…": [
+            2,
+            28,
+            49,
+            79,
+            101
+          ],
+          "de": [
+            3,
+            29,
+            36,
+            50,
+            80,
+            102
+          ],
+          "construction": [
+            4
+          ],
+          "in": [
+            5,
+            69,
+            98,
+            134
+          ],
+          "Mandarin": [
+            6,
+            140
+          ],
+          "Chinese": [
+            7
+          ],
+          "is": [
+            8,
+            82,
+            90,
+            155
+          ],
+          "a": [
+            9,
+            42,
+            52,
+            106,
+            114
+          ],
+          "cover": [
+            10
+          ],
+          "term": [
+            11
+          ],
+          "for": [
+            12,
+            117
+          ],
+          "at": [
+            13
+          ],
+          "least": [
+            14
+          ],
+          "four": [
+            15
+          ],
+          "distinct": [
+            16
+          ],
+          "constructions.": [
+            17
+          ],
+          "We": [
+            18,
+            39
+          ],
+          "focus": [
+            19,
+            103,
+            152
+          ],
+          "on": [
+            20
+          ],
+          "the": [
+            21,
+            26,
+            93,
+            96,
+            99,
+            144
+          ],
+          "remarkable": [
+            22
+          ],
+          "internal": [
+            23
+          ],
+          "properties": [
+            24,
+            63
+          ],
+          "of": [
+            25,
+            45,
+            77,
+            148
+          ],
+          "pattern": [
+            30,
+            141
+          ],
+          "proper,": [
+            31
+          ],
+          "where": [
+            32
+          ],
+          "both": [
+            33
+          ],
+          "and": [
+            35,
+            120,
+            153
+          ],
+          "are": [
+            37
+          ],
+          "present.": [
+            38
+          ],
+          "concur": [
+            40
+          ],
+          "with": [
+            41,
+            130
+          ],
+          "long": [
+            43
+          ],
+          "tradition": [
+            44
+          ],
+          "scholarship": [
+            46
+          ],
+          "identifying": [
+            47
+          ],
+          "as": [
+            51,
+            126,
+            137
+          ],
+          "cleft": [
+            53,
+            104
+          ],
+          "construction,": [
+            54
+          ],
+          "but": [
+            55
+          ],
+          "we": [
+            56
+          ],
+          "show": [
+            57
+          ],
+          "it": [
+            58,
+            65
+          ],
+          "to": [
+            59,
+            92,
+            122
+          ],
+          "have": [
+            60
+          ],
+          "very": [
+            61
+          ],
+          "different": [
+            62
+          ],
+          "from": [
+            64,
+            158
+          ],
+          "–": [
+            66
+          ],
+          "or": [
+            67
+          ],
+          "pseudo-clefts": [
+            68
+          ],
+          "languages": [
+            70,
+            135
+          ],
+          "like": [
+            71
+          ],
+          "English.": [
+            72,
+            138
+          ],
+          "crucial": [
+            74
+          ],
+          "distinguishing": [
+            75
+          ],
+          "property": [
+            76,
+            147
+          ],
+          "clefts": [
+            81,
+            133
+          ],
+          "that": [
+            83,
+            95,
+            143
+          ],
+          "they": [
+            84
+          ],
+          "involve": [
+            85
+          ],
+          "no": [
+            86
+          ],
+          "A′": [
+            87,
+            118,
+            159
+          ],
+          "movement.": [
+            88,
+            160
+          ],
+          "This": [
+            89
+          ],
+          "linked": [
+            91
+          ],
+          "fact": [
+            94
+          ],
+          "presupposition": [
+            97
+          ],
+          "involves": [
+            105
+          ],
+          "projection": [
+            107
+          ],
+          "smaller": [
+            108
+          ],
+          "than": [
+            109
+          ],
+          "CP.": [
+            110
+          ],
+          "It": [
+            111
+          ],
+          "thus": [
+            112
+          ],
+          "lacks": [
+            113
+          ],
+          "landing": [
+            115
+          ],
+          "site": [
+            116
+          ],
+          "movement": [
+            119
+          ],
+          "fails": [
+            121
+          ],
+          "host": [
+            123
+          ],
+          "material": [
+            124
+          ],
+          "such": [
+            125,
+            136
+          ],
+          "negation,": [
+            127
+          ],
+          "normally": [
+            128
+          ],
+          "compatible": [
+            129
+          ],
+          "full": [
+            131
+          ],
+          "CP": [
+            132
+          ],
+          "shows": [
+            142
+          ],
+          "basic": [
+            145
+          ],
+          "semantic": [
+            146
+          ],
+          "clefts,": [
+            149
+          ],
+          "bipartioning": [
+            150
+          ],
+          "into": [
+            151
+          ],
+          "presupposition,": [
+            154
+          ],
+          "logically": [
+            156
+          ],
+          "independent": [
+            157
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2120616223",
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 26
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 13
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 7
+          },
+          {
+            "year": 2023,
+            "cited_by_count": 16
+          },
+          {
+            "year": 2022,
+            "cited_by_count": 11
+          },
+          {
+            "year": 2021,
+            "cited_by_count": 17
+          },
+          {
+            "year": 2020,
+            "cited_by_count": 9
+          },
+          {
+            "year": 2019,
+            "cited_by_count": 13
+          },
+          {
+            "year": 2018,
+            "cited_by_count": 2
+          },
+          {
+            "year": 2017,
+            "cited_by_count": 11
+          },
+          {
+            "year": 2016,
+            "cited_by_count": 16
+          },
+          {
+            "year": 2015,
+            "cited_by_count": 26
+          },
+          {
+            "year": 2014,
+            "cited_by_count": 17
+          },
+          {
+            "year": 2013,
+            "cited_by_count": 5
+          },
+          {
+            "year": 2012,
+            "cited_by_count": 2
+          }
+        ],
+        "updated_date": "2026-12-19T07:32:56.254426",
+        "created_date": "2016-06-24T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W2563593130",
+        "doi": null,
+        "title": "The Characterization of Sheng and Dan Roles in Chinese Opera",
+        "display_name": "The Characterization of Sheng and Dan Roles in Chinese Opera",
+        "alternate_titles": [],
+        "relevance_score": 17.764263,
+        "publication_year": 1987,
+        "publication_date": "1987-08-01",
+        "publication_date_precision": null,
+        "ids": {
+          "openalex": "https://openalex.org/W2563593130",
+          "mag": "2563593130"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "pmh:info:ark/67531/metadc500885",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://digital.library.unt.edu/ark:/67531/metadc500885/",
+          "pdf_url": "https://digital.library.unt.edu/ark:/67531/metadc500885/m2/1/high_res_d/1002775274-Wang.pdf",
+          "source": {
+            "id": "https://openalex.org/S4306400792",
+            "display_name": "University of North Texas Digital Library (University of North Texas)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I123534392",
+            "host_organization_name": "University of North Texas",
+            "host_organization_lineage": [
+              "https://openalex.org/I123534392"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "Thesis or Dissertation"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W2563593130"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "dissertation",
+        "is_traditional": true,
+        "indexed_in": [],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://digital.library.unt.edu/ark:/67531/metadc500885/m2/1/high_res_d/1002775274-Wang.pdf",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": null,
+              "display_name": "Hsiao‐Mei Wang",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Hsiao‐Mei Wang",
+            "raw_affiliation_strings": [
+              "Graduate Council, North Texas State University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Graduate Council, North Texas State University",
+                "institution_ids": []
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 0,
+        "institutions_distinct_count": 0,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": null,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 1,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": null,
+        "cited_by_percentile_year": {
+          "min": 50,
+          "max": 59
+        },
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T11391",
+          "display_name": "Theatre and Performance Studies",
+          "score": 0.9603999853134155,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1213",
+            "display_name": "Visual Arts and Performing Arts"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/12",
+            "display_name": "Arts and Humanities"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T11391",
+            "display_name": "Theatre and Performance Studies",
+            "score": 0.9603999853134155,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1213",
+              "display_name": "Visual Arts and Performing Arts"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/12",
+              "display_name": "Arts and Humanities"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13860",
+            "display_name": "Arts and Performance Studies",
+            "score": 0.031099999323487282,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1213",
+              "display_name": "Visual Arts and Performing Arts"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/12",
+              "display_name": "Arts and Humanities"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10941",
+            "display_name": "Musicology and Musical Analysis",
+            "score": 0.004900000058114529,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1210",
+              "display_name": "Music"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/12",
+              "display_name": "Arts and Humanities"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/chinese-opera",
+            "display_name": "Chinese opera",
+            "score": 0.9559999704360962
+          },
+          {
+            "id": "https://openalex.org/keywords/character-types",
+            "display_name": "character types",
+            "score": 0.4880000054836273
+          },
+          {
+            "id": "https://openalex.org/keywords/role-classification",
+            "display_name": "role classification",
+            "score": 0.45899999141693115
+          },
+          {
+            "id": "https://openalex.org/keywords/singing-style",
+            "display_name": "singing style",
+            "score": 0.5519999861717224
+          },
+          {
+            "id": "https://openalex.org/keywords/dance-styles",
+            "display_name": "dance styles",
+            "score": 0.8820000290870667
+          },
+          {
+            "id": "https://openalex.org/keywords/actor-training",
+            "display_name": "actor training",
+            "score": 0.9210000038146973
+          },
+          {
+            "id": "https://openalex.org/keywords/costume",
+            "display_name": "costume",
+            "score": 0.6100000143051147
+          },
+          {
+            "id": "https://openalex.org/keywords/acting-technique",
+            "display_name": "acting technique",
+            "score": 0.9150000214576721
+          },
+          {
+            "id": "https://openalex.org/keywords/peking-opera",
+            "display_name": "Peking opera",
+            "score": 0.6129999756813049
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C530479602",
+            "wikidata": "https://www.wikidata.org/wiki/Q1344",
+            "display_name": "Opera",
+            "level": 2,
+            "score": 0.9795032739639282
+          },
+          {
+            "id": "https://openalex.org/C44819458",
+            "wikidata": "https://www.wikidata.org/wiki/Q27939",
+            "display_name": "Singing",
+            "level": 2,
+            "score": 0.8347632884979248
+          },
+          {
+            "id": "https://openalex.org/C153349607",
+            "wikidata": "https://www.wikidata.org/wiki/Q36649",
+            "display_name": "Visual arts",
+            "level": 1,
+            "score": 0.43162140250205994
+          },
+          {
+            "id": "https://openalex.org/C107038049",
+            "wikidata": "https://www.wikidata.org/wiki/Q35986",
+            "display_name": "Aesthetics",
+            "level": 1,
+            "score": 0.4274473786354065
+          },
+          {
+            "id": "https://openalex.org/C2780841128",
+            "wikidata": "https://www.wikidata.org/wiki/Q5073781",
+            "display_name": "Characterization (materials science)",
+            "level": 2,
+            "score": 0.4194853901863098
+          },
+          {
+            "id": "https://openalex.org/C95457728",
+            "wikidata": "https://www.wikidata.org/wiki/Q309",
+            "display_name": "History",
+            "level": 0,
+            "score": 0.354358434677124
+          },
+          {
+            "id": "https://openalex.org/C15744967",
+            "wikidata": "https://www.wikidata.org/wiki/Q9418",
+            "display_name": "Psychology",
+            "level": 0,
+            "score": 0.33966630697250366
+          },
+          {
+            "id": "https://openalex.org/C142362112",
+            "wikidata": "https://www.wikidata.org/wiki/Q735",
+            "display_name": "Art",
+            "level": 0,
+            "score": 0.33846521377563477
+          },
+          {
+            "id": "https://openalex.org/C187736073",
+            "wikidata": "https://www.wikidata.org/wiki/Q2920921",
+            "display_name": "Management",
+            "level": 1,
+            "score": 0.13594743609428406
+          },
+          {
+            "id": "https://openalex.org/C162324750",
+            "wikidata": "https://www.wikidata.org/wiki/Q8134",
+            "display_name": "Economics",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C171250308",
+            "wikidata": "https://www.wikidata.org/wiki/Q11468",
+            "display_name": "Nanotechnology",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C192562407",
+            "wikidata": "https://www.wikidata.org/wiki/Q228736",
+            "display_name": "Materials science",
+            "level": 0,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "pmh:info:ark/67531/metadc500885",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://digital.library.unt.edu/ark:/67531/metadc500885/",
+            "pdf_url": "https://digital.library.unt.edu/ark:/67531/metadc500885/m2/1/high_res_d/1002775274-Wang.pdf",
+            "source": {
+              "id": "https://openalex.org/S4306400792",
+              "display_name": "University of North Texas Digital Library (University of North Texas)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I123534392",
+              "host_organization_name": "University of North Texas",
+              "host_organization_lineage": [
+                "https://openalex.org/I123534392"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "Thesis or Dissertation"
+          },
+          {
+            "id": "mag:2563593130",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://digital.library.unt.edu/ark:/67531/metadc500885/m2/1/high_res_d/1002775274-Wang.pdf",
+            "pdf_url": null,
+            "source": null,
+            "license": null,
+            "license_id": null,
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": null
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:info:ark/67531/metadc500885",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://digital.library.unt.edu/ark:/67531/metadc500885/",
+          "pdf_url": "https://digital.library.unt.edu/ark:/67531/metadc500885/m2/1/high_res_d/1002775274-Wang.pdf",
+          "source": {
+            "id": "https://openalex.org/S4306400792",
+            "display_name": "University of North Texas Digital Library (University of North Texas)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I123534392",
+            "host_organization_name": "University of North Texas",
+            "host_organization_lineage": [
+              "https://openalex.org/I123534392"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "Thesis or Dissertation"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W2563593130.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W2563593130.grobid-xml"
+        },
+        "referenced_works_count": 5,
+        "referenced_works": [
+          "https://openalex.org/W383999545",
+          "https://openalex.org/W569851409",
+          "https://openalex.org/W579553623",
+          "https://openalex.org/W7030272353",
+          "https://openalex.org/W7206437165"
+        ],
+        "related_works": [
+          "https://openalex.org/W2349464847",
+          "https://openalex.org/W3209268829",
+          "https://openalex.org/W4414424679",
+          "https://openalex.org/W2356526546",
+          "https://openalex.org/W2891634993",
+          "https://openalex.org/W2948348331",
+          "https://openalex.org/W194167612",
+          "https://openalex.org/W84526043",
+          "https://openalex.org/W904432247",
+          "https://openalex.org/W1027995400"
+        ],
+        "abstract_inverted_index": {
+          "This": [
+            0
+          ],
+          "study": [
+            1
+          ],
+          "sought": [
+            2
+          ],
+          "to": [
+            3,
+            44,
+            62,
+            94
+          ],
+          "discover": [
+            4
+          ],
+          "the": [
+            5,
+            10,
+            13,
+            17,
+            39,
+            52,
+            57,
+            68,
+            71,
+            90
+          ],
+          "principles": [
+            6
+          ],
+          "of": [
+            7,
+            84,
+            106
+          ],
+          "characterization": [
+            8,
+            107
+          ],
+          "governing": [
+            9
+          ],
+          "Sheng": [
+            11,
+            26
+          ],
+          "and": [
+            12,
+            24,
+            48,
+            64,
+            116
+          ],
+          "Dan": [
+            14,
+            21
+          ],
+          "roles": [
+            15
+          ],
+          "in": [
+            16,
+            56,
+            70,
+            79
+          ],
+          "Chinese": [
+            18,
+            40,
+            72
+          ],
+          "opera.": [
+            19
+          ],
+          "Seven": [
+            20
+          ],
+          "role": [
+            22,
+            27,
+            77,
+            100
+          ],
+          "divisions": [
+            23,
+            28
+          ],
+          "three": [
+            25
+          ],
+          "were": [
+            29,
+            60,
+            87,
+            92
+          ],
+          "studied.": [
+            30
+          ],
+          "It": [
+            31
+          ],
+          "was": [
+            32,
+            109
+          ],
+          "discovered": [
+            33
+          ],
+          "that": [
+            34,
+            51,
+            67,
+            82,
+            98,
+            108
+          ],
+          "throughout": [
+            35
+          ],
+          "its": [
+            36,
+            45,
+            103
+          ],
+          "long": [
+            37
+          ],
+          "history": [
+            38
+          ],
+          "opera": [
+            41,
+            73
+          ],
+          "had": [
+            42,
+            102
+          ],
+          "adhered": [
+            43
+          ],
+          "original": [
+            46
+          ],
+          "singing": [
+            47,
+            63
+          ],
+          "dancing": [
+            49,
+            65
+          ],
+          "styles;": [
+            50,
+            66
+          ],
+          "creative": [
+            53
+          ],
+          "activities": [
+            54
+          ],
+          "involved": [
+            55
+          ],
+          "opera's": [
+            58
+          ],
+          "staging": [
+            59
+          ],
+          "subordinated": [
+            61
+          ],
+          "actors": [
+            69,
+            91
+          ],
+          "perform": [
+            74,
+            95
+          ],
+          "only": [
+            75
+          ],
+          "one": [
+            76
+          ],
+          "category": [
+            78
+          ],
+          "their": [
+            80,
+            112,
+            114,
+            117
+          ],
+          "career;": [
+            81
+          ],
+          "years": [
+            83
+          ],
+          "rigid": [
+            85
+          ],
+          "training": [
+            86
+          ],
+          "required": [
+            88
+          ],
+          "before": [
+            89
+          ],
+          "allowed": [
+            93
+          ],
+          "on": [
+            96
+          ],
+          "stage;": [
+            97
+          ],
+          "each": [
+            99
+          ],
+          "division": [
+            101
+          ],
+          "peculiar": [
+            104
+          ],
+          "method": [
+            105
+          ],
+          "shown": [
+            110
+          ],
+          "through": [
+            111
+          ],
+          "performances,": [
+            113
+          ],
+          "costumes,": [
+            115
+          ],
+          "acting": [
+            118
+          ],
+          "techniques.": [
+            119
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2563593130",
+        "counts_by_year": [],
+        "updated_date": "2026-12-07T08:38:52.554165",
+        "created_date": "2017-01-06T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W2384806833",
+        "doi": null,
+        "title": "Strong Convergence Theorem for Quasi Variational Inclusion and Fixed Point Problems",
+        "display_name": "Strong Convergence Theorem for Quasi Variational Inclusion and Fixed Point Problems",
+        "alternate_titles": [],
+        "relevance_score": 17.321785,
+        "publication_year": 2009,
+        "publication_date": "2009-01-01",
+        "publication_date_precision": null,
+        "ids": {
+          "openalex": "https://openalex.org/W2384806833",
+          "mag": "2384806833"
+        },
+        "language": "zh",
+        "primary_location": {
+          "id": "mag:2384806833",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&filename=YBSG200912010",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764374308",
+            "display_name": "Journal of Yibin University",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/P4327988818",
+            "host_organization_name": "Yibin University",
+            "host_organization_lineage": [
+              "https://openalex.org/P4327988818"
+            ],
+            "host_organization_lineage_names": [
+              "Yibin University"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "Journal of Yibin University",
+          "raw_type": null
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W2384806833"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [],
+        "open_access": {
+          "is_oa": false,
+          "oa_status": "closed",
+          "oa_url": null,
+          "any_repository_has_fulltext": false
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5103252847",
+              "display_name": "Min Liu",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-9905-6877",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-9905-6877"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210131342",
+                "display_name": "Yibin University",
+                "ror": "https://ror.org/03w8m2977",
+                "country_code": "CN",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I4210131342"
+                ]
+              }
+            ],
+            "countries": [
+              "CN"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Min Liu",
+            "raw_affiliation_strings": [
+              "Department of Mathematics and Applied Mathematics,Yibin University,Yibin 644000,China)"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Mathematics and Applied Mathematics,Yibin University,Yibin 644000,China)",
+                "institution_ids": [
+                  "https://openalex.org/I4210131342"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 1,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5103252847"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I4210131342"
+        ],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": false,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10545",
+          "display_name": "Optimization and Variational Analysis",
+          "score": 0.9965999722480774,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1703",
+            "display_name": "Computational Theory and Mathematics"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10545",
+            "display_name": "Optimization and Variational Analysis",
+            "score": 0.9965999722480774,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1703",
+              "display_name": "Computational Theory and Mathematics"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T12809",
+            "display_name": "Contact Mechanics and Variational Inequalities",
+            "score": 0.0003000000142492354,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2206",
+              "display_name": "Computational Mechanics"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/22",
+              "display_name": "Engineering"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11777",
+            "display_name": "Fixed Point Theorems Analysis",
+            "score": 0.00019999999494757503,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2608",
+              "display_name": "Geometry and Topology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/26",
+              "display_name": "Mathematics"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/strong-convergence-theorems",
+            "display_name": "strong convergence theorems",
+            "score": 0.8220000267028809
+          },
+          {
+            "id": "https://openalex.org/keywords/fixed-point-problems",
+            "display_name": "fixed point problems",
+            "score": 0.7160000205039978
+          },
+          {
+            "id": "https://openalex.org/keywords/inverse-strongly-monotone-mappings",
+            "display_name": "inverse strongly monotone mappings",
+            "score": 0.9850000143051147
+          },
+          {
+            "id": "https://openalex.org/keywords/nonexpansive-mappings",
+            "display_name": "nonexpansive mappings",
+            "score": 0.9959999918937683
+          },
+          {
+            "id": "https://openalex.org/keywords/hilbert-spaces",
+            "display_name": "Hilbert spaces",
+            "score": 0.9399999976158142
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C62799726",
+            "wikidata": "https://www.wikidata.org/wiki/Q190056",
+            "display_name": "Hilbert space",
+            "level": 2,
+            "score": 0.773290753364563
+          },
+          {
+            "id": "https://openalex.org/C33923547",
+            "wikidata": "https://www.wikidata.org/wiki/Q395",
+            "display_name": "Mathematics",
+            "level": 0,
+            "score": 0.7667037844657898
+          },
+          {
+            "id": "https://openalex.org/C2834757",
+            "wikidata": "https://www.wikidata.org/wiki/Q4925424",
+            "display_name": "Monotone polygon",
+            "level": 2,
+            "score": 0.7647107839584351
+          },
+          {
+            "id": "https://openalex.org/C61445026",
+            "wikidata": "https://www.wikidata.org/wiki/Q217608",
+            "display_name": "Fixed point",
+            "level": 2,
+            "score": 0.6643559336662292
+          },
+          {
+            "id": "https://openalex.org/C2777303404",
+            "wikidata": "https://www.wikidata.org/wiki/Q759757",
+            "display_name": "Convergence (economics)",
+            "level": 2,
+            "score": 0.6334831118583679
+          },
+          {
+            "id": "https://openalex.org/C12715386",
+            "wikidata": "https://www.wikidata.org/wiki/Q7624691",
+            "display_name": "Strongly monotone",
+            "level": 3,
+            "score": 0.5755674839019775
+          },
+          {
+            "id": "https://openalex.org/C45962547",
+            "wikidata": "https://www.wikidata.org/wiki/Q1422068",
+            "display_name": "Fixed-point theorem",
+            "level": 2,
+            "score": 0.5194915533065796
+          },
+          {
+            "id": "https://openalex.org/C207467116",
+            "wikidata": "https://www.wikidata.org/wiki/Q4385666",
+            "display_name": "Inverse",
+            "level": 2,
+            "score": 0.4836769998073578
+          },
+          {
+            "id": "https://openalex.org/C57945734",
+            "wikidata": "https://www.wikidata.org/wiki/Q7977941",
+            "display_name": "Weak convergence",
+            "level": 3,
+            "score": 0.4351564347743988
+          },
+          {
+            "id": "https://openalex.org/C2777045944",
+            "wikidata": "https://www.wikidata.org/wiki/Q12170198",
+            "display_name": "Zhàng",
+            "level": 3,
+            "score": 0.4269062280654907
+          },
+          {
+            "id": "https://openalex.org/C161999928",
+            "wikidata": "https://www.wikidata.org/wiki/Q4556320",
+            "display_name": "Variational inequality",
+            "level": 2,
+            "score": 0.4255882203578949
+          },
+          {
+            "id": "https://openalex.org/C202444582",
+            "wikidata": "https://www.wikidata.org/wiki/Q837863",
+            "display_name": "Pure mathematics",
+            "level": 1,
+            "score": 0.4154478907585144
+          },
+          {
+            "id": "https://openalex.org/C28826006",
+            "wikidata": "https://www.wikidata.org/wiki/Q33521",
+            "display_name": "Applied mathematics",
+            "level": 1,
+            "score": 0.36963436007499695
+          },
+          {
+            "id": "https://openalex.org/C118615104",
+            "wikidata": "https://www.wikidata.org/wiki/Q121416",
+            "display_name": "Discrete mathematics",
+            "level": 1,
+            "score": 0.3611491322517395
+          },
+          {
+            "id": "https://openalex.org/C134306372",
+            "wikidata": "https://www.wikidata.org/wiki/Q7754",
+            "display_name": "Mathematical analysis",
+            "level": 1,
+            "score": 0.32791733741760254
+          },
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.10996508598327637
+          },
+          {
+            "id": "https://openalex.org/C76178495",
+            "wikidata": "https://www.wikidata.org/wiki/Q4808784",
+            "display_name": "Asset (computer security)",
+            "level": 2,
+            "score": 0.04047691822052002
+          },
+          {
+            "id": "https://openalex.org/C199539241",
+            "wikidata": "https://www.wikidata.org/wiki/Q7748",
+            "display_name": "Law",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C38652104",
+            "wikidata": "https://www.wikidata.org/wiki/Q3510521",
+            "display_name": "Computer security",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C2524010",
+            "wikidata": "https://www.wikidata.org/wiki/Q8087",
+            "display_name": "Geometry",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C50522688",
+            "wikidata": "https://www.wikidata.org/wiki/Q189833",
+            "display_name": "Economic growth",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C162324750",
+            "wikidata": "https://www.wikidata.org/wiki/Q8134",
+            "display_name": "Economics",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C191935318",
+            "wikidata": "https://www.wikidata.org/wiki/Q148",
+            "display_name": "China",
+            "level": 2,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 1,
+        "locations": [
+          {
+            "id": "mag:2384806833",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&filename=YBSG200912010",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S2764374308",
+              "display_name": "Journal of Yibin University",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4327988818",
+              "host_organization_name": "Yibin University",
+              "host_organization_lineage": [
+                "https://openalex.org/P4327988818"
+              ],
+              "host_organization_lineage_names": [
+                "Yibin University"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Journal of Yibin University",
+            "raw_type": null
+          }
+        ],
+        "best_oa_location": null,
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": false,
+          "pdf": false
+        },
+        "content_urls": null,
+        "referenced_works_count": 0,
+        "referenced_works": [],
+        "related_works": [
+          "https://openalex.org/W2789322850",
+          "https://openalex.org/W2789369982",
+          "https://openalex.org/W2037005738",
+          "https://openalex.org/W2994325814",
+          "https://openalex.org/W1483131861",
+          "https://openalex.org/W3112964516",
+          "https://openalex.org/W2157453222",
+          "https://openalex.org/W2972356172"
+        ],
+        "abstract_inverted_index": {
+          "A": [
+            0
+          ],
+          "strong": [
+            1
+          ],
+          "convergence": [
+            2
+          ],
+          "theorem": [
+            3
+          ],
+          "for": [
+            4
+          ],
+          "quasi": [
+            5
+          ],
+          "variational": [
+            6
+          ],
+          "inclusion": [
+            7
+          ],
+          "problem": [
+            8
+          ],
+          "with": [
+            9,
+            22
+          ],
+          "multi-valued": [
+            10
+          ],
+          "maximal": [
+            11
+          ],
+          "monotone": [
+            12,
+            16
+          ],
+          "mapping": [
+            13,
+            17
+          ],
+          "and": [
+            14,
+            18,
+            33
+          ],
+          "inverse-strongly": [
+            15
+          ],
+          "fixed": [
+            19
+          ],
+          "point": [
+            20
+          ],
+          "problems": [
+            21
+          ],
+          "nonexpansive": [
+            23
+          ],
+          "mappings": [
+            24
+          ],
+          "in": [
+            25
+          ],
+          "Hilbert": [
+            26
+          ],
+          "spaces": [
+            27
+          ],
+          "were": [
+            28
+          ],
+          "discussed.": [
+            29
+          ],
+          "The": [
+            30
+          ],
+          "results": [
+            31
+          ],
+          "extend": [
+            32
+          ],
+          "improve": [
+            34
+          ],
+          "the": [
+            35
+          ],
+          "main": [
+            36
+          ],
+          "result": [
+            37
+          ],
+          "of": [
+            38
+          ],
+          "Shi-sheng": [
+            39
+          ],
+          "Zhang": [
+            40
+          ],
+          "et": [
+            41
+          ],
+          "al.": [
+            42
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2384806833",
+        "counts_by_year": [],
+        "updated_date": "2026-11-28T09:27:14.034486",
+        "created_date": "2016-06-24T00:00:00"
+      }
+    ],
+    "group_by": []
+  }
+}

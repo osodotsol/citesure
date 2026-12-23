@@ -1,0 +1,1159 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 148597,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                22
+              ]
+            ],
+            "date-time": "2026-12-22T18:16:10Z",
+            "timestamp": 1797963370222,
+            "version": "4.11.3"
+          },
+          "publisher-location": "San Diego, California, USA",
+          "reference-count": 0,
+          "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2022
+              ]
+            ]
+          },
+          "DOI": "10.52202/068431-0142",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                3,
+                2
+              ]
+            ],
+            "date-time": "2026-03-02T13:17:52Z",
+            "timestamp": 1772457472000
+          },
+          "page": "1950-1965",
+          "source": "Crossref",
+          "is-referenced-by-count": 186,
+          "title": [
+            "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning"
+          ],
+          "prefix": "10.52202",
+          "author": [
+            {
+              "given": "Haokun",
+              "family": "Liu",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Derek",
+              "family": "Tam",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Mohammed",
+              "family": "Muqeeth",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Jay",
+              "family": "Mohta",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Tenghao",
+              "family": "Huang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Mohit",
+              "family": "Bansal",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Colin",
+              "family": "Raffel",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "29733",
+          "event": {
+            "name": "Advances in Neural Information Processing Systems 35",
+            "theme": "36th Conference on Neural Information Processing Systems (NeurIPS 2022)",
+            "location": "New Orleans, Louisiana, USA",
+            "acronym": "NeurIPS 2022",
+            "number": "35",
+            "start": {
+              "date-parts": [
+                [
+                  2022,
+                  11,
+                  28
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2022,
+                  12,
+                  9
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "Advances in Neural Information Processing Systems 35"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                19
+              ]
+            ],
+            "date-time": "2026-06-19T15:33:35Z",
+            "timestamp": 1781883215000
+          },
+          "score": 72.03547,
+          "resource": {
+            "primary": {
+              "URL": "http://www.proceedings.com/068431-0142.html"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2022
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.52202/068431-0142",
+          "published": {
+            "date-parts": [
+              [
+                2022
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                20
+              ]
+            ],
+            "date-time": "2026-10-20T02:22:53Z",
+            "timestamp": 1792462973914,
+            "version": "4.5.0"
+          },
+          "publisher-location": "New York, NY, USA",
+          "reference-count": 16,
+          "publisher": "ACM",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    7,
+                    18
+                  ]
+                ],
+                "date-time": "2025-07-18T00:00:00Z",
+                "timestamp": 1752796800000
+              },
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "URL": "http://www.acm.org/publications/policies/copyright_policy#Background"
+            }
+          ],
+          "funder": [
+            {
+              "DOI": "10.13039/100000015",
+              "name": "U.S. Department of Energy",
+              "doi-asserted-by": "publisher",
+              "award": [
+                "DE-AC02-05CH11231"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "DE-AC02-05CH11231"
+                  ]
+                }
+              ],
+              "id": [
+                {
+                  "id": "10.13039/100000015",
+                  "id-type": "DOI",
+                  "asserted-by": "publisher"
+                }
+              ]
+            }
+          ],
+          "content-domain": {
+            "domain": [
+              "dl.acm.org"
+            ],
+            "crossmark-restriction": true
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2025,
+                7,
+                20
+              ]
+            ]
+          },
+          "DOI": "10.1145/3708035.3736091",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                7,
+                18
+              ]
+            ],
+            "date-time": "2025-07-18T12:10:41Z",
+            "timestamp": 1752840641000
+          },
+          "page": "1-4",
+          "update-policy": "https://doi.org/10.1145/crossmark-policy",
+          "source": "Crossref",
+          "is-referenced-by-count": 5,
+          "title": [
+            "Exploring Few-Shot Learning: Fine-Tuning vs. In-Context Learning and Parameter-Efficient Adaptations"
+          ],
+          "prefix": "10.1145",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0009-0006-4632-9604",
+              "authenticated-orcid": false,
+              "given": "Fengchen",
+              "family": "Liu",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "ScienceIT, Information Technology Division, Lawrence Berkeley National Laboratory, Berkeley, CA, USA and School of Information, University of California, Berkeley, Berkeley, CA, USA"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0009-0008-6649-4193",
+              "authenticated-orcid": false,
+              "given": "Gary",
+              "family": "Jung",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "ScienceIT, Information Technology Division, Lawrence Berkeley National Laboratory, Berkeley, CA, USA"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "320",
+          "published-online": {
+            "date-parts": [
+              [
+                2025,
+                7,
+                18
+              ]
+            ]
+          },
+          "reference": [
+            {
+              "key": "e_1_3_3_1_2_2",
+              "unstructured": "Tom B Brown. 2020. Language models are few-shot learners. arXiv preprint arXiv:https://arXiv.org/abs/2005.14165 (2020)."
+            },
+            {
+              "key": "e_1_3_3_1_3_2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.18653/v1/N19-1423"
+            },
+            {
+              "key": "e_1_3_3_1_4_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Alexander R Fabbri Irene Li Tianwei She Suyi Li and Dragomir R Radev. 2019. Multi-news: A large-scale multi-document summarization dataset and abstractive hierarchical model. arXiv preprint arXiv:https://arXiv.org/abs/1906.01749 (2019).",
+              "DOI": "10.18653/v1/P19-1102"
+            },
+            {
+              "key": "e_1_3_3_1_5_2",
+              "first-page": "2790",
+              "volume-title": "International conference on machine learning",
+              "author": "Houlsby Neil",
+              "year": "2019",
+              "unstructured": "Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzebski, Bruna Morrone, Quentin De Laroussilhe, Andrea Gesmundo, Mona Attariyan, and Sylvain Gelly. 2019. Parameter-efficient transfer learning for NLP. In International conference on machine learning. PMLR, 2790–2799."
+            },
+            {
+              "key": "e_1_3_3_1_6_2",
+              "unstructured": "Edward J Hu Yelong Shen Phillip Wallis Zeyuan Allen-Zhu Yuanzhi Li Shean Wang Lu Wang and Weizhu Chen. 2021. Lora: Low-rank adaptation of large language models. arXiv preprint arXiv:https://arXiv.org/abs/2106.09685 (2021)."
+            },
+            {
+              "key": "e_1_3_3_1_7_2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.18653/v1/2021.emnlp-main.243"
+            },
+            {
+              "key": "e_1_3_3_1_8_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Mike Lewis Yinhan Liu Naman Goyal Marjan Ghazvininejad Abdelrahman Mohamed Omer Levy Ves Stoyanov and Luke Zettlemoyer. 2019. Bart: Denoising sequence-to-sequence pre-training for natural language generation translation and comprehension. arXiv preprint arXiv:https://arXiv.org/abs/1910.13461 (2019).",
+              "DOI": "10.18653/v1/2020.acl-main.703"
+            },
+            {
+              "key": "e_1_3_3_1_9_2",
+              "unstructured": "Xiang Lisa Li and Percy Liang. 2021. Prefix-tuning: Optimizing continuous prompts for generation. arXiv preprint arXiv:https://arXiv.org/abs/2101.00190 (2021)."
+            },
+            {
+              "key": "e_1_3_3_1_10_2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/3703412.3703434"
+            },
+            {
+              "key": "e_1_3_3_1_11_2",
+              "unstructured": "Yinhan Liu Myle Ott Naman Goyal Jingfei Du Mandar Joshi Danqi Chen Omer Levy Mike Lewis Luke Zettlemoyer and Veselin Stoyanov. 2019. Roberta: A robustly optimized bert pretraining approach. arXiv preprint arXiv:https://arXiv.org/abs/1907.11692 (2019)."
+            },
+            {
+              "key": "e_1_3_3_1_12_2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.18653/v1/P19-1355"
+            },
+            {
+              "key": "e_1_3_3_1_13_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Alex Wang Amanpreet Singh Julian Michael Felix Hill Omer Levy and Samuel R. Bowman. 2019. GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding. In the Proceedings of ICLR..",
+              "DOI": "10.18653/v1/W18-5446"
+            },
+            {
+              "key": "e_1_3_3_1_14_2",
+              "unstructured": "Zhengxuan Wu Christopher D Manning and Christopher Potts. 2023. Recogs: How incidental details of a logical form overshadow an evaluation of semantic interpretation. arXiv preprint arXiv:https://arXiv.org/abs/2303.13716 (2023)."
+            },
+            {
+              "key": "e_1_3_3_1_15_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zhilin Yang Peng Qi Saizheng Zhang Yoshua Bengio William W Cohen Ruslan Salakhutdinov and Christopher D Manning. 2018. HotpotQA: A dataset for diverse explainable multi-hop question answering. arXiv preprint arXiv:https://arXiv.org/abs/1809.09600 (2018).",
+              "DOI": "10.18653/v1/D18-1259"
+            },
+            {
+              "key": "e_1_3_3_1_16_2",
+              "first-page": "12697",
+              "volume-title": "International conference on machine learning",
+              "author": "Zhao Zihao",
+              "year": "2021",
+              "unstructured": "Zihao Zhao, Eric Wallace, Shi Feng, Dan Klein, and Sameer Singh. 2021. Calibrate before use: Improving few-shot performance of language models. In International conference on machine learning. PMLR, 12697–12706."
+            },
+            {
+              "key": "e_1_3_3_1_17_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zhihan Zhou Robert Riley Satria Kautsar Weimin Wu Rob Egan Steven Hofmeyr Shira Goldhaber-Gordon Mutian Yu Harrison Ho Fengchen Liu et al. 2025. GenomeOcean: An Efficient Genome Foundation Model Trained on Large-Scale Metagenomic Assemblies. bioRxiv (2025) 2025–01.",
+              "DOI": "10.1101/2025.01.30.635558"
+            }
+          ],
+          "event": {
+            "name": "PEARC '25: Practice and Experience in Advanced Research Computing",
+            "location": "Columbus Ohio USA",
+            "acronym": "PEARC '25",
+            "sponsor": [
+              "SIGAPP ACM Special Interest Group on Applied Computing",
+              "SIGHPC ACM Special Interest Group on High Performance Computing, Special Interest Group on High Performance Computing"
+            ]
+          },
+          "container-title": [
+            "Practice and Experience in Advanced Research Computing 2025: The Power of Collaboration"
+          ],
+          "link": [
+            {
+              "URL": "https://dl.acm.org/doi/pdf/10.1145/3708035.3736091",
+              "content-type": "application/pdf",
+              "content-version": "vor",
+              "intended-application": "syndication"
+            },
+            {
+              "URL": "https://dl.acm.org/doi/pdf/10.1145/3708035.3736091",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2025,
+                7,
+                18
+              ]
+            ],
+            "date-time": "2025-07-18T12:30:40Z",
+            "timestamp": 1752841840000
+          },
+          "score": 52.871964,
+          "resource": {
+            "primary": {
+              "URL": "https://dl.acm.org/doi/10.1145/3708035.3736091"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                7,
+                18
+              ]
+            ]
+          },
+          "references-count": 16,
+          "alternative-id": [
+            "10.1145/3708035.3736091",
+            "10.1145/3708035"
+          ],
+          "URL": "https://doi.org/10.1145/3708035.3736091",
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                7,
+                18
+              ]
+            ]
+          },
+          "assertion": [
+            {
+              "value": "2025-07-18",
+              "order": 3,
+              "name": "published",
+              "label": "Published",
+              "group": {
+                "name": "publication_history",
+                "label": "Publication History"
+              }
+            }
+          ]
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                23
+              ]
+            ],
+            "date-time": "2026-10-23T20:15:04Z",
+            "timestamp": 1792786504992,
+            "version": "4.5.0"
+          },
+          "reference-count": 17,
+          "publisher": "IEEE",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2026,
+                    8,
+                    1
+                  ]
+                ],
+                "date-time": "2026-08-01T00:00:00Z",
+                "timestamp": 1785542400000
+              },
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2026,
+                    8,
+                    1
+                  ]
+                ],
+                "date-time": "2026-08-01T00:00:00Z",
+                "timestamp": 1785542400000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2026,
+                    8,
+                    1
+                  ]
+                ],
+                "date-time": "2026-08-01T00:00:00Z",
+                "timestamp": 1785542400000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2026,
+                    8,
+                    1
+                  ]
+                ],
+                "date-time": "2026-08-01T00:00:00Z",
+                "timestamp": 1785542400000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://ieeexplore.ieee.org/Xplorehelp/tdmrep.html"
+            }
+          ],
+          "funder": [
+            {
+              "name": "National Natural Science Foundation of China",
+              "award": [
+                "62566053"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "62566053"
+                  ]
+                }
+              ],
+              "id": [
+                {
+                  "id": "https://ror.org/01h0zpd94",
+                  "id-type": "ROR",
+                  "asserted-by": "crossref"
+                }
+              ]
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2026,
+                8
+              ]
+            ]
+          },
+          "DOI": "10.1109/csmla70906.2026.11724481",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                15
+              ]
+            ],
+            "date-time": "2026-10-15T19:10:11Z",
+            "timestamp": 1792091411000
+          },
+          "page": "64-67",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Prototype Network with Efficient Parameter Fine-Tuning for Few-Shot Sensitive Information Recognition"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Xiujian",
+              "family": "Zhao",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "School of Information Engineering, Qujing Normal University",
+                  "place": [
+                    "Qujing, China"
+                  ]
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Enchang",
+              "family": "Zhu",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "School of Information Engineering, Qujing Normal University",
+                  "place": [
+                    "Qujing, China"
+                  ]
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Changqing",
+              "family": "Du",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "School of Information Engineering, Qujing Normal University",
+                  "place": [
+                    "Qujing, China"
+                  ]
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.3390/app13063383"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1007/s10506-023-09383-6"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ACCESS.2023.3240089"
+            },
+            {
+              "key": "ref4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.asoc.2025.114341"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.neucom.2024.128576"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.patcog.2025.111497"
+            },
+            {
+              "key": "ref7",
+              "first-page": "3630",
+              "article-title": "Matching networks for one shot learning",
+              "volume-title": "Proc. NeurIPS",
+              "author": "Vinyals",
+              "year": "2016"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.18653/v1/D19-1403"
+            },
+            {
+              "key": "ref9",
+              "first-page": "4077",
+              "article-title": "Prototypical networks for few-shot learning",
+              "volume-title": "Proc. NeurIPS",
+              "author": "Snell",
+              "year": "2017"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2018.00131"
+            },
+            {
+              "key": "ref11",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1609/aaai.v38i17.29827"
+            },
+            {
+              "key": "ref12",
+              "article-title": "How transferable are features in deep neural networks?",
+              "volume": "27",
+              "author": "Yosinski",
+              "year": "2014",
+              "journal-title": "Advances in Neural Information Processing Systems"
+            },
+            {
+              "key": "ref13",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1609/aaai.v38i10.28978"
+            },
+            {
+              "key": "ref14",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.neucom.2023.126796"
+            },
+            {
+              "key": "ref15",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/WI.2016.0029"
+            },
+            {
+              "key": "ref16",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.18653/v1/2020.findings-emnlp.58"
+            },
+            {
+              "key": "ref17",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TASLP.2021.3124365"
+            }
+          ],
+          "event": {
+            "name": "2026 International Conference on Computer Science, Machine Learning and Agents (CSMLA)",
+            "location": "Qujing, China",
+            "start": {
+              "date-parts": [
+                [
+                  2026,
+                  8,
+                  7
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2026,
+                  8,
+                  9
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "2026 International Conference on Computer Science, Machine Learning and Agents (CSMLA)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx8/11723293/11724400/11724481.pdf?arnumber=11724481",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                16
+              ]
+            ],
+            "date-time": "2026-10-16T05:02:44Z",
+            "timestamp": 1792126964000
+          },
+          "score": 46.077545,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/11724481/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                8
+              ]
+            ]
+          },
+          "references-count": 17,
+          "URL": "https://doi.org/10.1109/csmla70906.2026.11724481",
+          "published": {
+            "date-parts": [
+              [
+                2026,
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                27
+              ]
+            ],
+            "date-time": "2026-02-27T02:35:03Z",
+            "timestamp": 1772159703957,
+            "version": "3.50.1"
+          },
+          "description": "The supplemental material contains material to support the article.",
+          "reference-count": 0,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.1109/thms.2025.3613773/mm1",
+          "type": "component",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                10,
+                9
+              ]
+            ],
+            "date-time": "2025-10-09T17:54:34Z",
+            "timestamp": 1760032474000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Deep Learning Model With Fine-Tuning for Generalized Few-Shot Activity Recognition_supp1-3613773.pdf"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Wei",
+              "family": "Wang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                1,
+                30
+              ]
+            ],
+            "date-time": "2026-01-30T16:26:57Z",
+            "timestamp": 1769790417000
+          },
+          "score": 42.953667,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/ielx8/6221037/11272139/11197130/supp1-3613773.pdf?arnumber=11197130"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.1109/thms.2025.3613773/mm1",
+          "relation": {
+            "is-component-of": [
+              {
+                "id-type": "doi",
+                "id": "10.1109/THMS.2025.3613773",
+                "asserted-by": "object"
+              }
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                20
+              ]
+            ],
+            "date-time": "2026-10-20T16:41:39Z",
+            "timestamp": 1792514499425,
+            "version": "4.5.0"
+          },
+          "publisher-location": "San Diego, California, USA",
+          "reference-count": 0,
+          "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2024
+              ]
+            ]
+          },
+          "DOI": "10.52202/079017-2261",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                3
+              ]
+            ],
+            "date-time": "2025-11-03T11:20:56Z",
+            "timestamp": 1762168856000
+          },
+          "page": "70765-70792",
+          "source": "Crossref",
+          "is-referenced-by-count": 3,
+          "title": [
+            "Pin-Tuning: Parameter-Efficient In-Context Tuning for Few-Shot Molecular Property Prediction"
+          ],
+          "prefix": "10.52202",
+          "author": [
+            {
+              "given": "Liang",
+              "family": "Wang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Qiang",
+              "family": "Liu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Shaozhen",
+              "family": "Liu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Xin",
+              "family": "Sun",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Shu",
+              "family": "Wu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Liang",
+              "family": "Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "29733",
+          "event": {
+            "name": "Advances in Neural Information Processing Systems 37",
+            "theme": "38th Conference on Neural Information Processing Systems (NeurIPS 2024)",
+            "location": "Vancouver, BC, Canada",
+            "acronym": "NeurIPS 2024",
+            "number": "37",
+            "start": {
+              "date-parts": [
+                [
+                  2024,
+                  12,
+                  10
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2024,
+                  12,
+                  15
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "Advances in Neural Information Processing Systems 37"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                19
+              ]
+            ],
+            "date-time": "2026-06-19T15:40:26Z",
+            "timestamp": 1781883626000
+          },
+          "score": 42.76394,
+          "resource": {
+            "primary": {
+              "URL": "http://www.proceedings.com/079017-2261.html"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2024
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.52202/079017-2261",
+          "published": {
+            "date-parts": [
+              [
+                2024
+              ]
+            ]
+          }
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

@@ -1,0 +1,1249 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 5120244,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                19
+              ]
+            ],
+            "date-time": "2026-12-19T06:19:05Z",
+            "timestamp": 1797661145602,
+            "version": "4.11.3"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2025,
+                12,
+                8
+              ]
+            ]
+          },
+          "reference-count": 0,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    12,
+                    8
+                  ]
+                ],
+                "date-time": "2025-12-08T00:00:00Z",
+                "timestamp": 1765152000000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>Vision-Language Models (VLMs) such as CLIP deliver strong zero-shot performance but remain computationally expensive to fine-tune, deploy, and adapt to downstream tasks. Existing pruning and parameter-efficient fine tuning (PEFT) methods address only one side of this challenge: pruning reduces the number of effective parameters but often relies on brittle heuristics, while low-rank adaptation reduces trainable parameters without removing redundant structure. We propose ID-LoRA, a unified framework that combines intrinsic-dimension (ID) estimation, structured pruning, and low-rank adaptation for efficient VLM finetuning. First, we estimate each layer's intrinsic dimension r using both MLE-based geometric estimators and SVD thresholding. We then prune entire input channels using either an SVD-QR column-selection method or a lightweight neuroscience-inspired gating module, mediodorsal Gated Effective Connectivity (MD-GEC). MD-GEC matches and in many settings slightly surpasses the pruning quality of SVD-QR while being orders of magnitude cheaper to compute. Finally, we reparameterize each pruned layer as W = W 0 S, yielding a capacity-controlled update matrix of size r2. Experiments on CLIP RN50 and ViT-B/16 across MSCOCO-2014 and Flickr8k show that ID-LoRA achieves competitive or state-of-the-art retrieval accuracy while reducing trainable parameters by up to two orders of magnitude and significantly shrinking effective model size.</jats:p>",
+          "DOI": "10.36227/techrxiv.176521385.54906010/v1",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                12,
+                8
+              ]
+            ],
+            "date-time": "2025-12-08T17:11:01Z",
+            "timestamp": 1765213861000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 2,
+          "title": [
+            "ID-LoRA: Intrinsic Dimension-Based Pruning with Low-Rank Adaptation for Vision-Language Models"
+          ],
+          "prefix": "10.36227",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0000-0002-9134-9587",
+              "authenticated-orcid": false,
+              "given": "Jessica",
+              "family": "Liang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Jianbo",
+              "family": "Shi",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "University of Pennsylvania"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "link": [
+            {
+              "URL": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.176521385.54906010/v1",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                12
+              ]
+            ],
+            "date-time": "2026-06-12T15:41:58Z",
+            "timestamp": 1781278918000
+          },
+          "score": 46.404774,
+          "resource": {
+            "primary": {
+              "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.176521385.54906010/v1"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                12,
+                8
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.36227/techrxiv.176521385.54906010/v1",
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                12,
+                8
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                25
+              ]
+            ],
+            "date-time": "2026-05-25T08:02:43Z",
+            "timestamp": 1779696163336,
+            "version": "3.53.1"
+          },
+          "reference-count": 0,
+          "publisher": "Kalp Squad Group",
+          "issue": "1",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "short-container-title": [
+            "IRJSRR"
+          ],
+          "abstract": "<jats:p>Abstract: Large language models (LLMs) such as GPT and BERT have revolutionized natural language processing but impose enormous computational and energy costs due to their massive parameter sizes and quadratic attention complexity. This study introduces LoRA-S, a unified framework that combines Low-Rank Adaptation (LoRA) with sparse attention mechanisms to achieve energy-efficient and scaljournalable training of transformer-based LLMs. By freezing pretrained weights and injecting low-rank trainable matrices into attention and feed-forward layers, LoRA reduces the number of trainable parameters by over 90%, significantly lowering gradient computation and memory overhead. Simultaneously, sparse attention restricts token interactions to structured subsets, cutting attention-related FLOPs from 100 G to 7 G in WikiText-2 experiments. Comparative analysis across Full Fine-Tuning, LoRA, and LoRA-S demonstrates that LoRA-S achieves the lowest energy consumption of 22,380 J (6.22 Wh) while maintaining competitive task performance, with perplexity of 115.26 on WikiText-2 and sentiment classification accuracy of 73.90% on IMDB. Pareto frontier analysis confirms LoRA-S as an optimal trade-off between computational efficiency and predictive capability, enabling resource-constrained and eco-friendly model deployment. These results establish LoRA-S as a practical step toward Green AI, providing a novel, integrated approach to minimize FLOPs and parameter updates without substantially compromising LLM performance.</jats:p>",
+          "DOI": "10.66542/irjsrr.v2.i1.000022",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                25
+              ]
+            ],
+            "date-time": "2026-05-25T07:07:46Z",
+            "timestamp": 1779692866000
+          },
+          "page": "19-42",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Energy-Efficient Training of Large Language Models Through Sparse Attention and Low-Rank Adaptation (LoRA-S)"
+          ],
+          "prefix": "10.66542",
+          "volume": "2",
+          "author": [
+            {
+              "given": "Anjani Kumar",
+              "family": "Tiwari",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Pawar",
+              "family": "Harish",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "56200",
+          "published-online": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                19
+              ]
+            ]
+          },
+          "container-title": [
+            "International Research Journal of Scientific Reports and Reviews"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                25
+              ]
+            ],
+            "date-time": "2026-05-25T07:07:47Z",
+            "timestamp": 1779692867000
+          },
+          "score": 41.577805,
+          "resource": {
+            "primary": {
+              "URL": "https://irjsrr.com/articles/IRJSRR120022"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                19
+              ]
+            ]
+          },
+          "references-count": 0,
+          "journal-issue": {
+            "issue": "1",
+            "published-online": {
+              "date-parts": [
+                [
+                  2026,
+                  5,
+                  19
+                ]
+              ]
+            }
+          },
+          "URL": "https://doi.org/10.66542/irjsrr.v2.i1.000022",
+          "ISSN": [
+            "3108-1711"
+          ],
+          "issn-type": [
+            {
+              "value": "3108-1711",
+              "type": "electronic"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                19
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                29
+              ]
+            ],
+            "date-time": "2026-10-29T16:38:30Z",
+            "timestamp": 1793291910499,
+            "version": "4.5.0"
+          },
+          "publisher-location": "Stroudsburg, PA, USA",
+          "reference-count": 0,
+          "publisher": "Association for Computational Linguistics",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "DOI": "10.18653/2026.emnlp-main.2317",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                29
+              ]
+            ],
+            "date-time": "2026-10-29T16:16:22Z",
+            "timestamp": 1793290582000
+          },
+          "page": "52640-52654",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "PR-LoRA: Direction-Regularized Low-Rank Adaptation for Behavioral Alignment in Large Language Models"
+          ],
+          "prefix": "10.18653",
+          "author": [
+            {
+              "given": "Yikai",
+              "family": "Zhang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Rui",
+              "family": "Xu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Aili",
+              "family": "Chen",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Haoyu",
+              "family": "Zhang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Libo",
+              "family": "Wu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Xu",
+              "family": "Yinghui",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yanghua",
+              "family": "Xiao",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "1643",
+          "event": {
+            "name": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+            "location": "Budapest, Hungary",
+            "start": {
+              "date-parts": [
+                [
+                  2026,
+                  10
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2026,
+                  10
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                29
+              ]
+            ],
+            "date-time": "2026-10-29T16:30:27Z",
+            "timestamp": 1793291427000
+          },
+          "score": 41.090347,
+          "resource": {
+            "primary": {
+              "URL": "https://aclanthology.org/2026.emnlp-main.2317"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.18653/2026.emnlp-main.2317",
+          "published": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                22
+              ]
+            ],
+            "date-time": "2026-12-22T14:07:15Z",
+            "timestamp": 1797948435956,
+            "version": "4.11.3"
+          },
+          "publisher-location": "San Diego, California, USA",
+          "reference-count": 0,
+          "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "DOI": "10.52202/085713-2263",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                8,
+                6
+              ]
+            ],
+            "date-time": "2026-08-06T14:44:29Z",
+            "timestamp": 1786027469000
+          },
+          "page": "75152-75178",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "C-LoRA: Contextual Low-Rank Adaptation for Uncertainty Estimation in Large Language Models"
+          ],
+          "prefix": "10.52202",
+          "author": [
+            {
+              "given": "Amir Hossein",
+              "family": "Rahmati",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "Texas A&amp;M University - College Station"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Sanket",
+              "family": "Jantre",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Brookhaven National Laboratory"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Weifeng",
+              "family": "Zhang",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Texas A&amp;M University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yucheng",
+              "family": "Wang",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Horizon Robotics"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Byung-Jun",
+              "family": "Yoon",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Texas A&amp;M University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Nathan",
+              "family": "Urban",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Brookhaven National Laboratory"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Xiaoning",
+              "family": "Qian",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Texas A&amp;M"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "29733",
+          "event": {
+            "name": "Advances in Neural Information Processing Systems 38",
+            "theme": "39th Conference on Neural Information Processing Systems (NeurIPS 2025)",
+            "location": "San Diego, California, USA and Mexico City, Mexico",
+            "acronym": "NeurIPS 2025",
+            "number": "38",
+            "start": {
+              "date-parts": [
+                [
+                  2025,
+                  11,
+                  30
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2025,
+                  12,
+                  7
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "Advances in Neural Information Processing Systems 38"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                22
+              ]
+            ],
+            "date-time": "2026-12-22T13:45:24Z",
+            "timestamp": 1797947124000
+          },
+          "score": 40.71078,
+          "resource": {
+            "primary": {
+              "URL": "http://www.proceedings.com/085713-2263.html"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.52202/085713-2263",
+          "published": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          }
+        },
+        {
+          "institution": [
+            {
+              "name": "bioRxiv"
+            }
+          ],
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                7
+              ]
+            ],
+            "date-time": "2026-11-07T10:41:08Z",
+            "timestamp": 1794048068839,
+            "version": "4.8.0"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                15
+              ]
+            ]
+          },
+          "group-title": "Bioinformatics",
+          "reference-count": 40,
+          "publisher": "openRxiv",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    8,
+                    15
+                  ]
+                ],
+                "date-time": "2025-08-15T00:00:00Z",
+                "timestamp": 1755216000000
+              },
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "URL": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+            }
+          ],
+          "funder": [
+            {
+              "DOI": "10.13039/501100001809",
+              "name": "National Natural Science Foundation of China",
+              "doi-asserted-by": "crossref",
+              "award": [
+                "92370202"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "92370202"
+                  ]
+                }
+              ],
+              "id": [
+                {
+                  "id": "10.13039/501100001809",
+                  "id-type": "DOI",
+                  "asserted-by": "crossref"
+                }
+              ]
+            },
+            {
+              "DOI": "10.13039/501100012166",
+              "name": "National Key R&D Program of China",
+              "doi-asserted-by": "crossref",
+              "award": [
+                "2021YFF1200400"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "2021YFF1200400"
+                  ]
+                }
+              ],
+              "id": [
+                {
+                  "id": "10.13039/501100012166",
+                  "id-type": "DOI",
+                  "asserted-by": "crossref"
+                }
+              ]
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "accepted": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                15
+              ]
+            ]
+          },
+          "abstract": "<jats:title>ABSTRACT</jats:title>\n                <jats:p>Glycosylation associates with many diseases ranging from cancer to neurodegeneration and understanding these disease mechanisms requires the precise identification of glycosylation sites. Computational prediction of glycosylation sites has been useful to complement laborious experimental methods, while existing tools lack sufficient accuracy and scalability. Here, we introduce ESM-LoRA-Gly, a method that employs Low-Rank Adaptation (LoRA) to fine-tune the ESM2-3B protein language model for predicting both N- and O-linked glycosylation sites. According to the evaluation on the benchmark datasets, ESM-LoRA-Gly outperforms existing state-of-the-art techniques. The improvement is particularly significant (&gt;100% in Matthews correlation coefficient) for the O-linked dataset. By substantially reducing trainable parameters while maintaining predictive power, ESM-LoRA-Gly enables computationally efficient proteome-scale predictions. This approach should be instrumental for advancing glycoproteomic research and accelerating therapeutic discovery for glycosylation-related diseases.</jats:p>",
+          "DOI": "10.1101/2025.08.12.669850",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                16
+              ]
+            ],
+            "date-time": "2025-08-16T02:50:11Z",
+            "timestamp": 1755312611000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 1,
+          "title": [
+            "ESM-LoRA-Gly: Improved prediction of N- and O-linked glycosylation sites by tuning protein language models with low-rank adaptation (LoRA)"
+          ],
+          "prefix": "10.64898",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0009-0009-1249-5470",
+              "authenticated-orcid": false,
+              "given": "Zhiyong",
+              "family": "Feng",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Xing",
+              "family": "Zhang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "He",
+              "family": "Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Xu",
+              "family": "Hong",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Jian",
+              "family": "Zhan",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yaoqi",
+              "family": "Zhou",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "54368",
+          "reference": [
+            {
+              "issue": "12",
+              "key": "2025081809150793000_2025.08.12.669850v1.1",
+              "doi-asserted-by": "crossref",
+              "first-page": "e1002285",
+              "DOI": "10.1371/journal.pcbi.1002285",
+              "article-title": "Integrating bioinformatics tools to handle glycosylation",
+              "volume": "7",
+              "year": "2011",
+              "journal-title": "PLoS Computational Biology"
+            },
+            {
+              "issue": "12",
+              "key": "2025081809150793000_2025.08.12.669850v1.2",
+              "doi-asserted-by": "crossref",
+              "first-page": "3444",
+              "DOI": "10.1074/mcp.O113.034181",
+              "article-title": "Status of large-scale analysis of post-translational modifications by mass spectrometry",
+              "volume": "12",
+              "year": "2013",
+              "journal-title": "Molecular & Cellular Proteomics"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.cell.2010.11.008"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.chembiol.2008.07.016"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1093/protein/4.1.33"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.6",
+              "doi-asserted-by": "crossref",
+              "first-page": "1682",
+              "DOI": "10.3389/fmicb.2017.01682",
+              "article-title": "Petri Net-based model of Helicobacter pylori mediated disruption of tight junction proteins in stomach lining during gastric carcinoma",
+              "volume": "8",
+              "year": "2017",
+              "journal-title": "Frontiers in Microbiology"
+            },
+            {
+              "issue": "11",
+              "key": "2025081809150793000_2025.08.12.669850v1.7",
+              "doi-asserted-by": "crossref",
+              "first-page": "910",
+              "DOI": "10.1093/glycob/cwaa036",
+              "article-title": "Ser and Thr acceptor preferences of the GalNAc-Ts vary among isoenzymes to modulate mucin-type O-glycosylation",
+              "volume": "30",
+              "year": "2020",
+              "journal-title": "Glycobiology"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1042/BCJ20170205"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.9",
+              "doi-asserted-by": "crossref",
+              "first-page": "104468",
+              "DOI": "10.1016/j.mvr.2022.104468",
+              "article-title": "Hypoglycaemia aggravates impaired endothelial-dependent vasodilation in diabetes by suppressing endothelial nitric oxide synthase activity and stimulating inducible nitric oxide synthase expression",
+              "volume": "146",
+              "year": "2023",
+              "journal-title": "Microvascular Research"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.10",
+              "doi-asserted-by": "crossref",
+              "first-page": "105886",
+              "DOI": "10.1016/j.compbiomed.2022.105886",
+              "article-title": "Integrated transcriptomics unravels implications of glycosylation-regulating signature in diagnosis, prognosis and therapeutic benefits of hepatocellular carcinoma",
+              "volume": "148",
+              "year": "2022",
+              "journal-title": "Computers in Biology and Medicine"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.11",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/j.jmb.2016.02.030"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.12",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1021/ja01039a051"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.13",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/S0076-6879(05)02007-0"
+            },
+            {
+              "issue": "13",
+              "key": "2025081809150793000_2025.08.12.669850v1.14",
+              "doi-asserted-by": "crossref",
+              "first-page": "8261",
+              "DOI": "10.1021/acs.analchem.8b01834",
+              "article-title": "Deciphering protein O-glycosylation: solid-phase chemoenzymatic cleavage and enrichment[J]",
+              "volume": "90",
+              "year": "2018",
+              "journal-title": "Analytical chemistry"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.15",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Gupta, R. , & Brunak, S. (2001). Prediction of glycosylation across the human proteome and the correlation to protein function. In Biocomputing 2002 (pp. 310–322). World Scientific.",
+              "DOI": "10.1142/9789812799623_0029"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.16",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1186/1471-2105-8-1"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.17",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1093/nar/25.17.3389"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.18",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1371/journal.pone.0040155"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.19",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1093/bioinformatics/bts426"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.20",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1371/journal.pone.0067008"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.21",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1093/bioinformatics/btz215"
+            },
+            {
+              "issue": "4",
+              "key": "2025081809150793000_2025.08.12.669850v1.22",
+              "doi-asserted-by": "crossref",
+              "first-page": "611",
+              "DOI": "10.1016/j.gpb.2020.05.003",
+              "article-title": "OGP: a repository of experimentally characterized O-glycoproteins to facilitate studies on O-glycosylation[J]",
+              "volume": "19",
+              "year": "2021",
+              "journal-title": "Genomics, Proteomics and Bioinformatics"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.23",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.3390/molecules26237314"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.24",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1093/glycob/cwad033"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.25",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1093/bioinformatics/btad650"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.26",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Rao, R. M. , Liu, J. , Verkuil, R. , Meier, J. , Canny, J. , Abbeel, P. , Sercu, T. , & Rives, A. (2021). MSA transformer. International Conference on Machine Learning, 8844–8856.",
+              "DOI": "10.1101/2021.02.12.430858"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.27",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Hsu, C. , Verkuil, R. , Liu, J. , Lin, Z. , Hie, B. , Sercu, T. , Lerer, A. , & Rives, A. (2022). Learning inverse folding from millions of predicted structures. International Conference on Machine Learning, 8946–8970.",
+              "DOI": "10.1101/2022.04.10.487779"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.28",
+              "doi-asserted-by": "crossref",
+              "first-page": "108859",
+              "DOI": "10.1016/j.compbiomed.2024.108859",
+              "article-title": "HOTGpred: Enhancing human O-linked threonine glycosylation prediction using integrated pretrained protein language model-based features and multi-stage feature selection approach",
+              "volume": "179",
+              "year": "2024",
+              "journal-title": "Computers in Biology and Medicine"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.29",
+              "article-title": "Overcoming catastrophic forgetting in neural networks[J]",
+              "year": "2025",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "issue": "2",
+              "key": "2025081809150793000_2025.08.12.669850v1.30",
+              "doi-asserted-by": "crossref",
+              "first-page": "1",
+              "DOI": "10.1145/3703155",
+              "article-title": "A survey on hallucination in large language models: Principles, taxonomy, challenges, and open questions[J]",
+              "volume": "43",
+              "year": "2025",
+              "journal-title": "ACM Transactions on Information Systems"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.31",
+              "unstructured": "Hu, E. J. , Shen, Y. , Wallis, P. , Allen-Zhu, Z. , Li, Y. , Wang, S. , Wang, L. , & Chen, W. (2021). Lora: Low-rank adaptation of large language models. ArXiv Preprint ArXiv:2106.09685."
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.32",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lv, L. , Lin, Z. , Li, H. , Liu, Y. , Cui, J. , Chen, C. Y.-C. , Yuan, L. , & Tian, Y. (2024). Prollama: A protein large language model for multi-task protein language processing. ArXiv Preprint ArXiv:2402.16445.",
+              "DOI": "10.1109/TAI.2025.3564914"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.33",
+              "article-title": "LoRA-BERT: a Natural Language Processing Model for Robust and Accurate Prediction of long non-coding RNAs[J]",
+              "year": "2024",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.34",
+              "unstructured": "Sledzieski S , Kshirsagar M , Berger B , et al. Parameter-Efficient Fine-Tuning of Protein Language Models Improves Prediction of Protein-Protein Interactions[J]."
+            },
+            {
+              "issue": "1",
+              "key": "2025081809150793000_2025.08.12.669850v1.35",
+              "doi-asserted-by": "crossref",
+              "first-page": "7407",
+              "DOI": "10.1038/s41467-024-51844-2",
+              "article-title": "Fine-tuning protein language models boosts predictions across diverse tasks[J]",
+              "volume": "15",
+              "year": "2024",
+              "journal-title": "Nature Communications"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.36",
+              "first-page": "1",
+              "article-title": "N-GlycositeAtlas: a database resource for mass spectrometry-based human N-linked glycoprotein and glycosylation site mapping",
+              "volume": "16",
+              "year": "2019",
+              "journal-title": "Clinical Proteomics"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.37",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1093/bioinformatics/bts565"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.38",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1126/science.ade2574"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.39",
+              "article-title": "Adalora: Adaptive budget allocation for parameter-efficient fine-tuning[J]",
+              "year": "2023",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "key": "2025081809150793000_2025.08.12.669850v1.40",
+              "first-page": "1950",
+              "article-title": "Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning[J]",
+              "volume": "35",
+              "year": "2022",
+              "journal-title": "Advances in Neural Information Processing Systems"
+            }
+          ],
+          "link": [
+            {
+              "URL": "https://syndication.highwire.org/content/doi/10.1101/2025.08.12.669850",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                1,
+                15
+              ]
+            ],
+            "date-time": "2026-01-15T09:20:58Z",
+            "timestamp": 1768468858000
+          },
+          "score": 40.495296,
+          "resource": {
+            "primary": {
+              "URL": "http://biorxiv.org/lookup/doi/10.1101/2025.08.12.669850"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                15
+              ]
+            ]
+          },
+          "references-count": 40,
+          "URL": "https://doi.org/10.1101/2025.08.12.669850",
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                15
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

@@ -1,0 +1,1077 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 264407,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                21
+              ]
+            ],
+            "date-time": "2026-05-21T17:40:53Z",
+            "timestamp": 1779385253257,
+            "version": "3.53.1"
+          },
+          "reference-count": 0,
+          "publisher": "Wiley",
+          "content-domain": {
+            "domain": []
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                30
+              ]
+            ]
+          },
+          "DOI": "10.1111/irv.70176/v2/response1",
+          "type": "peer-review",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                10,
+                21
+              ]
+            ],
+            "date-time": "2025-10-21T21:17:56Z",
+            "timestamp": 1761081476000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Author response for \"Efficacy of Oseltamivir Against Seasonal Influenza H1N1 and the Efficacy of a Novel Combination Treatment In Vitro and In Vivo in Mouse Studies\""
+          ],
+          "prefix": "10.1111",
+          "author": [
+            {
+              "family": "Danlei Liu",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Ka‐Yi Leung",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Ruiqi Zhang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Hoi‐Yan Lam",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Yujing Fan",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Xiaochun Xie",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Wan‐Mui Chan",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Kelvin Kai‐Wang To",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Kwok‐Hung Chan",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Ivan Fan‐Ngai Hung",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "311",
+          "review": {
+            "type": "author-comment",
+            "running-number": "A1V2",
+            "revision-round": "2",
+            "stage": "pre-publication"
+          },
+          "deposited": {
+            "date-parts": [
+              [
+                2025,
+                10,
+                21
+              ]
+            ],
+            "date-time": "2025-10-21T21:17:56Z",
+            "timestamp": 1761081476000
+          },
+          "score": 32.457714,
+          "resource": {
+            "primary": {
+              "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1111/IRV.70176"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                30
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.1111/irv.70176/v2/response1",
+          "relation": {
+            "is-review-of": [
+              {
+                "id-type": "doi",
+                "id": "10.1111/IRV.70176",
+                "asserted-by": "subject"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                30
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2024,
+                8,
+                6
+              ]
+            ],
+            "date-time": "2024-08-06T03:34:06Z",
+            "timestamp": 1722915246939
+          },
+          "reference-count": 11,
+          "publisher": "IEEE",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.1109/icassp.2000.862079",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2002,
+                11,
+                7
+              ]
+            ],
+            "date-time": "2002-11-07T17:31:28Z",
+            "timestamp": 1036690288000
+          },
+          "page": "1703-1706",
+          "source": "Crossref",
+          "is-referenced-by-count": 2,
+          "title": [
+            "A unified approach to statistical language modeling for Chinese"
+          ],
+          "prefix": "10.1109",
+          "volume": "3",
+          "author": [
+            {
+              "family": "Jianfeng Gao",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "family": "Hai-Feng Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "family": "Mingjing Li",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "family": "Kai-Fu Lee",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref4",
+              "doi-asserted-by": "crossref",
+              "first-page": "169",
+              "DOI": "10.1109/ICASSP.1998.674394",
+              "article-title": "Statistics-based segment pattern lexicon - a new direction for Chinese language modeling",
+              "author": "yang",
+              "year": "1998",
+              "journal-title": "Proc IEEE 1998 International Conference on Acoustic Speech Signal Processing"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/64.464929"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICSLP.1996.607084"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/258525.258534"
+            },
+            {
+              "key": "ref11",
+              "first-page": "270",
+              "article-title": "Entropy-based Pruning of Backoff Language Models",
+              "author": "stolcke",
+              "year": "1998",
+              "journal-title": "Proc DARPA News Transcription and Understanding Workshop"
+            },
+            {
+              "key": "ref5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.3115/992628.992665"
+            },
+            {
+              "key": "ref8",
+              "article-title": "Chinese Language Model Adaptation Based on Document Classification and Multiple Domain-Specific Language Models",
+              "author": "lin",
+              "year": "1997",
+              "journal-title": "Proc 6th European Conf on Speech Communication and Technology"
+            },
+            {
+              "journal-title": "Foundations of Statistical Natural Language Processing",
+              "year": "1999",
+              "author": "manning",
+              "key": "ref7"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/312624.312680"
+            },
+            {
+              "key": "ref9",
+              "first-page": "313",
+              "author": "rocchio",
+              "year": "1971",
+              "journal-title": "The SMART Retrieval System-Experiments in Automatic Document Processing"
+            },
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1016/B978-0-08-051584-7.50045-0"
+            }
+          ],
+          "event": {
+            "name": "2000 International Conference on Acoustics, Speech and Signal Processing",
+            "acronym": "ICASSP-00",
+            "location": "Istanbul, Turkey"
+          },
+          "container-title": [
+            "2000 IEEE International Conference on Acoustics, Speech, and Signal Processing. Proceedings (Cat. No.00CH37100)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx5/6939/18687/00862079.pdf?arnumber=862079",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2017,
+                6,
+                15
+              ]
+            ],
+            "date-time": "2017-06-15T09:53:58Z",
+            "timestamp": 1497520438000
+          },
+          "score": 28.629292,
+          "resource": {
+            "primary": {
+              "URL": "http://ieeexplore.ieee.org/document/862079/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 11,
+          "URL": "https://doi.org/10.1109/icassp.2000.862079"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                21
+              ]
+            ],
+            "date-time": "2026-05-21T18:34:42Z",
+            "timestamp": 1779388482290,
+            "version": "3.53.1"
+          },
+          "reference-count": 0,
+          "publisher": "Royal Society of Chemistry (RSC)",
+          "content-domain": {
+            "domain": []
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                28
+              ]
+            ]
+          },
+          "DOI": "10.1039/d4tc03259d/v2/response1",
+          "type": "peer-review",
+          "created": {
+            "date-parts": [
+              [
+                2024,
+                10,
+                9
+              ]
+            ],
+            "date-time": "2024-10-09T17:12:24Z",
+            "timestamp": 1728493944000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Author response for \"Stimuli-responsive chiral aggregation-induced emission luminogens and their circularly polarized luminescence\""
+          ],
+          "prefix": "10.1039",
+          "author": [
+            {
+              "family": "Junhao Liang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Shiwei Fu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Qi Wu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Pengbo Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Xiaoqing Liu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Lei Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Yi Liu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "292",
+          "review": {
+            "type": "author-comment",
+            "running-number": "A1V2",
+            "revision-round": "2",
+            "stage": "pre-publication"
+          },
+          "deposited": {
+            "date-parts": [
+              [
+                2024,
+                10,
+                9
+              ]
+            ],
+            "date-time": "2024-10-09T17:12:27Z",
+            "timestamp": 1728493947000
+          },
+          "score": 27.56055,
+          "resource": {
+            "primary": {
+              "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1039/D4TC03259D"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                28
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.1039/d4tc03259d/v2/response1",
+          "relation": {
+            "is-review-of": [
+              {
+                "id-type": "doi",
+                "id": "10.1039/D4TC03259D",
+                "asserted-by": "subject"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                28
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2024,
+                10,
+                30
+              ]
+            ],
+            "date-time": "2024-10-30T10:10:59Z",
+            "timestamp": 1730283059746,
+            "version": "3.28.0"
+          },
+          "reference-count": 16,
+          "publisher": "IEEE",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.1109/milcom.2005.1606005",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2006,
+                3,
+                22
+              ]
+            ],
+            "date-time": "2006-03-22T13:57:39Z",
+            "timestamp": 1143035859000
+          },
+          "page": "1-6",
+          "source": "Crossref",
+          "is-referenced-by-count": 3,
+          "title": [
+            "SYN-DMAC: A Directional MAC Protocol for Ad Hoc Networks with Synchronization"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "family": "Jianfeng Wang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "family": "Yuguang Fang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "family": "Dapeng Wu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "family": "Jianfeng Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "family": "Yuguang Fang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "family": "Dapeng Wu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "15",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/958491.958508"
+            },
+            {
+              "key": "16",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/1031495.1031501"
+            },
+            {
+              "key": "13",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/1060289.1060304"
+            },
+            {
+              "key": "14",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/WCNC.2003.1200555"
+            },
+            {
+              "key": "11",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/INFCOM.2005.1498535"
+            },
+            {
+              "key": "12",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1007/s11036-005-3358-7"
+            },
+            {
+              "year": "0",
+              "key": "3"
+            },
+            {
+              "key": "2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/TVT.2007.906874"
+            },
+            {
+              "volume": "8802",
+              "journal-title": "IEEE Standard for Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications",
+              "year": "1999",
+              "key": "1"
+            },
+            {
+              "key": "10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/JSAC.2004.842556"
+            },
+            {
+              "key": "7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/778415.778428"
+            },
+            {
+              "key": "6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/570645.570653"
+            },
+            {
+              "key": "5",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/513800.513823"
+            },
+            {
+              "key": "4",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/501426.501430"
+            },
+            {
+              "key": "9",
+              "article-title": "Avoiding Head of Line Blocking in Directional Antenna",
+              "author": "kolar",
+              "year": "2004",
+              "journal-title": "Proc of IEEE LCN"
+            },
+            {
+              "key": "8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICNP.2004.1348118"
+            }
+          ],
+          "event": {
+            "name": "MILCOM 2005 - 2005 IEEE Military Communications Conference",
+            "location": "Atlantic City, NJ, USA"
+          },
+          "container-title": [
+            "MILCOM 2005 - 2005 IEEE Military Communications Conference"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx5/10687/33743/01606005.pdf?arnumber=1606005",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2017,
+                3,
+                14
+              ]
+            ],
+            "date-time": "2017-03-14T18:00:32Z",
+            "timestamp": 1489514432000
+          },
+          "score": 26.564577,
+          "resource": {
+            "primary": {
+              "URL": "http://ieeexplore.ieee.org/document/1606005/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 16,
+          "URL": "https://doi.org/10.1109/milcom.2005.1606005"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                21
+              ]
+            ],
+            "date-time": "2026-05-21T20:33:29Z",
+            "timestamp": 1779395609563,
+            "version": "3.53.1"
+          },
+          "reference-count": 0,
+          "publisher": "Wiley",
+          "content-domain": {
+            "domain": []
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2023,
+                11,
+                19
+              ]
+            ]
+          },
+          "DOI": "10.1111/odi.14847/v2/response1",
+          "type": "peer-review",
+          "created": {
+            "date-parts": [
+              [
+                2023,
+                12,
+                28
+              ]
+            ],
+            "date-time": "2023-12-28T16:04:26Z",
+            "timestamp": 1703779466000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Author response for \"Fibrocyte: A missing piece in the pathogenesis of fibrous epulis\""
+          ],
+          "prefix": "10.1111",
+          "author": [
+            {
+              "family": "Yi‐fei Zhu",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Mei‐chen Wan",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Peng Gao",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Min‐juan Shen",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Yi‐na Zhu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Jia‐xin Hao",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Wei‐cheng Lu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Chen‐yu Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Franklin Tay",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Hermann Ehrlich",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Li‐na Niu",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "family": "Kai Jiao",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "311",
+          "review": {
+            "type": "author-comment",
+            "running-number": "A1V2",
+            "revision-round": "2",
+            "stage": "pre-publication"
+          },
+          "deposited": {
+            "date-parts": [
+              [
+                2023,
+                12,
+                28
+              ]
+            ],
+            "date-time": "2023-12-28T16:04:34Z",
+            "timestamp": 1703779474000
+          },
+          "score": 26.008278,
+          "resource": {
+            "primary": {
+              "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1111/ODI.14847"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2023,
+                11,
+                19
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.1111/odi.14847/v2/response1",
+          "relation": {
+            "is-review-of": [
+              {
+                "id-type": "doi",
+                "id": "10.1111/ODI.14847",
+                "asserted-by": "subject"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2023,
+                11,
+                19
+              ]
+            ]
+          }
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": 404,
+  "body": {
+    "error": "Not Found",
+    "message": "Work doi:10.1109/CVPR.2022.001234 not found"
+  }
+}

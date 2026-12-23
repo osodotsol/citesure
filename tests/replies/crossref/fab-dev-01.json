@@ -1,0 +1,811 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 1504697,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                8,
+                13
+              ]
+            ],
+            "date-time": "2026-08-13T11:33:06Z",
+            "timestamp": 1786620786163,
+            "version": "build-2736575974"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2018
+              ]
+            ]
+          },
+          "group-title": "SSRN",
+          "reference-count": 26,
+          "publisher": "Elsevier BV",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>This is a petition filed in the Utah Supreme Court on behalf of four women (Jane Does 1, 2, 3, and 4) who were sexually assaulted, and yet the public prosecutor with jurisdiction refused to file criminal charges against their attackers.  The petition relies on Utah Constitution, article VIII, § 16, which anticipates situations where a crime victim might need her own avenue for initiating criminal prosecution.  Accordingly, this constitutional provision provides that “[i]f a public prosecutor fails or refuses to prosecute, the Supreme Court shall have power to appoint a prosecutor pro tempore.”  Indeed, to underscore the fact that other ways to initiate a prosecution are available, the provision specifically states that public prosecutors in this state shall have the “primary responsibility” for prosecuting crimes.  “Primary” responsibility is, of course, not the same as exclusive responsibility. \n\nThis petition explains why the Utah Supreme Court to use its power to appoint a prosecutor, both to bring justice for these four particular sexual assault victims and, more broadly, to help protect a class of victims – women and girls who have been sexually assaulted – who are under-protected by current prosecutorial practices in our country.  The petition argues that the Court can address systemic under-prosecution of rape cases through its power under the Utah Constitution, not only under the Court-Appointed Prosecutor Provision, art. VIII, § 16, but also to protect rights contained in Utah’s Victims’ Rights Amendment, art. I, § 28, the Utah Uniform Operation of Laws Clause, art. I, § 24, and the Utah Equal Rights Provision, art. IV, § 1. It also has power to act through the federal Equal Protection Clause, U.S. Const., amend. XIV. \n\nThe petition concludes by asking for the Court to appoint a prosecutor to prosecute the sexual assaults committed against the four Jane Does.</jats:p>",
+          "DOI": "10.2139/ssrn.3271926",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2018,
+                11,
+                22
+              ]
+            ],
+            "date-time": "2018-11-22T15:28:23Z",
+            "timestamp": 1542900503000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 2,
+          "title": [
+            "In Re: Petition for Appointment of a Prosecutor Pro Tempore by Jane Doe 1, Jane Doe 2, Jane Doe 3, and Jane Doe 4 : Petition for Appointment of Prosecutor Pro Tempore"
+          ],
+          "prefix": "10.2139",
+          "author": [
+            {
+              "given": "Paul G.",
+              "family": "Cassell",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Heidi",
+              "family": "Nestel",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Bethany",
+              "family": "Warr",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Margaret",
+              "family": "Garvin",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Gregory",
+              "family": "Ferbrache",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Aaron H.",
+              "family": "Smith",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "78",
+          "reference": [
+            {
+              "key": "ref1",
+              "journal-title": "on subjects related to her experience with sexual assault victims"
+            },
+            {
+              "key": "ref2",
+              "journal-title": "Her CV provides additional qualifications"
+            },
+            {
+              "key": "ref3",
+              "article-title": "explaining that they are \"stereotypical, prejudicial, or false beliefs about rape, rape victims, or rapists that are generally untrue but are accepted and believed by society",
+              "volume": "15",
+              "author": "; K G Ms",
+              "year": "2009",
+              "journal-title": "VIOLENCE AGAINST WOMEN"
+            },
+            {
+              "key": "ref4",
+              "journal-title": "Sexual assault victims will forcefully resist their assailant"
+            },
+            {
+              "key": "ref5",
+              "journal-title": "Sexual assault victims will have significant physical and/or anogenital injury"
+            },
+            {
+              "key": "ref6",
+              "author": "App",
+              "journal-title": "Melini provides citations to academic research and other reasons for concluding that each of these four purported facts are \"myths,\" which contribute to assailants not being held accountable for their actions"
+            },
+            {
+              "key": "ref7",
+              "author": "Ms",
+              "journal-title": "Melini then identifies the presence of a number of these myths in each of the four cases that the Jane Does present through their petition"
+            },
+            {
+              "key": "ref8",
+              "journal-title": "Melini explains, for example, that Jane Doe 1's account of being frozen by her fear, which is consistent with a \"freeze\" or \"comply\" response that is very common for victims of sexual assault"
+            },
+            {
+              "key": "ref9",
+              "journal-title": "And Jane Doe 4 similarly froze when assaulted by Richard Roe 4, once again a \"normal response to sexual assault"
+            },
+            {
+              "key": "ref10",
+              "article-title": "Failure to Appoint a Prosecutor to Pursue the WellFounded Sexual Assault Cases of Jane Doe 1",
+              "volume": "2",
+              "author": "F",
+              "journal-title": "Jane Doe"
+            },
+            {
+              "key": "ref11",
+              "author": "Ct",
+              "year": "1977",
+              "journal-title": "the Maryland Court of Appeals, surveyed various state provisions, noting that some provisions allowed gender discrimination"
+            },
+            {
+              "key": "ref12",
+              "author": ". I Const",
+              "journal-title": "But the Maryland provision -providing that \"[e]quality of rights under the law shall not be abridged or denied because of sex\" -admitted no such possibility"
+            },
+            {
+              "key": "ref13",
+              "author": "Similarly",
+              "journal-title": "The Washington courts have interpreted this provision as barring any discrimination on account of gender"
+            },
+            {
+              "key": "ref14",
+              "volume": "46",
+              "year": "1915",
+              "journal-title": "Id. Thus, the Provision was, at least according to this Court, not directly at issue. Moreover, this Court should disavow the rationale it offered in 1915 in support of this conclusion. This Court argued that \"[s]urely one need not at this day and violence calls as Code 2, or \"emergency procedure\" calls. Id. In reversing the District Court's grant of summary judgment to the defendant, the Circuit held that the plaintiff's evidence that domestic violence calls were not treated as emergencies was sufficient to raise a question of fact as to whether the county maintained a custom or policy of treating domestic violence calls with less priority than other crimes"
+            },
+            {
+              "key": "ref15",
+              "year": "2016",
+              "journal-title": "discussing how custom and practice enforcement of the Fourteenth Amendment to prevent under-prosecution of rape laws coincides with the vision of the Fourteenth Amendment's drafters). Instead, this Court merely needs to determine whether prosecution of four particular sexual assault cases would be in the \"interest of justice,\" as explain in Part III.C, supra. The evidence and analysis"
+            },
+            {
+              "key": "ref16",
+              "article-title": "While not presented by this case, similar analysis may help protect women who are victims of other under-prosecuted crimes, such as a domestic violence",
+              "journal-title": "Judicially Initiated Prosecution: A Means of Preventing Continuing Victimization in the Event of Prosecutorial Inaction"
+            },
+            {
+              "key": "ref17",
+              "volume": "727",
+              "author": "Cal L Rev",
+              "year": "1988",
+              "journal-title": "calling for ways for domestic violence victims to secure criminal prosecution of abuse, because \"the prosecutor's inaction effectively leaves a battered wife"
+            },
+            {
+              "key": "ref18",
+              "journal-title": "Indeed, it is hard to understand how the enforcement of Utah's criminal laws, by action through this State's highest court, could be in any way problematic"
+            },
+            {
+              "key": "ref19",
+              "first-page": "616",
+              "article-title": "the enforcement of a state's criminal code constitutes a clear and substantial public policy\"). Given that federal constitutional rights are at stake for these women who have been sexually attacked, the Court should take that modest step. In pressing the federal equal protection claim, we acknowledge U.S. Supreme Court precedent that, broadly speaking, crime victims have no federal constitutional standing to challenge non-prosecution decisions",
+              "volume": "857",
+              "year": "1973",
+              "journal-title": "MCI Commc'ns Corp., 931 P.2d"
+            },
+            {
+              "issue": "1",
+              "key": "ref20",
+              "article-title": "Id. at 617 n.3. Utah, of course, has done precisely what Linda R.S. envisioned: it has created a constitutional procedure that crime victims are entitled to pursue for appointment of a prosecution in Utah Const., art. VIII, � 16; and (among other rights) it has created broad rights for victims for crime \"to justice and due process,\" as well as to \"be treated with fairness, respect, and dignity",
+              "volume": "28",
+              "author": "R S Linda",
+              "journal-title": "Utah Const., art. I, �"
+            },
+            {
+              "key": "ref21",
+              "journal-title": "Court could appoint one or more of the undersigned attorneys for the"
+            },
+            {
+              "key": "ref22",
+              "article-title": "The undersigned attorneys include several experienced prosecutors who possess the experience and ability to handle complex sexual assault cases. There is no need for a prosecutor in this State to be an elected public official",
+              "volume": "410",
+              "year": "0198",
+              "journal-title": "UT App"
+            },
+            {
+              "key": "ref23",
+              "journal-title": "To be sure, any such court-appointed prosecutor would have to follow all applicable rules of ethics for public prosecutors. See generally Roger A. Fairfax, Jr., Delegation of the Criminal Prosecution Function to Private Actors"
+            },
+            {
+              "key": "ref24",
+              "first-page": "453",
+              "volume": "411",
+              "year": "2009",
+              "journal-title": "That is not a problem here, and accordingly no ethical impediment to their appointment exists. Moreover, the prosecution would proceed by virtue of this Court's authorization in the name of the State"
+            },
+            {
+              "key": "ref25",
+              "journal-title": "The prosecution would thus simply follow the welltrodden path for criminal cases in this State. perceived, if not actual, conflict of interest, because it may wish to lose the case to prove that its initial non-prosecution decision was correct. Certificate of Service As discussed in the penultimate section of the petition, above, the petitionervictims do not believe that any other entity or"
+            },
+            {
+              "key": "ref26",
+              "article-title": "provided a copy of their petition to the Appellate Section of the Utah Attorney General's Office via email to criminalappeals@agutah.gov and to the Utah Solicitor General at notices@agutah",
+              "year": "2018",
+              "journal-title": "Nonetheless, and without prejudice to their right to assert that position, the petitionervictims have today"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                8,
+                13
+              ]
+            ],
+            "date-time": "2026-08-13T10:53:08Z",
+            "timestamp": 1786618388000
+          },
+          "score": 32.474445,
+          "resource": {
+            "primary": {
+              "URL": "https://www.ssrn.com/abstract=3271926"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2018
+              ]
+            ]
+          },
+          "references-count": 26,
+          "URL": "https://doi.org/10.2139/ssrn.3271926",
+          "published": {
+            "date-parts": [
+              [
+                2018
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                11
+              ]
+            ],
+            "date-time": "2026-11-11T21:11:47Z",
+            "timestamp": 1794431507813,
+            "version": "4.9.1"
+          },
+          "publisher-location": "2455 Teller Road, Thousand Oaks California 91320 United States ",
+          "reference-count": 0,
+          "publisher": "SAGE Publications, Inc.",
+          "isbn-type": [
+            {
+              "value": "9781412951432",
+              "type": "print"
+            },
+            {
+              "value": "9781412972024",
+              "type": "electronic"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2009
+              ]
+            ]
+          },
+          "DOI": "10.4135/9781412972024.n791",
+          "type": "reference-entry",
+          "created": {
+            "date-parts": [
+              [
+                2012,
+                10,
+                5
+              ]
+            ],
+            "date-time": "2012-10-05T16:25:48Z",
+            "timestamp": 1349454348000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Doe, John/Jane"
+          ],
+          "prefix": "10.4135",
+          "member": "179",
+          "container-title": [
+            "The SAGE Glossary of the Social and Behavioral Sciences"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2022,
+                4,
+                21
+              ]
+            ],
+            "date-time": "2022-04-21T10:53:48Z",
+            "timestamp": 1650538428000
+          },
+          "score": 30.28121,
+          "resource": {
+            "primary": {
+              "URL": "https://sk.sagepub.com/reference/behavioralsciences/n791.xml"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2009
+              ]
+            ]
+          },
+          "ISBN": [
+            "9781412951432",
+            "9781412972024"
+          ],
+          "references-count": 0,
+          "alternative-id": [
+            "10.4135/9781412972024"
+          ],
+          "URL": "https://doi.org/10.4135/9781412972024.n791",
+          "relation": {
+            "is-part-of": [
+              {
+                "id-type": "doi",
+                "id": "https://doi.org/10.4135/9781412972024",
+                "asserted-by": "object"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2009
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2025,
+                5,
+                28
+              ]
+            ],
+            "date-time": "2025-05-28T05:23:54Z",
+            "timestamp": 1748409834854
+          },
+          "reference-count": 0,
+          "publisher": "JCDR Research and Publications",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "short-container-title": [
+            "JCDR"
+          ],
+          "DOI": "10.7860/jcdr/2014/8876.4661",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2014,
+                9,
+                27
+              ]
+            ],
+            "date-time": "2014-09-27T06:12:46Z",
+            "timestamp": 1411798366000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 3,
+          "title": [
+            "Cause of Death in “John Doe &amp; Jane Doe”: A 5 year review"
+          ],
+          "prefix": "10.7860",
+          "author": [
+            {
+              "given": "Ajay",
+              "family": "Kumar",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "4601",
+          "published-online": {
+            "date-parts": [
+              [
+                2014
+              ]
+            ]
+          },
+          "container-title": [
+            "JOURNAL OF CLINICAL AND DIAGNOSTIC RESEARCH"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2014,
+                9,
+                27
+              ]
+            ],
+            "date-time": "2014-09-27T06:12:46Z",
+            "timestamp": 1411798366000
+          },
+          "score": 29.504047,
+          "resource": {
+            "primary": {
+              "URL": "http://www.jcdr.net/article_fulltext.asp?issn=0973-709x&year=2014&volume=8&issue=8&page=IE01&issn=0973-709x&id=4661"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2014
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.7860/jcdr/2014/8876.4661",
+          "ISSN": [
+            "2249-782X"
+          ],
+          "issn-type": [
+            {
+              "value": "2249-782X",
+              "type": "print"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2014
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                20
+              ]
+            ],
+            "date-time": "2024-09-20T04:20:14Z",
+            "timestamp": 1726806014298
+          },
+          "reference-count": 0,
+          "publisher": "Leadership & Innovation Lab",
+          "issue": "Fall 2024",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    9,
+                    30
+                  ]
+                ],
+                "date-time": "2024-09-30T00:00:00Z",
+                "timestamp": 1727654400000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "http://creativecommons.org/licenses/by/4.0"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>This paper looks into the field of forensic anthropology and its application in criminology. Its techniques include human anatomy, bone and trauma analysis, and their role in determining the unidentified deceased in criminal scenes. It also examines the importance of forensic anthropology in contemporary society. This paper is a reflection after completing the pre-college course “Forensic Anthropology: Who is John/Jane Doe?” offered at Brown University.</jats:p>",
+          "DOI": "10.70121/001c.123785",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                19
+              ]
+            ],
+            "date-time": "2024-09-19T11:35:56Z",
+            "timestamp": 1726745756000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Forensic Anthropology: Identity of John/Jane Doe"
+          ],
+          "prefix": "10.70121",
+          "volume": "SR Online: Showcase",
+          "author": [
+            {
+              "given": "Xinning (Fiona)",
+              "family": "Song",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "50825",
+          "published-online": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                30
+              ]
+            ]
+          },
+          "container-title": [
+            "Scholarly Review Journal"
+          ],
+          "language": "en",
+          "link": [
+            {
+              "URL": "https://www.scholarlyreview.org/article/123785-forensic-anthropology-identity-of-john-jane-doe.pdf",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                19
+              ]
+            ],
+            "date-time": "2024-09-19T11:35:56Z",
+            "timestamp": 1726745756000
+          },
+          "score": 27.989435,
+          "resource": {
+            "primary": {
+              "URL": "https://www.scholarlyreview.org/article/123785-forensic-anthropology-identity-of-john-jane-doe"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                30
+              ]
+            ]
+          },
+          "references-count": 0,
+          "journal-issue": {
+            "issue": "Fall 2024",
+            "published-online": {
+              "date-parts": [
+                [
+                  2024
+                ]
+              ]
+            }
+          },
+          "URL": "https://doi.org/10.70121/001c.123785",
+          "ISSN": [
+            "2996-8380"
+          ],
+          "issn-type": [
+            {
+              "value": "2996-8380",
+              "type": "electronic"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2024,
+                9,
+                30
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2024,
+                8,
+                8
+              ]
+            ],
+            "date-time": "2024-08-08T03:59:00Z",
+            "timestamp": 1723089540805
+          },
+          "reference-count": 0,
+          "publisher": "Philosophy Documentation Center",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.5840/philcontext1984146",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2014,
+                5,
+                12
+              ]
+            ],
+            "date-time": "2014-05-12T12:15:11Z",
+            "timestamp": 1399896911000
+          },
+          "page": "35-41",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "John T. Noonan and Baby Jane Doe"
+          ],
+          "prefix": "10.5840",
+          "volume": "14",
+          "author": [
+            {
+              "given": "David S.",
+              "family": "Levin",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "name": "Cleveland State University",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "3884",
+          "published-online": {
+            "date-parts": [
+              [
+                1984
+              ]
+            ]
+          },
+          "container-title": [
+            "Philosophy in Context"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2020,
+                5,
+                19
+              ]
+            ],
+            "date-time": "2020-05-19T15:58:24Z",
+            "timestamp": 1589903904000
+          },
+          "score": 27.302559,
+          "resource": {
+            "primary": {
+              "URL": "http://www.pdcnet.org/oom/service?url_ver=Z39.88-2004&rft_val_fmt=&rft.imuse_id=philcontext_1984_0014_0035_0041&svc_id=info:www.pdcnet.org/collection"
+            }
+          },
+          "subtitle": [
+            ""
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                1984
+              ]
+            ]
+          },
+          "references-count": 0,
+          "alternative-id": [
+            "philcontext_1984_0014_0035_0041"
+          ],
+          "URL": "https://doi.org/10.5840/philcontext1984146",
+          "ISSN": [
+            "0742-2733"
+          ],
+          "issn-type": [
+            {
+              "type": "print",
+              "value": "0742-2733"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                1984
+              ]
+            ]
+          }
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

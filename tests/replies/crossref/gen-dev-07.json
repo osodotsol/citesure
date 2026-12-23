@@ -1,0 +1,1467 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 409863,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                24
+              ]
+            ],
+            "date-time": "2026-02-24T09:08:55Z",
+            "timestamp": 1771924135278,
+            "version": "3.50.1"
+          },
+          "reference-count": 20,
+          "publisher": "IEEE",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    11,
+                    7
+                  ]
+                ],
+                "date-time": "2025-11-07T00:00:00Z",
+                "timestamp": 1762473600000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    11,
+                    7
+                  ]
+                ],
+                "date-time": "2025-11-07T00:00:00Z",
+                "timestamp": 1762473600000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                7
+              ]
+            ]
+          },
+          "DOI": "10.1109/mlnlp66797.2025.11388943",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                23
+              ]
+            ],
+            "date-time": "2026-02-23T20:45:29Z",
+            "timestamp": 1771879529000
+          },
+          "page": "1-5",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "EA-Lora:Error Aggregation for Federated Learning and Efficient Fine-Tuning of Foundation Models Via SVD Decomposition"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Yihang",
+              "family": "Wang",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "Hangzhou Dianzi University,Hangzhou,China"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Binbin",
+              "family": "Huang",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Hangzhou Dianzi University,Hangzhou,China"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Lingbin",
+              "family": "Wang",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Hangzhou Dianzi University,Hangzhou,China"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1007/s13042-024-02443-6"
+            },
+            {
+              "issue": "140",
+              "key": "ref2",
+              "first-page": "1",
+              "article-title": "Exploring the limits of transfer learning with a unified text-to-text transformer",
+              "volume": "21",
+              "author": "Raffel",
+              "year": "2020",
+              "journal-title": "Journal of machine learning research"
+            },
+            {
+              "key": "ref3",
+              "article-title": "Glm-130b: An open bilingual pre-trained model",
+              "author": "Zeng",
+              "year": "2022",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "issue": "2",
+              "key": "ref4",
+              "first-page": "3",
+              "article-title": "Lora: Low-rank adaptation of large language models",
+              "volume-title": "ICLR",
+              "volume": "1",
+              "author": "Edward",
+              "year": "2022"
+            },
+            {
+              "key": "ref5",
+              "article-title": "Parameter-efficient fine-tuning for large models: A comprehensive survey",
+              "author": "Han",
+              "year": "2024",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "key": "ref6",
+              "article-title": "Communication-efficient learning of deep networks from decentralized data",
+              "volume-title": "Artificial intelligence and statistics.",
+              "author": "McMahan",
+              "year": "2017"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.52202/079017-0708"
+            },
+            {
+              "key": "ref8",
+              "article-title": "Fedexlora: Exact aggregation for federated and efficient fine-tuning of foundation models",
+              "author": "Singhal",
+              "year": "2024",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "key": "ref9",
+              "article-title": "Lora-fair: Federated lora fine-tuning with aggregation and initialization refinement",
+              "author": "Bian",
+              "year": "2024",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.52202/079017-0461"
+            },
+            {
+              "key": "ref11",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.18653/v1/2021.acl-long.353"
+            },
+            {
+              "key": "ref12",
+              "article-title": "Parameter-efficient transfer learning for NLP",
+              "volume-title": "International conference on machine learning.",
+              "author": "Houlsb",
+              "year": "2019"
+            },
+            {
+              "key": "ref13",
+              "first-page": "1008810115",
+              "article-title": "Qlora: Efficient finetuning of quantized 11 ms",
+              "volume": "36",
+              "author": "Dettmers",
+              "year": "2023",
+              "journal-title": "Advances in neural information processing systems"
+            },
+            {
+              "key": "ref14",
+              "article-title": "A rank stabilization scaling factor for finetuning with lora",
+              "author": "Kalajdzievski",
+              "year": "2023",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "key": "ref15",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICASSP48485.2024.10447454"
+            },
+            {
+              "key": "ref16",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/3510033"
+            },
+            {
+              "key": "ref17",
+              "article-title": "Improving lora in privacy-preserving federated learning",
+              "author": "Sun",
+              "year": "2024",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "key": "ref18",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.18653/v1/2025.acl-long.19"
+            },
+            {
+              "key": "ref19",
+              "article-title": "Lora-fair: Federated lora fine-tuning with aggregation and initialization refinement",
+              "author": "Bian",
+              "year": "2024",
+              "journal-title": "arXiv preprint"
+            },
+            {
+              "key": "ref20",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICASSP48485.2024.10447454"
+            }
+          ],
+          "event": {
+            "name": "2025 8th International Conference on Machine Learning and Natural Language Processing (MLNLP)",
+            "location": "Hangzhou, China",
+            "start": {
+              "date-parts": [
+                [
+                  2025,
+                  11,
+                  7
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2025,
+                  11,
+                  9
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "2025 8th International Conference on Machine Learning and Natural Language Processing (MLNLP)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx8/11387764/11387795/11388943.pdf?arnumber=11388943",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                2,
+                24
+              ]
+            ],
+            "date-time": "2026-02-24T08:14:28Z",
+            "timestamp": 1771920868000
+          },
+          "score": 47.265858,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/11388943/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                7
+              ]
+            ]
+          },
+          "references-count": 20,
+          "URL": "https://doi.org/10.1109/mlnlp66797.2025.11388943",
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                11,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "institution": [
+            {
+              "name": "TechRxiv"
+            }
+          ],
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                8
+              ]
+            ],
+            "date-time": "2026-06-08T18:35:01Z",
+            "timestamp": 1780943701977,
+            "version": "3.54.1"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "reference-count": 0,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2023,
+                    10,
+                    2
+                  ]
+                ],
+                "date-time": "2023-10-02T00:00:00Z",
+                "timestamp": 1696204800000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>&lt;p&gt;Artificial Intelligence (AI) Foundation Models (FMs), pre-trained on massive datasets, have recently emerged as a pivotal asset in a wide array of tasks. Examples of FMs include Large Language Models (LLMs), Large Vision Models (LVMs), and Large Multimodal Models (LMMs). The adaptability of FMs, achieved through finetuning, enables these models to perform exceptionally across diverse domains. However, the fine-tuning process often entails data centralization, which raises privacy concerns. For instance, in healthcare, hospitals might want to fine-tune an AI model on patient records. Sending this data to a central server for fine-tuning can raise privacy concerns. To mitigate the privacy challenges, this research seeks to employ privacy-preserving technologies such as federated learning (FL), differential privacy (DP), and emulator-based tuning (i.e., offsite tuning) in combination with parameter-efficient fine-tuning (PEFT) techniques to refine FMs without compromising data privacy.&lt;/p&gt;</jats:p>",
+          "DOI": "10.36227/techrxiv.24191886",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ],
+            "date-time": "2023-10-02T16:28:41Z",
+            "timestamp": 1696264121000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 2,
+          "title": [
+            "Privacy-Preserving Fine-Tuning of Artificial Intelligence (AI) Foundation Models with Federated Learning, Differential Privacy, Offsite Tuning, and Parameter-Efficient Fine-Tuning (PEFT)"
+          ],
+          "prefix": "10.36227",
+          "author": [
+            {
+              "given": "Jun",
+              "family": "Zhao",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "link": [
+            {
+              "URL": "https://ndownloader.figshare.com/files/42448728",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ],
+            "date-time": "2023-10-02T16:28:42Z",
+            "timestamp": 1696264122000
+          },
+          "score": 46.39276,
+          "resource": {
+            "primary": {
+              "URL": "https://www.techrxiv.org/articles/preprint/Privacy-Preserving_Fine-Tuning_of_Artificial_Intelligence_AI_Foundation_Models_with_Federated_Learning_Differential_Privacy_Offsite_Tuning_and_Parameter-Efficient_Fine-Tuning_PEFT_/24191886"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.36227/techrxiv.24191886",
+          "published": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                8,
+                21
+              ]
+            ],
+            "date-time": "2026-08-21T20:00:22Z",
+            "timestamp": 1787342422297,
+            "version": "build-2736575974"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "reference-count": 0,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2023,
+                    10,
+                    2
+                  ]
+                ],
+                "date-time": "2023-10-02T00:00:00Z",
+                "timestamp": 1696204800000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>Artificial Intelligence (AI) Foundation Models (FMs), pre-trained on\nmassive datasets, have recently emerged as a pivotal asset in a wide\narray of tasks. Examples of FMs include Large Language Models (LLMs),\nLarge Vision Models (LVMs), and Large Multimodal Models (LMMs). The\nadaptability of FMs, achieved through finetuning, enables these models\nto perform exceptionally across diverse domains. However, the\nfine-tuning process often entails data centralization, which raises\nprivacy concerns. For instance, in healthcare, hospitals might want to\nfine-tune an AI model on patient records. Sending this data to a central\nserver for fine-tuning can raise privacy concerns. To mitigate the\nprivacy challenges, this research seeks to employ privacy-preserving\ntechnologies such as federated learning (FL), differential privacy (DP),\nand emulator-based tuning (i.e., offsite tuning) in combination with\nparameter-efficient fine-tuning (PEFT) techniques to refine FMs without\ncompromising data privacy.</jats:p>",
+          "DOI": "10.36227/techrxiv.24191886.v1",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ],
+            "date-time": "2023-10-02T12:28:45Z",
+            "timestamp": 1696249725000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 1,
+          "title": [
+            "Privacy-Preserving Fine-Tuning of Artificial Intelligence (AI) Foundation Models with Federated Learning, Differential Privacy, Offsite Tuning, and Parameter-Efficient Fine-Tuning (PEFT)"
+          ],
+          "prefix": "10.36227",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0000-0002-3004-7091",
+              "authenticated-orcid": false,
+              "given": "Jun",
+              "family": "Zhao",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "Nanyang Technological University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "link": [
+            {
+              "URL": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.24191886.v1",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                3
+              ]
+            ],
+            "date-time": "2026-06-03T19:54:22Z",
+            "timestamp": 1780516462000
+          },
+          "score": 46.370823,
+          "resource": {
+            "primary": {
+              "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.24191886.v1"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.36227/techrxiv.24191886.v1",
+          "published": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                23
+              ]
+            ],
+            "date-time": "2026-10-23T12:46:11Z",
+            "timestamp": 1792759571623,
+            "version": "4.5.0"
+          },
+          "reference-count": 49,
+          "publisher": "Springer Science and Business Media LLC",
+          "issue": "9",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2026,
+                    9,
+                    1
+                  ]
+                ],
+                "date-time": "2026-09-01T00:00:00Z",
+                "timestamp": 1788220800000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2026,
+                    9,
+                    1
+                  ]
+                ],
+                "date-time": "2026-09-01T00:00:00Z",
+                "timestamp": 1788220800000
+              },
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+            }
+          ],
+          "funder": [
+            {
+              "DOI": "10.13039/501100001809",
+              "name": "National Natural Science Foundation of China",
+              "doi-asserted-by": "publisher",
+              "award": [
+                "12326615"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "12326615"
+                  ]
+                }
+              ],
+              "id": [
+                {
+                  "id": "10.13039/501100001809",
+                  "id-type": "DOI",
+                  "asserted-by": "publisher"
+                }
+              ]
+            },
+            {
+              "name": "the Major Key Project of PCL",
+              "award": [
+                "PCL2024A06"
+              ],
+              "award-info": [
+                {
+                  "award-number": [
+                    "PCL2024A06"
+                  ]
+                }
+              ]
+            }
+          ],
+          "content-domain": {
+            "domain": [
+              "link.springer.com"
+            ],
+            "crossmark-restriction": false
+          },
+          "short-container-title": [
+            "Int. J. Mach. Learn. &amp; Cyber."
+          ],
+          "published-print": {
+            "date-parts": [
+              [
+                2026,
+                9
+              ]
+            ]
+          },
+          "DOI": "10.1007/s13042-026-03286-z",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                12
+              ]
+            ],
+            "date-time": "2026-09-12T08:40:16Z",
+            "timestamp": 1789202416000
+          },
+          "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Communication-efficient heterogeneous federated learning for large language models: federated asymmetric adaptive LoRA fine-tuning"
+          ],
+          "prefix": "10.1007",
+          "volume": "17",
+          "author": [
+            {
+              "given": "Shanghao",
+              "family": "Wu",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yongkang",
+              "family": "Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Hai",
+              "family": "Zhang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "297",
+          "published-online": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                12
+              ]
+            ]
+          },
+          "reference": [
+            {
+              "key": "3286_CR1",
+              "doi-asserted-by": "publisher",
+              "first-page": "14457",
+              "DOI": "10.52202/079017-0461",
+              "volume": "37",
+              "author": "J Bai",
+              "year": "2024",
+              "unstructured": "Bai J, Chen D, Qian B et al (2024) Federated fine-tuning of large language models under heterogeneous tasks and client resources. Adv Neural Inf Process Syst 37:14457–14483",
+              "journal-title": "Adv Neural Inf Process Syst"
+            },
+            {
+              "key": "3286_CR2",
+              "unstructured": "Byun Y, Lee J (2024) Towards federated low-rank adaptation with rank-heterogeneous communication. arXiv e-prints arXiv–2406"
+            },
+            {
+              "key": "3286_CR3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Byun Y, Lee J (2025) Towards federated low-rank adaptation of language models with rank heterogeneity. In: Proceedings conference Nations Americas Chapter association for computational linguistics human language technologies (Vol. 2: Short Papers), 356–362",
+              "DOI": "10.18653/v1/2025.naacl-short.30"
+            },
+            {
+              "key": "3286_CR4",
+              "doi-asserted-by": "publisher",
+              "unstructured": "Chaudhary RK, Kumar R, Frnda J, et al (2025a) Ameliorating federated learning using dynamic inertia weight-based advanced particle swarm optimization for consumer electronic devices. IEEE Trans Consum Electron 12345–12357. https://doi.org/10.1109/TCE.2025.3600307",
+              "DOI": "10.1109/TCE.2025.3600307"
+            },
+            {
+              "issue": "8",
+              "key": "3286_CR5",
+              "doi-asserted-by": "publisher",
+              "first-page": "976",
+              "DOI": "10.1007/s11227-025-07374-9",
+              "volume": "81",
+              "author": "RK Chaudhary",
+              "year": "2025",
+              "unstructured": "Chaudhary RK, Kumar R, Saxena N (2025) Ameliorating clustered federated learning using grey wolf optimization algorithm for healthcare iot devices. J Supercomput 81(8):976. https://doi.org/10.1007/s11227-025-07374-9",
+              "journal-title": "J Supercomput"
+            },
+            {
+              "key": "3286_CR6",
+              "doi-asserted-by": "publisher",
+              "first-page": "415",
+              "DOI": "10.1007/s10586-025-05163-w",
+              "volume": "28",
+              "author": "RK Chaudhary",
+              "year": "2025",
+              "unstructured": "Chaudhary RK, Kumar R, Saxena N (2025) Ameliorating clustered federated learning using real-coded genetic algorithm. Cluster Comput 28:415. https://doi.org/10.1007/s10586-025-05163-w",
+              "journal-title": "Cluster Comput"
+            },
+            {
+              "issue": "2",
+              "key": "3286_CR7",
+              "doi-asserted-by": "publisher",
+              "first-page": "1811",
+              "DOI": "10.1007/s10115-024-02257-6",
+              "volume": "67",
+              "author": "RK Chaudhary",
+              "year": "2025",
+              "unstructured": "Chaudhary RK, Kumar R, Saxena N (2025) A systematic review on federated learning system: a new paradigm to machine learning. Knowl Inf Syst 67(2):1811–1914. https://doi.org/10.1007/s10115-024-02257-6",
+              "journal-title": "Knowl Inf Syst"
+            },
+            {
+              "issue": "12",
+              "key": "3286_CR8",
+              "doi-asserted-by": "publisher",
+              "first-page": "101098",
+              "DOI": "10.1016/j.patter.2024.101098",
+              "volume": "5",
+              "author": "C Chen",
+              "year": "2024",
+              "unstructured": "Chen C, Feng X, Li Y et al (2024) Integration of large language models and federated learning. Patterns 5(12):101098",
+              "journal-title": "Patterns"
+            },
+            {
+              "key": "3286_CR9",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Chen S, Tavallaie O, Nazemi N, et al (2024b) Rbla: rank-based-lora-aggregation for fine-tuning heterogeneous models in flaas. In: International conference on web services, 47–62",
+              "DOI": "10.1007/978-3-031-77072-2_4"
+            },
+            {
+              "key": "3286_CR10",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Cho YJ, Liu L, Xu Z (2024) Heterogeneous lora for federated fine-tuning of on-device foundation models. Proceedings 2024 conference empirical methods natural language processing, pp 12903–12913",
+              "DOI": "10.18653/v1/2024.emnlp-main.717"
+            },
+            {
+              "key": "3286_CR11",
+              "unstructured": "Cobbe K, Kosaraju V, Bavarian M (2021) Training verifiers to solve math word problems. arXiv:2110.14168 arXiv preprint"
+            },
+            {
+              "issue": "2",
+              "key": "3286_CR12",
+              "doi-asserted-by": "publisher",
+              "first-page": "1",
+              "DOI": "10.1145/3723877",
+              "volume": "25",
+              "author": "B Fan",
+              "year": "2025",
+              "unstructured": "Fan B et al (2025) HeLoRA: LoRA-heterogeneous federated fine-tuning for foundation models. ACM Trans Internet Technol 25(2):1–22",
+              "journal-title": "ACM Trans Internet Technol"
+            },
+            {
+              "key": "3286_CR13",
+              "unstructured": "Guo P, Zeng S, Wang Y (2025) Selective aggregation for low-rank adaptation in federated learning. In: The Thirteenth international conference learn representations"
+            },
+            {
+              "key": "3286_CR14",
+              "unstructured": "Han Z, Gao C, Liu J (2024) Parameter-efficient fine-tuning for large models: a comprehensive survey. arXiv:2403.14608 arXiv preprint"
+            },
+            {
+              "key": "3286_CR15",
+              "unstructured": "Hayou S, Ghosh N, Yu B (2024) Lora+: efficient low rank adaptation of large models. In: International conference machine learning, 17783–17806"
+            },
+            {
+              "key": "3286_CR16",
+              "unstructured": "He P, Gao J, Chen W (2021a) Debertav3: Improving deberta using electra-style pre-training with gradient-disentangled embedding sharing. arXiv preprint arXiv:2111.09543"
+            },
+            {
+              "key": "3286_CR17",
+              "doi-asserted-by": "crossref",
+              "unstructured": "He R, Liu L, Ye H, et al (2021b) On the effectiveness of adapter-based tuning for pretrained language model adaptation. In: Proceedings 59th Annual meet association computational linguistics, 2208–2222",
+              "DOI": "10.18653/v1/2021.acl-long.172"
+            },
+            {
+              "key": "3286_CR18",
+              "unstructured": "Hu EJ, Shen Y, Wallis P (2022) Lora: low-rank adaptation of large language models. In: International conference learning representation"
+            },
+            {
+              "issue": "1–2",
+              "key": "3286_CR19",
+              "doi-asserted-by": "publisher",
+              "first-page": "1",
+              "DOI": "10.1561/2200000083",
+              "volume": "14",
+              "author": "P Kairouz",
+              "year": "2021",
+              "unstructured": "Kairouz P, McMahan HB, Avent B et al (2021) Advances and open problems in federated learning. Found Trends Mach Learn 14(1–2):1–210. https://doi.org/10.1561/2200000083",
+              "journal-title": "Found Trends Mach Learn"
+            },
+            {
+              "key": "3286_CR20",
+              "unstructured": "Kalajdzievski D (2023) A rank stabilization scaling factor for fine-tuning with lora. arXiv:2312.03732 arXiv preprint"
+            },
+            {
+              "key": "3286_CR21",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Koo J, Jang M, Ok J (2024) Towards robust and efficient federated low-rank adaptation with heterogeneous clients. arXiv:2410.22815 arXiv preprint",
+              "DOI": "10.18653/v1/2025.acl-long.19"
+            },
+            {
+              "key": "3286_CR22",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Kuang W, Qian B, Li Z (2024) Federatedscope-llm: a comprehensive package for fine-tuning large language models in federated learning. In: Proceedings 30th ACM SIGKDD conference on knowledge discovery and data mining, pp 5260–5271",
+              "DOI": "10.1145/3637528.3671573"
+            },
+            {
+              "key": "3286_CR23",
+              "unstructured": "Kuo K, Raje A, Rajesh K, et al (2024) Federated lora with sparse communication. arXiv preprint arXiv:2406.05233"
+            },
+            {
+              "key": "3286_CR24",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lester B, Al-Rfou R, Constant N (2021) The power of scale for parameter-efficient prompt tuning. In: Proceedings 2021 conference empirical methods in natural language processing",
+              "DOI": "10.18653/v1/2021.emnlp-main.243"
+            },
+            {
+              "issue": "3",
+              "key": "3286_CR25",
+              "doi-asserted-by": "publisher",
+              "first-page": "50",
+              "DOI": "10.1109/MSP.2020.2975749",
+              "volume": "37",
+              "author": "T Li",
+              "year": "2020",
+              "unstructured": "Li T, Sahu AK, Talwalkar A et al (2020) Federated learning: challenges, methods, and future directions. IEEE Signal Process Mag 37(3):50–60",
+              "journal-title": "IEEE Signal Process Mag"
+            },
+            {
+              "key": "3286_CR26",
+              "unstructured": "Li X, Huang K, Yang W, et al (2020b) On the convergence of fedavg on non-iid data. In: International conference learning representation"
+            },
+            {
+              "key": "3286_CR27",
+              "unstructured": "Liu SY, Wang CY, Yin H (2024) Dora: weight-decomposed low-rank adaptation. In: International conference machine learning, pp 32100–32121"
+            },
+            {
+              "key": "3286_CR28",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Liu X, Fu JK, Y (2022) P-tuning: Prompt tuning can be comparable to fine-tuning across scales and tasks. In: Proceeding 60th annual meeting of the association computation linguistics, pp 61–68",
+              "DOI": "10.18653/v1/2022.acl-short.8"
+            },
+            {
+              "key": "3286_CR29",
+              "unstructured": "Liu Y, Ott M, Goyal N (2019) A robustly optimized bert pretraining approach. Roberta. arXiv:1907.11692 arXiv preprint"
+            },
+            {
+              "key": "3286_CR30",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lv K, Yang Y, Liu T (2024) Full parameter fine-tuning for large language models with limited resources. In: Proceedings 62nd annual meet association computational linguistics, pp 8187–8198",
+              "DOI": "10.18653/v1/2024.acl-long.445"
+            },
+            {
+              "key": "3286_CR31",
+              "unstructured": "McMahan B, Moore E, Ramage D, et al (2017) Communication-efficient learning of deep networks from decentralized data. Artif Intell Stat, 1273–1282"
+            },
+            {
+              "key": "3286_CR32",
+              "doi-asserted-by": "publisher",
+              "first-page": "121038",
+              "DOI": "10.52202/079017-3846",
+              "volume": "37",
+              "author": "F Meng",
+              "year": "2024",
+              "unstructured": "Meng F, Wang Z, Zhang M (2024) Pissa: principal singular values and singular vectors adaptation of large language models. Adv Neural Inf Process Syst 37:121038–121072",
+              "journal-title": "Adv Neural Inf Process Syst"
+            },
+            {
+              "key": "3286_CR33",
+              "unstructured": "Qi J, Luan Z, Huang S (2024) Fdlora: personalized federated learning of large language model via dual lora tuning. arXiv:2406.07925 arXiv preprint"
+            },
+            {
+              "issue": "3",
+              "key": "3286_CR34",
+              "doi-asserted-by": "publisher",
+              "first-page": "403",
+              "DOI": "10.1007/BF02306029",
+              "volume": "49",
+              "author": "JO Ramsay",
+              "year": "1984",
+              "unstructured": "Ramsay JO, ten Berge J, Styan GP (1984) Matrix correlation. Psychometrika 49(3):403–423",
+              "journal-title": "Psychometrika"
+            },
+            {
+              "key": "3286_CR35",
+              "unstructured": "Si C, Yang X, Shen W (2024) See further for parameter efficient fine-tuning by standing on the shoulders of decomposition. arXiv:2407.05417 arXiv preprint"
+            },
+            {
+              "key": "3286_CR36",
+              "unstructured": "Sun Y, Li Z, Li Y, et al (2024) Improving lora in privacy-preserving federated learning. In: International conference learning representation"
+            },
+            {
+              "key": "3286_CR37",
+              "unstructured": "Touvron H, Lavril T, Izacard G (2023) Llama: open and efficient foundation language models. arXiv:2302.13971 arXiv preprint"
+            },
+            {
+              "key": "3286_CR38",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Wang A, Singh A, Michael J (2019) Glue: a multi-task benchmark and analysis platform for natural language understanding. In: International conference learning representation",
+              "DOI": "10.18653/v1/W18-5446"
+            },
+            {
+              "key": "3286_CR39",
+              "first-page": "7611",
+              "volume": "33",
+              "author": "J Wang",
+              "year": "2020",
+              "unstructured": "Wang J, Liu Q, Liang H et al (2020) Tackling the objective inconsistency problem in heterogeneous federated optimization. Adv Neural Inf Process Syst 33:7611–7623",
+              "journal-title": "Adv Neural Inf Process Syst"
+            },
+            {
+              "key": "3286_CR40",
+              "doi-asserted-by": "publisher",
+              "first-page": "54905",
+              "DOI": "10.52202/079017-1741",
+              "volume": "37",
+              "author": "S Wang",
+              "year": "2024",
+              "unstructured": "Wang S, Yu L, Li J (2024) Lora-ga: low-rank adaptation with gradient approximation. Adv Neural Inf Process Syst 37:54905–54931",
+              "journal-title": "Adv Neural Inf Process Syst"
+            },
+            {
+              "key": "3286_CR41",
+              "doi-asserted-by": "publisher",
+              "first-page": "22513",
+              "DOI": "10.52202/079017-0708",
+              "volume": "37",
+              "author": "Z Wang",
+              "year": "2024",
+              "unstructured": "Wang Z, Shen Z, He Y et al (2024) Flora: federated fine-tuning large language models with heterogeneous low-rank adaptations. Adv Neural Inf Process Syst 37:22513–22533",
+              "journal-title": "Adv Neural Inf Process Syst"
+            },
+            {
+              "key": "3286_CR42",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Wu F, Hu J, Min G (2025) Adaptive rank allocation for federated parameter-efficient fine-tuning of language models. arXiv:2501.14406 arXiv preprint",
+              "DOI": "10.1109/TC.2026.3655161"
+            },
+            {
+              "key": "3286_CR43",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zaken EB, Goldberg Y, Ravfogel S (2022) Bitfit: Simple parameter-efficient fine-tuning for transformer-based masked language-models. In: Proceeding 60th annual meeting association computational linguistics, pp 1–9",
+              "DOI": "10.18653/v1/2022.acl-short.1"
+            },
+            {
+              "key": "3286_CR44",
+              "unstructured": "Zhang L, Zhang L, Shi S, et al (2023a) Lora-fa: memory-efficient low-rank adaptation for large language models fine-tuning. arXiv preprint arXiv:2308.03303"
+            },
+            {
+              "key": "3286_CR45",
+              "unstructured": "Zhang Q, Chen M, Bukharin A, et al (2023b) Adaptive budget allocation for parameter-efficient fine-tuning. In: International conference learning representation"
+            },
+            {
+              "key": "3286_CR46",
+              "unstructured": "Zhao WX, Zhou K, Li J, et al (2023) A survey of large language models. arXiv preprint arXiv:2303.18223 1(2)"
+            },
+            {
+              "key": "3286_CR47",
+              "unstructured": "Zhou H, Lu X, Xu W (2025) Lora-drop: efficient lora parameter pruning based on output evaluation. In: Proceedings 31st International conference computational linguistics, pp 5530–5543"
+            },
+            {
+              "key": "3286_CR48",
+              "unstructured": "Zhu J, Greenewald K, Nadjahi K (2024) Asymmetry in low-rank adapters of foundation models. In: International conference machine learning, pp 62369–62385"
+            },
+            {
+              "key": "3286_CR49",
+              "unstructured": "Zi B, Qi X, Wang L (2023) Delta-lora: fine-tuning high-rank parameters with the delta of low-rank matrices. arXiv:2309.02411 arXiv preprint"
+            }
+          ],
+          "container-title": [
+            "International Journal of Machine Learning and Cybernetics"
+          ],
+          "language": "en",
+          "link": [
+            {
+              "URL": "https://link.springer.com/content/pdf/10.1007/s13042-026-03286-z.pdf",
+              "content-type": "application/pdf",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://link.springer.com/article/10.1007/s13042-026-03286-z",
+              "content-type": "text/html",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://link.springer.com/content/pdf/10.1007/s13042-026-03286-z.pdf",
+              "content-type": "application/pdf",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                23
+              ]
+            ],
+            "date-time": "2026-10-23T12:27:55Z",
+            "timestamp": 1792758475000
+          },
+          "score": 41.59346,
+          "resource": {
+            "primary": {
+              "URL": "https://link.springer.com/article/10.1007/s13042-026-03286-z"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                9
+              ]
+            ]
+          },
+          "references-count": 49,
+          "journal-issue": {
+            "issue": "9",
+            "published-print": {
+              "date-parts": [
+                [
+                  2026,
+                  9
+                ]
+              ]
+            }
+          },
+          "alternative-id": [
+            "3286"
+          ],
+          "URL": "https://doi.org/10.1007/s13042-026-03286-z",
+          "ISSN": [
+            "1868-8071",
+            "1868-808X"
+          ],
+          "issn-type": [
+            {
+              "value": "1868-8071",
+              "type": "print"
+            },
+            {
+              "value": "1868-808X",
+              "type": "electronic"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2026,
+                9
+              ]
+            ]
+          },
+          "assertion": [
+            {
+              "value": "20 August 2025",
+              "order": 1,
+              "name": "received",
+              "label": "Received",
+              "group": {
+                "name": "ArticleHistory",
+                "label": "Article History"
+              }
+            },
+            {
+              "value": "25 August 2026",
+              "order": 2,
+              "name": "accepted",
+              "label": "Accepted",
+              "group": {
+                "name": "ArticleHistory",
+                "label": "Article History"
+              }
+            },
+            {
+              "value": "12 September 2026",
+              "order": 3,
+              "name": "first_online",
+              "label": "First Online",
+              "group": {
+                "name": "ArticleHistory",
+                "label": "Article History"
+              }
+            },
+            {
+              "value": "The authors have no relevant financial or non-financial interests to disclose.",
+              "order": 1,
+              "name": "Ethics",
+              "label": "Conflict of interest",
+              "group": {
+                "name": "EthicsHeading",
+                "label": "Declarations"
+              }
+            },
+            {
+              "value": "Not applicable.",
+              "order": 2,
+              "name": "Ethics",
+              "label": "Ethical approval and consent to participate",
+              "group": {
+                "name": "EthicsHeading",
+                "label": "Declarations"
+              }
+            },
+            {
+              "value": "Not applicable.",
+              "order": 3,
+              "name": "Ethics",
+              "label": "Consent for publication",
+              "group": {
+                "name": "EthicsHeading",
+                "label": "Declarations"
+              }
+            }
+          ],
+          "article-number": "463"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                20
+              ]
+            ],
+            "date-time": "2026-10-20T18:02:52Z",
+            "timestamp": 1792519372131,
+            "version": "4.5.0"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2024,
+                11,
+                27
+              ]
+            ]
+          },
+          "reference-count": 0,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    11,
+                    27
+                  ]
+                ],
+                "date-time": "2024-11-27T00:00:00Z",
+                "timestamp": 1732665600000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>Recently, there has been a surge in the development of advanced intelligent generative content (AIGC), especially large language models (LLMs). For many downstream tasks, it is necessary to fine-tune LLMs using private data. While federated learning offers a promising privacy-preserving solution to LLM fine-tuning, the substantial size of an LLM, combined with high computational and communication demands, makes it hard to apply to handle downstream tasks. More importantly, private edge servers often possess varying computing and network resources in real-world scenarios, introducing additional complexities to LLM fine-tuning. To tackle these problems, we design and implement an automated federated pipeline, named FedPipe, to fine-tune LLMs on heterogeneous edge servers with minimal training cost and no additional inference latency. FedPipe firstly identifies the weights to be fine-tuned based on their contributions to the LLM training. It then configures a low-rank adapter for each selected weight within the resource constraints of the edge server and aggregates these local adapters from all edge servers to fine-tune the whole LLM. Finally, it appropriately quantizes the parameters of LLM to reduce memory space according to the requirements of edge servers. Extensive experiments demonstrate that FedPipe expedites model training and achieves higher accuracy than the state-of-the-art benchmarks.</jats:p>",
+          "DOI": "10.36227/techrxiv.173272996.63900291/v1",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2024,
+                11,
+                27
+              ]
+            ],
+            "date-time": "2024-11-27T12:52:47Z",
+            "timestamp": 1732711967000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 11,
+          "title": [
+            "Automated Federated Pipeline for Parameter-Efficient Fine-Tuning of Large Language Models"
+          ],
+          "prefix": "10.36227",
+          "author": [
+            {
+              "given": "Zihan",
+              "family": "Fang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Zheng",
+              "family": "Lin",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0000-0002-3215-2696",
+              "authenticated-orcid": false,
+              "given": "Zhe",
+              "family": "Chen",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Xianhao",
+              "family": "Chen",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yue",
+              "family": "Gao",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yuguang",
+              "family": "Fang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "link": [
+            {
+              "URL": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.173272996.63900291/v1",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                12
+              ]
+            ],
+            "date-time": "2026-06-12T15:07:11Z",
+            "timestamp": 1781276831000
+          },
+          "score": 41.192406,
+          "resource": {
+            "primary": {
+              "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.173272996.63900291/v1"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2024,
+                11,
+                27
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.36227/techrxiv.173272996.63900291/v1",
+          "relation": {
+            "is-preprint-of": [
+              {
+                "id-type": "doi",
+                "id": "10.1109/TMC.2025.3649881",
+                "asserted-by": "subject"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2024,
+                11,
+                27
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

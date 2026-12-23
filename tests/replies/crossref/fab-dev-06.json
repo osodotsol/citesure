@@ -1,0 +1,612 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 3973515,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                10
+              ]
+            ],
+            "date-time": "2026-12-10T20:49:49Z",
+            "timestamp": 1796935789867,
+            "version": "4.11.3"
+          },
+          "reference-count": 0,
+          "publisher": "PeerJ",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.7717/peerjcs.2121/table-2",
+          "type": "component",
+          "created": {
+            "date-parts": [
+              [
+                2024,
+                7,
+                29
+              ]
+            ],
+            "date-time": "2024-07-29T03:04:57Z",
+            "timestamp": 1722222297000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Table 2: CEC2021 benchmark functions (Lou et al., 2024)."
+          ],
+          "prefix": "10.7717",
+          "member": "4443",
+          "deposited": {
+            "date-parts": [
+              [
+                2024,
+                7,
+                29
+              ]
+            ],
+            "date-time": "2024-07-29T03:05:05Z",
+            "timestamp": 1722222305000
+          },
+          "score": 23.8442,
+          "resource": {
+            "primary": {
+              "URL": "https://peerj.com/articles/cs-2121/table-2"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.7717/peerjcs.2121/table-2",
+          "relation": {
+            "is-part-of": [
+              {
+                "id-type": "doi",
+                "id": "https://doi.org/10.7717/peerj-cs.2121",
+                "asserted-by": "object"
+              }
+            ],
+            "is-component-of": [
+              {
+                "id-type": "doi",
+                "id": "10.7717/peerj-cs.2121",
+                "asserted-by": "object"
+              }
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2024,
+                3,
+                15
+              ]
+            ],
+            "date-time": "2024-03-15T00:11:09Z",
+            "timestamp": 1710461469103
+          },
+          "reference-count": 0,
+          "publisher": "Vilnius University Press",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "short-container-title": [
+            "AL"
+          ],
+          "abstract": "<jats:p>Šiame ,,Archaeologia Lituana“ tome spausdinami straipsniai atspindi gana platų ir įvairų archeologijos mokslinių tyrimų ratą. Dalis straipsnių skirta tam tikrų technologijų ar chronologijos metodų taikymui.</jats:p>",
+          "DOI": "10.15388/archlit.2012.0.1187",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2019,
+                1,
+                21
+              ]
+            ],
+            "date-time": "2019-01-21T07:19:56Z",
+            "timestamp": 1548055196000
+          },
+          "page": "5-6",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Nuo paleolito iki Viduramžių"
+          ],
+          "prefix": "10.15388",
+          "volume": "13",
+          "author": [
+            {
+              "given": "Archeologia",
+              "family": "Lituana",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "6097",
+          "published-online": {
+            "date-parts": [
+              [
+                2012,
+                1,
+                1
+              ]
+            ]
+          },
+          "container-title": [
+            "Archaeologia Lituana"
+          ],
+          "link": [
+            {
+              "URL": "https://www.zurnalai.vu.lt/archaeologia-lituana/article/download/1187/640",
+              "content-type": "application/pdf",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://www.zurnalai.vu.lt/archaeologia-lituana/article/download/1187/640",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2024,
+                3,
+                14
+              ]
+            ],
+            "date-time": "2024-03-14T08:06:55Z",
+            "timestamp": 1710403615000
+          },
+          "score": 20.811079,
+          "resource": {
+            "primary": {
+              "URL": "https://www.zurnalai.vu.lt/archaeologia-lituana/article/view/1187"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2012,
+                1,
+                1
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.15388/archlit.2012.0.1187",
+          "ISSN": [
+            "1392-6748",
+            "2538-8738"
+          ],
+          "issn-type": [
+            {
+              "value": "1392-6748",
+              "type": "electronic"
+            },
+            {
+              "value": "2538-8738",
+              "type": "print"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2012,
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                14
+              ]
+            ],
+            "date-time": "2026-11-14T12:40:14Z",
+            "timestamp": 1794660014786,
+            "version": "4.9.1"
+          },
+          "edition-number": "0",
+          "reference-count": 0,
+          "publisher": "Routledge",
+          "isbn-type": [
+            {
+              "value": "9781315601465",
+              "type": "electronic"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2016,
+                3,
+                23
+              ]
+            ]
+          },
+          "DOI": "10.4324/9781315601465-7",
+          "type": "book-chapter",
+          "created": {
+            "date-parts": [
+              [
+                2020,
+                12,
+                25
+              ]
+            ],
+            "date-time": "2020-12-25T05:24:35Z",
+            "timestamp": 1608873875000
+          },
+          "page": "92-134",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Nuo"
+          ],
+          "prefix": "10.4324",
+          "member": "301",
+          "container-title": [
+            "Popular Religion in Modern China"
+          ],
+          "language": "en",
+          "deposited": {
+            "date-parts": [
+              [
+                2020,
+                12,
+                25
+              ]
+            ],
+            "date-time": "2020-12-25T05:24:39Z",
+            "timestamp": 1608873879000
+          },
+          "score": 19.733974,
+          "resource": {
+            "primary": {
+              "URL": "https://www.taylorfrancis.com/books/9781317077954/chapters/10.4324/9781315601465-7"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2016,
+                3,
+                23
+              ]
+            ]
+          },
+          "ISBN": [
+            "9781315601465"
+          ],
+          "references-count": 0,
+          "URL": "https://doi.org/10.4324/9781315601465-7",
+          "relation": {
+            "is-part-of": [
+              {
+                "id-type": "doi",
+                "id": "https://doi.org/10.4324/9781315601465",
+                "asserted-by": "object"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2016,
+                3,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2024,
+                3,
+                15
+              ]
+            ],
+            "date-time": "2024-03-15T00:12:20Z",
+            "timestamp": 1710461540004
+          },
+          "reference-count": 0,
+          "publisher": "Vilnius University Press",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2018,
+                    12,
+                    20
+                  ]
+                ],
+                "date-time": "2018-12-20T00:00:00Z",
+                "timestamp": 1545264000000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "http://creativecommons.org/licenses/by/4.0"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "short-container-title": [
+            "AL"
+          ],
+          "abstract": "<jats:p>The 19th volume of Archaeologia Lituana is dedicated to the topic of hillforts as important monuments of cultural identity of the past and present.&#x0D;\nEleven scientific articles were published in this volume, nine of which have been based on papers presented during the international scientific conference “Hillforts. From Emergence to the Present Day.” Another two articles were written by people who had not participated in this conference.&#x0D;\nThe idea of the mentioned conference of its organizers arose after finding out information about the initiative of the Seimas on June 23, 2015, based on the Decree No. XII-1845, in which the year 2017 was declared as the Year of Hillforts. This important initiative of the Seimas served as an inspiration for organizing the international scientific conference in 2017 to discuss the important issues related to hillforts and their study.&#x0D;\nThe three-day conference was held in Vilnius and Klaipėda. It was attended by archaeologists from nine countries, which presented 25 papers during the course of two days.&#x0D;\nThe first day of the conference was organized in Seimas of the Republic of Lithuania. Algimantas Merkevičius, Chairman of the Organizing Committee, started the conference with a short welcome speech. The conference was welcomed and opened by members of the Seimas Prof. Eugenijus Jovaiša and Prof. Arūnas Gumuliauskas. In the next day of the Conference, on the 20th of October, a tour was organized for the participants of the conference that led them through the Vytautas Magnus War Museum and several hillforts and castles on the way from Kaunas to Klaipėda. On October 21, the third day of the conference was held at Klaipėda University.&#x0D;\nThe articles published in this volume are grouped in a chronological order and cover a long period of time, from Prehistory to the late Medieval Period, starting with early hilltop settlement sites and the emergence of fortified settlements up to the construction of masonry castles on hills and other elevated locations across the landscape during the Middle Ages.&#x0D;\nThis volume opens with an article by Estonian archaeologist, Professor of the University of Tartu Valter Lang, the guest lecturer of the conference. The first part of the article reviewed an investigation of early fortified settlements in the eastern Baltic Region and provided with the earlier interpretations of this type of settlement sites. In the second part of the article, Lang, relying on the material culture of the early fortified settlements and recent investigations on the ethnogenesis of the Baltic and Finnic people, has put forward a new hypothesis, claiming that the fortified settlements in the eastern Baltic Region could have been built by a new inhabitants that could have come from the eastern European forest belt.&#x0D;\nTwo articles in this volume are devoted to the research of fortified and hilltop settlements in the Czech Re- public. They provided our readers with new information and insights on the appearance and the development of fortifications as well as the studies of hillforts in this part of Central Europe. The article by Josef Hložek, Petr Menšík, and Milan Procházka reviewed the emergence and development of hilltop and fortified settlements in southern Bohemia from the beginning of the Prehistoric Period to the end of the Middle Ages. The authors discussed the main features of fortified settlements, as well as the classification, chronology, functions, and de- velopment of fortifications over several millennia.&#x0D;\nIn the next article, Roman Křivánek analyzed the use of geophysical methods for investigating Czech hillforts. The article discusses the development of geophysical research of fortified sites in the Czech Republic and the potential this non-destructive method has in studying the different types of settlement sites. This article also presents the results of this type of research in seven sites to illustrate the results, possibilities, and limitations of this method.&#x0D;\nThe hillforts of Central Nadruvians, dated back to the 1st part of the 1st millennium AD, are focus of Russian archaeologists Olga Khomiakova, Ivan Skhodnov, and Sergey Chaukin. The authors touch upon many aspects of hillforts, such as their morphological characteristics, the distribution of these sites across the landscape, and their functions and significance for society. The main idea of their study is that these sites served as social centers in the discussed area. Some of the most important hillforts, located in the valleys of the Prieglius River and its tributaries, were described in further detail.&#x0D;\nFour articles in this volume are devoted to the analysis and interpretations of materials obtained during the investigations of late hillforts in various parts of Lithuania. In the first article, Ramūnas Šmigelskas, based on the results of his own small-scale archaeological excavations carried out in the Palace of the Vilnius Upper Cas- tle in 2016 and nine radiocarbon dates obtained during these investigations, aims to answer the question when a wooden castle was built on Gediminas Hill. Another important conclusion that he offered, which is based on radiocarbon data, is that the Gediminas Hill was settled during the 7th –5th century BC. The review of archaeo- logical excavations, which took part in this site throughout the whole of the 20th century, are also an important part of this study.&#x0D;\nThe results of geophysical research, soil analysis, and archaeological small-scale excavations in the Senieji (Old) Trakai Castle and its settlement site were summarized in an article written by a group of seven researchers: Albinas Kuncevičius, Inga Merkytė, Justina Poškienė, Regina Prapiestienė, Rokas Vengalis, Gintautas Vėlius, Jonas Volungevičius. The article also reviews the written sources and historical studies as well as previous ar- chaeological excavations at the Senieji (Old) Trakai Castle. The main focus of this article is the transformation of the natural environment and landscape during the building activities of the castle.&#x0D;\nMantas Užgalis analyzes in his article the hillforts of the Lamata land, which located in the southern part of western Lithuania. The author has counted 22 hillforts in the area under examination. Most attention is payed to the paleogeographical reconstruction of these fortified settlements, dated from second part of the 1st Millennium AD to the 13th century. The article also sets the political and administrative center of the Lamata land, which, according to Užgalis, was in the Skomantai Hillfort.&#x0D;\nIn her article, Dovilė Baltramiejūnaitė reviewed the features and development of wheel-turned pottery dated to the 10th –14th centuries and found in the hillforts of the northeastern part of the area attributed to the Jotving- ian tribes. The morphological, technological, and decorative features of this pottery were examined. The stages of development, typology, chronology, classification, and contexts of wheel-tuned ceramics were discussed.&#x0D;\nThe last article devoted to the topic of hillforts is produced by Ukrainian archaeologist Sergey Panishko on the “motte” type fortifications of the Medieval, so-called Lithuanian Period in the Volyn land. The author of- fered a classification of these late fortifications, presented their main characteristics, tried to trace the origin, and discussed their chronological development.&#x0D;\nTwo articles in this volume are presented not by the participants of the mentioned conference and not devoted to the topic of hillforts. In the first of them, Erika Buitkutė and Giedrė Motuzaitė Matuzevičiūtė, using research methods for the investigation of ecofactual material, tried to determine the function of a wooden building dis- covered during the archaeological excavations in the eastern part of the Palace of the Lower Castle in Vilnius, which, according to the authors, could have served economic purposes.&#x0D;\nIn the second catalog-type article, Russian archaeologists Vladimir Dryakhlov and Vladimir Kulakov published the data and the related interpretations on an items collection from the Merovingian epoch that is stored in the Alexander Pushkin State Art Museum (Moscow). According to the authors, these items, dated back to the 6th–7th centuries AD, were mainly found in the eastern territories of the Frankish tribes and belonged to the members of the Frankish aristocracy, who practiced their native, traditional religion.&#x0D;\nIn the chapter “In memoriam” Prof. Mykolas Michelbertas briefly reviewed the scientific achievements of the famous Latvian archaeologist and historian Ēvalds Mugurēvičs, who passed away at the end of 2018. It is important to note that Mugurēvičs was an editorial member of the journal Lietuvos archeologija from 2000 to 2005, and in 2013, he was awarded to the Cross of the Knight of the Order for Merits to Lithuania.&#x0D;\nIn the chapter “Publications of the Department of Archaeology,” Algimantas Merkevičius briefly presents a book published in 2018 that is devoted to the Early Metal Period settlement sites of Lithuania. The book contains basic data about more than 500 settlement sites of the period.&#x0D;\nIn our usual chapter titled “Scientific Life Chronicle,” Violeta Vasiliauskienė overviews the key academic activities of the Archaeology Department’s teachers and students.&#x0D;\nWe hope that this volume of Archaeologia Lituana will be interesting and useful to our readers.&#x0D;\nAlgimantas Merkevičius</jats:p>",
+          "DOI": "10.15388/archlit.2018.19.1",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2019,
+                5,
+                17
+              ]
+            ],
+            "date-time": "2019-05-17T11:29:54Z",
+            "timestamp": 1558092594000
+          },
+          "page": "8-12",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Piliakalniai – nuo atsiradimo iki šiandienos",
+            "Hillforts. From Emergence to Present Day"
+          ],
+          "prefix": "10.15388",
+          "volume": "19",
+          "author": [
+            {
+              "given": "Algimantas",
+              "family": "Merkevičius",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "6097",
+          "published-online": {
+            "date-parts": [
+              [
+                2018,
+                12,
+                20
+              ]
+            ]
+          },
+          "container-title": [
+            "Archaeologia Lituana"
+          ],
+          "link": [
+            {
+              "URL": "https://www.zurnalai.vu.lt/archaeologia-lituana/article/download/12783/11550",
+              "content-type": "application/pdf",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://www.zurnalai.vu.lt/archaeologia-lituana/article/download/12783/11550",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2024,
+                3,
+                14
+              ]
+            ],
+            "date-time": "2024-03-14T08:07:51Z",
+            "timestamp": 1710403671000
+          },
+          "score": 19.157345,
+          "resource": {
+            "primary": {
+              "URL": "https://www.zurnalai.vu.lt/archaeologia-lituana/article/view/12783"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2018,
+                12,
+                20
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.15388/archlit.2018.19.1",
+          "ISSN": [
+            "1392-6748",
+            "2538-8738"
+          ],
+          "issn-type": [
+            {
+              "value": "1392-6748",
+              "type": "electronic"
+            },
+            {
+              "value": "2538-8738",
+              "type": "print"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2018,
+                12,
+                20
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                14
+              ]
+            ],
+            "date-time": "2026-11-14T12:40:14Z",
+            "timestamp": 1794660014707,
+            "version": "4.9.1"
+          },
+          "edition-number": "0",
+          "reference-count": 0,
+          "publisher": "Routledge",
+          "isbn-type": [
+            {
+              "value": "9781315601465",
+              "type": "electronic"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2016,
+                3,
+                23
+              ]
+            ]
+          },
+          "DOI": "10.4324/9781315601465-9",
+          "type": "book-chapter",
+          "created": {
+            "date-parts": [
+              [
+                2020,
+                12,
+                25
+              ]
+            ],
+            "date-time": "2020-12-25T05:24:35Z",
+            "timestamp": 1608873875000
+          },
+          "page": "163-192",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Nuo and State Ideology"
+          ],
+          "prefix": "10.4324",
+          "member": "301",
+          "container-title": [
+            "Popular Religion in Modern China"
+          ],
+          "language": "en",
+          "deposited": {
+            "date-parts": [
+              [
+                2020,
+                12,
+                25
+              ]
+            ],
+            "date-time": "2020-12-25T05:24:40Z",
+            "timestamp": 1608873880000
+          },
+          "score": 18.886082,
+          "resource": {
+            "primary": {
+              "URL": "https://www.taylorfrancis.com/books/9781317077954/chapters/10.4324/9781315601465-9"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2016,
+                3,
+                23
+              ]
+            ]
+          },
+          "ISBN": [
+            "9781315601465"
+          ],
+          "references-count": 0,
+          "URL": "https://doi.org/10.4324/9781315601465-9",
+          "relation": {
+            "is-part-of": [
+              {
+                "id-type": "doi",
+                "id": "https://doi.org/10.4324/9781315601465",
+                "asserted-by": "object"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2016,
+                3,
+                23
+              ]
+            ]
+          }
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 1281932,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                11
+              ]
+            ],
+            "date-time": "2026-11-11T12:22:59Z",
+            "timestamp": 1794399779293,
+            "version": "4.9.0"
+          },
+          "reference-count": 0,
+          "publisher": "Oxford University Press",
+          "isbn-type": [
+            {
+              "value": "9780195327113",
+              "type": "print"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2007,
+                5,
+                25
+              ]
+            ]
+          },
+          "DOI": "10.1093/acprof:oso/9780195327113.003.0040",
+          "type": "book-chapter",
+          "created": {
+            "date-parts": [
+              [
+                2011,
+                10,
+                11
+              ]
+            ],
+            "date-time": "2011-10-11T14:28:26Z",
+            "timestamp": 1318343306000
+          },
+          "page": "139-143",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "John Harkins: “George Gershwin” (1932)"
+          ],
+          "prefix": "10.1093",
+          "author": [
+            {
+              "given": "Robert",
+              "family": "Wyatt",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "John Andrew",
+              "family": "Johnson",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "286",
+          "container-title": [
+            "The George Gershwin Reader"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2022,
+                8,
+                2
+              ]
+            ],
+            "date-time": "2022-08-02T15:35:25Z",
+            "timestamp": 1659454525000
+          },
+          "score": 24.699839,
+          "resource": {
+            "primary": {
+              "URL": "https://academic.oup.com/book/2339/chapter/142501463"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2007,
+                5,
+                25
+              ]
+            ]
+          },
+          "ISBN": [
+            "9780195327113"
+          ],
+          "references-count": 0,
+          "URL": "https://doi.org/10.1093/acprof:oso/9780195327113.003.0040",
+          "relation": {
+            "is-part-of": [
+              {
+                "id-type": "doi",
+                "id": "https://doi.org/10.1093/acprof:oso/9780195327113.001.0001",
+                "asserted-by": "object"
+              }
+            ]
+          },
+          "published": {
+            "date-parts": [
+              [
+                2007,
+                5,
+                25
+              ]
+            ]
+          }
+        },
+        {
+          "institution": [
+            {
+              "name": "Koninklijke Brill NV",
+              "acronym": [
+                "BRILL"
+              ]
+            }
+          ],
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                15
+              ]
+            ],
+            "date-time": "2026-09-15T09:31:40Z",
+            "timestamp": 1789464700622,
+            "version": "build-2803163510"
+          },
+          "reference-count": 0,
+          "publisher": "Walter de Gruyter GmbH",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.1163/37612_wna_co_co_42_146_72",
+          "type": "dataset",
+          "created": {
+            "date-parts": [
+              [
+                2020,
+                7,
+                17
+              ]
+            ],
+            "date-time": "2020-07-17T07:55:02Z",
+            "timestamp": 1594972502000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "CO 42/146/072 - Copy Letter from George Prevost to Sir John Johnson"
+          ],
+          "prefix": "10.1163",
+          "member": "374",
+          "container-title": [
+            "Warfare in North America, c. 1756-1815"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                15
+              ]
+            ],
+            "date-time": "2026-09-15T08:19:47Z",
+            "timestamp": 1789460387000
+          },
+          "score": 21.772526,
+          "resource": {
+            "primary": {
+              "URL": "https://www.degruyterbrill.com/database/wna/entry/wna.WNA_CO_42_146_072/html"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.1163/37612_wna_co_co_42_146_72"
+        },
+        {
+          "institution": [
+            {
+              "name": "Catholic Theological Union"
+            }
+          ],
+          "indexed": {
+            "date-parts": [
+              [
+                2022,
+                4,
+                4
+              ]
+            ],
+            "date-time": "2022-04-04T12:35:28Z",
+            "timestamp": 1649075728774
+          },
+          "reference-count": 0,
+          "publisher": "Theological Research Exchange Network (TREN)",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.2986/tren.033-0623",
+          "type": "dissertation",
+          "created": {
+            "date-parts": [
+              [
+                2006,
+                11,
+                8
+              ]
+            ],
+            "date-time": "2006-11-08T22:09:53Z",
+            "timestamp": 1163023793000
+          },
+          "approved": {
+            "date-parts": [
+              [
+                2002
+              ]
+            ]
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Hierarchical Development In Ecclesiologies of Johann Adam Mohler And John Henry Newman"
+          ],
+          "prefix": "10.2986",
+          "author": [
+            {
+              "given": "Damian",
+              "family": "KABOT",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "1580",
+          "deposited": {
+            "date-parts": [
+              [
+                2013,
+                12,
+                16
+              ]
+            ],
+            "date-time": "2013-12-16T23:08:32Z",
+            "timestamp": 1387235312000
+          },
+          "score": 21.43391,
+          "degree": [
+            "M.A."
+          ],
+          "resource": {
+            "primary": {
+              "URL": "http://www.tren.com/e-docs/search.cfm?p033-0623"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.2986/tren.033-0623"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2024,
+                1,
+                20
+              ]
+            ],
+            "date-time": "2024-01-20T05:05:42Z",
+            "timestamp": 1705727142915
+          },
+          "reference-count": 0,
+          "publisher": "Project MUSE",
+          "issue": "1",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "short-container-title": [
+            "ghj"
+          ],
+          "published-print": {
+            "date-parts": [
+              [
+                2005,
+                3
+              ]
+            ]
+          },
+          "DOI": "10.1353/ghj.2008.0007",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2008,
+                4,
+                6
+              ]
+            ],
+            "date-time": "2008-04-06T13:02:35Z",
+            "timestamp": 1207486955000
+          },
+          "page": "28-44",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "John Donne’s Adulteries:Spiritual Uncertainty and the Westmoreland Sonnets (review)"
+          ],
+          "prefix": "10.1353",
+          "volume": "29",
+          "author": [
+            {
+              "given": "Kimberly",
+              "family": "Johnson",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "147",
+          "container-title": [
+            "George Herbert Journal"
+          ],
+          "language": "en",
+          "deposited": {
+            "date-parts": [
+              [
+                2024,
+                1,
+                20
+              ]
+            ],
+            "date-time": "2024-01-20T01:06:31Z",
+            "timestamp": 1705712791000
+          },
+          "score": 20.837498,
+          "resource": {
+            "primary": {
+              "URL": "https://muse.jhu.edu/article/235736"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2005,
+                3
+              ]
+            ]
+          },
+          "references-count": 0,
+          "journal-issue": {
+            "issue": "1",
+            "published-print": {
+              "date-parts": [
+                [
+                  2005,
+                  3
+                ]
+              ]
+            }
+          },
+          "URL": "https://doi.org/10.1353/ghj.2008.0007",
+          "ISSN": [
+            "1931-1192"
+          ],
+          "issn-type": [
+            {
+              "value": "1931-1192",
+              "type": "electronic"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2005,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "institution": [
+            {
+              "name": "Koninklijke Brill NV",
+              "acronym": [
+                "BRILL"
+              ]
+            }
+          ],
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                15
+              ]
+            ],
+            "date-time": "2026-09-15T09:39:14Z",
+            "timestamp": 1789465154117,
+            "version": "build-2803163510"
+          },
+          "reference-count": 0,
+          "publisher": "Walter de Gruyter GmbH",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.1163/37612_wna_pro_pro_30_55_71_68",
+          "type": "dataset",
+          "created": {
+            "date-parts": [
+              [
+                2020,
+                7,
+                16
+              ]
+            ],
+            "date-time": "2020-07-16T08:53:36Z",
+            "timestamp": 1594889616000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "PRO 30/55/071/068 - Autograph Letter from M Morgann to George Redhead &amp; John Johnson"
+          ],
+          "prefix": "10.1163",
+          "member": "374",
+          "container-title": [
+            "Warfare in North America, c. 1756-1815"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                15
+              ]
+            ],
+            "date-time": "2026-09-15T08:22:42Z",
+            "timestamp": 1789460562000
+          },
+          "score": 20.785583,
+          "resource": {
+            "primary": {
+              "URL": "https://www.degruyterbrill.com/database/wna/entry/wna.WNA_PRO_30_55_71_068/html"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.1163/37612_wna_pro_pro_30_55_71_68"
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

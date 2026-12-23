@@ -1,0 +1,3441 @@
+{
+  "status": 200,
+  "body": {
+    "meta": {
+      "count": 8806,
+      "db_response_time_ms": 179,
+      "page": 1,
+      "per_page": 5,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works with (John Doe \"and\" Jane Smith) in the title, abstract, or full text",
+        "x_new_oql": "get works with (John Doe \"and\" Jane Smith) in the title, abstract, or full text",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "fulltext.search",
+              "value": "John Doe and Jane Smith",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=fulltext.search:John Doe and Jane Smith&per_page=5",
+        "order": "best matches first",
+        "order_default": true
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W2948210053",
+        "doi": "https://doi.org/10.2139/ssrn.3271926",
+        "title": "In Re: Petition for Appointment of a Prosecutor Pro Tempore by Jane Doe 1, Jane Doe 2, Jane Doe 3, and Jane Doe 4 : Petition for Appointment of Prosecutor Pro Tempore",
+        "display_name": "In Re: Petition for Appointment of a Prosecutor Pro Tempore by Jane Doe 1, Jane Doe 2, Jane Doe 3, and Jane Doe 4 : Petition for Appointment of Prosecutor Pro Tempore",
+        "alternate_titles": [],
+        "relevance_score": 42.267426,
+        "publication_year": 2018,
+        "publication_date": "2018-01-01",
+        "publication_date_precision": "year",
+        "ids": {
+          "openalex": "https://openalex.org/W2948210053",
+          "doi": "https://doi.org/10.2139/ssrn.3271926",
+          "mag": "2948210053"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.2139/ssrn.3271926",
+          "doi": "https://doi.org/10.2139/ssrn.3271926",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.2139/ssrn.3271926",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4210172589",
+            "display_name": "SSRN Electronic Journal",
+            "issn_l": "1556-5068",
+            "issn": [
+              "1556-5068"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1318003438",
+            "host_organization_name": "RELX Group (Netherlands)",
+            "host_organization_lineage": [
+              "https://openalex.org/I1318003438"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "posted-content"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W2948210053"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "preprint",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://dc.law.utah.edu/cgi/viewcontent.cgi?article=1134&context=scholarship",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5026302214",
+              "display_name": "Paul G. Cassell",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-3382-0745",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-3382-0745"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I223532165",
+                "display_name": "University of Utah",
+                "ror": "https://ror.org/03r0ha626",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I223532165"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Paul G. Cassell",
+            "raw_affiliation_strings": [
+              "University of Utah - S.J. Quinney College of Law, 383 S. University Street, Salt Lake City, UT 84112-0730, United States"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Utah - S.J. Quinney College of Law, 383 S. University Street, Salt Lake City, UT 84112-0730, United States",
+                "institution_ids": [
+                  "https://openalex.org/I223532165"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5021408536",
+              "display_name": "Heidi Nestel",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Heidi Nestel",
+            "raw_affiliation_strings": [
+              "Utah Crime Victims' Legal Clinic, 3335 South 900 East, Suite 200, Salt Lake City, UT, United States"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Utah Crime Victims' Legal Clinic, 3335 South 900 East, Suite 200, Salt Lake City, UT, United States",
+                "institution_ids": []
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5068904953",
+              "display_name": "Bethany Warr",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Bethany Warr",
+            "raw_affiliation_strings": [
+              "Utah Crime Victims' Legal Clinic, 3335 South 900 East, Suite 200, Salt Lake City, UT, United States"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Utah Crime Victims' Legal Clinic, 3335 South 900 East, Suite 200, Salt Lake City, UT, United States",
+                "institution_ids": []
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5083815930",
+              "display_name": "Margaret A. Garvin",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I74201987",
+                "display_name": "Lewis & Clark College",
+                "ror": "https://ror.org/013pz1582",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I74201987"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Margaret Garvin",
+            "raw_affiliation_strings": [
+              "Executive Director, National Crime Victim Law Institute (NCVLI)",
+              "Lewis & Clark Law School, 10015 S.W. Terwilliger Blvd., Portland, OR 97219, United States"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Executive Director, National Crime Victim Law Institute (NCVLI)",
+                "institution_ids": []
+              },
+              {
+                "raw_affiliation_string": "Lewis & Clark Law School, 10015 S.W. Terwilliger Blvd., Portland, OR 97219, United States",
+                "institution_ids": []
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5076438765",
+              "display_name": "Gregory Ferbrache",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Gregory Ferbrache",
+            "raw_affiliation_strings": [
+              "Ferbrache Law, PLLC, UT, United States"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Ferbrache Law, PLLC, UT, United States",
+                "institution_ids": []
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5112440630",
+              "display_name": "Aaron H. Smith",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Aaron H. Smith",
+            "raw_affiliation_strings": [
+              "Strong & Hanni, Salt Lake City, UT, United States"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Strong & Hanni, Salt Lake City, UT, United States",
+                "institution_ids": []
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 2,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5026302214"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I223532165"
+        ],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": null,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 2,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": null,
+        "cited_by_percentile_year": {
+          "min": 61,
+          "max": 66
+        },
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T14493",
+          "display_name": "Criminal Law and Evidence",
+          "score": 0.4846000075340271,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3308",
+            "display_name": "Law"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T14493",
+            "display_name": "Criminal Law and Evidence",
+            "score": 0.4846000075340271,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3308",
+              "display_name": "Law"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T14115",
+            "display_name": "Legal processes and jurisprudence",
+            "score": 0.17790000140666962,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3308",
+              "display_name": "Law"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13376",
+            "display_name": "Criminal Law and Policy",
+            "score": 0.15039999783039093,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3308",
+              "display_name": "Law"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/sexual-assault",
+            "display_name": "sexual assault",
+            "score": 0.7369999885559082
+          },
+          {
+            "id": "https://openalex.org/keywords/rape-prosecution",
+            "display_name": "rape prosecution",
+            "score": 0.6100000143051147
+          },
+          {
+            "id": "https://openalex.org/keywords/utah-supreme-court",
+            "display_name": "Utah Supreme Court",
+            "score": 0.6830000281333923
+          },
+          {
+            "id": "https://openalex.org/keywords/victims-rights",
+            "display_name": "victims' rights",
+            "score": 0.8679999709129333
+          },
+          {
+            "id": "https://openalex.org/keywords/equal-protection",
+            "display_name": "equal protection",
+            "score": 0.7129999995231628
+          },
+          {
+            "id": "https://openalex.org/keywords/criminal-prosecution",
+            "display_name": "criminal prosecution",
+            "score": 0.4909999966621399
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C199539241",
+            "wikidata": "https://www.wikidata.org/wiki/Q7748",
+            "display_name": "Law",
+            "level": 1,
+            "score": 0.4826970100402832
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0.32421034574508667
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "doi:10.2139/ssrn.3271926",
+            "doi": "https://doi.org/10.2139/ssrn.3271926",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.2139/ssrn.3271926",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4210172589",
+              "display_name": "SSRN Electronic Journal",
+              "issn_l": "1556-5068",
+              "issn": [
+                "1556-5068"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1318003438",
+              "host_organization_name": "RELX Group (Netherlands)",
+              "host_organization_lineage": [
+                "https://openalex.org/I1318003438"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "posted-content"
+          },
+          {
+            "id": "pmh:oai:dc.law.utah.edu:scholarship-1134",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://dc.law.utah.edu/scholarship/134",
+            "pdf_url": "https://dc.law.utah.edu/cgi/viewcontent.cgi?article=1134&context=scholarship",
+            "source": {
+              "id": "https://openalex.org/S7407064349",
+              "display_name": "bepress Legal Repository",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Utah Law Faculty Scholarship",
+            "raw_type": "text"
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:dc.law.utah.edu:scholarship-1134",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://dc.law.utah.edu/scholarship/134",
+          "pdf_url": "https://dc.law.utah.edu/cgi/viewcontent.cgi?article=1134&context=scholarship",
+          "source": {
+            "id": "https://openalex.org/S7407064349",
+            "display_name": "bepress Legal Repository",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "Utah Law Faculty Scholarship",
+          "raw_type": "text"
+        },
+        "sustainable_development_goals": [
+          {
+            "display_name": "Peace, justice, and strong institutions",
+            "score": 1,
+            "id": "https://metadata.un.org/sdg/16"
+          },
+          {
+            "display_name": "Gender equality",
+            "score": 0.6025999784469604,
+            "id": "https://metadata.un.org/sdg/5"
+          }
+        ],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W2948210053.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W2948210053.grobid-xml"
+        },
+        "referenced_works_count": 2,
+        "referenced_works": [
+          "https://openalex.org/W1531526255",
+          "https://openalex.org/W2165042042"
+        ],
+        "related_works": [
+          "https://openalex.org/W2346068549",
+          "https://openalex.org/W3124554628",
+          "https://openalex.org/W2791001323",
+          "https://openalex.org/W1520593507",
+          "https://openalex.org/W6950381802",
+          "https://openalex.org/W2191023783",
+          "https://openalex.org/W7116903147",
+          "https://openalex.org/W4233320272",
+          "https://openalex.org/W4313232830"
+        ],
+        "abstract_inverted_index": null,
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2948210053",
+        "counts_by_year": [
+          {
+            "year": 2020,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2015,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-11T08:11:17.765722",
+        "created_date": "2019-06-14T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W1509297888",
+        "doi": "https://doi.org/10.20955/r.59.12-18.ugj",
+        "title": "The Tax Penalty on Married Workers",
+        "display_name": "The Tax Penalty on Married Workers",
+        "alternate_titles": [],
+        "relevance_score": 39.580986,
+        "publication_year": 1977,
+        "publication_date": "1977-01-01",
+        "publication_date_precision": "year",
+        "ids": {
+          "openalex": "https://openalex.org/W1509297888",
+          "doi": "https://doi.org/10.20955/r.59.12-18.ugj",
+          "mag": "1509297888"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.20955/r.59.12-18.ugj",
+          "doi": "https://doi.org/10.20955/r.59.12-18.ugj",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.20955/r.59.12-18.ugj",
+          "pdf_url": "https://files.stlouisfed.org/research/publications/review/77/12/Penalty_Dec1977.pdf",
+          "source": null,
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Review",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W1509297888"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "gold",
+          "oa_url": "https://files.stlouisfed.org/research/publications/review/77/12/Penalty_Dec1977.pdf",
+          "any_repository_has_fulltext": false
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5050002410",
+              "display_name": "Nancy Ammon Jianakoplos",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Nancy Jianakoplos",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 0,
+        "institutions_distinct_count": 0,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5050002410"
+        ],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": "59",
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T13042",
+          "display_name": "Economic and Fiscal Studies",
+          "score": 0.8276000022888184,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2002",
+            "display_name": "Economics and Econometrics"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/20",
+            "display_name": "Economics, Econometrics and Finance"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T13042",
+            "display_name": "Economic and Fiscal Studies",
+            "score": 0.8276000022888184,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2002",
+              "display_name": "Economics and Econometrics"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/20",
+              "display_name": "Economics, Econometrics and Finance"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11544",
+            "display_name": "Gender, Labor, and Family Dynamics",
+            "score": 0.16329999268054962,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3318",
+              "display_name": "Gender Studies"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11257",
+            "display_name": "Taxation and Compliance Studies",
+            "score": 0.0031999999191612005,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2002",
+              "display_name": "Economics and Econometrics"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/20",
+              "display_name": "Economics, Econometrics and Finance"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/federal-income-tax",
+            "display_name": "federal income tax",
+            "score": 0.7570000290870667
+          },
+          {
+            "id": "https://openalex.org/keywords/tax-penalties",
+            "display_name": "tax sanctions",
+            "score": 0.45100000500679016
+          },
+          {
+            "id": "https://openalex.org/keywords/married-workers",
+            "display_name": "married workers",
+            "score": 0.7210000157356262
+          },
+          {
+            "id": "https://openalex.org/keywords/tax-structure",
+            "display_name": "tax structure",
+            "score": 0.3199999928474426
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C145236788",
+            "wikidata": "https://www.wikidata.org/wiki/Q28161",
+            "display_name": "Labour economics",
+            "level": 1,
+            "score": 0.5083867907524109
+          },
+          {
+            "id": "https://openalex.org/C162324750",
+            "wikidata": "https://www.wikidata.org/wiki/Q8134",
+            "display_name": "Economics",
+            "level": 0,
+            "score": 0.45413124561309814
+          },
+          {
+            "id": "https://openalex.org/C77269340",
+            "wikidata": "https://www.wikidata.org/wiki/Q1893102",
+            "display_name": "Tax deduction",
+            "level": 5,
+            "score": 0.44212740659713745
+          },
+          {
+            "id": "https://openalex.org/C144133560",
+            "wikidata": "https://www.wikidata.org/wiki/Q4830453",
+            "display_name": "Business",
+            "level": 0,
+            "score": 0.32189035415649414
+          },
+          {
+            "id": "https://openalex.org/C551662922",
+            "wikidata": "https://www.wikidata.org/wiki/Q2346630",
+            "display_name": "Tax reform",
+            "level": 2,
+            "score": 0.2078264057636261
+          },
+          {
+            "id": "https://openalex.org/C74939039",
+            "wikidata": "https://www.wikidata.org/wiki/Q7603703",
+            "display_name": "State income tax",
+            "level": 3,
+            "score": 0.19724899530410767
+          },
+          {
+            "id": "https://openalex.org/C100001284",
+            "wikidata": "https://www.wikidata.org/wiki/Q2248246",
+            "display_name": "Public economics",
+            "level": 1,
+            "score": 0.1755085289478302
+          },
+          {
+            "id": "https://openalex.org/C172008318",
+            "wikidata": "https://www.wikidata.org/wiki/Q3683077",
+            "display_name": "Gross income",
+            "level": 4,
+            "score": 0.11848175525665283
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "doi:10.20955/r.59.12-18.ugj",
+            "doi": "https://doi.org/10.20955/r.59.12-18.ugj",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.20955/r.59.12-18.ugj",
+            "pdf_url": "https://files.stlouisfed.org/research/publications/review/77/12/Penalty_Dec1977.pdf",
+            "source": null,
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Review",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:RePEc:fip:fedlrv:y:1977:i:dec:p:12-18:n:v.59no.12",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://files.stlouisfed.org/files/htdocs/publications/review/77/12/Penalty_Dec1977.pdf",
+            "pdf_url": "https://files.stlouisfed.org/files/htdocs/publications/review/77/12/Penalty_Dec1977.pdf",
+            "source": {
+              "id": "https://openalex.org/S4306401271",
+              "display_name": "RePEc: Research Papers in Economics",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I77793887",
+              "host_organization_name": "Federal Reserve Bank of St. Louis",
+              "host_organization_lineage": [
+                "https://openalex.org/I77793887"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.20955/r.59.12-18.ugj",
+          "doi": "https://doi.org/10.20955/r.59.12-18.ugj",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.20955/r.59.12-18.ugj",
+          "pdf_url": "https://files.stlouisfed.org/research/publications/review/77/12/Penalty_Dec1977.pdf",
+          "source": null,
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Review",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W1509297888.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W1509297888.grobid-xml"
+        },
+        "referenced_works_count": 0,
+        "referenced_works": [],
+        "related_works": [
+          "https://openalex.org/W1539642349",
+          "https://openalex.org/W2488536707",
+          "https://openalex.org/W1566347714",
+          "https://openalex.org/W1488279427",
+          "https://openalex.org/W1039578778",
+          "https://openalex.org/W3138302550",
+          "https://openalex.org/W2994357824",
+          "https://openalex.org/W1606892910",
+          "https://openalex.org/W1988185916",
+          "https://openalex.org/W2066900655"
+        ],
+        "abstract_inverted_index": {
+          "1976": [
+            9,
+            60
+          ],
+          "John": [
+            0,
+            26,
+            30,
+            54
+          ],
+          "Doe": [
+            1
+          ],
+          "and": [
+            2,
+            10,
+            27,
+            31,
+            55
+          ],
+          "Jane": [
+            3,
+            32,
+            56
+          ],
+          "Smith": [
+            4
+          ],
+          "each": [
+            5,
+            11
+          ],
+          "earned": [
+            6
+          ],
+          "$15,000": [
+            7
+          ],
+          "in": [
+            8,
+            14,
+            45,
+            58
+          ],
+          "paid": [
+            12,
+            43
+          ],
+          "$2,403": [
+            13
+          ],
+          "Federal": [
+            15,
+            46,
+            61,
+            75
+          ],
+          "personal": [
+            16
+          ],
+          "income": [
+            17,
+            47,
+            62,
+            76
+          ],
+          "taxes.": [
+            18,
+            48,
+            63
+          ],
+          "The": [
+            19
+          ],
+          "Internal": [
+            20
+          ],
+          "Revenue": [
+            21
+          ],
+          "Service": [
+            22
+          ],
+          "collected": [
+            23
+          ],
+          "$4,806": [
+            24
+          ],
+          "from": [
+            25
+          ],
+          "Jane.": [
+            28
+          ],
+          "If": [
+            29
+          ],
+          "had": [
+            33
+          ],
+          "been": [
+            34
+          ],
+          "married": [
+            35,
+            50,
+            92
+          ],
+          "during": [
+            36
+          ],
+          "1976,": [
+            37
+          ],
+          "however,": [
+            38
+          ],
+          "they": [
+            39,
+            90,
+            95
+          ],
+          "would": [
+            40,
+            51,
+            85
+          ],
+          "have": [
+            41,
+            52
+          ],
+          "jointly": [
+            42
+          ],
+          "$6,092": [
+            44
+          ],
+          "Getting": [
+            49
+          ],
+          "cost": [
+            53
+          ],
+          "$1,286": [
+            57
+          ],
+          "additional": [
+            59
+          ],
+          "This": [
+            64
+          ],
+          "example": [
+            65
+          ],
+          "points": [
+            66
+          ],
+          "out": [
+            67
+          ],
+          "one": [
+            68
+          ],
+          "of": [
+            69,
+            72
+          ],
+          "the": [
+            70,
+            73
+          ],
+          "peculiarities": [
+            71
+          ],
+          "present": [
+            74
+          ],
+          "tax": [
+            77
+          ],
+          "structure;": [
+            78
+          ],
+          "under": [
+            79
+          ],
+          "certain": [
+            80
+          ],
+          "circumstances": [
+            81
+          ],
+          "two": [
+            82
+          ],
+          "working": [
+            83
+          ],
+          "people": [
+            84
+          ],
+          "pay": [
+            86
+          ],
+          "more": [
+            87
+          ],
+          "taxes": [
+            88
+          ],
+          "if": [
+            89,
+            94
+          ],
+          "are": [
+            91,
+            96
+          ],
+          "than": [
+            93
+          ],
+          "single.": [
+            97
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W1509297888",
+        "counts_by_year": [],
+        "updated_date": "2026-12-11T08:11:17.765722",
+        "created_date": "2016-06-24T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W3159854543",
+        "doi": null,
+        "title": "Meet John Doe: It Is Time for Federal Civil Procedure to Recognize John Doe Parties",
+        "display_name": "Meet John Doe: It Is Time for Federal Civil Procedure to Recognize John Doe Parties",
+        "alternate_titles": [],
+        "relevance_score": 35.75913,
+        "publication_year": 1995,
+        "publication_date": "1995-01-01",
+        "publication_date_precision": null,
+        "ids": {
+          "openalex": "https://openalex.org/W3159854543",
+          "mag": "3159854543"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "pmh:oai:scholarship.law.ua.edu:fac_articles-1035",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://scholarship.law.ua.edu/fac_articles/36",
+          "pdf_url": "https://scholarship.law.ua.edu/cgi/viewcontent.cgi?article=1035&context=fac_articles",
+          "source": {
+            "id": "https://openalex.org/S7407064349",
+            "display_name": "bepress Legal Repository",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "Articles",
+          "raw_type": "text"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W3159854543"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://scholarship.law.ua.edu/cgi/viewcontent.cgi?article=1035&context=fac_articles",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5069203131",
+              "display_name": "Carol Rice Andrews",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Carol Rice Andrews",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 0,
+        "institutions_distinct_count": 0,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5069203131"
+        ],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 21,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": {
+          "min": 83,
+          "max": 84
+        },
+        "biblio": {
+          "volume": "57",
+          "issue": null,
+          "first_page": "883",
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T14115",
+          "display_name": "Legal processes and jurisprudence",
+          "score": 0.7681000232696533,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3308",
+            "display_name": "Law"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T14115",
+            "display_name": "Legal processes and jurisprudence",
+            "score": 0.7681000232696533,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3308",
+              "display_name": "Law"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T12982",
+            "display_name": "Legal principles and applications",
+            "score": 0.07289999723434448,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3308",
+              "display_name": "Law"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T12767",
+            "display_name": "Conflict of Laws and Jurisdiction",
+            "score": 0.04100000113248825,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3308",
+              "display_name": "Law"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/federal-civil-procedure",
+            "display_name": "federal civil procedure",
+            "score": 0.8140000104904175
+          },
+          {
+            "id": "https://openalex.org/keywords/discovery",
+            "display_name": "discovery",
+            "score": 0.32499998807907104
+          },
+          {
+            "id": "https://openalex.org/keywords/civil-procedure-reform",
+            "display_name": "civil procedure reform",
+            "score": 0.4569999873638153
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C34559072",
+            "wikidata": "https://www.wikidata.org/wiki/Q2334061",
+            "display_name": "Design of experiments",
+            "level": 2,
+            "score": 0.6155943870544434
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0.47594356536865234
+          },
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.33651459217071533
+          },
+          {
+            "id": "https://openalex.org/C42475967",
+            "wikidata": "https://www.wikidata.org/wiki/Q194292",
+            "display_name": "Operations research",
+            "level": 1,
+            "score": 0.3344489336013794
+          },
+          {
+            "id": "https://openalex.org/C190253527",
+            "wikidata": "https://www.wikidata.org/wiki/Q295354",
+            "display_name": "Law and economics",
+            "level": 1,
+            "score": 0.3289320468902588
+          },
+          {
+            "id": "https://openalex.org/C127413603",
+            "wikidata": "https://www.wikidata.org/wiki/Q11023",
+            "display_name": "Engineering",
+            "level": 0,
+            "score": 0.28210869431495667
+          },
+          {
+            "id": "https://openalex.org/C162324750",
+            "wikidata": "https://www.wikidata.org/wiki/Q8134",
+            "display_name": "Economics",
+            "level": 0,
+            "score": 0.28207623958587646
+          },
+          {
+            "id": "https://openalex.org/C105795698",
+            "wikidata": "https://www.wikidata.org/wiki/Q12483",
+            "display_name": "Statistics",
+            "level": 1,
+            "score": 0.22140544652938843
+          },
+          {
+            "id": "https://openalex.org/C33923547",
+            "wikidata": "https://www.wikidata.org/wiki/Q395",
+            "display_name": "Mathematics",
+            "level": 0,
+            "score": 0.1491626799106598
+          }
+        ],
+        "mesh": [],
+        "locations_count": 3,
+        "locations": [
+          {
+            "id": "pmh:oai:scholarship.law.ua.edu:fac_articles-1035",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://scholarship.law.ua.edu/fac_articles/36",
+            "pdf_url": "https://scholarship.law.ua.edu/cgi/viewcontent.cgi?article=1035&context=fac_articles",
+            "source": {
+              "id": "https://openalex.org/S7407064349",
+              "display_name": "bepress Legal Repository",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Articles",
+            "raw_type": "text"
+          },
+          {
+            "id": "pmh:oai:scholarship.law.ua.edu:fac_articles-1691",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://scholarship.law.ua.edu/fac_articles/692",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407064349",
+              "display_name": "bepress Legal Repository",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Articles",
+            "raw_type": "text"
+          },
+          {
+            "id": "mag:3159854543",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://scholarship.law.ua.edu/cgi/viewcontent.cgi?article=1035&context=fac_articles",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S153126227",
+              "display_name": "University of Pittsburgh Law Review",
+              "issn_l": "0041-9915",
+              "issn": [
+                "0041-9915",
+                "1942-8405"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "jufo-1",
+                "norway-1",
+                "poland-40",
+                "russia-white-list-4"
+              ],
+              "host_organization": "https://openalex.org/P4310320335",
+              "host_organization_name": "University Library System, University of Pittsburgh",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320335",
+                "https://openalex.org/P4310316479"
+              ],
+              "host_organization_lineage_names": [
+                "University Library System, University of Pittsburgh",
+                "University of Pittsburgh"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "University of Pittsburgh Law Review",
+            "raw_type": null
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:scholarship.law.ua.edu:fac_articles-1035",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://scholarship.law.ua.edu/fac_articles/36",
+          "pdf_url": "https://scholarship.law.ua.edu/cgi/viewcontent.cgi?article=1035&context=fac_articles",
+          "source": {
+            "id": "https://openalex.org/S7407064349",
+            "display_name": "bepress Legal Repository",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "Articles",
+          "raw_type": "text"
+        },
+        "sustainable_development_goals": [
+          {
+            "display_name": "Peace, justice, and strong institutions",
+            "score": 0.8046000003814697,
+            "id": "https://metadata.un.org/sdg/16"
+          }
+        ],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W3159854543.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W3159854543.grobid-xml"
+        },
+        "referenced_works_count": 0,
+        "referenced_works": [],
+        "related_works": [
+          "https://openalex.org/W7040710628",
+          "https://openalex.org/W7069172129",
+          "https://openalex.org/W7013068211",
+          "https://openalex.org/W7010705781",
+          "https://openalex.org/W6982764096",
+          "https://openalex.org/W7039099630",
+          "https://openalex.org/W6990083069",
+          "https://openalex.org/W6991959134",
+          "https://openalex.org/W7046021707",
+          "https://openalex.org/W7004464997"
+        ],
+        "abstract_inverted_index": null,
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3159854543",
+        "counts_by_year": [
+          {
+            "year": 2024,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2022,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2018,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2017,
+            "cited_by_count": 14
+          },
+          {
+            "year": 2015,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-19T07:32:56.254426",
+        "created_date": "2021-05-10T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W2414583396",
+        "doi": null,
+        "title": "Baby Jane Doe: stating a cause of action against the officious intermeddler.",
+        "display_name": "Baby Jane Doe: stating a cause of action against the officious intermeddler.",
+        "alternate_titles": [],
+        "relevance_score": 32.01017,
+        "publication_year": 1986,
+        "publication_date": "1986-05-01",
+        "publication_date_precision": "month",
+        "ids": {
+          "openalex": "https://openalex.org/W2414583396",
+          "mag": "2414583396",
+          "pmid": "https://pubmed.ncbi.nlm.nih.gov/11655858"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "pmid:11655858",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/11655858",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "The Hastings law journal",
+          "raw_type": "Journal Article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W2414583396"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "pubmed"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://repository.uchastings.edu/cgi/viewcontent.cgi?article=2877&context=hastings_law_journal",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5013037067",
+              "display_name": "Michael V. Vitiello",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-9776-0473",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-9776-0473"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Michael Vitiello",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 0,
+        "institutions_distinct_count": 0,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5013037067"
+        ],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": "37",
+          "issue": "5",
+          "first_page": "863",
+          "last_page": "908"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T14437",
+          "display_name": "Ethics and Legal Issues in Pediatric Healthcare",
+          "score": 0.9423999786376953,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2735",
+            "display_name": "Pediatrics, Perinatology and Child Health"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T14437",
+            "display_name": "Ethics and Legal Issues in Pediatric Healthcare",
+            "score": 0.9423999786376953,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2735",
+              "display_name": "Pediatrics, Perinatology and Child Health"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13275",
+            "display_name": "Medical and Health Sciences Research",
+            "score": 0.053599998354911804,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3308",
+              "display_name": "Law"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13147",
+            "display_name": "Ethics and bioethics in healthcare",
+            "score": 0.002300000051036477,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2739",
+              "display_name": "Public Health, Environmental and Occupational Health"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/privacy-violations",
+            "display_name": "privacy violations",
+            "score": 0.878000020980835
+          },
+          {
+            "id": "https://openalex.org/keywords/restatement-of-torts",
+            "display_name": "Restatement of Torts",
+            "score": 0.7440000176429749
+          },
+          {
+            "id": "https://openalex.org/keywords/life-sustaining-treatment",
+            "display_name": "life-sustaining treatment",
+            "score": 0.859000027179718
+          },
+          {
+            "id": "https://openalex.org/keywords/parental-decision-making",
+            "display_name": "parental decision-making",
+            "score": 0.6970000267028809
+          },
+          {
+            "id": "https://openalex.org/keywords/neonatal-intensive-care",
+            "display_name": "neonatal intensive care",
+            "score": 0.5659999847412109
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C2780791683",
+            "wikidata": "https://www.wikidata.org/wiki/Q846785",
+            "display_name": "Action (physics)",
+            "level": 2,
+            "score": 0.6310855746269226
+          },
+          {
+            "id": "https://openalex.org/C190253527",
+            "wikidata": "https://www.wikidata.org/wiki/Q295354",
+            "display_name": "Law and economics",
+            "level": 1,
+            "score": 0.40163394808769226
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0.3771037459373474
+          },
+          {
+            "id": "https://openalex.org/C144133560",
+            "wikidata": "https://www.wikidata.org/wiki/Q4830453",
+            "display_name": "Business",
+            "level": 0,
+            "score": 0.3241862952709198
+          },
+          {
+            "id": "https://openalex.org/C162324750",
+            "wikidata": "https://www.wikidata.org/wiki/Q8134",
+            "display_name": "Economics",
+            "level": 0,
+            "score": 0.26267391443252563
+          },
+          {
+            "id": "https://openalex.org/C121332964",
+            "wikidata": "https://www.wikidata.org/wiki/Q413",
+            "display_name": "Physics",
+            "level": 0,
+            "score": 0.04229667782783508
+          },
+          {
+            "id": "https://openalex.org/C62520636",
+            "wikidata": "https://www.wikidata.org/wiki/Q944",
+            "display_name": "Quantum mechanics",
+            "level": 1,
+            "score": 0
+          }
+        ],
+        "mesh": [
+          {
+            "descriptor_ui": "D002961",
+            "descriptor_name": "Civil Rights",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D003219",
+            "descriptor_name": "Confidentiality",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D003657",
+            "descriptor_name": "Decision Making",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D005066",
+            "descriptor_name": "Euthanasia, Passive",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D005610",
+            "descriptor_name": "Freedom",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D006076",
+            "descriptor_name": "Government",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D006282",
+            "descriptor_name": "Health Personnel",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D006801",
+            "descriptor_name": "Humans",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D007231",
+            "descriptor_name": "Infant, Newborn",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D007603",
+            "descriptor_name": "Jurisprudence",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D009358",
+            "descriptor_name": "Congenital, Hereditary, and Neonatal Diseases and Abnormalities",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D009518",
+            "descriptor_name": "New York",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D010290",
+            "descriptor_name": "Parents",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D012297",
+            "descriptor_name": "Right to Die",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D012926",
+            "descriptor_name": "Social Control, Formal",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D016312",
+            "descriptor_name": "Treatment Refusal",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D016365",
+            "descriptor_name": "Liability, Legal",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D018907",
+            "descriptor_name": "Privacy",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D026684",
+            "descriptor_name": "Personal Autonomy",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D028761",
+            "descriptor_name": "Withholding Treatment",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": true
+          },
+          {
+            "descriptor_ui": "D033161",
+            "descriptor_name": "Government Regulation",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          },
+          {
+            "descriptor_ui": "D035082",
+            "descriptor_name": "Federal Government",
+            "qualifier_ui": null,
+            "qualifier_name": null,
+            "is_major_topic": false
+          }
+        ],
+        "locations_count": 5,
+        "locations": [
+          {
+            "id": "pmid:11655858",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/11655858",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306525036",
+              "display_name": "PubMed",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1299303238",
+              "host_organization_name": "National Institutes of Health",
+              "host_organization_lineage": [
+                "https://openalex.org/I1299303238"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "The Hastings law journal",
+            "raw_type": "Journal Article"
+          },
+          {
+            "id": "pmh:oai:repository.uchastings.edu:hastings_law_journal-2877",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://repository.uchastings.edu/hastings_law_journal/vol37/iss5/5",
+            "pdf_url": "https://repository.uchastings.edu/cgi/viewcontent.cgi?article=2877&context=hastings_law_journal",
+            "source": {
+              "id": "https://openalex.org/S7407064349",
+              "display_name": "bepress Legal Repository",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Hastings Law Journal",
+            "raw_type": "text"
+          },
+          {
+            "id": "pmh:oai:scholarlycommons.pacific.edu:facultyarticles-1609",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://scholarlycommons.pacific.edu/facultyarticles/599",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306400314",
+              "display_name": "Scholarly Commons (University of the Pacific)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I119942576",
+              "host_organization_name": "University of the Pacific",
+              "host_organization_lineage": [
+                "https://openalex.org/I119942576"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "McGeorge School of Law Scholarly Articles",
+            "raw_type": "text"
+          },
+          {
+            "id": "pmh:oai:repository.library.georgetown.edu:10822/729832",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "http://hdl.handle.net/10822/729832",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306402467",
+              "display_name": "DigitalGeorgetown (Georgetown University Library)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I184565670",
+              "host_organization_name": "Georgetown University",
+              "host_organization_lineage": [
+                "https://openalex.org/I184565670"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "BRL:KIE/25446",
+            "raw_type": null
+          },
+          {
+            "id": "pmh:oai:repository.library.georgetown.edu:10822/813699",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "http://hdl.handle.net/10822/813699",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306402467",
+              "display_name": "DigitalGeorgetown (Georgetown University Library)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I184565670",
+              "host_organization_name": "Georgetown University",
+              "host_organization_lineage": [
+                "https://openalex.org/I184565670"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "eweb:66159",
+            "raw_type": null
+          }
+        ],
+        "best_oa_location": {
+          "id": "pmh:oai:repository.uchastings.edu:hastings_law_journal-2877",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://repository.uchastings.edu/hastings_law_journal/vol37/iss5/5",
+          "pdf_url": "https://repository.uchastings.edu/cgi/viewcontent.cgi?article=2877&context=hastings_law_journal",
+          "source": {
+            "id": "https://openalex.org/S7407064349",
+            "display_name": "bepress Legal Repository",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "Hastings Law Journal",
+          "raw_type": "text"
+        },
+        "sustainable_development_goals": [
+          {
+            "display_name": "Peace, justice, and strong institutions",
+            "score": 0.8046000003814697,
+            "id": "https://metadata.un.org/sdg/16"
+          },
+          {
+            "display_name": "Good health and well-being",
+            "score": 0.4000000059604645,
+            "id": "https://metadata.un.org/sdg/3"
+          }
+        ],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W2414583396.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W2414583396.grobid-xml"
+        },
+        "referenced_works_count": 1,
+        "referenced_works": [
+          "https://openalex.org/W2797260764"
+        ],
+        "related_works": [
+          "https://openalex.org/W7046815248",
+          "https://openalex.org/W2262873979",
+          "https://openalex.org/W2422965705",
+          "https://openalex.org/W99422781",
+          "https://openalex.org/W2036904599",
+          "https://openalex.org/W2118884139",
+          "https://openalex.org/W2472297637",
+          "https://openalex.org/W2417844257",
+          "https://openalex.org/W2972412747",
+          "https://openalex.org/W2417096961"
+        ],
+        "abstract_inverted_index": {
+          "Parents": [
+            0
+          ],
+          "of": [
+            1,
+            12,
+            72,
+            75,
+            78,
+            109,
+            130,
+            148
+          ],
+          "profoundly": [
+            2
+          ],
+          "impaired": [
+            3
+          ],
+          "neonates": [
+            4
+          ],
+          "often": [
+            5
+          ],
+          "face": [
+            6
+          ],
+          "agonizing": [
+            7
+          ],
+          "decisions": [
+            8
+          ],
+          "regarding": [
+            9
+          ],
+          "the": [
+            10,
+            27,
+            69,
+            76,
+            90,
+            98,
+            120,
+            128,
+            135,
+            158
+          ],
+          "exploitation": [
+            11
+          ],
+          "medical": [
+            13
+          ],
+          "technologies": [
+            14
+          ],
+          "that": [
+            15,
+            40,
+            68,
+            115,
+            139,
+            152
+          ],
+          "may": [
+            16
+          ],
+          "prolong": [
+            17
+          ],
+          "their": [
+            18
+          ],
+          "child's": [
+            19
+          ],
+          "existence": [
+            20
+          ],
+          "but": [
+            21
+          ],
+          "not": [
+            22,
+            156
+          ],
+          "be": [
+            23
+          ],
+          "able": [
+            24
+          ],
+          "to": [
+            25,
+            37,
+            45,
+            47,
+            84,
+            104
+          ],
+          "promise": [
+            26
+          ],
+          "child": [
+            28
+          ],
+          "a": [
+            29,
+            86,
+            106,
+            116,
+            131,
+            146
+          ],
+          "normal": [
+            30
+          ],
+          "life.": [
+            31
+          ],
+          "Some": [
+            32
+          ],
+          "pro-life": [
+            33
+          ],
+          "advocates": [
+            34
+          ],
+          "have": [
+            35
+          ],
+          "attempted": [
+            36
+          ],
+          "intervene": [
+            38
+          ],
+          "in": [
+            39,
+            51
+          ],
+          "parental": [
+            41
+          ],
+          "decision": [
+            42
+          ],
+          "by": [
+            43,
+            89
+          ],
+          "resorting": [
+            44
+          ],
+          "litigation": [
+            46,
+            103
+          ],
+          "compel": [
+            48
+          ],
+          "life-sustaining": [
+            49
+          ],
+          "treatment": [
+            50
+          ],
+          "particular": [
+            52
+          ],
+          "cases.": [
+            53
+          ],
+          "Although": [
+            54
+          ],
+          "many": [
+            55
+          ],
+          "find": [
+            56
+          ],
+          "such": [
+            57,
+            140
+          ],
+          "officious": [
+            58,
+            93,
+            110,
+            159
+          ],
+          "intermeddling": [
+            59
+          ],
+          "offensive,": [
+            60
+          ],
+          "legal": [
+            61
+          ],
+          "condemnation": [
+            62
+          ],
+          "is": [
+            63,
+            81,
+            143
+          ],
+          "uncertain.": [
+            64
+          ],
+          "This": [
+            65
+          ],
+          "Article": [
+            66
+          ],
+          "argues": [
+            67,
+            114
+          ],
+          "second": [
+            70
+          ],
+          "Restatement": [
+            71
+          ],
+          "Torts'": [
+            73
+          ],
+          "formulation": [
+            74
+          ],
+          "invasion": [
+            77
+          ],
+          "privacy": [
+            79,
+            87,
+            117,
+            132
+          ],
+          "tort": [
+            80
+          ],
+          "flexible": [
+            82
+          ],
+          "enough": [
+            83
+          ],
+          "support": [
+            85
+          ],
+          "action": [
+            88,
+            118,
+            133,
+            142
+          ],
+          "parents": [
+            91
+          ],
+          "against": [
+            92
+          ],
+          "intermeddlers.": [
+            94
+          ],
+          "It": [
+            95,
+            112
+          ],
+          "first": [
+            96
+          ],
+          "reviews": [
+            97
+          ],
+          "recent": [
+            99
+          ],
+          "Baby": [
+            100
+          ],
+          "Jane": [
+            101
+          ],
+          "Doe": [
+            102
+          ],
+          "illustrate": [
+            105
+          ],
+          "typical": [
+            107
+          ],
+          "instance": [
+            108
+          ],
+          "intermeddling.": [
+            111
+          ],
+          "next": [
+            113
+          ],
+          "on": [
+            119,
+            134
+          ],
+          "infant's": [
+            121
+          ],
+          "behalf": [
+            122
+          ],
+          "would": [
+            123,
+            155
+          ],
+          "fail.": [
+            124
+          ],
+          "Finally,": [
+            125
+          ],
+          "it": [
+            126
+          ],
+          "explores": [
+            127
+          ],
+          "efficacy": [
+            129
+          ],
+          "parents'": [
+            136
+          ],
+          "behalf,": [
+            137
+          ],
+          "concluding": [
+            138
+          ],
+          "an": [
+            141
+          ],
+          "appropriate": [
+            144
+          ],
+          "despite": [
+            145
+          ],
+          "dearth": [
+            147
+          ],
+          "precise": [
+            149
+          ],
+          "precedent": [
+            150
+          ],
+          "and": [
+            151
+          ],
+          "available": [
+            153
+          ],
+          "defenses": [
+            154
+          ],
+          "exonerate": [
+            157
+          ],
+          "intermeddler.": [
+            160
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2414583396",
+        "counts_by_year": [],
+        "updated_date": "2026-12-14T07:07:11.269271",
+        "created_date": "2016-06-24T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W4388829447",
+        "doi": "https://doi.org/10.1017/jlr.2023.33",
+        "title": "Protecting People from Their Own Religious Communities: Jane Doe in Church and State",
+        "display_name": "Protecting People from Their Own Religious Communities: Jane Doe in Church and State",
+        "alternate_titles": [],
+        "relevance_score": 30.619366,
+        "publication_year": 2023,
+        "publication_date": "2023-09-01",
+        "publication_date_precision": "month",
+        "ids": {
+          "openalex": "https://openalex.org/W4388829447",
+          "doi": "https://doi.org/10.1017/jlr.2023.33"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.1017/jlr.2023.33",
+          "doi": "https://doi.org/10.1017/jlr.2023.33",
+          "is_oa": true,
+          "landing_page_url": "http://dx.doi.org/10.1017/jlr.2023.33",
+          "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B8E561BF1B5E013B090F86328DF1EAC1/S0748081423000334a.pdf/div-class-title-protecting-people-from-their-own-religious-communities-jane-doe-in-church-and-state-div.pdf",
+          "source": {
+            "id": "https://openalex.org/S2764945322",
+            "display_name": "Journal of Law and Religion",
+            "issn_l": "0748-0814",
+            "issn": [
+              "0748-0814",
+              "2163-3088"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "anvur-scientific",
+              "norway-1",
+              "poland-70",
+              "russia-white-list-1",
+              "vabb-shw",
+              "xinrui-top"
+            ],
+            "host_organization": "https://openalex.org/P4310311721",
+            "host_organization_name": "Cambridge University Press",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310311721",
+              "https://openalex.org/P4310311702"
+            ],
+            "host_organization_lineage_names": [
+              "Cambridge University Press",
+              "University of Cambridge"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of Law and Religion",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W4388829447"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "hybrid",
+          "oa_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B8E561BF1B5E013B090F86328DF1EAC1/S0748081423000334a.pdf/div-class-title-protecting-people-from-their-own-religious-communities-jane-doe-in-church-and-state-div.pdf",
+          "any_repository_has_fulltext": false
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5080369116",
+              "display_name": "Eugene Volokh",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I1286498122",
+                "display_name": "Hoover Institution",
+                "ror": "https://ror.org/04ce9mt19",
+                "country_code": "US",
+                "type": "facility",
+                "lineage": [
+                  "https://openalex.org/I1286498122"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I161318765",
+                "display_name": "University of California, Los Angeles",
+                "ror": "https://ror.org/046rm7j60",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I161318765"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Eugene Volokh",
+            "raw_affiliation_strings": [
+              "Professor of Law, UCLA School of Law, USA; Senior Fellow, Hoover Institution, Stanford (Summer 2024",
+              "Professor of Law, UCLA School of Law, USA",
+              "Senior Fellow, Hoover Institution, Stanford (Summer 2024)"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Professor of Law, UCLA School of Law, USA; Senior Fellow, Hoover Institution, Stanford (Summer 2024",
+                "institution_ids": [
+                  "https://openalex.org/I1286498122",
+                  "https://openalex.org/I161318765"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Professor of Law, UCLA School of Law, USA",
+                "institution_ids": [
+                  "https://openalex.org/I161318765"
+                ]
+              },
+              {
+                "raw_affiliation_string": "Senior Fellow, Hoover Institution, Stanford (Summer 2024)",
+                "institution_ids": [
+                  "https://openalex.org/I1286498122"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 2,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5080369116"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I1286498122",
+          "https://openalex.org/I161318765"
+        ],
+        "apc_list": {
+          "value": 3255,
+          "currency": "USD",
+          "value_usd": 3255
+        },
+        "apc_paid": {
+          "value": 3255,
+          "currency": "USD",
+          "value_usd": 3255
+        },
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": "38",
+          "issue": "3",
+          "first_page": "354",
+          "last_page": "375"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T14288",
+          "display_name": "Law, Rights, and Freedoms",
+          "score": 0.8223000168800354,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3308",
+            "display_name": "Law"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T14288",
+            "display_name": "Law, Rights, and Freedoms",
+            "score": 0.8223000168800354,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3308",
+              "display_name": "Law"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13336",
+            "display_name": "Religious Freedom and Discrimination",
+            "score": 0.15780000388622284,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3308",
+              "display_name": "Law"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13445",
+            "display_name": "American Constitutional Law and Politics",
+            "score": 0.00930000003427267,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3320",
+              "display_name": "Political Science and International Relations"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/confidentiality",
+            "display_name": "confidentiality",
+            "score": 0.4729999899864197
+          },
+          {
+            "id": "https://openalex.org/keywords/church-state-relations",
+            "display_name": "church-state relations",
+            "score": 0.6389999985694885
+          },
+          {
+            "id": "https://openalex.org/keywords/firearms-licensing",
+            "display_name": "firearms licensing",
+            "score": 0.5170000195503235
+          },
+          {
+            "id": "https://openalex.org/keywords/religious-freedom",
+            "display_name": "religious freedom",
+            "score": 0.35899999737739563
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C71745522",
+            "wikidata": "https://www.wikidata.org/wiki/Q2476929",
+            "display_name": "Confidentiality",
+            "level": 2,
+            "score": 0.7377010583877563
+          },
+          {
+            "id": "https://openalex.org/C2780560020",
+            "wikidata": "https://www.wikidata.org/wiki/Q79719",
+            "display_name": "License",
+            "level": 2,
+            "score": 0.7159512042999268
+          },
+          {
+            "id": "https://openalex.org/C2778137410",
+            "wikidata": "https://www.wikidata.org/wiki/Q2732820",
+            "display_name": "Government (linguistics)",
+            "level": 2,
+            "score": 0.6751752495765686
+          },
+          {
+            "id": "https://openalex.org/C48103436",
+            "wikidata": "https://www.wikidata.org/wiki/Q599031",
+            "display_name": "State (computer science)",
+            "level": 2,
+            "score": 0.6456441879272461
+          },
+          {
+            "id": "https://openalex.org/C199539241",
+            "wikidata": "https://www.wikidata.org/wiki/Q7748",
+            "display_name": "Law",
+            "level": 1,
+            "score": 0.5386303663253784
+          },
+          {
+            "id": "https://openalex.org/C98045186",
+            "wikidata": "https://www.wikidata.org/wiki/Q205663",
+            "display_name": "Process (computing)",
+            "level": 2,
+            "score": 0.4654206931591034
+          },
+          {
+            "id": "https://openalex.org/C144024400",
+            "wikidata": "https://www.wikidata.org/wiki/Q21201",
+            "display_name": "Sociology",
+            "level": 0,
+            "score": 0.45136383175849915
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0.4395640790462494
+          },
+          {
+            "id": "https://openalex.org/C73484699",
+            "wikidata": "https://www.wikidata.org/wiki/Q161733",
+            "display_name": "Criminology",
+            "level": 1,
+            "score": 0.38766545057296753
+          },
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.13350728154182434
+          },
+          {
+            "id": "https://openalex.org/C111919701",
+            "wikidata": "https://www.wikidata.org/wiki/Q9135",
+            "display_name": "Operating system",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C11413529",
+            "wikidata": "https://www.wikidata.org/wiki/Q8366",
+            "display_name": "Algorithm",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C41895202",
+            "wikidata": "https://www.wikidata.org/wiki/Q8162",
+            "display_name": "Linguistics",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C138885662",
+            "wikidata": "https://www.wikidata.org/wiki/Q5891",
+            "display_name": "Philosophy",
+            "level": 0,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 1,
+        "locations": [
+          {
+            "id": "doi:10.1017/jlr.2023.33",
+            "doi": "https://doi.org/10.1017/jlr.2023.33",
+            "is_oa": true,
+            "landing_page_url": "http://dx.doi.org/10.1017/jlr.2023.33",
+            "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B8E561BF1B5E013B090F86328DF1EAC1/S0748081423000334a.pdf/div-class-title-protecting-people-from-their-own-religious-communities-jane-doe-in-church-and-state-div.pdf",
+            "source": {
+              "id": "https://openalex.org/S2764945322",
+              "display_name": "Journal of Law and Religion",
+              "issn_l": "0748-0814",
+              "issn": [
+                "0748-0814",
+                "2163-3088"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-scientific",
+                "norway-1",
+                "poland-70",
+                "russia-white-list-1",
+                "vabb-shw",
+                "xinrui-top"
+              ],
+              "host_organization": "https://openalex.org/P4310311721",
+              "host_organization_name": "Cambridge University Press",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310311721",
+                "https://openalex.org/P4310311702"
+              ],
+              "host_organization_lineage_names": [
+                "Cambridge University Press",
+                "University of Cambridge"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Journal of Law and Religion",
+            "raw_type": "journal-article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.1017/jlr.2023.33",
+          "doi": "https://doi.org/10.1017/jlr.2023.33",
+          "is_oa": true,
+          "landing_page_url": "http://dx.doi.org/10.1017/jlr.2023.33",
+          "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B8E561BF1B5E013B090F86328DF1EAC1/S0748081423000334a.pdf/div-class-title-protecting-people-from-their-own-religious-communities-jane-doe-in-church-and-state-div.pdf",
+          "source": {
+            "id": "https://openalex.org/S2764945322",
+            "display_name": "Journal of Law and Religion",
+            "issn_l": "0748-0814",
+            "issn": [
+              "0748-0814",
+              "2163-3088"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "anvur-scientific",
+              "norway-1",
+              "poland-70",
+              "russia-white-list-1",
+              "vabb-shw",
+              "xinrui-top"
+            ],
+            "host_organization": "https://openalex.org/P4310311721",
+            "host_organization_name": "Cambridge University Press",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310311721",
+              "https://openalex.org/P4310311702"
+            ],
+            "host_organization_lineage_names": [
+              "Cambridge University Press",
+              "University of Cambridge"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of Law and Religion",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [
+          {
+            "display_name": "Peace, justice, and strong institutions",
+            "score": 1,
+            "id": "https://metadata.un.org/sdg/16"
+          }
+        ],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": true,
+          "pdf": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W4388829447.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W4388829447.grobid-xml"
+        },
+        "referenced_works_count": 1,
+        "referenced_works": [
+          "https://openalex.org/W2325011730"
+        ],
+        "related_works": [
+          "https://openalex.org/W20438257",
+          "https://openalex.org/W1916515311",
+          "https://openalex.org/W164193902",
+          "https://openalex.org/W284098643",
+          "https://openalex.org/W2923058309",
+          "https://openalex.org/W2787739003",
+          "https://openalex.org/W7134967994",
+          "https://openalex.org/W2231404245",
+          "https://openalex.org/W3001845681",
+          "https://openalex.org/W4376135719"
+        ],
+        "abstract_inverted_index": {
+          "Suppose": [
+            0
+          ],
+          "that": [
+            1,
+            24,
+            61
+          ],
+          "people": [
+            2
+          ],
+          "seek": [
+            3
+          ],
+          "confidentiality": [
+            4
+          ],
+          "in": [
+            5,
+            31
+          ],
+          "what": [
+            6
+          ],
+          "would": [
+            7,
+            60
+          ],
+          "otherwise": [
+            8
+          ],
+          "be": [
+            9
+          ],
+          "a": [
+            10,
+            18
+          ],
+          "public": [
+            11
+          ],
+          "process—such": [
+            12
+          ],
+          "as": [
+            13,
+            70
+          ],
+          "litigating": [
+            14
+          ],
+          "or": [
+            15,
+            57,
+            73
+          ],
+          "applying": [
+            16
+          ],
+          "for": [
+            17,
+            83
+          ],
+          "firearms": [
+            19
+          ],
+          "license—because": [
+            20
+          ],
+          "they": [
+            21
+          ],
+          "are": [
+            22,
+            88
+          ],
+          "afraid": [
+            23
+          ],
+          "publicly": [
+            25
+          ],
+          "identifying": [
+            26
+          ],
+          "them": [
+            27,
+            30,
+            42
+          ],
+          "will": [
+            28
+          ],
+          "stigmatize": [
+            29,
+            63
+          ],
+          "their": [
+            32,
+            34,
+            49,
+            55,
+            86
+          ],
+          "(or": [
+            33
+          ],
+          "families’)": [
+            35
+          ],
+          "religious": [
+            36,
+            65,
+            77
+          ],
+          "communities.": [
+            37
+          ],
+          "Should": [
+            38
+          ],
+          "the": [
+            39,
+            64,
+            90
+          ],
+          "law": [
+            40
+          ],
+          "allow": [
+            41
+          ],
+          "to": [
+            43,
+            46,
+            52,
+            81
+          ],
+          "proceed": [
+            44
+          ],
+          "anonymously": [
+            45
+          ],
+          "better": [
+            47
+          ],
+          "protect": [
+            48
+          ],
+          "interests": [
+            50
+          ],
+          "and": [
+            51,
+            92
+          ],
+          "avoid": [
+            53
+          ],
+          "discouraging": [
+            54
+          ],
+          "lawsuits": [
+            56
+          ],
+          "applications?": [
+            58
+          ],
+          "Or": [
+            59
+          ],
+          "unduly": [
+            62
+          ],
+          "community": [
+            66,
+            78
+          ],
+          "by": [
+            67
+          ],
+          "branding": [
+            68
+          ],
+          "it": [
+            69
+          ],
+          "improperly": [
+            71
+          ],
+          "censorious": [
+            72
+          ],
+          "judgmental—or": [
+            74
+          ],
+          "interfere": [
+            75
+          ],
+          "with": [
+            76
+          ],
+          "members’": [
+            79
+          ],
+          "ability": [
+            80
+          ],
+          "evaluate": [
+            82
+          ],
+          "themselves": [
+            84
+          ],
+          "how": [
+            85
+          ],
+          "coreligionists": [
+            87
+          ],
+          "using": [
+            89
+          ],
+          "courts": [
+            91
+          ],
+          "other": [
+            93
+          ],
+          "government": [
+            94
+          ],
+          "processes?": [
+            95
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4388829447",
+        "counts_by_year": [],
+        "updated_date": "2026-12-08T11:01:30.141942",
+        "created_date": "2023-11-21T00:00:00"
+      }
+    ],
+    "group_by": []
+  }
+}

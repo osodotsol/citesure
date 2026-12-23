@@ -1,0 +1,1264 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 2594390,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                8,
+                21
+              ]
+            ],
+            "date-time": "2026-08-21T20:00:22Z",
+            "timestamp": 1787342422297,
+            "version": "build-2736575974"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "reference-count": 0,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2023,
+                    10,
+                    2
+                  ]
+                ],
+                "date-time": "2023-10-02T00:00:00Z",
+                "timestamp": 1696204800000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>Artificial Intelligence (AI) Foundation Models (FMs), pre-trained on\nmassive datasets, have recently emerged as a pivotal asset in a wide\narray of tasks. Examples of FMs include Large Language Models (LLMs),\nLarge Vision Models (LVMs), and Large Multimodal Models (LMMs). The\nadaptability of FMs, achieved through finetuning, enables these models\nto perform exceptionally across diverse domains. However, the\nfine-tuning process often entails data centralization, which raises\nprivacy concerns. For instance, in healthcare, hospitals might want to\nfine-tune an AI model on patient records. Sending this data to a central\nserver for fine-tuning can raise privacy concerns. To mitigate the\nprivacy challenges, this research seeks to employ privacy-preserving\ntechnologies such as federated learning (FL), differential privacy (DP),\nand emulator-based tuning (i.e., offsite tuning) in combination with\nparameter-efficient fine-tuning (PEFT) techniques to refine FMs without\ncompromising data privacy.</jats:p>",
+          "DOI": "10.36227/techrxiv.24191886.v1",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ],
+            "date-time": "2023-10-02T12:28:45Z",
+            "timestamp": 1696249725000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 1,
+          "title": [
+            "Privacy-Preserving Fine-Tuning of Artificial Intelligence (AI) Foundation Models with Federated Learning, Differential Privacy, Offsite Tuning, and Parameter-Efficient Fine-Tuning (PEFT)"
+          ],
+          "prefix": "10.36227",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0000-0002-3004-7091",
+              "authenticated-orcid": false,
+              "given": "Jun",
+              "family": "Zhao",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "Nanyang Technological University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "link": [
+            {
+              "URL": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.24191886.v1",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                3
+              ]
+            ],
+            "date-time": "2026-06-03T19:54:22Z",
+            "timestamp": 1780516462000
+          },
+          "score": 48.346596,
+          "resource": {
+            "primary": {
+              "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.24191886.v1"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.36227/techrxiv.24191886.v1",
+          "published": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "institution": [
+            {
+              "name": "TechRxiv"
+            }
+          ],
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                8
+              ]
+            ],
+            "date-time": "2026-06-08T18:35:01Z",
+            "timestamp": 1780943701977,
+            "version": "3.54.1"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "reference-count": 0,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2023,
+                    10,
+                    2
+                  ]
+                ],
+                "date-time": "2023-10-02T00:00:00Z",
+                "timestamp": 1696204800000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>&lt;p&gt;Artificial Intelligence (AI) Foundation Models (FMs), pre-trained on massive datasets, have recently emerged as a pivotal asset in a wide array of tasks. Examples of FMs include Large Language Models (LLMs), Large Vision Models (LVMs), and Large Multimodal Models (LMMs). The adaptability of FMs, achieved through finetuning, enables these models to perform exceptionally across diverse domains. However, the fine-tuning process often entails data centralization, which raises privacy concerns. For instance, in healthcare, hospitals might want to fine-tune an AI model on patient records. Sending this data to a central server for fine-tuning can raise privacy concerns. To mitigate the privacy challenges, this research seeks to employ privacy-preserving technologies such as federated learning (FL), differential privacy (DP), and emulator-based tuning (i.e., offsite tuning) in combination with parameter-efficient fine-tuning (PEFT) techniques to refine FMs without compromising data privacy.&lt;/p&gt;</jats:p>",
+          "DOI": "10.36227/techrxiv.24191886",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ],
+            "date-time": "2023-10-02T16:28:41Z",
+            "timestamp": 1696264121000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 2,
+          "title": [
+            "Privacy-Preserving Fine-Tuning of Artificial Intelligence (AI) Foundation Models with Federated Learning, Differential Privacy, Offsite Tuning, and Parameter-Efficient Fine-Tuning (PEFT)"
+          ],
+          "prefix": "10.36227",
+          "author": [
+            {
+              "given": "Jun",
+              "family": "Zhao",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "link": [
+            {
+              "URL": "https://ndownloader.figshare.com/files/42448728",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ],
+            "date-time": "2023-10-02T16:28:42Z",
+            "timestamp": 1696264122000
+          },
+          "score": 48.255196,
+          "resource": {
+            "primary": {
+              "URL": "https://www.techrxiv.org/articles/preprint/Privacy-Preserving_Fine-Tuning_of_Artificial_Intelligence_AI_Foundation_Models_with_Federated_Learning_Differential_Privacy_Offsite_Tuning_and_Parameter-Efficient_Fine-Tuning_PEFT_/24191886"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.36227/techrxiv.24191886",
+          "published": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                2
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2025,
+                10,
+                29
+              ]
+            ],
+            "date-time": "2025-10-29T06:29:08Z",
+            "timestamp": 1761719348464,
+            "version": "3.40.3"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                27
+              ]
+            ]
+          },
+          "group-title": "Computer Science and Mathematics",
+          "reference-count": 0,
+          "publisher": "MDPI AG",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    3,
+                    27
+                  ]
+                ],
+                "date-time": "2025-03-27T00:00:00Z",
+                "timestamp": 1743033600000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "http://creativecommons.org/licenses/by/4.0"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "accepted": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                25
+              ]
+            ]
+          },
+          "abstract": "<jats:p>The unprecedented scale and capabilities of foundation models, such as large language models and vision transformers, have transformed artificial intelligence (AI) across diverse domains. However, fine-tuning these models for specific tasks remains computationally expensive and memory-intensive, posing challenges for practical deployment, especially in resource-constrained environments. Parameter-efficient fine-tuning (PEFT) methods have emerged as a promising solution, enabling efficient adaptation of large-scale models with minimal parameter updates while maintaining high performance. This survey provides a comprehensive review of PEFT techniques, categorizing existing approaches into adapter-based tuning, low-rank adaptation (LoRA), prefix and prompt tuning, BitFit, and hybrid strategies. We analyze their theoretical foundations, trade-offs in computational efficiency and expressiveness, and empirical performance across various tasks. Furthermore, we explore real-world applications of PEFT in natural language processing, computer vision, multimodal learning, and edge computing, highlighting its impact on accessibility and scalability. Beyond existing methodologies, we discuss emerging trends in PEFT, including meta-learning, dynamic fine-tuning strategies, cross-modal adaptation, and federated fine-tuning. We also address key challenges such as optimal method selection, interpretability, and deployment considerations, paving the way for future research. As foundation models continue to grow, PEFT will remain a crucial area of study, ensuring that the benefits of large-scale AI systems are broadly accessible, efficient, and sustainable.</jats:p>",
+          "DOI": "10.20944/preprints202503.2048.v1",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                28
+              ]
+            ],
+            "date-time": "2025-03-28T00:52:39Z",
+            "timestamp": 1743123159000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 1,
+          "title": [
+            "Advances in Parameter-Efficient Fine-Tuning: Optimizing Foundation Models for Scalable AI"
+          ],
+          "prefix": "10.20944",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0009-0006-9231-5713",
+              "authenticated-orcid": false,
+              "given": "Shufen",
+              "family": "Zhihao",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "1968",
+          "deposited": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                28
+              ]
+            ],
+            "date-time": "2025-03-28T00:56:05Z",
+            "timestamp": 1743123365000
+          },
+          "score": 46.142326,
+          "resource": {
+            "primary": {
+              "URL": "https://www.preprints.org/manuscript/202503.2048/v1"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                27
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.20944/preprints202503.2048.v1",
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                27
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2025,
+                12,
+                27
+              ]
+            ],
+            "date-time": "2025-12-27T19:48:55Z",
+            "timestamp": 1766864935192,
+            "version": "3.48.0"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "group-title": "SSRN",
+          "reference-count": 56,
+          "publisher": "Elsevier BV",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.2139/ssrn.5975935",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                12,
+                27
+              ]
+            ],
+            "date-time": "2025-12-27T19:42:23Z",
+            "timestamp": 1766864543000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Benchmarking Parameter-Efficient Fine-Tuning Strategies for Adapting Vision Foundation Models to SAR Flood Mapping"
+          ],
+          "prefix": "10.2139",
+          "author": [
+            {
+              "given": "Ziming",
+              "family": "Wang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Peter M.",
+              "family": "Atkinson",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Jeffrey",
+              "family": "Neal",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Ce",
+              "family": "Zhang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "78",
+          "reference": [
+            {
+              "key": "ref1",
+              "doi-asserted-by": "crossref",
+              "first-page": "2527",
+              "DOI": "10.1007/s12652-020-02389-x",
+              "article-title": "Deep learning-based community detection in complex networks with network partitioning and reduction of trainable parameters",
+              "volume": "12",
+              "author": "M Al-Andoli",
+              "year": "2021",
+              "journal-title": "J. Ambient Intell. Humaniz. Comput"
+            },
+            {
+              "key": "ref2",
+              "volume": "16",
+              "author": "D Amitrano",
+              "year": "2024",
+              "journal-title": "Flood Detection with SAR: A Review of Techniques and Datasets"
+            },
+            {
+              "key": "ref3",
+              "first-page": "207",
+              "article-title": "Flood detection and flood mapping using multitemporal synthetic aperture radar and optical data",
+              "volume": "23",
+              "author": "N Anusha",
+              "year": "2020",
+              "journal-title": "Egypt. J. Remote Sens. Space Sci"
+            },
+            {
+              "key": "ref4",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.3390/hydrology11020017",
+              "article-title": "Mountain Streambed Roughness and Flood Extent Estimation from Imagery Using the Segment Anything Model (SAM)",
+              "volume": "11",
+              "author": "B Baziak",
+              "year": "2024",
+              "journal-title": "Hydrology"
+            },
+            {
+              "key": "ref5",
+              "article-title": "Random forest classifications for landuse mapping to assess rapid flood damage using Sentinel-1 and Sentinel-2 data",
+              "volume": "30",
+              "author": "M Billah",
+              "year": "2023",
+              "journal-title": "Remote Sens Appl"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.3390/w16121670",
+              "article-title": "Vision Transformer for Flood Detection Using Satellite Images from Sentinel-1 and Sentinel-2",
+              "volume": "16",
+              "author": "I Chamatidis",
+              "year": "2024",
+              "journal-title": "Water"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "crossref",
+              "first-page": "2207",
+              "DOI": "10.1109/JPROC.2016.2598228",
+              "article-title": "Big Data for Remote Sensing: Challenges and Opportunities",
+              "volume": "104",
+              "author": "M Chi",
+              "year": "2016",
+              "journal-title": "Proc. IEEE"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "crossref",
+              "first-page": "6975",
+              "DOI": "10.1109/TGRS.2017.2737664",
+              "article-title": "A hierarchical split-based approach for parametric thresholding of SAR images: Flood inundation as a test case",
+              "volume": "55",
+              "author": "M Chini",
+              "year": "2017",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens"
+            },
+            {
+              "key": "ref9",
+              "article-title": "Accounting for Uncertainty and Reconstruction of Flooding Patterns Based on Multi-Satellite Imagery and Support Vector Machine Technique: A Case Study of Can Tho City",
+              "volume": "12",
+              "author": "S Dhara",
+              "year": "2020",
+              "journal-title": "Vietnam. Water"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "crossref",
+              "first-page": "220",
+              "DOI": "10.1038/s42256-023-00626-4",
+              "article-title": "Parameter-efficient fine-tuning of large-scale pretrained language models",
+              "volume": "5",
+              "author": "N Ding",
+              "year": "2023",
+              "journal-title": "Nat. Mach. Intell"
+            },
+            {
+              "key": "ref11",
+              "article-title": "Quantitative evaluation of flood extent detection using attention U-Net case studies from Eastern South Wales Australia in March",
+              "volume": "15",
+              "author": "F Fakhri",
+              "year": "2021",
+              "journal-title": "Sci. Rep"
+            },
+            {
+              "journal-title": "Stable Segment Anything Model",
+              "year": "2023",
+              "author": "Q Fan",
+              "key": "ref12"
+            },
+            {
+              "key": "ref13",
+              "doi-asserted-by": "crossref",
+              "first-page": "12799",
+              "DOI": "10.1609/aaai.v37i11.26505",
+              "article-title": "On the Effectiveness of Parameter-Efficient Fine-Tuning",
+              "volume": "37",
+              "author": "Z Fu",
+              "year": "2023",
+              "journal-title": "Proceedings of the AAAI Conference on Artificial Intelligence"
+            },
+            {
+              "issue": "2022",
+              "key": "ref14",
+              "doi-asserted-by": "crossref",
+              "first-page": "201",
+              "DOI": "10.5194/isprs-annals-V-3-2022-201-2022",
+              "article-title": "Automatic Flood Detection From Sentinel-1 Data Using Deep Learning Architectures",
+              "volume": "3",
+              "author": "B Ghoish",
+              "year": "2022",
+              "journal-title": "ISPRS Ann. Photogramm. Remote Sens. Spatial Inf. Sci"
+            },
+            {
+              "key": "ref15",
+              "first-page": "3056",
+              "article-title": "Scattering Prompt Tuning: A Fine-tuned Foundation Model for SAR Object Recognition",
+              "author": "W Guo",
+              "year": "2024",
+              "journal-title": "Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. Workshops"
+            },
+            {
+              "key": "ref16",
+              "first-page": "1",
+              "article-title": "Cross-domain SAR Object Detection by Efficiently Fine-tuning SAM",
+              "author": "K Hu",
+              "year": "2024",
+              "journal-title": "Photon. Electromagn. Res. Symp"
+            },
+            {
+              "key": "ref17",
+              "volume": "13",
+              "author": "V Katiyar",
+              "year": "2021",
+              "journal-title": "Near-Real-Time Flood Mapping Using Off-the-Shelf Models with SAR Imagery and Deep Learning"
+            },
+            {
+              "journal-title": "Generalized SAM: Efficient Fine-Tuning of SAM for Variable Input Image Sizes",
+              "year": "2024",
+              "author": "S Kato",
+              "key": "ref18"
+            },
+            {
+              "key": "ref19",
+              "volume": "16",
+              "author": "J Kim",
+              "year": "2024",
+              "journal-title": "Integrated Framework for Unsupervised Building Segmentation with Segment Anything Model-Based Pseudo-Labeling and Weakly Supervised Learning"
+            },
+            {
+              "journal-title": "Segment Anything. 2023 Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)",
+              "first-page": "3992",
+              "author": "A Kirillov",
+              "key": "ref20"
+            },
+            {
+              "key": "ref21",
+              "first-page": "3045",
+              "article-title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+              "author": "B Lester",
+              "year": "2021",
+              "journal-title": "Proc. Conf. Empir. Methods Nat. Lang. Process. (EMNLP)"
+            },
+            {
+              "key": "ref22",
+              "doi-asserted-by": "crossref",
+              "first-page": "178",
+              "DOI": "10.1016/j.isprsjprs.2019.04.014",
+              "article-title": "Urban flood mapping with an active selflearning convolutional neural network based on TerraSAR-X intensity and interferometric coherence",
+              "volume": "152",
+              "author": "Y Li",
+              "year": "2019",
+              "journal-title": "ISPRS J. Photogramm. Remote Sens"
+            },
+            {
+              "key": "ref23",
+              "article-title": "U-net-based semantic classification for flood extent extraction using SAR imagery and GEE platform: A case study for 2019 central US flooding",
+              "volume": "869",
+              "author": "Z Li",
+              "year": "2023",
+              "journal-title": "Sci. Total Environ"
+            },
+            {
+              "journal-title": "Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning",
+              "year": "2023",
+              "author": "V Lialin",
+              "key": "ref24"
+            },
+            {
+              "key": "ref25",
+              "doi-asserted-by": "crossref",
+              "first-page": "53",
+              "DOI": "10.1016/j.isprsjprs.2019.10.017",
+              "article-title": "A local thresholding approach to flood water delineation using Sentinel-1 SAR imagery",
+              "volume": "159",
+              "author": "J Liang",
+              "year": "2020",
+              "journal-title": "ISPRS J. Photogramm. Remote Sens"
+            },
+            {
+              "key": "ref26",
+              "first-page": "2",
+              "article-title": "Vision Foundation Models in Remote Sensing: A survey",
+              "author": "S Lu",
+              "year": "2025",
+              "journal-title": "IEEE Geosci. Remote Sens. Mag"
+            },
+            {
+              "key": "ref27",
+              "doi-asserted-by": "crossref",
+              "first-page": "113",
+              "DOI": "10.1007/s13753-012-0011-5",
+              "article-title": "Optimization of threshold ranges for rapid flood inundation mapping by evaluating backscatter profiles of high incidence angle SAR images",
+              "volume": "3",
+              "author": "P Manjusree",
+              "year": "2012",
+              "journal-title": "Int. J. Disaster Risk Sci"
+            },
+            {
+              "journal-title": "Fine-tune Smarter, Not Harder: Parameter-Efficient Fine-Tuning for Geospatial Foundation Models",
+              "year": "2025",
+              "author": "F Marti-Escofet",
+              "key": "ref28"
+            },
+            {
+              "key": "ref29",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.3390/rs12162532",
+              "article-title": "Fully Convolutional Neural Network for Rapid Flood Segmentation in Synthetic Aperture Radar Imagery",
+              "volume": "12",
+              "author": "E Nemni",
+              "year": "2020",
+              "journal-title": "Remote Sens"
+            },
+            {
+              "key": "ref30",
+              "article-title": "The Segment Anything Model (SAM) for remote sensing applications: From zero to one shot",
+              "volume": "124",
+              "author": "L P Osco",
+              "year": "2023",
+              "journal-title": "Int. J. Appl. Earth Obs. Geoinf"
+            },
+            {
+              "key": "ref31",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.jhydrol.2022.128001",
+              "article-title": "Large-scale dynamic flood monitoring in an arid-zone floodplain using SAR data and hybrid machine-learning models",
+              "volume": "611",
+              "author": "M Panahi",
+              "year": "2022",
+              "journal-title": "J Hydrol"
+            },
+            {
+              "journal-title": "Q-PEFT: Querydependent Parameter Efficient Fine-tuning for Text Reranking with Large Language Models",
+              "year": "2024",
+              "author": "Z Peng",
+              "key": "ref32"
+            },
+            {
+              "article-title": "SAM-PARSER: Fine-tuning SAM Efficiently by Parameter Space Reconstruction",
+              "year": "2023",
+              "author": "Z Peng",
+              "key": "ref33"
+            },
+            {
+              "journal-title": "ClassWise-SAM-Adapter: Parameter Efficient Fine-tuning Adapts Segment Anything to SAR Domain for Semantic Segmentation",
+              "year": "2024",
+              "author": "X Pu",
+              "key": "ref34"
+            },
+            {
+              "key": "ref35",
+              "doi-asserted-by": "crossref",
+              "first-page": "1532",
+              "DOI": "10.1109/TGRS.2015.2482001",
+              "article-title": "Use of SAR data for detecting floodwater in urban and agricultural areas: The role of the interferometric coherence",
+              "volume": "54",
+              "author": "L Pulvirenti",
+              "year": "2016",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens"
+            },
+            {
+              "key": "ref36",
+              "first-page": "234",
+              "article-title": "Optimizing Intersection-Over-Union in Deep Neural Networks for Image Segmentation",
+              "author": "M A Rahman",
+              "year": "2016",
+              "journal-title": "Adv. Vis. Comput"
+            },
+            {
+              "key": "ref37",
+              "first-page": "8340",
+              "author": "S Ren",
+              "year": "2023",
+              "journal-title": "Segment anything, from space? Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. (WACV)"
+            },
+            {
+              "key": "ref38",
+              "doi-asserted-by": "crossref",
+              "first-page": "87",
+              "DOI": "10.1038/s41586-023-06468-9",
+              "article-title": "Global evidence of rapid urban growth in flood zones since 1985",
+              "volume": "622",
+              "author": "J Rentschler",
+              "year": "2023",
+              "journal-title": "Nature"
+            },
+            {
+              "key": "ref39",
+              "article-title": "High-precision flood detection and mapping via multi-temporal SAR change analysis with semantic token-based transformer",
+              "volume": "131",
+              "author": "T Saleh",
+              "year": "2024",
+              "journal-title": "Int. J. Appl. Earth Obs. Geoinf"
+            },
+            {
+              "key": "ref40",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1017/jog.2023.95",
+              "article-title": "Semantic segmentation of glaciological features across multiple remote sensing platforms with the Segment Anything Model (SAM)",
+              "volume": "70",
+              "author": "S Shankar",
+              "year": "2024",
+              "journal-title": "J. Glaciol"
+            },
+            {
+              "key": "ref41",
+              "doi-asserted-by": "crossref",
+              "first-page": "1",
+              "DOI": "10.1109/LGRS.2023.3342215",
+              "article-title": "Large-Scale Foundation Model Enhanced Few-Shot Learning for Open-Pit Minefield Extraction",
+              "volume": "21",
+              "author": "M Shao",
+              "year": "2024",
+              "journal-title": "IEEE Geosci. Remote Sens. Lett"
+            },
+            {
+              "key": "ref42",
+              "first-page": "3162",
+              "article-title": "BA-SAM: Scalable Bias-Mode Attention Mask for Segment Anything Model",
+              "author": "Y Song",
+              "year": "2024",
+              "journal-title": "Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit"
+            },
+            {
+              "journal-title": "GeoCrossBench: Cross-Band Generalization for Remote Sensing",
+              "year": "2025",
+              "author": "H A Tamazyan",
+              "key": "ref43"
+            },
+            {
+              "key": "ref44",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1080/22797254.2024.2414004",
+              "article-title": "Flooded area detection and mapping from Sentinel-1 imagery. Complementary approaches and comparative performance evaluation",
+              "volume": "57",
+              "author": "A Toma",
+              "year": "2024",
+              "journal-title": "Eur J. Remote Sens"
+            },
+            {
+              "key": "ref45",
+              "article-title": "Flood change detection model based on an improved Unet network and multi-head attention mechanism",
+              "volume": "15",
+              "author": "F Wang",
+              "year": "2025",
+              "journal-title": "Sci. Rep"
+            },
+            {
+              "key": "ref46",
+              "article-title": "Weakly Supervised Deep Learning for Segmentation of Remote Sensing Imagery",
+              "volume": "12",
+              "author": "S Wang",
+              "year": "2020",
+              "journal-title": "Remote Sens"
+            },
+            {
+              "key": "ref47",
+              "article-title": "A Near-Real-Time Flood Detection Method Based on Deep Learning and SAR Images",
+              "volume": "15",
+              "author": "X Wu",
+              "year": "2023",
+              "journal-title": "Remote Sens"
+            },
+            {
+              "journal-title": "Foundation Models for Remote Sensing and Earth Observation: A Survey",
+              "year": "2024",
+              "author": "A Xiao",
+              "key": "ref48"
+            },
+            {
+              "journal-title": "Parameter-Efficient Fine-Tuning for Pre-Trained Vision Models: A Survey",
+              "year": "2024",
+              "author": "Y Xin",
+              "key": "ref49"
+            },
+            {
+              "key": "ref50",
+              "doi-asserted-by": "crossref",
+              "first-page": "155",
+              "DOI": "10.1080/10095020.2021.1978275",
+              "article-title": "SAR image water extraction using the attention U-net and multi-scale level set method: flood monitoring in South China in 2020 as a test case",
+              "volume": "25",
+              "author": "C Xu",
+              "year": "2022",
+              "journal-title": "Geo-spat Inf Sci"
+            },
+            {
+              "key": "ref51",
+              "doi-asserted-by": "crossref",
+              "first-page": "280",
+              "DOI": "10.1007/978-981-96-0966-6_17",
+              "article-title": "RS-SAM: Integrating Multi-scale Information for Enhanced Remote Sensing Image Segmentation",
+              "author": "E Zhang",
+              "year": "2025",
+              "journal-title": "Comput. Vis. -ACCV 2024"
+            },
+            {
+              "key": "ref52",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.scitotenv.2021.148388",
+              "article-title": "Mapping flood by the objectbased method using backscattering coefficient and interference coherence of Sentinel-1 time series",
+              "volume": "794",
+              "author": "X Zhang",
+              "year": "2021",
+              "journal-title": "Sci. Total Environ"
+            },
+            {
+              "key": "ref53",
+              "first-page": "419",
+              "article-title": "UrbanSARFloods: Sentinel-1 SLC-Based Benchmark Dataset for Urban and Open-Area Flood Mapping",
+              "author": "J Zhao",
+              "year": "2024",
+              "journal-title": "Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. Workshops"
+            },
+            {
+              "key": "ref54",
+              "volume": "16",
+              "author": "Y Zhao",
+              "year": "2024",
+              "journal-title": "Crater Detection and Population Statistics in Tianwen-1 Landing Area Based on Segment Anything Model (SAM)"
+            },
+            {
+              "key": "ref55",
+              "doi-asserted-by": "crossref",
+              "first-page": "6",
+              "DOI": "10.1038/s42256-024-00961-0",
+              "article-title": "Learning from models beyond fine-tuning",
+              "volume": "7",
+              "author": "H Zheng",
+              "year": "2025",
+              "journal-title": "Nat. Mach. Intell"
+            },
+            {
+              "journal-title": "Convolution Meets LoRA: Parameter Efficient Finetuning for Segment Anything Model",
+              "year": "2024",
+              "author": "Z Zhong",
+              "key": "ref56"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2025,
+                12,
+                27
+              ]
+            ],
+            "date-time": "2025-12-27T19:45:44Z",
+            "timestamp": 1766864744000
+          },
+          "score": 41.71742,
+          "resource": {
+            "primary": {
+              "URL": "https://www.ssrn.com/abstract=5975935"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "references-count": 56,
+          "URL": "https://doi.org/10.2139/ssrn.5975935",
+          "published": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                12
+              ]
+            ],
+            "date-time": "2026-06-12T16:03:40Z",
+            "timestamp": 1781280220273,
+            "version": "3.54.1"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                28
+              ]
+            ]
+          },
+          "reference-count": 0,
+          "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    3,
+                    28
+                  ]
+                ],
+                "date-time": "2025-03-28T00:00:00Z",
+                "timestamp": 1743120000000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>Foundation models have demonstrated remarkable capabilities across a wide range of tasks, but their immense size poses significant challenges for fine-tuning. Traditional full fine-tuning approaches require substantial computational resources and storage, making them impractical for many real-world applications. Parameter-efficient fine-tuning (PEFT) methods have emerged as a promising alternative, allowing for efficient adaptation of large models with a minimal number of trainable parameters. This survey provides a comprehensive overview of PEFT techniques, categorizing them into four primary approaches: adapter-based tuning, low-rank adaptation (LoRA), prefix tuning, and prompt tuning. We analyze the theoretical foundations, practical implementations, and empirical performance of these methods, highlighting their advantages and limitations. Additionally, we discuss the deployment considerations for PEFT models, including computational efficiency, scalability, and integration with existing model architectures. Furthermore, we identify open challenges in PEFT, such as robustness across diverse domains, mitigating catastrophic forgetting, privacy-preserving adaptation, and the need for standardized benchmarking. We explore future research directions that could enhance the efficiency, interpretability, and generalization of PEFT methods. By enabling efficient fine-tuning with reduced computational overhead, PEFT is poised to play a crucial role in democratizing access to powerful AI models. This survey aims to serve as a valuable resource for researchers and practitioners interested in leveraging PEFT for scalable and cost-effective model adaptation.</jats:p>",
+          "DOI": "10.36227/techrxiv.174319620.03529260/v1",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                28
+              ]
+            ],
+            "date-time": "2025-03-28T17:10:23Z",
+            "timestamp": 1743181823000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Making Foundation Models Adaptable: A Review of Parameter-Efficient Fine-Tuning Approaches"
+          ],
+          "prefix": "10.36227",
+          "author": [
+            {
+              "given": "Li",
+              "family": "Chang",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "Department of Computer Science and Technology, Fudan University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Jianhong",
+              "family": "Qiu",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "School of Artificial Intelligence, Peking University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Wei",
+              "family": "Yang",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Department of Computer Science and Technology, Fudan University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yahui",
+              "family": "Jia",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "School of Artificial Intelligence, Peking University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yan",
+              "family": "Shufen",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Department of Computer Science and Technology, Fudan University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Jingyi",
+              "family": "Yin",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "School of Artificial Intelligence, Peking University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0009-0006-9231-5713",
+              "authenticated-orcid": false,
+              "given": "Shufen",
+              "family": "Zhihao",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Department of Computer Science and Technology, Fudan University"
+                },
+                {
+                  "name": "Institute for AI Research, Shanghai Jiao Tong University"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "link": [
+            {
+              "URL": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.174319620.03529260/v1",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                12
+              ]
+            ],
+            "date-time": "2026-06-12T15:14:19Z",
+            "timestamp": 1781277259000
+          },
+          "score": 41.17585,
+          "resource": {
+            "primary": {
+              "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.174319620.03529260/v1"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                28
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.36227/techrxiv.174319620.03529260/v1",
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                28
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

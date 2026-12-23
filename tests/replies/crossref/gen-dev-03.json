@@ -1,0 +1,3655 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 5440239,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                23
+              ]
+            ],
+            "date-time": "2026-10-23T21:19:42Z",
+            "timestamp": 1792790382404,
+            "version": "4.5.0"
+          },
+          "publisher": "Dutch Research Council (NWO)",
+          "award": "2026.021",
+          "DOI": "10.61686/tixop57303",
+          "type": "grant",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                21
+              ]
+            ],
+            "date-time": "2026-10-21T21:00:09Z",
+            "timestamp": 1792616409000
+          },
+          "source": "Crossref",
+          "prefix": "10.61686",
+          "member": "47652",
+          "project": [
+            {
+              "project-title": [
+                {
+                  "title": "U-JEPA: Unified image and video encoders through parameter-efficient image-to-video transfer learning",
+                  "language": "en"
+                }
+              ],
+              "project-description": [
+                {
+                  "description": "(none)",
+                  "language": "en"
+                }
+              ],
+              "funding": [
+                {
+                  "type": "grant",
+                  "funder": {
+                    "id": [
+                      {
+                        "id": "10.13039/501100003246",
+                        "id-type": "DOI",
+                        "asserted-by": "publisher"
+                      }
+                    ],
+                    "name": "Dutch Research Council"
+                  }
+                }
+              ]
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                21
+              ]
+            ],
+            "date-time": "2026-10-21T21:00:10Z",
+            "timestamp": 1792616410000
+          },
+          "score": 35.351776,
+          "resource": {
+            "primary": {
+              "URL": "https://www.nwo.nl/projecten/TIXOP57303"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "URL": "https://doi.org/10.61686/tixop57303"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                9
+              ]
+            ],
+            "date-time": "2025-04-09T06:10:06Z",
+            "timestamp": 1744179006865,
+            "version": "3.40.3"
+          },
+          "reference-count": 52,
+          "publisher": "IEEE",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    2,
+                    26
+                  ]
+                ],
+                "date-time": "2025-02-26T00:00:00Z",
+                "timestamp": 1740528000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    2,
+                    26
+                  ]
+                ],
+                "date-time": "2025-02-26T00:00:00Z",
+                "timestamp": 1740528000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2025,
+                2,
+                26
+              ]
+            ]
+          },
+          "DOI": "10.1109/wacv61041.2025.00908",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                8
+              ]
+            ],
+            "date-time": "2025-04-08T17:08:13Z",
+            "timestamp": 1744132093000
+          },
+          "page": "9374-9384",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Learning Unified Distance Metric Across Diverse Data Distributions with Parameter-Efficient Transfer Learning"
+          ],
+          "prefix": "10.1109",
+          "author": [
+            {
+              "given": "Sunzyeon",
+              "family": "Kim",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "Pohang University of Science and Technology (POSTECH)"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Donghyun",
+              "family": "Kim",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Korea University"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Suha",
+              "family": "Kwak",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "Pohang University of Science and Technology (POSTECH)"
+                }
+              ],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "263",
+          "reference": [
+            {
+              "key": "ref1",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1007/978-3-031-19781-9_23"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/3394486.3403311"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1142/9789812797926_0003"
+            },
+            {
+              "key": "ref4",
+              "article-title": "Adapt-former: Adapting vision transformers for scalable vi-sual recognition",
+              "volume-title": "Proc. Neural Information Processing Systems (NeurIPS)",
+              "author": "Chen",
+              "year": "2022"
+            },
+            {
+              "key": "ref5",
+              "article-title": "A simple framework for con-trastive learning of visual representations",
+              "volume-title": "Proc. In-ternational Conference on Machine Learning (ICML)",
+              "author": "Chen",
+              "year": "2020"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2005.202"
+            },
+            {
+              "key": "ref7",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/cvpr.2009.5206848"
+            },
+            {
+              "key": "ref8",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2019.00482"
+            },
+            {
+              "key": "ref9",
+              "article-title": "An image is worth 16x16 words: Transformers for image recognition at scale",
+              "volume-title": "Proc. International Conference on Learning Representations (ICLR)",
+              "author": "Dosovitskiy",
+              "year": "2021"
+            },
+            {
+              "key": "ref10",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/cvpr52688.2022.00726"
+            },
+            {
+              "key": "ref11",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/cvpr.2006.100"
+            },
+            {
+              "journal-title": "Towards a unified view of parameter-efficient transfer learning",
+              "year": "2021",
+              "author": "He",
+              "key": "ref12"
+            },
+            {
+              "key": "ref13",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR42600.2020.00975"
+            },
+            {
+              "key": "ref14",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/3534678.3539381"
+            },
+            {
+              "key": "ref15",
+              "article-title": "Parameterefficient transfer learning for nlp",
+              "volume-title": "Proc. International Conference on Machine Learning (ICML)",
+              "author": "Houlsby",
+              "year": "2019"
+            },
+            {
+              "journal-title": "Lora: Low-rank adaptation of large language models",
+              "year": "2021",
+              "author": "Edward",
+              "key": "ref16"
+            },
+            {
+              "key": "ref17",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/3394486.3403305"
+            },
+            {
+              "key": "ref18",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR42600.2020.00594"
+            },
+            {
+              "key": "ref19",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1007/978-3-031-19827-4_41",
+              "article-title": "Visual prompt tuning",
+              "volume-title": "Proc. European Conference on Computer Vision (ECCV)",
+              "author": "Jia",
+              "year": "2022"
+            },
+            {
+              "key": "ref20",
+              "article-title": "Novel dataset for fine-grained image categorization: Stanford dogs",
+              "volume-title": "Proc. CVPR workshop on fine-grained visual categorization (FGVC)",
+              "author": "Khosla",
+              "year": "2011"
+            },
+            {
+              "key": "ref21",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR42600.2020.00330"
+            },
+            {
+              "key": "ref22",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2019.00239"
+            },
+            {
+              "key": "ref23",
+              "first-page": "554",
+              "article-title": "3d object representations for fine-grained cate-gorization",
+              "volume-title": "Proceedings of the IEEE International Conference on Computer Vision Workshops",
+              "author": "Krause",
+              "year": "2013"
+            },
+            {
+              "key": "ref24",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.18653/v1/2021.emnlp-main.243",
+              "article-title": "The power of scale for parameter-efficient prompt tuning",
+              "volume-title": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+              "author": "Lester",
+              "year": "2021"
+            },
+            {
+              "journal-title": "Prefix-tuning: Optimizing continuous prompts for generation",
+              "year": "2021",
+              "author": "Lisa Li",
+              "key": "ref25"
+            },
+            {
+              "key": "ref26",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2016.124"
+            },
+            {
+              "key": "ref27",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/3394486.3403147"
+            },
+            {
+              "journal-title": "Fine-grained vi-sual classification of aircraft",
+              "year": "2013",
+              "author": "Maji",
+              "key": "ref28"
+            },
+            {
+              "key": "ref29",
+              "article-title": "No fuss dis-tance metric learning using proxies",
+              "volume-title": "Proc. IEEE In-ternational Conference on Computer Vision (ICCV)",
+              "author": "Movshovitz-Attias",
+              "year": "2017"
+            },
+            {
+              "key": "ref30",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICVGIP.2008.47"
+            },
+            {
+              "key": "ref31",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.18653/v1/2021.eacl-main.39"
+            },
+            {
+              "key": "ref32",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV.2019.00655"
+            },
+            {
+              "key": "ref33",
+              "article-title": "Learning multiple visual domains with residual adapters",
+              "volume-title": "Proc. Neural Information Processing Systems (NeurIPS)",
+              "author": "Rebuffi",
+              "year": "2017"
+            },
+            {
+              "key": "ref34",
+              "article-title": "Learning semantic proxies from visual prompts for parameter-efficient fine-tuning in deep metric learning",
+              "volume-title": "Proc. International Conference on Learning Representations (ICLR)",
+              "author": "Ren",
+              "year": "2024"
+            },
+            {
+              "key": "ref35",
+              "article-title": "FaceNet: A unified embedding for face recog-nition and clustering",
+              "volume-title": "Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+              "author": "Schroff",
+              "year": "2015"
+            },
+            {
+              "key": "ref36",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/cvpr52729.2023.01146"
+            },
+            {
+              "key": "ref37",
+              "article-title": "Improved deep metric learning with multi-class n-pair loss objective",
+              "volume-title": "Proc. Neural Information Processing Systems (NeurIPS)",
+              "author": "Sohn",
+              "year": "2016"
+            },
+            {
+              "key": "ref38",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2017.237"
+            },
+            {
+              "key": "ref39",
+              "article-title": "Deep metric learning via lifted struc-tured feature embedding",
+              "volume-title": "Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+              "author": "Oh Song",
+              "year": "2016"
+            },
+            {
+              "key": "ref40",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1145/3292500.3330696",
+              "article-title": "Msuru: Large scale e-commerce image classification with weakly supervised search data",
+              "volume-title": "Proceedings of the 25th ACM SIGKDD International Conference on Knowl-edge Discovery & Data Mining",
+              "author": "Tang",
+              "year": "2019"
+            },
+            {
+              "key": "ref41",
+              "article-title": "Proxynca++ Revisiting and revitalizing proxy neighborhood component analysis",
+              "volume-title": "European Conference on Computer Vision (ECCV)",
+              "author": "Wern Teh",
+              "year": "2020"
+            },
+            {
+              "key": "ref42",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2015.7298658"
+            },
+            {
+              "key": "ref43",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2018.00552"
+            },
+            {
+              "key": "ref44",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2014.180"
+            },
+            {
+              "key": "ref45",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2019.00516"
+            },
+            {
+              "key": "ref46",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR.2019.00535"
+            },
+            {
+              "key": "ref47",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/CVPR52688.2022.00024"
+            },
+            {
+              "key": "ref48",
+              "article-title": "Caltech-UCSD Birds 200",
+              "volume-title": "Technical Report CNS-TR-2010–001, California Institute of Technology",
+              "author": "Welinder",
+              "year": "2010"
+            },
+            {
+              "key": "ref49",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV.2017.309"
+            },
+            {
+              "key": "ref50",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1109/ICCV51070.2023.01037"
+            },
+            {
+              "journal-title": "Classification is a strong baseline for deep metric learning",
+              "year": "2018",
+              "author": "Zhai",
+              "key": "ref51"
+            },
+            {
+              "key": "ref52",
+              "doi-asserted-by": "publisher",
+              "DOI": "10.1145/3219819.3219820"
+            }
+          ],
+          "event": {
+            "name": "2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
+            "start": {
+              "date-parts": [
+                [
+                  2025,
+                  2,
+                  26
+                ]
+              ]
+            },
+            "location": "Tucson, AZ, USA",
+            "end": {
+              "date-parts": [
+                [
+                  2025,
+                  3,
+                  6
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
+          ],
+          "link": [
+            {
+              "URL": "http://xplorestaging.ieee.org/ielx8/10943266/10943193/10943606.pdf?arnumber=10943606",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                9
+              ]
+            ],
+            "date-time": "2025-04-09T05:40:36Z",
+            "timestamp": 1744177236000
+          },
+          "score": 30.75518,
+          "resource": {
+            "primary": {
+              "URL": "https://ieeexplore.ieee.org/document/10943606/"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                2,
+                26
+              ]
+            ]
+          },
+          "references-count": 52,
+          "URL": "https://doi.org/10.1109/wacv61041.2025.00908",
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                2,
+                26
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                18
+              ]
+            ],
+            "date-time": "2026-12-18T17:03:08Z",
+            "timestamp": 1797613388415,
+            "version": "4.11.3"
+          },
+          "reference-count": 67,
+          "publisher": "Elsevier BV",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.elsevier.com/legal/tdmrep-license"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-017"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-012"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2027,
+                    2,
+                    1
+                  ]
+                ],
+                "date-time": "2027-02-01T00:00:00Z",
+                "timestamp": 1801440000000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-004"
+            }
+          ],
+          "content-domain": {
+            "domain": [
+              "elsevier.com",
+              "sciencedirect.com"
+            ],
+            "crossmark-restriction": true
+          },
+          "short-container-title": [
+            "Neurocomputing"
+          ],
+          "published-print": {
+            "date-parts": [
+              [
+                2027,
+                2
+              ]
+            ]
+          },
+          "DOI": "10.1016/j.neucom.2026.135743",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                11,
+                23
+              ]
+            ],
+            "date-time": "2026-11-23T07:35:44Z",
+            "timestamp": 1795419344000
+          },
+          "page": "135743",
+          "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "special_numbering": "C",
+          "title": [
+            "HyperDINO: Towards limited data hyperspectral image classification by parameter-efficient transfer learning"
+          ],
+          "prefix": "10.1016",
+          "volume": "713",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0009-0000-0574-5229",
+              "authenticated-orcid": false,
+              "given": "Yuxing",
+              "family": "Jing",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0009-0008-7229-7647",
+              "authenticated-orcid": false,
+              "given": "Heng",
+              "family": "Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0009-0009-3818-7855",
+              "authenticated-orcid": false,
+              "given": "Yunan",
+              "family": "Wang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "78",
+          "reference": [
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0005",
+              "doi-asserted-by": "crossref",
+              "first-page": "279",
+              "DOI": "10.1016/j.isprsjprs.2019.09.006",
+              "article-title": "Deep learning classifiers for hyperspectral imaging: a review",
+              "volume": "158",
+              "author": "Paoletti",
+              "year": "2019",
+              "journal-title": "ISPRS J. Photogramm. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0010",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.inffus.2025.103285",
+              "article-title": "Deep learning for hyperspectral image classification: a comprehensive review and future predictions",
+              "volume": "123",
+              "author": "Song",
+              "year": "2025",
+              "journal-title": "Inf. Fusion"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0015",
+              "doi-asserted-by": "crossref",
+              "first-page": "2381",
+              "DOI": "10.1109/JSTARS.2015.2388577",
+              "article-title": "Spectral–spatial classification of hyperspectral data based on deep belief network",
+              "volume": "8",
+              "author": "Chen",
+              "year": "2015",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Obs. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0020",
+              "doi-asserted-by": "crossref",
+              "first-page": "4823",
+              "DOI": "10.1109/TGRS.2019.2893180",
+              "article-title": "Learning compact and discriminative stacked autoencoder for hyperspectral image classification",
+              "volume": "57",
+              "author": "Zhou",
+              "year": "2019",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0025",
+              "doi-asserted-by": "crossref",
+              "first-page": "4141",
+              "DOI": "10.1109/JSTARS.2018.2844873",
+              "article-title": "Spatial sequential recurrent neural network for hyperspectral image classification",
+              "volume": "11",
+              "author": "Zhang",
+              "year": "2018",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Obs. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0030",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1155/2015/258619",
+              "article-title": "Deep convolutional neural networks for hyperspectral image classification",
+              "volume": "2015",
+              "author": "Hu",
+              "year": "2015",
+              "journal-title": "J. Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0035",
+              "doi-asserted-by": "crossref",
+              "first-page": "1",
+              "DOI": "10.1109/TGRS.2022.3172371",
+              "article-title": "SpectralFormer: rethinking hyperspectral image classification with transformers",
+              "volume": "60",
+              "author": "Hong",
+              "year": "2021",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0040",
+              "author": "Gu"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0045",
+              "doi-asserted-by": "crossref",
+              "first-page": "2449",
+              "DOI": "10.3390/rs16132449",
+              "article-title": "Spectral-spatial Mamba for hyperspectral image classification",
+              "volume": "16",
+              "author": "Huang",
+              "year": "2024",
+              "journal-title": "Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0050",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.patcog.2026.113088",
+              "article-title": "A spectral difference preservation network based on Mamba pyramid for hyperspectral image compression",
+              "volume": "175",
+              "author": "Shi",
+              "year": "2026",
+              "journal-title": "Pattern Recognit."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0055",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.compeleceng.2026.111321",
+              "article-title": "MOWE-Mamba: restoring temporal continuity for multivariate time series forecasting",
+              "volume": "138",
+              "author": "Li",
+              "year": "2026",
+              "journal-title": "Comput. Electr. Eng."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0060",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1002/widm.70049",
+              "article-title": "From traditional to foundation models: a survey for land use and land cover hyperspectral image classification",
+              "volume": "15",
+              "author": "Vaddi",
+              "year": "2025",
+              "journal-title": "Wiley Interdiscip. Rev. Data Min. Knowl. Discov."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0065",
+              "author": "Siméoni"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0070",
+              "author": "Oquab"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0075",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1038/s41598-026-38166-7",
+              "article-title": "Spatial-spectral resolution analysis using drone hyperspectral and satellite multispectral imagery for shallow coastal water monitoring",
+              "volume": "16",
+              "author": "Mederos-Barrera",
+              "year": "2026",
+              "journal-title": "Sci. Rep."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0080",
+              "doi-asserted-by": "crossref",
+              "first-page": "525",
+              "DOI": "10.1109/JSTSP.2022.3219357",
+              "article-title": "Multi-sensor image feature fusion via subspace-based approach using ℓ1-gradient regularization",
+              "volume": "17",
+              "author": "Vargas",
+              "year": "2023",
+              "journal-title": "IEEE J. Sel. Top. Signal Process."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0085",
+              "doi-asserted-by": "crossref",
+              "first-page": "297",
+              "DOI": "10.1109/MGRS.2025.3576766",
+              "article-title": "Foundation models for remote sensing and earth observation: a survey",
+              "volume": "13",
+              "author": "Xiao",
+              "year": "2025",
+              "journal-title": "IEEE Geosci. Remote Sens. Mag."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0090",
+              "author": "Liu"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0095",
+              "first-page": "1",
+              "article-title": "SpectralDINO: dual mixture-of-subspaces low-rank adaptation for cross-domain hyperspectral image few-shot classification",
+              "volume": "63",
+              "author": "Chen",
+              "year": "2025",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0100",
+              "author": "Ligan"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0105",
+              "first-page": "1",
+              "article-title": "Cross-domain few-shot learning based on decoupled knowledge distillation for hyperspectral image classification",
+              "volume": "62",
+              "author": "Feng",
+              "year": "2024",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0110",
+              "article-title": "Causal disentanglement and progressive metric learning domain generalization network for cross-scene hyperspectral image classification",
+              "volume": "64",
+              "author": "Feng",
+              "year": "2026",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0115",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.knosys.2025.113972",
+              "article-title": "Domain adaptation network based on multi-level feature alignment constraints for cross scene hyperspectral image classification",
+              "volume": "325",
+              "author": "Wu",
+              "year": "2025",
+              "journal-title": "Knowl.-Based Syst."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0120",
+              "doi-asserted-by": "crossref",
+              "first-page": "12680",
+              "DOI": "10.1109/TCSVT.2025.3570466",
+              "article-title": "Cross-domain few-shot learning method based on fractional domain information for hyperspectral image multi-class change detection",
+              "volume": "35",
+              "author": "Feng",
+              "year": "2025",
+              "journal-title": "IEEE Trans. Circuits Syst. Video Technol."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0125",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1109/TGRS.2026.3702884",
+              "article-title": "SpikeFSL: spike-driven few-shot learning for cross-domain hyperspectral image classification",
+              "volume": "64",
+              "author": "Tang",
+              "year": "2026",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0130",
+              "doi-asserted-by": "crossref",
+              "first-page": "2419",
+              "DOI": "10.3390/rs18142419",
+              "article-title": "Gated spiking attention transformer for hyperspectral image classification",
+              "volume": "18",
+              "author": "Yao",
+              "year": "2026",
+              "journal-title": "Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0135",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.neucom.2025.131165",
+              "article-title": "Small sample hyperspectral image classification based on spiking re-parameterization and multi-discriminator adversarial",
+              "volume": "653",
+              "author": "Li",
+              "year": "2025",
+              "journal-title": "Neurocomputing"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0140",
+              "doi-asserted-by": "crossref",
+              "first-page": "1299",
+              "DOI": "10.1109/JSTARS.2019.2900705",
+              "article-title": "CNN-based multilayer spatial–spectral feature fusion and sample augmentation with local and nonlocal constraints for hyperspectral image classification",
+              "volume": "12",
+              "author": "Feng",
+              "year": "2019",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0145",
+              "doi-asserted-by": "crossref",
+              "first-page": "2911",
+              "DOI": "10.1109/JSTARS.2018.2836671",
+              "article-title": "Deep multiscale spectral-spatial feature fusion for hyperspectral images classification",
+              "volume": "11",
+              "author": "Liang",
+              "year": "2018",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0150",
+              "doi-asserted-by": "crossref",
+              "first-page": "5776",
+              "DOI": "10.1109/JSTARS.2020.3024841",
+              "article-title": "Hyperspectral image classification method based on 2D–3D CNN and multibranch feature fusion",
+              "volume": "13",
+              "author": "Ge",
+              "year": "2020",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0155",
+              "doi-asserted-by": "crossref",
+              "first-page": "4640",
+              "DOI": "10.1109/JSTARS.2022.3179446",
+              "article-title": "Multiscale spatial-spectral feature extraction network for hyperspectral image classification",
+              "volume": "15",
+              "author": "Ye",
+              "year": "2022",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0160",
+              "doi-asserted-by": "crossref",
+              "first-page": "449",
+              "DOI": "10.1109/TGRS.2020.2994057",
+              "article-title": "Residual spectral–spatial attention network for hyperspectral image classification",
+              "volume": "59",
+              "author": "Zhu",
+              "year": "2021",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0165",
+              "doi-asserted-by": "crossref",
+              "first-page": "1308",
+              "DOI": "10.1049/cit2.12201",
+              "article-title": "Semantic and spatial-spectral feature fusion transformer network for the classification of hyperspectral image",
+              "volume": "8",
+              "author": "Xie",
+              "year": "2023",
+              "journal-title": "CAAI Trans. Intell. Technol."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0170",
+              "doi-asserted-by": "crossref",
+              "first-page": "21114",
+              "DOI": "10.1109/JSTARS.2025.3593531",
+              "article-title": "Spectral-spatial dual-branch selective fusion enhanced transformer for hyperspectral image classification",
+              "volume": "18",
+              "author": "Sun",
+              "year": "2025",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0175",
+              "doi-asserted-by": "crossref",
+              "first-page": "21305",
+              "DOI": "10.1109/JSTARS.2025.3596917",
+              "article-title": "Improved transformer network based on multiscale grouping feature fusion for hyperspectral image classification",
+              "volume": "18",
+              "author": "Wei",
+              "year": "2025",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0180",
+              "first-page": "1",
+              "article-title": "MS2I2Former: multiscale spatial–spectral information interactive transformer for hyperspectral image classification",
+              "volume": "62",
+              "author": "Cheng",
+              "year": "2024",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0185",
+              "doi-asserted-by": "crossref",
+              "first-page": "24223",
+              "DOI": "10.1109/JSTARS.2025.3608699",
+              "article-title": "Spectral–spatial transformer with multiscale convolutional attention for hyperspectral image classification",
+              "volume": "18",
+              "author": "Chen",
+              "year": "2025",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0190",
+              "first-page": "1",
+              "article-title": "S2Mamba: a spatial–spectral state space model for hyperspectral image classification",
+              "volume": "63",
+              "author": "Wang",
+              "year": "2025",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0195",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1109/JSTARS.2025.3631311",
+              "article-title": "DEMUNet: dual encoder Mamba U-Net for hyperspectral image classification",
+              "volume": "19",
+              "author": "Cui",
+              "year": "2026",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0200",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1109/TGRS.2024.3516817",
+              "article-title": "DualMamba: a lightweight spectral–spatial Mamba-convolution network for hyperspectral image classification",
+              "volume": "63",
+              "author": "Sheng",
+              "year": "2025",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0205",
+              "doi-asserted-by": "crossref",
+              "first-page": "6299",
+              "DOI": "10.1109/JSTARS.2025.3539791",
+              "article-title": "FAHM: frequency-aware hierarchical Mamba for hyperspectral image classification",
+              "volume": "18",
+              "author": "Zhuang",
+              "year": "2025",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Obs. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0210",
+              "article-title": "HyPyraMamba: a pyramid spectral attention and Mamba-based architecture for robust hyperspectral image classification",
+              "volume": "18",
+              "author": "Li",
+              "year": "2025",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0215",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.3390/rs17233917",
+              "article-title": "Mamba-driven multiscale spatial-spectral fusion network for few-shot hyperspectral image classification",
+              "volume": "17",
+              "author": "Chen",
+              "year": "2025",
+              "journal-title": "Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0220",
+              "first-page": "1",
+              "article-title": "Self-supervised Mamba for hyperspectral image classification",
+              "volume": "63",
+              "author": "Zhu",
+              "year": "2025",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0225",
+              "article-title": "A local enhanced Mamba network for hyperspectral image classification",
+              "volume": "133",
+              "author": "Wang",
+              "year": "2024",
+              "journal-title": "Int. J. Appl. Earth Obs. Geoinf."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0230",
+              "article-title": "Wavelet decomposition-based spectral-spatial Mamba network for hyperspectral image classification",
+              "volume": "17",
+              "author": "Zhao",
+              "year": "2024",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0235",
+              "doi-asserted-by": "crossref",
+              "first-page": "1206",
+              "DOI": "10.1109/TIP.2026.3657209",
+              "article-title": "Domain-adaptive Mamba for cross-scene hyperspectral image classification",
+              "volume": "35",
+              "author": "Duan",
+              "year": "2026",
+              "journal-title": "IEEE Trans. Image Process."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0240",
+              "doi-asserted-by": "crossref",
+              "first-page": "220",
+              "DOI": "10.1038/s42256-023-00626-4",
+              "article-title": "Parameter-efficient fine-tuning of large-scale pre-trained language models",
+              "volume": "5",
+              "author": "Ding",
+              "year": "2023",
+              "journal-title": "Nat. Mach. Intell."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0245",
+              "series-title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+              "first-page": "3743",
+              "article-title": "Parameter efficient fine-tuning via cross block orchestration for segment anything model",
+              "author": "Peng",
+              "year": "2024"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0250",
+              "series-title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+              "first-page": "6545",
+              "article-title": "Fine-tuned clip models are efficient video learners",
+              "author": "Rasheed",
+              "year": "2023"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0255",
+              "doi-asserted-by": "crossref",
+              "first-page": "5227",
+              "DOI": "10.1109/TPAMI.2024.3362475",
+              "article-title": "SpectralGPT: spectral remote sensing foundation model",
+              "volume": "46",
+              "author": "Hong",
+              "year": "2024",
+              "journal-title": "IEEE Trans. Pattern Anal. Mach. Intell."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0260",
+              "series-title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+              "first-page": "23048",
+              "article-title": "HyperFree: a channel-adaptive and tuning-free foundation model for hyperspectral remote sensing imagery",
+              "author": "Li",
+              "year": "2025"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0265",
+              "article-title": "Adaptive improved GCNs and SAM superpixels for hyperspectral image classification",
+              "volume": "18",
+              "author": "Wang",
+              "year": "2025",
+              "journal-title": "IEEE J. Sel. Top. Appl. Earth Observ. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0270",
+              "article-title": "Foundation model-based spectral–spatial transformer for hyperspectral image classification",
+              "volume": "62",
+              "author": "Huang",
+              "year": "2024",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0275",
+              "article-title": "LoLA-SpecViT: local attention SwiGLU vision transformer with LoRA for hyperspectral imaging",
+              "volume": "144",
+              "author": "Zidi",
+              "year": "2025",
+              "journal-title": "Int. J. Appl. Earth Obs. Geoinf."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0280",
+              "doi-asserted-by": "crossref",
+              "first-page": "2826",
+              "DOI": "10.3390/rs17162826",
+              "article-title": "Multimodal prompt tuning for hyperspectral and LiDAR classification",
+              "volume": "17",
+              "author": "Liu",
+              "year": "2025",
+              "journal-title": "Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0285",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1109/TGRS.2024.3491871",
+              "article-title": "Self-adaptive global feature fusion network with spectral prompt for hyperspectral image classification",
+              "volume": "62",
+              "author": "Chen",
+              "year": "2024",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0290",
+              "doi-asserted-by": "crossref",
+              "first-page": "277",
+              "DOI": "10.1109/LGRS.2019.2918719",
+              "article-title": "HybridSN: exploring 3-D–2-D CNN feature hierarchy for hyperspectral image classification",
+              "volume": "17",
+              "author": "Roy",
+              "year": "2019",
+              "journal-title": "IEEE Geosci. Remote Sens. Lett."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0295",
+              "first-page": "1",
+              "article-title": "Hyperspectral image classification using groupwise separable convolutional vision transformer network",
+              "volume": "62",
+              "author": "Zhao",
+              "year": "2024",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0300",
+              "first-page": "1",
+              "article-title": "Mid-range convolutional modulated transformer network for hyperspectral image classification",
+              "volume": "63",
+              "author": "Wang",
+              "year": "2025",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0305",
+              "article-title": "HyperMamba: a spectral-spatial adaptive Mamba for hyperspectral image classification",
+              "volume": "62",
+              "author": "Liu",
+              "year": "2024",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0310",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1109/TGRS.2024.3493101",
+              "article-title": "GraphMamba: an efficient graph structure learning vision Mamba for hyperspectral image classification",
+              "volume": "62",
+              "author": "Yang",
+              "year": "2024",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0315",
+              "first-page": "1",
+              "article-title": "Spectral selection convolution and overlapped-centering Mamba network for hyperspectral image classification",
+              "volume": "64",
+              "author": "Zhao",
+              "year": "2026",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0320",
+              "series-title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+              "first-page": "1593",
+              "article-title": "Low-rank few-shot adaptation of vision-language models",
+              "author": "Zanella",
+              "year": "2024"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0325",
+              "series-title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+              "first-page": "23773",
+              "article-title": "LP++: a surprisingly strong linear probe for few-shot CLIP",
+              "author": "Huang",
+              "year": "2024"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0330",
+              "series-title": "European Conference on Computer Vision",
+              "first-page": "493",
+              "article-title": "Tip-adapter: training-free adaption of CLIP for few-shot classification",
+              "author": "Zhang",
+              "year": "2022"
+            },
+            {
+              "key": "10.1016/j.neucom.2026.135743_bib0335",
+              "first-page": "1",
+              "article-title": "Language-aware domain generalization network for cross-scene hyperspectral image classification",
+              "volume": "61",
+              "author": "Zhang",
+              "year": "2023",
+              "journal-title": "IEEE Trans. Geosci. Remote Sens."
+            }
+          ],
+          "container-title": [
+            "Neurocomputing"
+          ],
+          "language": "en",
+          "link": [
+            {
+              "URL": "https://api.elsevier.com/content/article/PII:S0925231226031413?httpAccept=text/xml",
+              "content-type": "text/xml",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://api.elsevier.com/content/article/PII:S0925231226031413?httpAccept=text/plain",
+              "content-type": "text/plain",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                18
+              ]
+            ],
+            "date-time": "2026-12-18T16:15:02Z",
+            "timestamp": 1797610502000
+          },
+          "score": 29.844587,
+          "resource": {
+            "primary": {
+              "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0925231226031413"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2027,
+                2
+              ]
+            ]
+          },
+          "references-count": 67,
+          "alternative-id": [
+            "S0925231226031413"
+          ],
+          "URL": "https://doi.org/10.1016/j.neucom.2026.135743",
+          "ISSN": [
+            "0925-2312"
+          ],
+          "issn-type": [
+            {
+              "value": "0925-2312",
+              "type": "print"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2027,
+                2
+              ]
+            ]
+          },
+          "assertion": [
+            {
+              "value": "Elsevier",
+              "name": "publisher",
+              "label": "This article is maintained by"
+            },
+            {
+              "value": "HyperDINO: Towards limited data hyperspectral image classification by parameter-efficient transfer learning",
+              "name": "articletitle",
+              "label": "Article Title"
+            },
+            {
+              "value": "Neurocomputing",
+              "name": "journaltitle",
+              "label": "Journal Title"
+            },
+            {
+              "value": "https://doi.org/10.1016/j.neucom.2026.135743",
+              "name": "articlelink",
+              "label": "CrossRef DOI link to publisher maintained version"
+            },
+            {
+              "value": "article",
+              "name": "content_type",
+              "label": "Content Type"
+            },
+            {
+              "value": "© 2026 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+              "name": "copyright",
+              "label": "Copyright"
+            }
+          ],
+          "article-number": "135743"
+        },
+        {
+          "institution": [
+            {
+              "id": [
+                {
+                  "id": "https://ror.org/03xjwb503",
+                  "id-type": "ROR",
+                  "asserted-by": "publisher"
+                }
+              ],
+              "name": "université Paris-Saclay"
+            }
+          ],
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                30
+              ]
+            ],
+            "date-time": "2026-09-30T11:56:30Z",
+            "timestamp": 1790769390937,
+            "version": "4.1.0"
+          },
+          "reference-count": 228,
+          "publisher": "Agence Bibliographique de l'Enseignement Supérieur",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:title>Apprentissage par transfert efficient pour des environnements contraints</jats:title>\n                <jats:p xml:lang=\"fr\">Cette thèse explore des techniques d'apprentissage par transfert efficientes pour des environnements contraints, où la réduction du nombre de paramètres ajustables devient centrale. Dans un premier temps, nous examinons l'impact de la quantité de données de pré-entraînement ainsi que du nombre de classes associées. Lors du transfert, nous étudions également la méthode de transfert employée ainsi que le nombre d'exemples par classe dans la tâche cible. Nos résultats montrent que, durant le pré-entraînement, les performances saturent après une certaine quantité de données, et qu'une fois ce seuil atteint, le nombre de classes a peu d'influence, même s'il est élevé et que la précision du modèle sur la tâche de pré-entraînement diminue. Nous avons également observé que, bien que l'apprentissage d'une couche de classification linéaire soit généralement moins performant qu'un fine-tuning complet, il peut être plus efficace lorsque la quantité de données est faible et que la tâche cible est similaire à la tâche source. Nous étudions ensuite l'impact du temps sur les extracteurs de caractéristiques basés sur des modèles neuronaux profonds. Pour cela, nous introduisons un nouveau jeu de données qui met en évidence le manque de robustesse des modèles pré-entraînés face aux décalages temporels. Nous évaluons la capacité de plusieurs stratégies de pré-entraînement et méthodes d'adaptation à mitiger ce problème. Nos résultats soulignent l'importance de mettre régulièrement à jour les modèles pour s'adapter aux changements dans le temps des distributions des classes visuelles, même lorsque le modèle est fortement pré-entraîné. De plus, la vitesse de ce changement varie selon les classes.Enfin, nous proposons une nouvelle méthode d'apprentissage par transfert optimisée en termes de paramètres ajustables. Cette méthode se base sur notre découverte d'un biais dans l'approximation de la métrique de sensibilité permettant de déterminer les paramètres importants à ajuster. Ce biais, favorisant les couches ayant une grande variance dans les valeurs des poids, a pu être éliminé grâce à une nouvelle approximation de la sensibilité. La méthode offre également une alternative au fine-tuning non structuré grâce à des adaptations dont le rang est déterminé avant le transfert, en fonction de la sensibilité des paramètres du réseau. Les gains apportés par cette méthode ont été mis en évidence sur un ensemble de 19 datasets.Ainsi, nos travaux contribuent à l'amélioration de l'apprentissage par transfert dans des environnements contraints en optimisant l'utilisation des données de pré-entraînement, en renforçant la robustesse des modèles face aux décalages temporels, et en proposant une nouvelle méthode de fine-tuning efficiente en termes de paramètres.</jats:p>",
+          "DOI": "10.70675/c709ae89ze5eaz4101z849fz6a74d59944f6",
+          "type": "dissertation",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                4,
+                9
+              ]
+            ],
+            "date-time": "2026-04-09T01:49:56Z",
+            "timestamp": 1775699396000
+          },
+          "approved": {
+            "date-parts": [
+              [
+                2024,
+                12,
+                16
+              ]
+            ]
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Efficient Transfer Learning Towards Constrained Environments"
+          ],
+          "prefix": "10.70675",
+          "author": [
+            {
+              "given": "Tom",
+              "family": "Pégeot",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "id": [
+                    {
+                      "id": "https://ror.org/03xjwb503",
+                      "id-type": "ROR",
+                      "asserted-by": "publisher"
+                    }
+                  ],
+                  "name": "université Paris-Saclay"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "51494",
+          "reference": [
+            {
+              "key": "226797_119_1",
+              "unstructured": "Radford Alec, Kim Jong, Hallacy Chris, Ramesh Aditya, Goh Gabriel, Agarwal Sandhini, Sastry Girish, Askell Amanda, Mishkin Pamela, Clark Jack, Learning transferable visual models from natural language supervision, in: International conference on machine learning, p. 8748-8763, PMLR, 2021",
+              "type": "other"
+            },
+            {
+              "key": "226797_120_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Russakovsky Olga, Deng Jia, Su Hao, Krause Jonathan, Satheesh Sanjeev, Ma Sean, Huang Zhi-heng, Karpathy Andrej, Khosla Aditya, Bernstein Michael S., Berg Alexander C., Li Fei-Fei, Imagenet large scale visual recognition challenge, in: International Journal of Computer Vision, vol. 115, n° 3, p. 211-252, 2015",
+              "DOI": "10.1007/s11263-015-0816-y",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_117_1",
+              "unstructured": "Ngiam Jiquan, Peng Daiyi, Vasudevan Vijay, Kornblith Simon, Le Quoc V, Pang Ruoming, Domain adaptive transfer learning with specialist models, in: arXiv preprint, 2018, arXiv:1811.07056",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_111_1",
+              "unstructured": "Hu Edward J, shen yelong, Wallis Phillip, Allen-Zhu Zeyuan, Li Yuanzhi, Wang Shean, Wang Lu, Chen Weizhu, Lora: Low-rank adaptation of large language models, in: International Conference on Learning Representations, 2022",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_110_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Horowitz Mark, 1.1 computing's energy problem (and what we can do about it), in: In 2014 IEEE International Solid-State Circuits Conference Digest of Technical Papers (ISSCC), p. 10-14, 2014",
+              "DOI": "10.1109/ISSCC.2014.6757323",
+              "type": "other"
+            },
+            {
+              "key": "226797_113_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Krause Jonathan, Stark Michael, Deng Jia, Fei-Fei Li, 3d object representations for fine-grained categorization, in: Proceedings of the IEEE international conference on computer vision workshops, p. 554-561, 2013",
+              "DOI": "10.1109/ICCVW.2013.77",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_111_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ivan Miro-Panades, Vicent Lorrain, Lilian Billod, Inna Kucher, Vincent Templier, Sylvain Choisnet, Nermine Ali, Baptiste Rossigneux, Olivier Bichler, Valentian Alexandre, A 772µj/frame imagenet feature extractor accelerator on hd images at 30fps, in: Proceedings of IEEE Asia Pacific Conference on Circuits and Systems, 2024",
+              "DOI": "10.1109/APCCAS62602.2024.10808841",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_107_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ginosar Shiry, Rakelly Kate, Sachs Sarah, Yin Brian, Efros Alexei A, A century of portraits: A visual historical record of american high school yearbooks, in: Proceedings of the IEEE International Conference on Computer Vision Workshops, p. 1-7, 2015",
+              "DOI": "10.1109/ICCVW.2015.87",
+              "type": "other"
+            },
+            {
+              "key": "226797_104_0",
+              "unstructured": "Chen Wei-Yu, Liu Yen-Cheng, Kira Zsolt, Wang Yu-Chiang Frank, Huang Jia-Bin, A closer look at few-shot classification., in: International Conference on Learning Representations, 2018",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_102_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Belouadah Eden, Popescu Adrian, Kanellos Ioannis, A comprehensive study of class incremental learning algorithms for visual tasks, in: Neural Networks, vol. 135, p. 38-54, 2021",
+              "DOI": "10.1016/j.neunet.2020.12.003",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_121_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Song Yisheng, Wang Ting, Cai Puyu, Mondal Subrota K, Sahoo Jyoti Prakash, A comprehensive survey of few-shot learning: Evolution, applications, challenges, and opportunities, in: ACM Computing Surveys, vol. 55, n° (13s), p. 1-40, 2023",
+              "DOI": "10.1145/3582688",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_129_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zhuang Fuzhen, Qi Zhiyuan, Duan Keyu, Xi Dongbo, Zhu Yongchun, Zhu Hengshu, Xiong Hui, He Qing, A comprehensive survey on transfer learning, in: Proceedings of the IEEE, vol. 109, n° 1, p. 43-76, 2020",
+              "DOI": "10.1109/JPROC.2020.3004555",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_108_5",
+              "unstructured": "Haddad Elie G, Rifkind David, Deyong Ms Sarah, A critical history of contemporary architecture: 1960-2010, Ashgate Publishing, Ltd., 2014",
+              "type": "book"
+            },
+            {
+              "key": "226797_122_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Suresh Harini, Guttag John, A framework for understanding sources of harm throughout the machine learning life cycle, in: Proceedings of the 1st ACM Conference on Equity and Access in Algorithms, Mechanisms, and Optimization, p. 1-9, 2021",
+              "DOI": "10.1145/3465416.3483305",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_128_3",
+              "unstructured": "Zhai Xiaohua, Puigcerver Joan, Kolesnikov Alexander, Ruyssen Pierre, Riquelme Carlos, Lucic Mario, Djolonga Josip, Pinto Andre Susano, Neumann Maxim, Dosovitskiy Alexey, A large-scale study of representation learning with the visual task adaptation benchmark, 2019, arXiv:1910.04867",
+              "type": "other"
+            },
+            {
+              "key": "226797_124_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Thrun Sebastian, A lifelong learning perspective for mobile robot control, in: Intelligent robots and systems, p. 201-214, Elsevier, 1995",
+              "DOI": "10.1016/B978-044482250-5/50015-3",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_114_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Li Peihao, Huang Jie, Zhang Shuaishuai, Qi Chunyang, Liang Chuang, Peng Yang, A novel backdoor attack adapted to transfer learning, in: 2022 IEEE Smartworld, Ubiquitous Intelligence & Computing, Scalable Computing & Communications, Digital Twin, Privacy Computing, Metaverse, Autonomous & Trusted Vehicles (SmartWorld/UIC/ScalCom/DigitalTwin/PriComp/Meta), p. 1730-1735, IEEE, 2022",
+              "DOI": "10.1109/SmartWorld-UIC-ATC-ScalCom-DigitalTwin-PriComp-Metaverse56740.2022.00246",
+              "type": "other"
+            },
+            {
+              "key": "226797_111_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Iman Mohammadreza, Rasheed Khaled, Arabnia Hamid R, A review of deep transfer learning and recent advancements, 2022, arXiv:2201.09679",
+              "DOI": "10.3390/technologies11020040",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_123_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Tan Jin, Zhang Taiping, Zhao Linchang, Luo Xiaoliu, Tang Yuan Yan, A robust image representation method against illumination and occlusion variations, in: Image and Vision Computing, vol. 112, p. 104212, 2021",
+              "DOI": "10.1016/j.imavis.2021.104212",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_111_6",
+              "unstructured": "Janson Paul, Zhang Wenxuan, Aljundi Rahaf, Elhoseiny Mohamed, A simple baseline that questions the use of pretrained-models in continual learning, 2022, arXiv:2210.04428",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_113_3",
+              "unstructured": "Krogh Anders, Hertz John, A simple weight decay can improve generalization, in: Advances in neural information processing systems, vol. 4, 1991",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_106_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Fabbrizzi Simone, Papadopoulos Symeon, Ntoutsi Eirini, Kompatsiaris Ioannis, A survey on bias in visual datasets, in: Computer Vision and Image Understanding, vol. 223, p. 103552, 2022",
+              "DOI": "10.1016/j.cviu.2022.103552",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_111_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Jaiswal Ashish, Babu Ashwin Ramesh, Zadeh Mohammad Zaki, Banerjee Debapriya, Makedon Fillia, A survey on contrastive self-supervised learning, in: Technologies, vol. 9, n° 1, p. 2, 2020",
+              "DOI": "10.3390/technologies9010002",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_123_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Tan Chuanqi, Sun Fuchun, Kong Tao, Zhang Wenchang, Yang Chao, Liu Chunfang, A survey on deep transfer learning, in: Artificial Neural Networks and Machine Learning-ICANN 2018: 27th International Conference on Artificial Neural Networks, vol. Part III 27, p. 270-279, Springer, Rhodes, Greece, 2018",
+              "DOI": "10.1007/978-3-030-01424-7_27",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_127_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Yang Lu, Jiang He, Song Qing, Guo Jun, A survey on long-tailed visual recognition, in: International Journal of Computer Vision, vol. 130, n° 7, p. 1837-1872, 2022",
+              "DOI": "10.1007/s11263-022-01622-8",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_117_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Pan Sinno Jialin, Yang Qiang, A survey on transfer learning, in: IEEE Transactions on knowledge and data engineering, vol. 22, n° 10, p. 1345-1359, 2009",
+              "DOI": "10.1109/TKDE.2009.191",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_118_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Park Chanwoo, Yun Sangdoo, Chun Sanghyuk, A unified analysis of mixed sample data augmentation: A loss function perspective, in: Advances in Neural Information Processing Systems, vol. 35, p. 35504-35518, 2022",
+              "DOI": "10.52202/068431-2573",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_108_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Guo Yunhui, Li Yandong, Wang Liqiang, Rosing Tajana, Adafilter: Adaptive filter fine-tuning for deep transfer learning, in: Proceedings of the AAAI Conference on Artificial Intelligence, vol. 34, p. 4060-4066, 2020",
+              "DOI": "10.1609/aaai.v34i04.5824",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_112_5",
+              "unstructured": "Kingma Diederik P, Adam: A method for stochastic optimization, 2014, arXiv:1412.6980",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_118_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Pfeiffer Jonas, Kamath Aishwarya, Rücklé Andreas, Cho Kyunghyun, Gurevych Iryna, Adapterfusion: Non-destructive task composition for transfer learning, in: Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume, p. 487-503, 2021",
+              "DOI": "10.18653/v1/2021.eacl-main.39",
+              "type": "book-chapter"
+            },
+            {
+              "key": "226797_128_6",
+              "unstructured": "Zhang Qingru, Chen Minshuo, Bukharin Alexander, He Pengcheng, Cheng Yu, Chen Weizhu, Zhao Tuo, Adaptive budget allocation for parameter-efficient fine-tuning, in: The Eleventh International Conference on Learning Representations, 2023",
+              "type": "other"
+            },
+            {
+              "key": "226797_116_8",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Moschoglou Stylianos, Papaioannou Athanasios, Sagonas Christos, Deng Jiankang, Kotsia Irene, Zafeiriou Stefanos, Agedb: the first manually collected, in-the-wild age database, in: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition Workshop, vol. 2, p. 5, 2017",
+              "DOI": "10.1109/CVPRW.2017.250",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_127_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Yildiz Burak, Khademi Seyran, Siebes Ronald.Maria, Van Gemert Jan, Amster-time: A visual place recognition benchmark dataset for severe domain shift, in: 2022 26th International Conference on Pattern Recognition (ICPR), p. 2749-2755, IEEE, 2022",
+              "DOI": "10.1109/ICPR56361.2022.9956049",
+              "type": "other"
+            },
+            {
+              "key": "226797_116_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Mirza M. Jehanzeb, Masana Marc, Possegger Horst, Bischof Horst, An efficient domain-incremental learning approach to drive in all weather conditions, in: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, p. 3001-3011, 2022",
+              "DOI": "10.1109/CVPRW56347.2022.00339",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_105_5",
+              "unstructured": "Dosovitskiy Alexey, Beyer Lucas, Kolesnikov Alexander, Weissenborn Dirk, Zhai Xiaohua, Unterthiner Thomas, Dehghani Mostafa, Minderer Matthias, Heigold Georg, Gelly Sylvain, An image is worth 16x16 words: Transformers for image recognition at scale, in: International Conference on Learning Representations, 2020",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_103_1",
+              "unstructured": "Bordes Florian, Pang Richard Yuanzhe, Ajay Anurag, Li Alexander C, Bardes Adrien, Petryk Suzanne, Mañas Oscar, Lin Zhiqiu, Mahmoud Anas, Jayaraman Bargav, An introduction to vision-language modeling, in: arXiv preprint, 2024",
+              "type": "other"
+            },
+            {
+              "key": "226797_103_5",
+              "unstructured": "Brendel Wieland, Bethge Matthias, Approximating CNNs with bag-of-local-features models works surprisingly well on imagenet, in: International Conference on Learning Representations, 2019",
+              "type": "other"
+            },
+            {
+              "key": "226797_106_0",
+              "unstructured": "El-Nouby Alaaeldin, Izacard Gautier, Touvron Hugo, Laptev Ivan, Jegou Hervé, Grave Edouard, Are large-scale datasets necessary for self-supervised pre-training?, 2021, arXiv:2112.10740",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_125_2",
+              "unstructured": "Vaswani Ashish, Shazeer Noam, Parmar Niki, Uszkoreit Jakob, Jones Llion, Gomez Aidan.N, Kaiser Łukasz, Polosukhin Illia, Attention is all you need, in: Advances in neural information processing systems, vol. 30, 2017",
+              "type": "other"
+            },
+            {
+              "key": "226797_117_3",
+              "unstructured": "Nilsback Maria-Elena, Zisserman Andrew, Automated flower classification over a large number of classes, in: Indian Conference on Computer Vision, Graphics and Image Processing",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_125_8",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Wang Shuo, Nepal Surya, Rudolph Carsten, Grobler Marthie, Chen Shangyu, Chen Tianle, Backdoor attacks against transfer learning with pre-trained deep learning models, in: IEEE Transactions on Services Computing, vol. 15, n° 3, p. 1526-1539, 2020",
+              "DOI": "10.1109/TSC.2020.3000900",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_114_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Li Yiming, Jiang Yong, Li Zhifeng, Xia Shu-Tao, Backdoor learning: A survey, in: IEEE Transactions on Neural Networks and Learning Systems, vol. 35, n° 1, p. 5-22, 2022",
+              "DOI": "10.1109/TNNLS.2022.3182979",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_126_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Wu Baoyuan, Chen Hongrui, Zhang Mingda, Zhu Zihao, Wei Shaokui, Yuan Danni, Shen Chao, Backdoorbench: A comprehensive benchmark of backdoor learning, in: Neural Information Processing Systems, vol. 35, p. 10546-10559, 2022",
+              "DOI": "10.52202/068431-0766",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_114_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "LeCun Yann, Boser Bernhard, Denker John. S, Henderson Donnie, Howard Richard. E, Hubbard Wayne, Jackel Lawrence. D, Backpropagation applied to handwritten zip code recognition, in: Neural computation, vol. 1, n° 4, p. 541-551, 1989",
+              "DOI": "10.1162/neco.1989.1.4.541",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_119_4",
+              "unstructured": "Ren Jiawei, Yu Cunjun, Ma Xiao, Zhao Haiyu, Yi Shuai, Balanced meta-softmax for long-tailed visual recognition, in: Advances in neural information processing systems, vol. 33, p. 4175-4186, 2020",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_126_0",
+              "unstructured": "Wen Yeming, Tran Dustin, Ba Jimmy, Batchensemble: an alternative approach to efficient ensemble and lifelong learning, in: arXiv preprint, 2020, arXiv:2002.06715",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_127_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Yang Adam.X., Robeyns Maxime, Wang Xi, Aitchison Laurence, Bayesian low-rank adaptation for large language models, in: The Twelfth International Conference on Learning Representations, 2024",
+              "DOI": "10.52202/079017-2164",
+              "type": "other"
+            },
+            {
+              "key": "226797_102_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Bianco Simone, Cadene Remi, Celona Luigi, Napoletano Paolo, Benchmark analysis of representative deep neural network architectures, in: IEEE access, vol. 6, p. 64270-64277, 2018",
+              "DOI": "10.1109/ACCESS.2018.2877890",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_112_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Kolesnikov Alexander, Beyer Lucas, Zhai Xiaohua, Puigcerver Joan, Yung Jessica, Gelly Sylvain, Houlsby Neil, Big transfer (bit): General visual representation learning, in: Computer Vision-ECCV 2020: 16th European Conference, vol. V 16, p. 491-507, Springer, Glasgow, UK, 2020",
+              "DOI": "10.1007/978-3-030-58558-7_29",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_128_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zaken Elad Ben, Goldberg Yoav, Ravfogel Shauli, Bitfit: Simple parameter-efficient fine-tuning for transformer-based masked language-models, in: Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics, vol. 2, p. 1-9, 2022",
+              "DOI": "10.18653/v1/2022.acl-short.1",
+              "type": "other"
+            },
+            {
+              "key": "226797_125_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Volti Rudi, Cars and culture: The life story of a technology, JHU Press, 2006",
+              "DOI": "10.56021/9780801883996",
+              "type": "book"
+            },
+            {
+              "key": "226797_106_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "French Robert M, Catastrophic forgetting in connectionist networks, in: Trends in cognitive sciences, vol. 3, n° 4, p. 128-135, 1999",
+              "DOI": "10.1016/S1364-6613(99)01294-2",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_118_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Parkhi Omkar M, Vedaldi Andrea, Zisserman Andrew, Jawahar CV, Cats and dogs, in: 2012 IEEE conference on computer vision and pattern recognition, p. 3498-3505, IEEE, 2012",
+              "DOI": "10.1109/CVPR.2012.6248092",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_127_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Yang Chenbin, Liu Huiyi, Channel pruning based on convolutional neural network sensitivity, in: Neurocomputing, vol. 507, p. 97-106, 2022",
+              "DOI": "10.1016/j.neucom.2022.07.051",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_116_3",
+              "unstructured": "Milbich Timo, Roth Karsten, Sinha Samarth, Schmidt Ludwig, Ghassemi Marzyeh, Ommer Bjorn, Characterizing generalization under out-of-distribution shifts in deep metric learning, in: Advances in Neural Information Processing Systems, vol. 34, p. 25006-25018, 2021",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_115_8",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Masana Marc, Liu Xialei, Twardowski Bartłomiej, Menta Mikel, Bagdanov Andrew D, Van De Weijer Joost, Class-incremental learning: survey and performance evaluation on image classification, in: IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 45, n° 5, p. 5513-5533, 2022",
+              "DOI": "10.1109/TPAMI.2022.3213473",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_112_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Johnson Justin, Hariharan Bharath, Van Der Maaten Laurens, Fei-Fei Li, Zitnick C. Lawrence, Girshick Ross, Clevr: A diagnostic dataset for compositional language and elementary visual reasoning, in: Proceedings of the IEEE conference on computer vision and pattern recognition, p. 2901-2910, 2017",
+              "DOI": "10.1109/CVPR.2017.215",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_113_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lamers Christiaan, Vidal René, Belbachir Nabil, van Stein Niki, Bäck Thomas, Giampouras Paris, Clustering-based domain-incremental learning, in: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops, p. 3384-3392, 2023",
+              "DOI": "10.1109/ICCVW60793.2023.00363",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_121_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Razavian Ali Sharif, Azizpour Hossein, Sullivan Josephine, Carlsson Stefan, Cnn features off-the-shelf: an astounding baseline for recognition, in: Proceedings of the IEEE conference on computer vision and pattern recognition workshops, p. 806-813, 2014",
+              "DOI": "10.1109/CVPRW.2014.131",
+              "type": "other"
+            },
+            {
+              "key": "226797_105_8",
+              "unstructured": "Dumoulin Vincent, Houlsby Neil, Evci Utku, Zhai Xiaohua, Goroshin Ross, Gelly Sylvain, Larochelle Hugo, Comparing transfer and meta learning approaches on a unified few-shot classification benchmark, in: arXiv preprint, 2021, arXiv:2104.02638",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_102_1",
+              "unstructured": "Agar Jon, Constant touch: A global history of the mobile phone, Icon Books Ltd, 2013",
+              "type": "book"
+            },
+            {
+              "key": "226797_121_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Shi Tianfeng, Huang Rong, Sarigöllü Emine, Consumer product use behavior throughout the product lifespan: A literature review and research agenda, in: Journal of environmental management, vol. 302, n° 114114, 2022",
+              "DOI": "10.1016/j.jenvman.2021.114114",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_118_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Parisi German I., Kemker Ronald, Part Jose L., Kanan Christopher, Wermter Stefan, Continual lifelong learning with neural networks: A review, in: Neural Networks, vol. 113, 2019",
+              "DOI": "10.1016/j.neunet.2019.01.012",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_104_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Cossu Andrea, Carta Antonio, Passaro Lucia, Lomonaco Vincenzo, Tuytelaars Tinne, Bacciu Davide, Continual pre-training mitigates forgetting in language and vision., in: Neural Networks, p. 106492, 2024",
+              "DOI": "10.1016/j.neunet.2024.106492",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_124_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Tian Songsong, Li Weijun, Ning Xin, Ran Hang, Qin Hong, Tiwari Prayag, Continuous transfer of neural network representational similarity for incremental learning, in: Neurocomputing, vol. 545, p. 126300, 2023",
+              "DOI": "10.1016/j.neucom.2023.126300",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_129_2",
+              "unstructured": "Zhong Zihan, Tang Zhiqiang, He Tong, Fang Haoyang, Yuan Chun, Convolution meets lora: Parameter efficient finetuning for segment anything model, in: arXiv preprint, 2024",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_115_1",
+              "unstructured": "Lomonaco Vincenzo, Maltoni Davide, Core50: a new dataset and benchmark for continuous object recognition, in: Conference on Robot Learning, p. 17-26, PMLR, 2017",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_107_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Gheini Mozhdeh, Ren Xiang, May Jonathan, Cross-attention is all you need: Adapting pretrained transformers for machine translation, in: Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, p. 1754-1765, 2021",
+              "DOI": "10.18653/v1/2021.emnlp-main.132",
+              "type": "other"
+            },
+            {
+              "key": "226797_108_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Hamilton William L, Leskovec Jure, Jurafsky Dan, Cultural shift or linguistic drift? comparing two computational measures of semantic change, in: Proceedings of the conference on empirical methods in natural language processing. Conference on empirical methods in natural language processing, vol. 2016, p. 2116, 2016",
+              "DOI": "10.18653/v1/D16-1229",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_106_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Gadre Samir Yitzhak, Ilharco Gabriel, Fang Alex, Hayase Jonathan, Smyrnis Georgios, Nguyen Thao, Marten Ryan, Wortsman Mitchell, Ghosh Dhruba, Zhang Jieyu, al. et, Datacomp: In search of the next generation of multimodal datasets, in: Advances in Neural Information Processing Systems, vol. 36, 2024",
+              "DOI": "10.52202/075280-1179",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_105_4",
+              "unstructured": "Donahue Jeff, Jia Yangqing, Vinyals Oriol, Hoffman Judy, Zhang Ning, Tzeng Eric, Darrell Trevor, Decaf: A deep convolutional activation feature for generic visual recognition, in: International conference on machine learning, p. 647-655, PMLR, 2014",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_115_2",
+              "unstructured": "Loshchilov Ilya, Hutter Frank, Decoupled weight decay regularization, in: International Conference on Learning Representations, 2019",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_125_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Venkateswara Hemanth, Eusebio Jose, Chakraborty Shayok, Panchanathan Sethuraman, Deep hashing network for unsupervised domain adaptation, in: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017",
+              "DOI": "10.1109/CVPR.2017.572",
+              "type": "other"
+            },
+            {
+              "key": "226797_104_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Chen Yanjiao, Zheng Baolin, Zhang Zihan, Wang Qian, Shen Chao, Zhang Qian, Deep learning on mobile and embedded devices: State-of-the-art, challenges, and future directions., in: ACM Computing Surveys (CSUR), vol. 53, n° 4, p. 1-37, 2020",
+              "DOI": "10.1145/3398209",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_110_0",
+              "unstructured": "Hestness Joel, Narang Sharan, Ardalani Newsha, Diamos Gregory, Jun Heewoo, Kianinejad Hassan, Patwary Md Mostofa Ali, Yang Yang, Zhou Yanqi, Deep learning scaling is predictable, empirically, 2017, arXiv preprint arXiv:1712.00409",
+              "type": "other"
+            },
+            {
+              "key": "226797_115_7",
+              "unstructured": "Marcus Gary, Deep learning: A critical appraisal, 2018, arXiv:1801.00631",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_109_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "He Kaiming, Zhang Xiangyu, Ren Shaoqing, Sun Jian, Deep residual learning for image recognition, in: Conference on Computer Vision and Pattern Recognition, CVPR, 2016",
+              "DOI": "10.1109/CVPR.2016.90",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_126_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Xie Zheng, Wen Zhiquan, Liu Jing, Liu Zhiqiang, Wu Xixian, Tan Mingkui, Deep transferring quantization, in: European Conference on Computer Vision, p. 625-642, Springer, 2020",
+              "DOI": "10.1007/978-3-030-58598-3_37",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_104_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Cimpoi Mircea, Maji Subhransu, Kokkinos Iasonas, Mohamed Sammy, Vedaldi Andrea, Describing textures in the wild., in: Proceedings of the IEEE conference on computer vision and pattern recognition, p. 3606-3613, 2014",
+              "DOI": "10.1109/CVPR.2014.461",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_102_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Altun Ferruh, Tekin Sezai Alper, Gürel Seyfettin, Cernat Mihai, Design and optimization of electric cars. a review of technological advances, in: 2019 8th International Conference on Renewable Energy Research and Applications (ICRERA), p. 645-650, IEEE, 2019",
+              "DOI": "10.1109/ICRERA47325.2019.8996516",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_106_1",
+              "unstructured": "Will Cukierski Jorge, Dugas Emma, Jared Jared, Diabetic retinopathy detection, 2015",
+              "type": "other"
+            },
+            {
+              "key": "226797_113_6",
+              "unstructured": "Kutuzov A, Øvrelid L, Velldal E, Szymanski T, Diachronic word embeddings and semantic shifts: A survey, in: COLING 2018-27th International Conference on Computational Linguistics, Proceedings, p. 1384-1397, 2018",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_117_5",
+              "unstructured": "Oquab Maxime, Darcet Timothée, Moutakanni Théo, Vo Huy V, Szafraniec Marc, Khalidov Vasil, Fernandez Pierre, HAZIZA Daniel, Massa Francisco, El-Nouby Alaaeldin, Dinov2: Learning robust visual features without supervision, in: Transactions on Machine Learning Research, 2023",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_112_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Koh Seunghee, Shon Hyounguk, Lee Janghyeon, Hong Hyeong Gwon, Kim Junmo, Disposable transfer learning for selective source task unlearning, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 11752-11760, 2023",
+              "DOI": "10.1109/ICCV51070.2023.01079",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_106_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Feng Chun-Mei, Yu Kai, Liu Yong, Khan Salman, Zuo Wangmeng, Diverse data augmentation with diffusions for effective test-time prompt tuning, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 2704-2714, 2023",
+              "DOI": "10.1109/ICCV51070.2023.00255",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_113_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Kornblith Simon, Shlens Jonathon, Le Quoc V, Do better imagenet models transfer better?, in: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, p. 2661-2671, 2019",
+              "DOI": "10.1109/CVPR.2019.00277",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_121_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Singhal Peeyush, Walambe Rahee, Ramanna Sheela, Kotecha Ketan, Domain adaptation: challenges, methods, datasets, and applications, in: IEEE access, vol. 11, p. 6973-7020, 2023",
+              "DOI": "10.1109/ACCESS.2023.3237025",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_110_1",
+              "unstructured": "Ho Daniel E, Black Emily, Agrwawala Maneesh, Li Fei-Fei, Domain shift and emerging questions in facial recognition technology, in: policy brief, Stanford University Human-Centered Artificial Intelligence, 2020, https://hai.stanford.edu/sites/default/files/2020-11/HAI_FRT_WhitePaper_PolicyBrief_Nov2020.pdf",
+              "type": "other"
+            },
+            {
+              "key": "226797_106_8",
+              "unstructured": "Ganin Yaroslav, Ustinova Evgeniya, Ajakan Hana, Germain Pascal, Larochelle Hugo, Laviolette François, March Mario, Lempitsky Victor, Domain-adversarial training of neural networks, in: Journal of machine learning research, vol. 17, n° 59, p. 1-35, 2016",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_115_0",
+              "unstructured": "Liu Shih-Yang, Wang Chien-Yi, Yin Hongxu, Molchanov Pavlo, Wang Yu-Chiang Frank, Cheng Kwang-Ting, Chen Min-Hung, Dora: Weight-decomposed low-rank adaptation, 2024, arXiv:2402.09353",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_116_0",
+              "unstructured": "Matthey Loic, Higgins Irina, Hassabis Demis, Lerchner Alexander, dsprites: Disentanglement testing sprites dataset, 2017, https://github.com/deepmind/dsprites-dataset/",
+              "type": "other"
+            },
+            {
+              "key": "226797_125_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Vucetic Danilo, Tayaranian Mohammadreza, Ziaeefard Maryam, Clark James.J, Meyer Brett.H, Gross Warren.J, Efficient fine-tuning of bert models on the edge, in: 2022 IEEE International Symposium on Circuits and Systems (ISCAS), p. 1838-1842, IEEE, 2022",
+              "DOI": "10.1109/ISCAS48785.2022.9937567",
+              "type": "other"
+            },
+            {
+              "key": "226797_123_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Sze Vivienne, Chen Yu-Hsin, Yang Tien-Ju, Emer Joel S, Efficient processing of deep neural networks: A tutorial and survey, in: Proceedings of the IEEE, vol. 105, n° 12, p. 2295-2329, 2017",
+              "DOI": "10.1109/JPROC.2017.2761740",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_103_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Caron Mathilde, Touvron Hugo, Misra Ishan, Jégou Hervé, Mairal Julien, Bojanowski Piotr, Joulin Armand, Emerging properties in self-supervised vision transformers, in: Proceedings of the IEEE/CVF international conference on computer vision, p. 9650-9660, 2021",
+              "DOI": "10.1109/ICCV48922.2021.00951",
+              "type": "other"
+            },
+            {
+              "key": "226797_116_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Moons Ingrid, De Pelsmacker Patrick, Emotions as determinants of electric car usage intention, in: Journal of marketing management, vol. 28, n° 3-4, p. 195-237, 2012",
+              "DOI": "10.1080/0267257X.2012.659007",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_129_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zhao Zhiyuan, Liu Qingjie, Wang Yunhong, Exploring effective knowledge transfer for few-shot object detection, in: Proceedings of the 30th ACM International Conference on Multimedia, p. 6831-6839, 2022",
+              "DOI": "10.1145/3503161.3548062",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_102_0",
+              "unstructured": "Abnar Samira, Dehghani Mostafa, Neyshabur Behnam, Sedghi Hanie, Exploring the limits of large scale pre-training, in: International Conference on Learning Representations, 2021",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_115_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Mahajan Dhruv, Girshick Ross, Ramanathan Vignesh, He Kaiming, Paluri Manohar, Li Yix-uan, Bharambe Ashwin, Van Der Maaten Laurens, Exploring the limits of weakly supervised pretraining, in: Proceedings of the European conference on computer vision (ECCV), p. 181-196, 2018",
+              "DOI": "10.1007/978-3-030-01216-8_12",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_104_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Chen Xinlei, Shrivastava Abhinav, Gupta Abhinav, Extracting visual knowledge from web data., in: Proceedings of the IEEE international conference on computer vision, p. 1409-1416, 2013",
+              "DOI": "10.1109/ICCV.2013.178",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_105_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Cuadros Jorge, Bresnick George, Eyepacs: an adaptable telemedicine system for diabetic retinopathy screening, in: Journal of diabetes science and technology, vol. 3, n° 3, p. 509-516, 2009",
+              "DOI": "10.1177/193229680900300315",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_104_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Chen Yu-Hsin, Krishna Tushar, Emer Joel S, Sze Vivienne, Eyeriss: An energy-efficient reconfigurable accelerator for deep convolutional neural networks., in: IEEE journal of solid-state circuits, vol. 52, n° 1, p. 127-138, 2016",
+              "DOI": "10.1109/JSSC.2016.2616357",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_112_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Karkkainen Kimmo, Joo Jungseock, Fairface: Face attribute dataset for balanced race, gender, and age for bias measurement and mitigation, in: Proceedings of the IEEE/CVF winter conference on applications of computer vision, p. 1548-1558, 2021",
+              "DOI": "10.1109/WACV48630.2021.00159",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_120_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Sarıyıldız Mert Bülent, Alahari Karteek, Larlus Diane, Kalantidis Yannis, Fake it till you make it: Learning transferable representations from synthetic imagenet clones, in: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, p. 8011-8021, 2023",
+              "DOI": "10.1109/CVPR52729.2023.00774",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_107_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Goswami Dipam, Liu Yuyang, Twardowski Bartłomiej, de Weijer Joost, Fecam: Exploiting the heterogeneity of class distributions in exemplar-free continual learning, in: Advances in Neural Information Processing Systems, vol. 36, 2024",
+              "DOI": "10.52202/075280-0288",
+              "type": "other"
+            },
+            {
+              "key": "226797_105_7",
+              "unstructured": "Du Simon S, Hu Wei, Kakade Sham M, Lee Jason D, Lei Qi, Few-shot learning via learning the representation, provably, in: 9th International Conference on Learning Representations, ICLR 2021, 2021",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_114_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Liu Haokun, Tam Derek, Muqeeth Mohammed, Mohta Jay, Huang Tenghao, Bansal Mohit, Raffel Colin. A, Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning, in: Advances in Neural Information Processing Systems, vol. 35, p. 1950-1965, 2022",
+              "DOI": "10.52202/068431-0142",
+              "type": "other"
+            },
+            {
+              "key": "226797_118_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Perez Ethan, Strub Florian, De Vries Harm, Dumoulin Vincent, Courville Aaron, Film: Visual reasoning with a general conditioning layer, in: Proceedings of the AAAI conference on artificial intelligence, vol. 32, 2018",
+              "DOI": "10.1609/aaai.v32i1.11671",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_115_6",
+              "unstructured": "Maji Subhransu, Rahtu Esa, Kannala Juho, Blaschko Matthew, Vedaldi Andrea, Fine-grained visual classification of aircraft, 2013, arXiv:1306.5151",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_113_5",
+              "unstructured": "Kumar Ananya, Raghunathan Aditi, Jones Robbie Matthew, Ma Tengyu, Liang Percy, Fine-tuning can distort pretrained features and underperform out-of-distribution, in: International Conference on Learning Representations, 2022",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_117_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Panos Aristeidis, Kobe Yuriko, Reino Daniel Olmeda, Aljundi Rahaf, Turner Richard E., First session adaptation: A strong replay-free baseline for class-incremental learning, in: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), p. 18820-18830, 2023",
+              "DOI": "10.1109/ICCV51070.2023.01725",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_126_1",
+              "unstructured": "Whatmough Paul N., Zhou Chuteng, Hansen Patrick, Venkataramanaiah Shreyas Kolala, Seo Jae-sun, Mattina Matthew, Fixynn: Efficient hardware for mobile computer vision via transfer learning, in: arXiv preprint, 2019, arXiv:1902.11128",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_103_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Bossard Lukas, Guillaumin Matthieu, Gool Luc Van, Food-101-mining discriminative components with random forests, in: European Conference on Computer Vision, 2014",
+              "DOI": "10.1007/978-3-319-10599-4_29",
+              "type": "other"
+            },
+            {
+              "key": "226797_109_8",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Herzog Harold, Forty-two thousand and one dalmatians: Fads, social contagion, and dog breed popularity, in: Society & animals, vol. 14, n° 4, p. 383-397, 2006",
+              "DOI": "10.1163/156853006778882448",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_127_4",
+              "unstructured": "Yang Shuo, Liu Lu, Xu Min, Free lunch for few-shot learning: Distribution calibration, in: International Conference on Learning Representations (ICLR), 2021",
+              "type": "other"
+            },
+            {
+              "key": "226797_104_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Christie Gordon, Fendley Neil, Wilson James, Mukherjee Ryan, Functional map of the world., in: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, p. 6172-6180, 2018",
+              "DOI": "10.1109/CVPR.2018.00646",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_106_2",
+              "unstructured": "Evci Utku, Dumoulin Vincent, Larochelle Hugo, Mozer Michael C, Head2toe: Utilizing intermediate representations for better transfer learning, in: International Conference on Machine Learning, p. 6009-6033, PMLR, 2022",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_120_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Rombach Robin, Blattmann Andreas, Lorenz Dominik, Esser Patrick, Ommer Björn, High-resolution image synthesis with latent diffusion models, in: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, p. 10684-10695, 2022",
+              "DOI": "10.1109/CVPR52688.2022.01042",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_122_2",
+              "unstructured": "Steiner Andreas, Kolesnikov Alexander, Zhai Xiaohua, Wightman Ross, Uszkoreit Jakob, Beyer Lucas, How to train your vit? data, augmentation, and regularization in vision transformers, 2021, arXiv:2106.10270",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_127_8",
+              "unstructured": "Yosinski Jason, Clune Jeff, Bengio Yoshua, Lipson Hod, How transferable are features in deep neural networks?, in: Advances in neural information processing systems, vol. 27, 2014",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_108_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Gu Sophia, Clark Christopher, Kembhavi Aniruddha, I can't believe there's no images! learning visual tasks using only language supervision, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 2672-2683, 2023",
+              "DOI": "10.1109/ICCV51070.2023.00252",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_123_8",
+              "unstructured": "Thiel David, Identifying and eliminating csam in generative ml training data and models. Technical report, Stanford University, Palo Alto, CA, 2023, https://purl.stanford...",
+              "type": "other"
+            },
+            {
+              "key": "226797_119_6",
+              "unstructured": "Ridnik Tal, Ben-Baruch Emanuel, Noy Asaf, Zelnik-Manor Lihi, Imagenet-21k pre-training for the masses, in: Thirty-fifth Conference on Neural Information Processing Systems, Datasets and Benchmarks Track, 2021",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_120_2",
+              "unstructured": "Rusak Evgenia, Schneider Steffen, Gehler Peter Vincent, Bringmann Oliver, Brendel Wieland, Bethge Matthias, Imagenet-d: A new challenging robustness dataset inspired by domain adaptation, in: ICML 2022 Shift Happens Workshop, 2022",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_107_1",
+              "unstructured": "Geirhos Robert, Rubisch Patricia, Michaelis Claudio, Bethge Matthias, Wichmann Felix A., Brendel Wieland, Imagenet-trained CNNs are biased towards texture; increasing shape bias improves accuracy and robustness, in: International Conference on Learning Representations, 2019",
+              "type": "other"
+            },
+            {
+              "key": "226797_105_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Deng Jia, Dong Wei, Socher Richard, Li Li-Jia, Li Kai, Fei-Fei Li, Imagenet: A large-scale hierarchical image database, in: 2009 IEEE conference on computer vision and pattern recognition, p. 248-255, 2009",
+              "DOI": "10.1109/CVPR.2009.5206848",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_116_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Molchanov Pavlo, Mallya Arun, Tyree Stephen, Frosio Iuri, Kautz Jan, Importance estimation for neural network pruning, p. 11256-11264, IEEE Computer Society",
+              "DOI": "10.1109/CVPR.2019.01152",
+              "type": "other"
+            },
+            {
+              "key": "226797_112_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Jouppi Norman P, Young Cliff, Patil Nishant, Patterson David, Agrawal Gaurav, Bajwa Raminder, Bates Sarah, Bhatia Suresh, Boden Nan, Borchers Al, In-datacenter performance analysis of a tensor processing unit, in: Proceedings of the 44th annual international symposium on computer architecture, p. 1-12, 2017",
+              "DOI": "10.1145/3079856.3080246",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_103_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Buettner Kyle, Malakouti Sina, Li Xiang Lorraine, Kovashka Adriana, Incorporating geo-diverse knowledge into prompting for increased geographical robustness in object recognition, in: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, p. 13515-13524, 2024",
+              "DOI": "10.1109/CVPR52733.2024.01283",
+              "type": "other"
+            },
+            {
+              "key": "226797_121_1",
+              "unstructured": "Schuhmann Christoph, Vencu Richard, Beaumont Romain, Kaczmarczyk Robert, Mullis Clayton, Katta Aarush, Coombes Theo, Jitsev Jenia, Komatsuzaki Aran, Laion-400m: Open dataset of clip-filtered 400 million image-text pairs, 2021, arXiv preprint arXiv:2111.02114",
+              "type": "other"
+            },
+            {
+              "key": "226797_121_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Schuhmann Christoph, Beaumont Romain, Vencu Richard, Gordon Cade, Wightman Ross, Cherti Mehdi, Coombes Theo, Katta Aarush, Mullis Clayton, Wortsman Mitchell, Laion-5b: An open large-scale dataset for training next generation image-text models, in: Advances in Neural Information Processing Systems, vol. 35, p. 25278-25294, 2022",
+              "DOI": "10.52202/068431-1833",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_105_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Cui Yin, Song Yang, Sun Chen, Howard Andrew, Belongie Serge, Large scale fine-grained categorization and domain-specific transfer learning, in: Proceedings of the IEEE conference on computer vision and pattern recognition, p. 4109-4118, 2018",
+              "DOI": "10.1109/CVPR.2018.00432",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_127_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Yao Yuanshun, Li Huiying, Zheng Haitao, Zhao Ben.Y, Latent backdoor attacks on deep neural networks, in: Proceedings of the 2019 ACM SIGSAC conference on computer and communications security, p. 2041-2055, 2019",
+              "DOI": "10.1145/3319535.3354209",
+              "type": "other"
+            },
+            {
+              "key": "226797_109_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "He Haibo, Garcia Edwardo A., Learning from imbalanced data, in: IEEE Trans. Knowl. Data Eng., vol. 21, n° 9, p. 1263-1284, IEEE, 2009",
+              "DOI": "10.1109/TKDE.2008.239",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_126_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Xiao Tong, Xia Tian, Yang Yi, Huang Chang, Wang Xiaogang, Learning from massive noisy labeled data for image classification, in: Proceedings of the IEEE conference on computer vision and pattern recognition, p. 2691-2699, 2015",
+              "DOI": "10.1109/CVPR.2015.7298885",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_114_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "LeCun Yann, Huang Fu Jie, Bottou Leon, Learning methods for generic object recognition with invariance to pose and lighting, in: Proceedings of the 2004 IEEE Computer Society Conference on Computer Vision and Pattern Recognition, 2004. CVPR 2004., vol. 2, p. II-104, IEEE, 2004",
+              "DOI": "10.1109/CVPR.2004.1315150",
+              "type": "other"
+            },
+            {
+              "key": "226797_113_2",
+              "unstructured": "Krizhevsky Alex, Hinton Geoffrey, Learning multiple layers of features from tiny images, 2009",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_119_3",
+              "unstructured": "Rebuffi Sylvestre-Alvise, Bilen Hakan, Vedaldi Andrea, Learning multiple visual domains with residual adapters, in: Advances in neural information processing systems, vol. 30, 2017",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_103_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Bizzoni Yuri, Degaetano-Ortlieb Stefania, Fankhauser Peter, Teich Elke, Linguistic variation and change in 250 years of english scientific writing: A data-driven approach, in: Frontiers in Artificial Intelligence, vol. 3, p. 73, 2020",
+              "DOI": "10.3389/frai.2020.00073",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_124_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Thota Mamatha, Yi Dewei, Leontidis Georgios, Lleda lifelong self-supervised domain adaptation, in: Knowledge-Based Systems, vol. 279, p. 110959, 2023",
+              "DOI": "10.1016/j.knosys.2023.110959",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_108_8",
+              "unstructured": "Hayou Soufiane, Ghosh Nikhil, Yu Bin, LoRA+: Efficient low rank adaptation of large models, in: Forty-first International Conference on Machine Learning, 2024",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_109_0",
+              "unstructured": "Hayou Soufiane, Ghosh Nikhil, Yu Bin, Lora+: Efficient low rank adaptation of large models, in: arXiv preprint, 2024, arXiv:2402.12354",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_128_5",
+              "unstructured": "Zhang Longteng, Zhang Lin, Shi Shaohuai, Chu Xiaowen, Li Bo, Lora-fa: Memory-efficient low-rank adaptation for large language models fine-tuning, 2023, arXiv:2308.03303",
+              "type": "other"
+            },
+            {
+              "key": "226797_123_6",
+              "unstructured": "Tang Ningyuan, Fu Minghao, Zhu Ke, Wu Jianxin, Low-rank attention side-tuning for parameter-efficient fine-tuning, 2024, arXiv preprint arXiv:2402.04009",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_103_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Bourtoule Lucas, Chandrasekaran Varun, Choquette-Choo Christopher A, Jia Hengrui, Travers Adelin, Zhang Baiwu, Lie David, Papernot Nicolas, Machine unlearning, in: 2021 IEEE Symposium on Security and Privacy (SP), p. 141-159, IEEE, 2021",
+              "DOI": "10.1109/SP40001.2021.00019",
+              "type": "other"
+            },
+            {
+              "key": "226797_122_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Stallkamp Johannes, Schlipsing Marc, Salmen Jan, Igel Christian, Man vs. computer: Benchmarking machine learning algorithms for traffic sign recognition, in: Neural networks, vol. 32, p. 323-332, 2012",
+              "DOI": "10.1016/j.neunet.2012.02.016",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_124_8",
+              "unstructured": "Triantafillou Eleni, Zhu Tyler, Dumoulin Vincent, Lamblin Pascal, Evci Utku, Xu Kelvin, Goroshin Ross, Gelada Carles, Swersky Kevin, Manzagol Pierre-Antoine, Larochelle Hugo, Meta-dataset: A dataset of datasets for learning to learn from few examples, in: International Conference on Learning Representations, 2020",
+              "type": "other"
+            },
+            {
+              "key": "226797_114_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lin Chun-Hsien, Wu Bing-Fei, Mitigating domain mismatch in face recognition using style matching, in: Neurocomputing, vol. 487, p. 9-21, 2022",
+              "DOI": "10.1016/j.neucom.2022.02.009",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_110_6",
+              "unstructured": "Howard Andrew G, Zhu Menglong, Chen Bo, Kalenichenko Dmitry, Wang Weijun, Weyand Tobias, Andreetto Marco, Adam Hartwig, Mobilenets: Efficient convolutional neural networks for mobile vision applications, 2017, arXiv preprint arXiv:1704.04861",
+              "type": "other"
+            },
+            {
+              "key": "226797_120_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Sandler Mark, Howard Andrew, Zhu Menglong, Zhmoginov Andrey, Chen Liang-Chieh, Mobilenetv2: Inverted residuals and linear bottlenecks, in: Proceedings of the IEEE conference on computer vision and pattern recognition, p. 4510-4520, 2018",
+              "DOI": "10.1109/CVPR.2018.00474",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_127_9",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Yuan Ming, Lin Yi, Model selection and estimation in regression with grouped variables, in: Journal of the Royal Statistical Society Series B: Statistical Methodology, vol. 68, n° 1, p. 49-67, 2006",
+              "DOI": "10.1111/j.1467-9868.2005.00532.x",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_118_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Peng Xingchao, Bai Qinxun, Xia Xide, Huang Zijun, Saenko Kate, Wang Bo, Moment matching for multi-source domain adaptation, in: Proceedings of the IEEE/CVF international conference on computer vision, p. 1406-1415, 2019",
+              "DOI": "10.1109/ICCV.2019.00149",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_123_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Tamaazousti Youssef, Le Borgne Hervé, Hudelot Céline, Mucale-net: Multi categorical-level networks to generate more discriminating features, in: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, p. 6711-6720, 2017",
+              "DOI": "10.1109/CVPR.2017.561",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_107_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ghiasi Golnaz, Zoph Barret, Cubuk Ekin D, Le Quoc V, Lin Tsung-Yi, Multi-task self-training for learning general representations, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 8856-8865, 2021",
+              "DOI": "10.1109/ICCV48922.2021.00873",
+              "type": "other"
+            },
+            {
+              "key": "226797_110_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Hornik Kurt, Stinchcombe Maxwell, White Halbert, Multilayer feedforward networks are universal approximators, in: Neural networks, vol. 2, n° 5, p. 359-366, 1989",
+              "DOI": "10.1016/0893-6080(89)90020-8",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_126_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Woerner Stefano, Baumgartner Christian F., Navigating data scarcity using foundation models: A benchmark of few-shot and zero-shot learning approaches in medical imaging, in: International Workshop on Foundation Models for General Medical AI, p. 30-39, Springer, 2024",
+              "DOI": "10.1007/978-3-031-73471-7_4",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_113_8",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lawton Neal, Kumar Anoop, Thattai Govind, Galstyan Aram, Ver Steeg Greg, Neural architecture search for parameter-efficient fine-tuning of large pre-trained language models, in: arXiv preprint, 2023, arXiv:2305.16597",
+              "DOI": "10.18653/v1/2023.findings-acl.539",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_129_0",
+              "unstructured": "Zhang Yuanhan, Zhou Kaiyang, Liu Ziwei, Neural prompt search, in: IEEE Transactions on Pattern Analysis and Machine Intelligence, 2024",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_107_5",
+              "unstructured": "Gontijo-Lopes Raphael, Dauphin Yann, Cubuk Ekin Dogus, No one representation to rule them all: Overlapping features of training methods, in: International Conference on Learning Representations, 2021",
+              "type": "other"
+            },
+            {
+              "key": "226797_110_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Houyon Joachim, Cioppa Anthony, Ghunaim Yasir, Alfarra Motasem, Halin Anaïs, Henry Maxim, Ghanem Bernard, Van Droogenbroeck Marc, Online distillation with continual learning for cyclic domain shifts, in: In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, p. 2437-2446, 2023",
+              "DOI": "10.1109/CVPRW59228.2023.00242",
+              "type": "other"
+            },
+            {
+              "key": "226797_116_2",
+              "unstructured": "Mensch Arthur, Peyré Gabriel, Online sinkhorn: Optimal transport distances from sample streams, in: Advances in Neural Information Processing Systems, vol. 33, p. 1657-1667, 2020",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_125_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Wang Angelina, Russakovsky Olga, Overwriting pretrained bias with finetuning data, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 3957-3968, 2023",
+              "DOI": "10.1109/ICCV51070.2023.00366",
+              "type": "other"
+            },
+            {
+              "key": "226797_108_7",
+              "unstructured": "Han Zeyu, Gao Chao, Liu Jinyang, Zhang Sai Qian, Parameter-efficient fine-tuning for large models: A comprehensive survey, 2024",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_126_7",
+              "unstructured": "Xin Yi, Luo Siqi, Zhou Haodi, Du Junlong, Liu Xiaohong, Fan Yue, Li Qing, Du Yuntao, Parameter-efficient fine-tuning for pre-trained vision models: A survey, in: arXiv preprint, 2024, arXiv:2402.02242",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_114_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Liao Baohao, Meng Yan, Monz Christof, Parameter-efficient fine-tuning without introducing new latency, in: arXiv preprint, 2023, arXiv:2305.16742",
+              "DOI": "10.18653/v1/2023.acl-long.233",
+              "type": "other"
+            },
+            {
+              "key": "226797_110_4",
+              "unstructured": "Houlsby Neil, Giurgiu Andrei, Jastrzebski Stanislaw, Morrone Bruna, De Laroussilhe Quentin, Gesmundo Andrea, Attariyan Mona, Gelly Sylvain, Parameter-efficient transfer learning for nlp, in: In International conference on machine learning, p. 2790-2799, PMLR, 2019",
+              "type": "other"
+            },
+            {
+              "key": "226797_108_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Guo Demi, Rush Alexander M, Kim Yoon, Parameter-efficient transfer learning with diff pruning, in: Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers), p. 4884-4896, 2021",
+              "DOI": "10.18653/v1/2021.acl-long.378",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_126_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Xiao Junrui, Li Zhikai, Yang Lianwei, Gu Qingyi, Patch-wise mixed-precision quantization of vision transformer, in: 2023 International Joint Conference on Neural Networks (IJCNN), p. 1-7, IEEE, 2023",
+              "DOI": "10.1109/IJCNN54540.2023.10191205",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_128_7",
+              "unstructured": "Zhang Qingru, Zuo Simiao, Liang Chen, Bukharin Alexander, He Pengcheng, Chen Weizhu, Zhao Tuo, Platon: Pruning large transformer models with upper confidence bound of weight importance, in: International conference on machine learning, p. 26809–26823, PMLR, 2022",
+              "type": "book-chapter"
+            },
+            {
+              "key": "226797_120_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Rosch Eleanor, Principles of categorization, in: Cognition and Categorization, Rosch Eleanor, Lloyd B. B., p. 27-48, Erlbaum, Hillsdale, NJ, 1978",
+              "DOI": "10.4324/9781032633275-4",
+              "type": "other"
+            },
+            {
+              "key": "226797_117_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Nguyen Thao, Ilharco Gabriel, Wortsman Mitchell, Oh Sewoong, Schmidt Ludwig, Quality not quantity: On the interaction between dataset design and robustness of clip, in: Advances in Neural Information Processing Systems, Koyejo S. (editors), Mohamed S. (editors), Agarwal A. (editors), Belgrave D. (editors), Cho K. (editors), Oh A. (editors), vol. 35, p. 21455-21469, Curran Associates, Inc., 2022",
+              "DOI": "10.52202/068431-1559",
+              "type": "book-chapter"
+            },
+            {
+              "key": "226797_115_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ma Hua, Qiu Huming, Gao Yansong, Zhang Zhi, Abuadbba Alsharif, Xue Minhui, Fu An-min, Zhang Jiliang, Al-Sarawi Said F, Abbott Derek, Quantization backdoors to deep learning commercial frameworks, in: IEEE Transactions on Dependable and Secure Computing, 2023",
+              "DOI": "10.1109/TDSC.2023.3271956",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_116_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "McDonnell Mark. D, Gong Dong, Parvaneh Amin, Abbasnejad Ehsan, van den Hengel Anton, Ranpac: Random projections and pre-trained models for continual learning, in: Advances in Neural Information Processing Systems, vol. 36, 2024",
+              "DOI": "10.52202/075280-0526",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_116_10",
+              "unstructured": "Netzer Yuval, Wang Tao, Coates Adam, Bissacco Alessandro, Wu Bo, Ng Andrew. Y, Reading digits in natural images with unsupervised feature learning, 2011",
+              "type": "other"
+            },
+            {
+              "key": "226797_103_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Bozinovski Stevo, Reminder of the first paper on transfer learning in neural networks, 1976, in: Informatica, vol. 44, n° 3, 2020",
+              "DOI": "10.31449/inf.v44i3.2828",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_109_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "He Kaiming, Girshick Ross, Dollár Piotr, Rethinking imagenet pre-training, in: Proceedings of the IEEE/CVF international conference on computer vision, p. 4918-4927, 2019",
+              "DOI": "10.1109/ICCV.2019.00502",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_123_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Szegedy Christian, Vanhoucke Vincent, Ioffe Sergey, Shlens Jon, Wojna Zbigniew, Rethinking the inception architecture for computer vision, in: Proceedings of the IEEE conference on computer vision and pattern recognition, p. 2818-2826, 2016",
+              "DOI": "10.1109/CVPR.2016.308",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_119_5",
+              "unstructured": "Reynolds Simon, Retromania: Pop culture's addiction to its own past, Macmillan, 2011",
+              "type": "book"
+            },
+            {
+              "key": "226797_122_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Sun Chen, Shrivastava Abhinav, Singh Saurabh, Gupta Abhinav, Revisiting unreasonable effectiveness of data in deep learning era, in: Proceedings of the IEEE international conference on computer vision, p. 843-852, 2017",
+              "DOI": "10.1109/ICCV.2017.97",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_127_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Xu Xiaowei, Ding Yukun, Hu Sharon.Xiaobo, Niemier Michael, Cong Jason, Hu Yu, Shi Yiyu, Scaling for edge inference of deep neural networks, in: Nature Electronics, vol. 1, n° 4, p. 216-222, 2018",
+              "DOI": "10.1038/s41928-018-0059-3",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_112_3",
+              "unstructured": "Kaplan Jared, McCandlish Sam, Henighan Tom, Brown Tom B, Chess Benjamin, Child Rewon, Gray Scott, Radford Alec, Wu Jeffrey, Amodei Dario, Scaling laws for neural language models, 2020, arXiv:2001.08361",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_128_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zhai Xiaohua, Kolesnikov Alexander, Houlsby Neil, Beyer Lucas, Scaling vision transformers, in: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, p. 12104-12113, 2022",
+              "DOI": "10.1109/CVPR52688.2022.01179",
+              "type": "other"
+            },
+            {
+              "key": "226797_118_3",
+              "unstructured": "Pedregosa Fabian, Varoquaux Gaël, Gramfort Alexandre, Michel Vincent, Thirion Bertrand, Grisel Olivier, Blondel Mathieu, Prettenhofer Peter, Weiss Ron, Dubourg Vincent, VanderPlas Jake, Passos Alexandre, Cournapeau David, Brucher Matthieu, Perrot Matthieu, Duchesnay Edouard, Scikit-learn: Machine learning in python, in: CoRR, 2012, abs/1201.0490",
+              "type": "other"
+            },
+            {
+              "key": "226797_107_7",
+              "unstructured": "Goyal Priya, Caron Mathilde, Lefaudeux Benjamin, Xu Min, Wang Pengchao, Pai Vivek, Singh Mannat, Liptchinsky Vitaliy, Misra Ishan, Joulin Armand, Self-supervised pretraining of visual features in the wild, in: arXiv preprint, 2021, arXiv:2103.01988",
+              "type": "other"
+            },
+            {
+              "key": "226797_111_3",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Isikdogan Leo F, Nayak Bhavin V, Wu Chyuan-Tyng, Moreira Joao Peralta, Rao Sushma, Michael Gilad, Semifreddonets: Partially frozen neural networks for efficient computer vision systems, in: Computer Vision-ECCV 2020: 16th European Conference, Glasgow, UK, August 23-28, 2020, Proceedings, Part XXVII 16, p. 193-208, Springer, 2020",
+              "DOI": "10.1007/978-3-030-58583-9_12",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_109_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "He Haoyu, Cai Jianfei, Zhang Jing, Tao Dacheng, Zhuang Bohan, Sensitivity-aware visual parameter-efficient fine-tuning, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 11825-11835, 2023",
+              "DOI": "10.1109/ICCV51070.2023.01086",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_122_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Sun Tao, Segu Mattia, Postels Janis, Wang Yuxuan, Gool Luc Van, Schiele Bernt, Tombari Federico, Yu Fisher, Shift: a synthetic driving dataset for continuous multi-task domain adaptation, in: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, p. 21371-21382, 2022",
+              "DOI": "10.1109/CVPR52688.2022.02068",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_115_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ma Ningning, Zhang Xiangyu, Zheng Hai-Tao, Sun Jian, Shufflenet v2: Practical guidelines for efficient cnn architecture design, in: Proceedings of the European conference on computer vision (ECCV), p. 116-131, 2018",
+              "DOI": "10.1007/978-3-030-01264-9_8",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_128_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zhang Jeffrey O, Sax Alexander, Zamir Amir, Guibas Leonidas, Malik Jitendra, Side-tuning: a baseline for network adaptation via additive side networks, in: Computer Vision-ECCV 2020: 16th European Conference, Glasgow, UK, August 23-28, 2020, Proceedings, Part III 16, p. 698-714, Springer, 2020",
+              "DOI": "10.1007/978-3-030-58580-8_41",
+              "type": "other"
+            },
+            {
+              "key": "226797_105_2",
+              "unstructured": "Cuturi Marco, Sinkhorn distances: Lightspeed computation of optimal transport, in: Advances in neural information processing systems, vol. 26, 2013",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_125_7",
+              "unstructured": "Wang Jie, Gao Rui, Xie Yao, Sinkhorn distributionally robust optimization, in: arXiv preprint arXiv:2109.11926, 2021",
+              "type": "other"
+            },
+            {
+              "key": "226797_114_2",
+              "unstructured": "Lee Namhoon, Ajanthan Thalaiyasingam, Torr Philip, Snip: Single-shot network pruning based on connection sensitivity, in: International Conference on Learning Representations, 2018",
+              "type": "other"
+            },
+            {
+              "key": "226797_117_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Olteanu Alexandra, Castillo Carlos, Diaz Fernando, Kıcıman Emre, Social data: Biases, methodological pitfalls, and ethical boundaries, in: Frontiers in big data, vol. 2, p. 13, 2019",
+              "DOI": "10.3389/fdata.2019.00013",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_108_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Guo Yunhui, Shi Honghui, Kumar Abhishek, Grauman Kristen, Rosing Tajana, Feris Rogerio, Spottune: transfer learning through adaptive fine-tuning, in: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, p. 4805-4814, 2019",
+              "DOI": "10.1109/CVPR.2019.00494",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_102_2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Ahmed Sabbir, Arafat Abdullah Al, Rizve Mamshad Nayeem, Hossain Rahim, Guo Zhishan, Rakin Adnan Siraj, Ssda: Secure source-free domain adaptation, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 19180-19190, 2023",
+              "DOI": "10.1109/ICCV51070.2023.01757",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_113_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Kulkarni Vivek, Al-Rfou Rami, Perozzi Bryan, Skiena Steven, Statistically significant detection of linguistic change, in: Proceedings of the 24th international conference on world wide web, p. 625-635, 2015",
+              "DOI": "10.1145/2736277.2741627",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_116_9",
+              "unstructured": "Nadeem Moin, Bethke Anna, Reddy Siva, Stereoset: Measuring stereotypical bias in pretrained language models, in: arXiv preprint arXiv:2004.09456, 2020",
+              "type": "other"
+            },
+            {
+              "key": "226797_121_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Smith Leslie N, Topin Nicholay, Super-convergence: Very fast training of neural networks using large learning rates, in: Artificial intelligence and machine learning for multi-domain operations applications, vol. 11006, p. 369-386, SPIE, 2019",
+              "DOI": "10.1117/12.2520589",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_123_2",
+              "unstructured": "Székely Gábor J, Rizzo Maria L, Testing for equal distributions in high dimension, in: InterStat, vol. 5, n° 16.10, p. 1249-1272, 2004",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_108_2",
+              "unstructured": "Guo Ruite, Patrangenaru Vic, Testing for the equality of two distributions on high dimensional object spaces, 2017",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_102_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Beery Sara, Wu Guanhang, Edwards Trevor, Pavetic Filip, Majewski Bo, Mukherjee Shreyasee, Chan Stanley, Morgan John, Rathod Vivek, Huang Jonathan, The auto arborist dataset: a large-scale benchmark for multiview urban forest monitoring under domain shift, in: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, p. 21294-21307, 2022",
+              "DOI": "10.1109/CVPR52688.2022.02061",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_104_6",
+              "unstructured": "Cordts Marius, Omran Mohamed, Ramos Sebastian, Rehfeld Timo, Enzweiler Markus, Benenson Rodrigo, Franke Uwe, Roth Stefan, Schiele Bernt, The cityscapes dataset for semantic urban scene understanding., in: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_124_1",
+              "unstructured": "Thompson Neil C., Greenewald Kristjan, Lee Keeheon, Manso Gabriel F., The computational limits of deep learning, 2020, arXiv preprint arXiv:2007.05558",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_119_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Gaviria Rojas William A, Diamos Sudnya, Kini Keertan Ranjan, Kanter David, Janapa Reddi Vijay, Coleman Cody, The dollar street dataset: Images representing the geographic and socioeconomic diversity of the world, in: Thirty-sixth Conference on Neural Information Processing Systems Datasets and Benchmarks Track, 2022",
+              "DOI": "10.52202/068431-0943",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_105_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Dowson D.C., Landau B.V., The fréchet distance between multivariate normal distributions, in: Journal of multivariate analysis, vol. 12, n° 3, p. 450-455, 1982",
+              "DOI": "10.1016/0047-259X(82)90077-X",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_122_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Stallkamp Johannes, Schlipsing Marc, Salmen Jan, Igel Christian, The german traffic sign recognition benchmark: a multi-class classification competition, in: The 2011 international joint conference on neural networks, p. 1453-1460, IEEE, 2011",
+              "DOI": "10.1109/IJCNN.2011.6033395",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_125_1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Van Horn Grant, Mac Aodha Oisin, Song Yang, Cui Yin, Sun Chen, Shepard Alex, Adam Hartwig, Perona Pietro, Belongie Serge, The inaturalist species classification and detection dataset, in: Proceedings of the IEEE conference on computer vision and pattern recognition, p. 8769-8778, 2018",
+              "DOI": "10.1109/CVPR.2018.00914",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_109_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Hendrycks Dan, Basart Steven, Mu Norman, Kadavath Saurav, Wang Frank, Dorundo Evan, Desai Rahul, Zhu Tyler, Parajuli Samyak, Guo Mike, The many faces of robustness: A critical analysis of out-of-distribution generalization, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 8340-8349, 2021",
+              "DOI": "10.1109/ICCV48922.2021.00823",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_125_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "van de Ven Gido.M, Tuytelaars Tinne, Tolias Andreas.S, Three types of incremental learning, in: Nature Machine Intelligence, vol. 4, n° 12, p. 1185-1197, 2022",
+              "DOI": "10.1038/s42256-022-00568-3",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_122_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Sur Indranil, Sikka Karan, Walmer Matthew, Koneripalli Kaushik, Roy Anirban, Lin Xiao, Divakaran Ajay, Jha Susmit, Tijo: Trigger inversion with joint optimization for defending multimodal backdoored models, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 165-175, 2023",
+              "DOI": "10.1109/ICCV51070.2023.00022",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_109_3",
+              "unstructured": "He Junxian, Zhou Chunting, Ma Xuezhe, Berg-Kirkpatrick Taylor, Neubig Graham, Towards a unified view of parameter-efficient transfer learning, in: International Conference on Learning Representations, 2022",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_124_7",
+              "unstructured": "Touvron Hugo, Cord Matthieu, Douze Matthijs, Massa Francisco, Sablayrolles Alexandre, Jégou Hervé, Training data-efficient image transformers & distillation through attention, in: International conference on machine learning, p. 10347-10357, PMLR, 2021",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_122_5",
+              "unstructured": "Sung Yi-Lin, Nair Varun, Raffel Colin A, Training neural networks with fixed sparse masks, in: Advances in Neural Information Processing Systems, vol. 34, p. 24193-24205, 2021",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_112_0",
+              "unstructured": "Jiang Junguang, Shu Yang, Wang Jianmin, Long Mingsheng, Transferability in deep learning: A survey, 2022, arXiv:2201.05867",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_124_6",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Torralba Antonio, Efros Alexei A., Unbiased look at dataset bias, in: CVPR 2011, p. 1521-1528, 2011",
+              "DOI": "10.1109/CVPR.2011.5995347",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_109_7",
+              "unstructured": "Hendrycks Dan, Lee Kimin, Mazeika Mantas, Using pre-training can improve model robustness and uncertainty, in: International conference on machine learning, p. 2712-2721, PMLR, 2019",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_106_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Feng Yutong, Gong Biao, Jiang Jianwen, Lv Yiliang, Shen Yujun, Zhao Deli, Zhou Jingren, Vim: Vision middleware for unified downstream transferring, in: Proceedings of the IEEE/CVF International Conference on Computer Vision, p. 11696-11707, 2023",
+              "DOI": "10.1109/ICCV51070.2023.01074",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_118_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Peng Xingchao, Usman Ben, Kaushik Neela, Wang Dequan, Hoffman Judy, Saenko Kate, Visda: A synthetic-to-real benchmark for visual domain adaptation, in: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition Workshops, p. 2021-2026, 2018",
+              "DOI": "10.1109/CVPRW.2018.00271",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_107_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Geiger Andreas, Lenz Philip, Stiller Christoph, Urtasun Raquel, Vision meets robotics: The kitti dataset, in: International Journal of Robotics Research (IJRR), 2013",
+              "DOI": "10.1177/0278364913491297",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_111_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Jia Menglin, Tang Luming, Chen Bor-Chun, Cardie Claire, Belongie Serge, Hariharan Bharath, Lim Ser-Nam, Visual prompt tuning, in: European Conference on Computer Vision, p. 709-727, Springer, 2022",
+              "DOI": "10.1007/978-3-031-19827-4_41",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_124_9",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Tu Cheng-Hao, Mai Zheda, Chao Wei-Lun, Visual query tuning: Towards effective usage of intermediate representations for parameter and memory efficient transfer learning., in: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, p. 7725-7735, 2023",
+              "DOI": "10.1109/CVPR52729.2023.00746",
+              "type": "book-chapter"
+            },
+            {
+              "key": "226797_124_5",
+              "unstructured": "Tormos Adrián, Garcia-Gasulla Dario, Gimenez-Abalos Victor, Alvarez-Napagao Sergio, When & how to transfer with transfer learning, in: Has it Trained Yet? NeurIPS 2022 Workshop, 2022",
+              "type": "other"
+            },
+            {
+              "key": "226797_123_7",
+              "unstructured": "Taori Rohan, Dave Achal, Shankar Vaishaal, Carlini Nicholas, Recht Benjamin, Schmidt Ludwig, When robustness doesn't promote robustness: Synthetic vs. natural distribution shifts on imagenet, 2020",
+              "type": "other"
+            },
+            {
+              "key": "226797_128_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zagoruyko Sergey, Komodakis Nikos, Wide residual networks, 2016, arXiv:1605.07146",
+              "DOI": "10.5244/C.30.87",
+              "type": "other"
+            },
+            {
+              "key": "226797_127_5",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Yao Huaxiu, Choi Caroline, Cao Bochuan, Lee Yoonho, Koh Pang.Wei.W, Finn Chelsea, Wild-time: A benchmark of in-the-wild distribution shift over time, in: Advances in Neural Information Processing Systems, vol. 35, p. 10309-10324, 2022",
+              "DOI": "10.52202/068431-0749",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_121_7",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Srinivasan Krishna, Raman Karthik, Chen Jiecao, Bendersky Michael, Najork Marc, Wit: Wikipedia-based image text dataset for multimodal multilingual machine learning, in: Proceedings of the 44th international ACM SIGIR conference on research and development in information retrieval, p. 2443-2449, 2021",
+              "DOI": "10.1145/3404835.3463257",
+              "type": "other"
+            },
+            {
+              "key": "226797_116_4",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Miller George. A, WordNet: a lexical database for english, vol. 38, n° 11, p. 39-41",
+              "DOI": "10.1145/219717.219748",
+              "type": "other"
+            },
+            {
+              "key": "226797_124_0",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Thomee Bart, Shamma David A., Friedland Gerald, Elizalde Benjamin, Ni Karl, Poland Douglas, Borth Damian, Li Li-Jia, Yfcc100m: The new data in multimedia research, in: Communications of the ACM, vol. 59, n° 2, p. 64-73, 2016",
+              "DOI": "10.1145/2812802",
+              "type": "journal-article"
+            },
+            {
+              "key": "226797_119_2",
+              "unstructured": "Ramesh Aditya, Pavlov Mikhail, Goh Gabriel, Gray Scott, Voss Chelsea, Radford Alec, Chen Mark, Sutskever Ilya, Zero-shot text-to-image generation, in: International Conference on Machine Learning, p. 8821-8831, PMLR, 2021",
+              "type": "journal-article"
+            }
+          ],
+          "contributor": [
+            {
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                null
+              ]
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                30
+              ]
+            ],
+            "date-time": "2026-09-30T10:59:34Z",
+            "timestamp": 1790765974000
+          },
+          "score": 29.692131,
+          "degree": [
+            "Doctorat ès Informatique",
+            "PhD"
+          ],
+          "resource": {
+            "primary": {
+              "URL": "https://theses.fr/2024UPASG101"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                null
+              ]
+            ]
+          },
+          "references-count": 228,
+          "alternative-id": [
+            "2024UPASG101"
+          ],
+          "URL": "https://doi.org/10.70675/c709ae89ze5eaz4101z849fz6a74d59944f6"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                24
+              ]
+            ],
+            "date-time": "2026-09-24T19:58:45Z",
+            "timestamp": 1790279925881,
+            "version": "4.1.0"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "group-title": "SSRN",
+          "reference-count": 46,
+          "publisher": "Elsevier BV",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2026,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2026-01-01T00:00:00Z",
+                "timestamp": 1767225600000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://www.uspto.gov/ip-policy/copyright-policy/copyright-basics"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "abstract": "<jats:p>Urban transportation systems consist of multiple mobility modes that coexist within the same city and exhibit complex interdependencies, leading to correlated demand dynamics across modes. However, forecasting demand jointly across different modes remains challenging due to substantial heterogeneity in space and the limited availability of historical data for emerging modes. Existing forecasting methods are largely developed for individual mobility modes and implicitly assume compatible spatial structures between source and target systems, which severely restricts their applicability in multi-modal settings. To address these challenges, we propose TransMod, a unified framework for urban mobility demand forecasting that enables effective knowledge transfer across heterogeneous mobility modes. TransMod constructs a shared zone-level spatial representation that aligns mobility systems with different spatial granularities into a common space, thereby reducing structural mismatch and distributional shift. Built on this unified representation, TransMod further learns transferable spatio-temporal patterns from data-rich source modes and adapts them to data-scarce target modes, alleviating the dependence on extensive target-domain histories. Extensive experiments on real-world datasets from New York City and Chicago demonstrate that TransMod consistently outperforms existing approaches and provides robust forecasting performance under limited target data.</jats:p>",
+          "DOI": "10.2139/ssrn.7520352",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                24
+              ]
+            ],
+            "date-time": "2026-09-24T18:55:43Z",
+            "timestamp": 1790276143000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Learning to Transfer Across Modes: Towards Unified Urban Mobility Forecasting"
+          ],
+          "prefix": "10.2139",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0009-0002-0490-3971",
+              "authenticated-orcid": true,
+              "given": "Yixuan",
+              "family": "Zhao",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Man",
+              "family": "Luo",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "78",
+          "reference": [
+            {
+              "key": "ref1",
+              "first-page": "17804",
+              "article-title": "Adaptive graph convolutional recurrent network for traffic forecasting",
+              "volume": "33",
+              "author": "L Bai",
+              "year": "2020",
+              "journal-title": "Advances in neural information processing systems"
+            },
+            {
+              "key": "ref2",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.7551/mitpress/9399.001.0001",
+              "author": "M Batty",
+              "year": "2013",
+              "journal-title": "The New Science of Cities. The MIT Press"
+            },
+            {
+              "key": "ref3",
+              "doi-asserted-by": "crossref",
+              "first-page": "281",
+              "DOI": "10.1007/s12469-024-00371-w",
+              "article-title": "Predicting travel demand of a bike sharing system using graph convolutional neural networks",
+              "volume": "17",
+              "author": "A Behroozi",
+              "year": "2025",
+              "journal-title": "Public Transport"
+            },
+            {
+              "key": "ref4",
+              "author": "G E P Box",
+              "year": "1994",
+              "journal-title": "Time Series Analysis: Forecasting and Control"
+            },
+            {
+              "key": "ref5",
+              "first-page": "269",
+              "article-title": "St-norm: Spatial and temporal normalization for multi-variate time series forecasting",
+              "author": "J Deng",
+              "year": "2021",
+              "journal-title": "Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery & Data Mining"
+            },
+            {
+              "key": "ref6",
+              "doi-asserted-by": "crossref",
+              "first-page": "631",
+              "DOI": "10.1145/3637528.3671961",
+              "article-title": "Heterogeneity-informed meta-parameter learning for spatiotemporal time series forecasting",
+              "author": "Z Dong",
+              "year": "2024",
+              "journal-title": "Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
+            },
+            {
+              "key": "ref7",
+              "first-page": "2030",
+              "article-title": "When transfer learning meets cross-city urban flow prediction: Spatio-temporal adaptation matters",
+              "author": "Z Fang",
+              "year": "2022",
+              "journal-title": "Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence, IJCAI-22, International Joint Conferences on Artificial Intelligence Organization"
+            },
+            {
+              "key": "ref8",
+              "first-page": "1",
+              "article-title": "Domain-adversarial training of neural networks",
+              "volume": "17",
+              "author": "Y Ganin",
+              "year": "2016",
+              "journal-title": "Journal of machine learning research"
+            },
+            {
+              "key": "ref9",
+              "doi-asserted-by": "crossref",
+              "first-page": "3656",
+              "DOI": "10.1609/aaai.v33i01.33013656",
+              "article-title": "Spatiotemporal multi-graph convolution network for ride-hailing demand forecasting",
+              "volume": "33",
+              "author": "X Geng",
+              "year": "2019",
+              "journal-title": "Proceedings of the AAAI Conference on Artificial Intelligence"
+            },
+            {
+              "key": "ref10",
+              "first-page": "898",
+              "article-title": "Domain adaptive neural networks for object recognition",
+              "author": "M Ghifary",
+              "year": "2014",
+              "journal-title": "Pacific Rim international conference on artificial intelligence"
+            },
+            {
+              "key": "ref11",
+              "author": "A Graves",
+              "year": "2014",
+              "journal-title": "Neural turing machines"
+            },
+            {
+              "key": "ref12",
+              "author": "A Gu",
+              "year": "2024",
+              "journal-title": "Mamba: Linear-time sequence modeling with selective state spaces"
+            },
+            {
+              "key": "ref13",
+              "doi-asserted-by": "crossref",
+              "first-page": "1735",
+              "DOI": "10.1162/neco.1997.9.8.1735",
+              "article-title": "Long short-term memory",
+              "volume": "9",
+              "author": "S Hochreiter",
+              "year": "1997",
+              "journal-title": "Neural computation"
+            },
+            {
+              "key": "ref14",
+              "first-page": "890",
+              "article-title": "Prompt-based spatio-temporal graph transfer learning",
+              "author": "J Hu",
+              "year": "2024",
+              "journal-title": "Proceedings of the 33rd ACM International Conference on Information and Knowledge Management"
+            },
+            {
+              "key": "ref15",
+              "doi-asserted-by": "crossref",
+              "first-page": "640",
+              "DOI": "10.1080/15472450.2024.2371913",
+              "article-title": "Transfer learning for cross-modal demand prediction of bike-share and public transit",
+              "volume": "29",
+              "author": "M Hua",
+              "year": "2025",
+              "journal-title": "Journal of Intelligent Transportation Systems"
+            },
+            {
+              "key": "ref16",
+              "doi-asserted-by": "crossref",
+              "first-page": "8236",
+              "DOI": "10.1109/TITS.2023.3266398",
+              "article-title": "Traffic prediction with transfer learning: A mutual information-based approach",
+              "volume": "24",
+              "author": "Y Huang",
+              "year": "2023",
+              "journal-title": "IEEE Transactions on Intelligent Transportation Systems"
+            },
+            {
+              "key": "ref17",
+              "article-title": "Leveraging spatial-temporal heterogeneity and cross-mode interactions: A meta-learning approach for multimodal transportation demand prediction",
+              "author": "Z Jiang",
+              "year": "2025",
+              "journal-title": "IEEE Transactions on Intelligent Transportation Systems"
+            },
+            {
+              "key": "ref18",
+              "first-page": "1032",
+              "article-title": "Transferable graph structure learning for graph-based traffic forecasting across cities",
+              "author": "Y Jin",
+              "year": "2023",
+              "journal-title": "Proceedings of the 29th ACM SIGKDD conference on knowledge discovery and data mining"
+            },
+            {
+              "key": "ref19",
+              "doi-asserted-by": "crossref",
+              "first-page": "591",
+              "DOI": "10.1016/j.trc.2017.10.016",
+              "article-title": "Short-term forecasting of passenger demand under on-demand ride services: A spatio-temporal deep learning approach",
+              "volume": "85",
+              "author": "J Ke",
+              "year": "2017",
+              "journal-title": "Transportation research part C: Emerging technologies"
+            },
+            {
+              "key": "ref20",
+              "author": "Y Li",
+              "year": "2017",
+              "journal-title": "Diffusion convolutional recurrent neural network: Data-driven traffic forecasting"
+            },
+            {
+              "key": "ref21",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.trc.2023.104241",
+              "article-title": "Deep trip generation with graph neural networks for bike sharing system expansion",
+              "volume": "154",
+              "author": "Y Liang",
+              "year": "2023",
+              "journal-title": "Transportation Research Part C: Emerging Technologies"
+            },
+            {
+              "key": "ref22",
+              "doi-asserted-by": "crossref",
+              "first-page": "3642",
+              "DOI": "10.1109/TITS.2023.3322717",
+              "article-title": "2024a. Cross-mode knowledge adaptation for bike sharing demand prediction using domain-adversarial graph neural networks",
+              "volume": "25",
+              "author": "Y Liang",
+              "journal-title": "IEEE Transactions on Intelligent Transportation Systems"
+            },
+            {
+              "key": "ref23",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.inffus.2024.102294",
+              "article-title": "Time-dependent trip generation for bike sharing planning: A multi-task memory-augmented graph neural network",
+              "volume": "106",
+              "author": "Y Liang",
+              "year": "2024",
+              "journal-title": "Information Fusion"
+            },
+            {
+              "key": "ref24",
+              "first-page": "11116",
+              "article-title": "itransformer: Inverted transformers are effective for time series forecasting",
+              "author": "Y Liu",
+              "year": "2024",
+              "journal-title": "International Conference on Learning Representations"
+            },
+            {
+              "key": "ref25",
+              "author": "Y Nie",
+              "year": "2023",
+              "journal-title": "A time series is worth 64 words: Long-term forecasting with transformers"
+            },
+            {
+              "key": "ref26",
+              "article-title": "Prototypical networks for few-shot learning",
+              "author": "J Snell",
+              "year": "2017",
+              "journal-title": "Advances in Neural Information Processing Systems"
+            },
+            {
+              "key": "ref27",
+              "doi-asserted-by": "crossref",
+              "first-page": "1018",
+              "DOI": "10.1126/science.1177170",
+              "article-title": "Limits of predictability in human mobility",
+              "volume": "327",
+              "author": "C Song",
+              "year": "2010",
+              "journal-title": "Science"
+            },
+            {
+              "key": "ref28",
+              "article-title": "End-to-end memory networks",
+              "author": "S Sukhbaatar",
+              "year": "2015",
+              "journal-title": "Advances in Neural Information Processing Systems"
+            },
+            {
+              "key": "ref29",
+              "doi-asserted-by": "crossref",
+              "first-page": "140",
+              "DOI": "10.1016/j.physa.2015.06.032",
+              "article-title": "Uncovering urban human mobility from large scale taxi gps data",
+              "volume": "438",
+              "author": "J Tang",
+              "year": "2015",
+              "journal-title": "Physica A: Statistical Mechanics and its Applications"
+            },
+            {
+              "key": "ref30",
+              "first-page": "7167",
+              "article-title": "Adversarial discriminative domain adaptation",
+              "author": "E Tzeng",
+              "year": "2017",
+              "journal-title": "Proceedings of the IEEE conference on computer vision and pattern recognition"
+            },
+            {
+              "key": "ref31",
+              "doi-asserted-by": "crossref",
+              "first-page": "3",
+              "DOI": "10.1016/j.trc.2014.01.005",
+              "article-title": "Short-term traffic forecasting: Where we are and where we're going",
+              "volume": "43",
+              "author": "E I Vlahogianni",
+              "year": "2014",
+              "journal-title": "Transportation Research Part C: Emerging Technologies"
+            },
+            {
+              "key": "ref32",
+              "article-title": "Fusiontransnet for smart urban mobility",
+              "author": "B Wang",
+              "year": "2024",
+              "journal-title": "Spatiotemporal traffic forecasting through multimodal network integration"
+            },
+            {
+              "key": "ref33",
+              "doi-asserted-by": "crossref",
+              "first-page": "2948",
+              "DOI": "10.1145/3637528.3671680",
+              "article-title": "Stone: A spatio-temporal ood learning framework kills both spatial and temporal shifts",
+              "author": "B Wang",
+              "year": "2024",
+              "journal-title": "Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
+            },
+            {
+              "key": "ref34",
+              "first-page": "1893",
+              "article-title": "Cross-city transfer learning for deep spatio-temporal prediction",
+              "author": "L Wang",
+              "year": "2019",
+              "journal-title": "Proceedings of the 28th International Joint Conference on Artificial Intelligence"
+            },
+            {
+              "key": "ref35",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1093/tse/tdad026",
+              "article-title": "Ride-hailing origin-destination demand prediction with spatiotemporal information fusion",
+              "volume": "6",
+              "author": "N Wang",
+              "year": "2024",
+              "journal-title": "Transportation Safety and Environment"
+            },
+            {
+              "key": "ref36",
+              "first-page": "3681",
+              "volume": "34",
+              "author": "S Wang",
+              "year": "2020",
+              "journal-title": "Deep learning for spatio-temporal data mining: A survey"
+            },
+            {
+              "key": "ref37",
+              "author": "H Wu",
+              "year": "2023",
+              "journal-title": "Timesnet: Temporal 2d-variation modeling for general time series analysis"
+            },
+            {
+              "key": "ref38",
+              "first-page": "1907",
+              "article-title": "Graph wavenet for deep spatial-temporal graph modeling",
+              "author": "Z Wu",
+              "year": "2019",
+              "journal-title": "Proceedings of the 28th International Joint Conference on Artificial Intelligence"
+            },
+            {
+              "key": "ref39",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.knosys.2025.113336",
+              "article-title": "Cross-city transfer learning for traffic forecasting via incremental distribution rectification",
+              "volume": "315",
+              "author": "B Yang",
+              "year": "2025",
+              "journal-title": "Knowledge-Based Systems"
+            },
+            {
+              "key": "ref40",
+              "doi-asserted-by": "crossref",
+              "first-page": "2181",
+              "DOI": "10.1145/3308558.3313577",
+              "article-title": "Learning from multiple cities: A meta-learning approach for spatial-temporal prediction",
+              "author": "H Yao",
+              "year": "2019",
+              "journal-title": "The world wide web conference"
+            },
+            {
+              "key": "ref41",
+              "article-title": "Deep multi-view spatial-temporal network for taxi demand prediction",
+              "author": "H Yao",
+              "year": "2018",
+              "journal-title": "Proceedings of the Thirty-Second AAAI Conference on Artificial Intelligence and Thirtieth Innovative Applications of Artificial Intelligence Conference and Eighth AAAI Symposium on Educational Advances in Artificial Intelligence"
+            },
+            {
+              "key": "ref42",
+              "author": "B Yu",
+              "year": "2017",
+              "journal-title": "Spatio-temporal graph convolutional networks: A deep learning framework for traffic forecasting"
+            },
+            {
+              "key": "ref43",
+              "first-page": "1655",
+              "article-title": "Deep spatio-temporal residual networks for citywide crowd flows prediction",
+              "author": "J Zhang",
+              "year": "2017",
+              "journal-title": "Proceedings of the Thirty-First AAAI Conference on Artificial Intelligence"
+            },
+            {
+              "key": "ref44",
+              "doi-asserted-by": "crossref",
+              "first-page": "1147",
+              "DOI": "10.1609/aaai.v39i1.32102",
+              "article-title": "Drawing informative gradients from sources: A one-stage transfer learning framework for cross-city spatiotemporal forecasting",
+              "volume": "39",
+              "author": "Y Zhang",
+              "year": "2025",
+              "journal-title": "Proceedings of the AAAI Conference on Artificial Intelligence"
+            },
+            {
+              "key": "ref45",
+              "doi-asserted-by": "crossref",
+              "first-page": "1234",
+              "DOI": "10.1609/aaai.v34i01.5477",
+              "article-title": "Gman: A graph multi-attention network for traffic prediction",
+              "volume": "34",
+              "author": "C Zheng",
+              "year": "2020",
+              "journal-title": "Proceedings of the AAAI Conference on Artificial Intelligence"
+            },
+            {
+              "key": "ref46",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.7717/peerj-cs.2391",
+              "article-title": "A bike-sharing demand prediction model based on spatio-temporal graph convolutional networks",
+              "volume": "10",
+              "author": "C Zhou",
+              "year": "2024",
+              "journal-title": "PeerJ Computer Science"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                24
+              ]
+            ],
+            "date-time": "2026-09-24T19:00:37Z",
+            "timestamp": 1790276437000
+          },
+          "score": 28.633549,
+          "resource": {
+            "primary": {
+              "URL": "https://www.ssrn.com/abstract=7520352"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "references-count": 46,
+          "URL": "https://doi.org/10.2139/ssrn.7520352",
+          "published": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

@@ -1,0 +1,1570 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "message-type": "work-list",
+    "message-version": "1.0.0",
+    "message": {
+      "facets": {},
+      "total-results": 3715075,
+      "items": [
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                23
+              ]
+            ],
+            "date-time": "2026-12-23T20:00:31Z",
+            "timestamp": 1798056031966,
+            "version": "4.11.3"
+          },
+          "publisher-location": "Stroudsburg, PA, USA",
+          "reference-count": 0,
+          "publisher": "Association for Computational Linguistics",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2021
+              ]
+            ]
+          },
+          "DOI": "10.18653/v1/2021.emnlp-main.243",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2021,
+                12,
+                16
+              ]
+            ],
+            "date-time": "2021-12-16T22:56:42Z",
+            "timestamp": 1639695402000
+          },
+          "page": "3045-3059",
+          "source": "Crossref",
+          "is-referenced-by-count": 2528,
+          "title": [
+            "The Power of Scale for Parameter-Efficient Prompt Tuning"
+          ],
+          "prefix": "10.18653",
+          "author": [
+            {
+              "given": "Brian",
+              "family": "Lester",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Rami",
+              "family": "Al-Rfou",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Noah",
+              "family": "Constant",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "1643",
+          "event": {
+            "name": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+            "location": "Online and Punta Cana, Dominican Republic",
+            "start": {
+              "date-parts": [
+                [
+                  2021,
+                  11
+                ]
+              ]
+            },
+            "end": {
+              "date-parts": [
+                [
+                  2021,
+                  11
+                ]
+              ]
+            }
+          },
+          "container-title": [
+            "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2021,
+                12,
+                16
+              ]
+            ],
+            "date-time": "2021-12-16T22:58:47Z",
+            "timestamp": 1639695527000
+          },
+          "score": 39.250736,
+          "resource": {
+            "primary": {
+              "URL": "https://aclanthology.org/2021.emnlp-main.243"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2021
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.18653/v1/2021.emnlp-main.243",
+          "published": {
+            "date-parts": [
+              [
+                2021
+              ]
+            ]
+          }
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                6
+              ]
+            ],
+            "date-time": "2026-05-06T12:14:24Z",
+            "timestamp": 1778069664686,
+            "version": "3.51.4"
+          },
+          "reference-count": 0,
+          "publisher": "Academy and Industry Research Collaboration Center (AIRCC)",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "published-print": {
+            "date-parts": [
+              [
+                2026,
+                3,
+                21
+              ]
+            ]
+          },
+          "abstract": "<jats:p>Fine-tuning large language models for domain-specific tasks such as medical text summarization demands substantial computational resources. Parameter-efficient fine-tuning (PEFT) methods offer promising alternatives by updating only a small fraction of parameters. This paper compares three adaptation approaches—Low-Rank Adaptation (LoRA), Prompt Tuning, and Full Fine-Tuning—across the Flan-T5 model family on the PubMed medical summarization dataset. Through experiments with multiple random seeds, we demonstrate that LoRA consistently outperforms full fine-tuning, achieving 43.52±0.18 ROUGE-1 on Flan-T5- Large with only 0.6% trainable parameters compared to 40.67±0.21 for full fine-tuning. Sensitivity analyses examine the impact of LoRA rank and prompt token count. Our findings suggest the low-rank constraint provides beneficial regularization, challenging assumptions about the necessity of full parameter updates.Code is available at https://github.com/eracoding/llm-medical-summarization</jats:p>",
+          "DOI": "10.5121/csit.2026.160601",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                6
+              ]
+            ],
+            "date-time": "2026-05-06T11:33:37Z",
+            "timestamp": 1778067217000
+          },
+          "page": "01-09",
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "PARAMETER-EFFICIENT FINE-TUNING FOR MEDICAL TEXT SUMMARIZATION: A COMPARATIVE STUDY OF LORA, PROMPT TUNING, AND FULL FINE-TUNING"
+          ],
+          "prefix": "10.5121",
+          "author": [
+            {
+              "given": "Ulugbek",
+              "family": "Shernazarov",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Rostislav",
+              "family": "Svitsov",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            },
+            {
+              "given": "Bin",
+              "family": "Shi",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "role": "author",
+                  "vocabulary": "crossref"
+                }
+              ]
+            }
+          ],
+          "member": "3062",
+          "published-online": {
+            "date-parts": [
+              [
+                2026,
+                3,
+                21
+              ]
+            ]
+          },
+          "event": {
+            "name": "6th International Conference on NLP & Text Mining",
+            "acronym": "NLTM 2026"
+          },
+          "container-title": [
+            "NLP &amp; Text Mining"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                6
+              ]
+            ],
+            "date-time": "2026-05-06T11:33:38Z",
+            "timestamp": 1778067218000
+          },
+          "score": 32.509586,
+          "resource": {
+            "primary": {
+              "URL": "https://aircconline.com/csit/papers/vol16/csit160601.pdf"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                3,
+                21
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.5121/csit.2026.160601",
+          "published": {
+            "date-parts": [
+              [
+                2026,
+                3,
+                21
+              ]
+            ]
+          }
+        },
+        {
+          "institution": [
+            {
+              "name": "Research Square"
+            }
+          ],
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                24
+              ]
+            ],
+            "date-time": "2026-06-24T20:51:45Z",
+            "timestamp": 1782334305096,
+            "version": "3.54.5"
+          },
+          "posted": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                8
+              ]
+            ]
+          },
+          "group-title": "In Review",
+          "reference-count": 0,
+          "publisher": "Springer Science and Business Media LLC",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2026,
+                    6,
+                    8
+                  ]
+                ],
+                "date-time": "2026-06-08T00:00:00Z",
+                "timestamp": 1780876800000
+              },
+              "content-version": "unspecified",
+              "delay-in-days": 0,
+              "URL": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "accepted": {
+            "date-parts": [
+              [
+                2026,
+                5,
+                26
+              ]
+            ]
+          },
+          "abstract": "<title>Abstract</title>\n                <p>Mild Cognitive Impairment is a critical early stage of cognitive decline that frequently precedes Alzheimer’s disease, yet its automated detection from neuropsychological drawing tests remains fundamentally constrained by data scarcity, class imbalance, and diagnostic ambiguity near clinical boundaries. Existing methodologies attempt to bypass these constraints using computationally expensive, fully fine-tuned hybrid architectures that relegate spatial explainability to a post-hoc approximation rather than an intrinsic model property. We propose a parameter-efficient framework utilizing a frozen DINOv2-Small model adapted via three modality-specific learnable prompt tokens while Operating with 1.19 million trainable parameters, each token serves as a query in a shared cross-attention layer over the source image patch tokens. Crucially, spatial explainability is achieved directly through these attention maps, as a structural consequence of the architecture. Then, task-conditioned embeddings are fused via an attention module to quantify modality-level importance per subject. To handle boundary ambiguity, aMoCA-adapted focal loss introduced that integrates continuous cognitive scores into the training target, loss modulation, and adaptive sample weighting, strictly generalizing standard soft-label approaches. Under stratified five-fold cross-validation, the proposed architecture yields an MCI-class F1 of0.641±0.026and an AUC of0.795±0.024, outperforming the computationally heavier ResViT baseline by 0.110 in MCI-class F1.</p>",
+          "DOI": "10.21203/rs.3.rs-9825622/v1",
+          "type": "posted-content",
+          "created": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                8
+              ]
+            ],
+            "date-time": "2026-06-08T03:29:01Z",
+            "timestamp": 1780889341000
+          },
+          "source": "Crossref",
+          "is-referenced-by-count": 0,
+          "title": [
+            "Parameter-efficient Prompt Tuning of VisionFoundation Model With Adaptive Focal Loss forInterpretable MCI Screening"
+          ],
+          "prefix": "10.21203",
+          "author": [
+            {
+              "given": "Javad",
+              "family": "Khoramdel",
+              "sequence": "first",
+              "affiliation": [
+                {
+                  "name": "K.N.Toosi University of Technology"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "mohammad",
+              "family": "hosini",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "K.N.Toosi University of Technology"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Amirhossein",
+              "family": "Nikoofard",
+              "sequence": "additional",
+              "affiliation": [
+                {
+                  "name": "K.N.Toosi University of Technology"
+                }
+              ],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "297",
+          "link": [
+            {
+              "URL": "https://www.researchsquare.com/article/rs-9825622/v1",
+              "content-type": "text/html",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://www.researchsquare.com/article/rs-9825622/v1.html",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                24
+              ]
+            ],
+            "date-time": "2026-06-24T20:10:26Z",
+            "timestamp": 1782331826000
+          },
+          "score": 32.324608,
+          "resource": {
+            "primary": {
+              "URL": "https://www.researchsquare.com/article/rs-9825622/v1"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                8
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.21203/rs.3.rs-9825622/v1",
+          "published": {
+            "date-parts": [
+              [
+                2026,
+                6,
+                8
+              ]
+            ]
+          },
+          "subtype": "preprint"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                20
+              ]
+            ],
+            "date-time": "2026-12-20T14:42:03Z",
+            "timestamp": 1797777723131,
+            "version": "4.11.3"
+          },
+          "reference-count": 87,
+          "publisher": "Elsevier BV",
+          "license": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2024-01-01T00:00:00Z",
+                "timestamp": 1704067200000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2024-01-01T00:00:00Z",
+                "timestamp": 1704067200000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.elsevier.com/legal/tdmrep-license"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2024-01-01T00:00:00Z",
+                "timestamp": 1704067200000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-017"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2024-01-01T00:00:00Z",
+                "timestamp": 1704067200000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-037"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2024-01-01T00:00:00Z",
+                "timestamp": 1704067200000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-012"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2024-01-01T00:00:00Z",
+                "timestamp": 1704067200000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-029"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    1,
+                    1
+                  ]
+                ],
+                "date-time": "2024-01-01T00:00:00Z",
+                "timestamp": 1704067200000
+              },
+              "content-version": "stm-asf",
+              "delay-in-days": 0,
+              "URL": "https://doi.org/10.15223/policy-004"
+            }
+          ],
+          "content-domain": {
+            "domain": [
+              "elsevier.com",
+              "sciencedirect.com"
+            ],
+            "crossmark-restriction": true
+          },
+          "short-container-title": [
+            "Medical Image Analysis"
+          ],
+          "published-print": {
+            "date-parts": [
+              [
+                2024,
+                1
+              ]
+            ]
+          },
+          "DOI": "10.1016/j.media.2023.103024",
+          "type": "journal-article",
+          "created": {
+            "date-parts": [
+              [
+                2023,
+                11,
+                7
+              ]
+            ],
+            "date-time": "2023-11-07T14:28:44Z",
+            "timestamp": 1699367324000
+          },
+          "page": "103024",
+          "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+          "source": "Crossref",
+          "is-referenced-by-count": 33,
+          "special_numbering": "C",
+          "title": [
+            "Prompt tuning for parameter-efficient medical image segmentation"
+          ],
+          "prefix": "10.1016",
+          "volume": "91",
+          "author": [
+            {
+              "ORCID": "https://orcid.org/0000-0001-8892-0079",
+              "authenticated-orcid": false,
+              "given": "Marc",
+              "family": "Fischer",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Alexander",
+              "family": "Bartler",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "ORCID": "https://orcid.org/0000-0002-8322-117X",
+              "authenticated-orcid": false,
+              "given": "Bin",
+              "family": "Yang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "78",
+          "reference": [
+            {
+              "key": "10.1016/j.media.2023.103024_b1",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Assran, M., Caron, M., Misra, I., Bojanowski, P., Joulin, A., Ballas, N., Rabbat, M., 2021. Semi-supervised learning of visual features by non-parametrically predicting view assignments with support samples. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 8443–8452.",
+              "DOI": "10.1109/ICCV48922.2021.00833"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b2",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Azizi, S., Mustafa, B., Ryan, F., Beaver, Z., von Freyberg, J., Deaton, J., Loh, A., Karthikesalingam, A., Kornblith, S., Chen, T., Natarajan, V., Norouzi, M., 2021. Big self-supervised models advance medical image classification. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 3478–3488.",
+              "DOI": "10.1109/ICCV48922.2021.00346"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b3",
+              "series-title": "Data2vec: A general framework for self-supervised learning in speech, vision and language",
+              "author": "Baevski",
+              "year": "2022"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b4",
+              "series-title": "Visual prompting: Modifying pixel space to adapt pre-trained models",
+              "author": "Bahng",
+              "year": "2022"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b5",
+              "series-title": "Beit: Bert pre-training of image transformers",
+              "author": "Bao",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b6",
+              "series-title": "On the opportunities and risks of foundation models",
+              "author": "Bommasani",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b7",
+              "first-page": "1877",
+              "article-title": "Language models are few-shot learners",
+              "volume": "33",
+              "author": "Brown",
+              "year": "2020",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b8",
+              "series-title": "Swin-unet: Unet-like pure transformer for medical image segmentation",
+              "author": "Cao",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b9",
+              "first-page": "9912",
+              "article-title": "Unsupervised learning of visual features by contrasting cluster assignments",
+              "volume": "33",
+              "author": "Caron",
+              "year": "2020",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b10",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Caron, M., Touvron, H., Misra, I., Jégou, H., Mairal, J., Bojanowski, P., Joulin, A., 2021. Emerging properties in self-supervised vision transformers. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 9650–9660.",
+              "DOI": "10.1109/ICCV48922.2021.00951"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b11",
+              "first-page": "12546",
+              "article-title": "Contrastive learning of global and local features for medical image segmentation with limited annotations",
+              "volume": "33",
+              "author": "Chaitanya",
+              "year": "2020",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b12",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Chen, Z., Agarwal, D., Aggarwal, K., Safta, W., Balan, M.M., Brown, K., 2023. Masked image modeling advances 3d medical image analysis. In: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision. pp. 1970–1980.",
+              "DOI": "10.1109/WACV56688.2023.00201"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b13",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.media.2019.101539",
+              "article-title": "Self-supervised learning for medical image analysis using image context restoration",
+              "volume": "58",
+              "author": "Chen",
+              "year": "2019",
+              "journal-title": "Med. Image Anal."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b14",
+              "series-title": "International Conference on Machine Learning",
+              "first-page": "1597",
+              "article-title": "A simple framework for contrastive learning of visual representations",
+              "author": "Chen",
+              "year": "2020"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b15",
+              "series-title": "Transunet: Transformers make strong encoders for medical image segmentation",
+              "author": "Chen",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b16",
+              "series-title": "Med3d: Transfer learning for 3d medical image analysis",
+              "author": "Chen",
+              "year": "2019"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b17",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Chen, X., Xie, S., He, K., 2021b. An empirical study of training self-supervised vision transformers. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 9640–9649.",
+              "DOI": "10.1109/ICCV48922.2021.00950"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b18",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Chen, L.-C., Zhu, Y., Papandreou, G., Schroff, F., Adam, H., 2018. Encoder-decoder with atrous separable convolution for semantic image segmentation. In: Proceedings of the European Conference on Computer Vision (ECCV). pp. 801–818.",
+              "DOI": "10.1007/978-3-030-01234-2_49"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b19",
+              "first-page": "17864",
+              "article-title": "Per-pixel classification is not all you need for semantic segmentation",
+              "volume": "34",
+              "author": "Cheng",
+              "year": "2021",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b20",
+              "series-title": "Palm: Scaling language modeling with pathways",
+              "author": "Chowdhery",
+              "year": "2022"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b21",
+              "series-title": "On the relationship between self-attention and convolutional layers",
+              "author": "Cordonnier",
+              "year": "2019"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b22",
+              "series-title": "Bert: Pre-training of deep bidirectional transformers for language understanding",
+              "author": "Devlin",
+              "year": "2018"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b23",
+              "series-title": "An image is worth 16x16 words: Transformers for image recognition at scale",
+              "author": "Dosovitskiy",
+              "year": "2020"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b24",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Dwibedi, D., Aytar, Y., Tompson, J., Sermanet, P., Zisserman, A., 2021. With a little help from my friends: Nearest-neighbor contrastive learning of visual representations. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 9588–9597.",
+              "DOI": "10.1109/ICCV48922.2021.00945"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b25",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.compmedimag.2022.102174",
+              "article-title": "Self-supervised contrastive learning with random walks for medical image segmentation with limited annotations",
+              "author": "Fischer",
+              "year": "2023",
+              "journal-title": "Comput. Med. Imaging Graph."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b26",
+              "series-title": "Self-supervised learning from 100 million medical images",
+              "author": "Ghesu",
+              "year": "2022"
+            },
+            {
+              "issue": "8",
+              "key": "10.1016/j.media.2023.103024_b27",
+              "doi-asserted-by": "crossref",
+              "first-page": "1822",
+              "DOI": "10.1109/TMI.2018.2806309",
+              "article-title": "Automatic multi-organ segmentation on abdominal CT with dense V-networks",
+              "volume": "37",
+              "author": "Gibson",
+              "year": "2018",
+              "journal-title": "IEEE Trans. Med. Imaging"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b28",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Gidaris, S., Bursuc, A., Puy, G., Komodakis, N., Cord, M., Perez, P., 2021. Obow: Online bag-of-visual-words generation for self-supervised learning. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 6830–6840.",
+              "DOI": "10.1109/CVPR46437.2021.00676"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b29",
+              "series-title": "Unsupervised representation learning by predicting image rotations",
+              "author": "Gidaris",
+              "year": "2018"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b30",
+              "first-page": "21271",
+              "article-title": "Bootstrap your own latent-a new approach to self-supervised learning",
+              "volume": "33",
+              "author": "Grill",
+              "year": "2020",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b31",
+              "series-title": "Parameter-efficient transfer learning with diff pruning",
+              "author": "Guo",
+              "year": "2020"
+            },
+            {
+              "issue": "10",
+              "key": "10.1016/j.media.2023.103024_b32",
+              "doi-asserted-by": "crossref",
+              "first-page": "2857",
+              "DOI": "10.1109/TMI.2021.3060634",
+              "article-title": "Transferable visual words: Exploiting the semantics of anatomical patterns for self-supervised learning",
+              "volume": "40",
+              "author": "Haghighi",
+              "year": "2021",
+              "journal-title": "IEEE Trans. Med. Imaging"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b33",
+              "series-title": "Dilated neighborhood attention transformer",
+              "author": "Hassani",
+              "year": "2022"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b34",
+              "series-title": "Neighborhood attention transformer",
+              "author": "Hassani",
+              "year": "2022"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b35",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Hatamizadeh, A., Tang, Y., Nath, V., Yang, D., Myronenko, A., Landman, B., Roth, H.R., Xu, D., 2022. Unetr: Transformers for 3d medical image segmentation. In: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision. pp. 574–584.",
+              "DOI": "10.1109/WACV51458.2022.00181"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b36",
+              "doi-asserted-by": "crossref",
+              "unstructured": "He, K., Chen, X., Xie, S., Li, Y., Dollár, P., Girshick, R., 2022a. Masked autoencoders are scalable vision learners. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 16000–16009.",
+              "DOI": "10.1109/CVPR52688.2022.01553"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b37",
+              "doi-asserted-by": "crossref",
+              "unstructured": "He, K., Zhang, X., Ren, S., Sun, J., 2016. Deep residual learning for image recognition. In: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. pp. 770–778.",
+              "DOI": "10.1109/CVPR.2016.90"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b38",
+              "series-title": "International Conference on Machine Learning",
+              "first-page": "8678",
+              "article-title": "Hyperprompt: Prompt-based task-conditioning of transformers",
+              "author": "He",
+              "year": "2022"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b39",
+              "series-title": "Towards a unified view of parameter-efficient transfer learning",
+              "author": "He",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b40",
+              "series-title": "Object discovery and representation networks",
+              "author": "Hénaff",
+              "year": "2022"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b41",
+              "series-title": "International Conference on Machine Learning",
+              "first-page": "2790",
+              "article-title": "Parameter-efficient transfer learning for NLP",
+              "author": "Houlsby",
+              "year": "2019"
+            },
+            {
+              "issue": "2",
+              "key": "10.1016/j.media.2023.103024_b42",
+              "doi-asserted-by": "crossref",
+              "first-page": "203",
+              "DOI": "10.1038/s41592-020-01008-z",
+              "article-title": "Nnu-net: a self-configuring method for deep learning-based biomedical image segmentation",
+              "volume": "18",
+              "author": "Isensee",
+              "year": "2021",
+              "journal-title": "Nat. Methods"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b43",
+              "series-title": "Visual prompt tuning",
+              "author": "Jia",
+              "year": "2022"
+            },
+            {
+              "issue": "8",
+              "key": "10.1016/j.media.2023.103024_b44",
+              "doi-asserted-by": "crossref",
+              "first-page": "5455",
+              "DOI": "10.1007/s10462-020-09825-6",
+              "article-title": "A survey of the recent architectures of deep convolutional neural networks",
+              "volume": "53",
+              "author": "Khan",
+              "year": "2020",
+              "journal-title": "Artif. Intell. Rev."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b45",
+              "series-title": "Proc. MICCAI Multi-Atlas Labeling beyond Cranial Vault—Workshop Challenge",
+              "first-page": "12",
+              "article-title": "MICCAI multi-atlas labeling beyond the cranial vault - workshop and challenge",
+              "volume": "5",
+              "author": "Landman",
+              "year": "2015"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b46",
+              "series-title": "The power of scale for parameter-efficient prompt tuning",
+              "author": "Lester",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b47",
+              "series-title": "Prefix-tuning: Optimizing continuous prompts for generation",
+              "author": "Li",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b48",
+              "series-title": "Unmasked teacher: Towards training-efficient video foundation models",
+              "author": "Li",
+              "year": "2023"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b49",
+              "series-title": "Prototypical contrastive learning of unsupervised representations",
+              "author": "Li",
+              "year": "2020"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b50",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Lin, T.-Y., Goyal, P., Girshick, R., He, K., Dollár, P., 2017. Focal loss for dense object detection. In: Proceedings of the IEEE International Conference on Computer Vision. pp. 2980–2988.",
+              "DOI": "10.1109/ICCV.2017.324"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b51",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Liu, Z., Lin, Y., Cao, Y., Hu, H., Wei, Y., Zhang, Z., Lin, S., Guo, B., 2021b. Swin transformer: Hierarchical vision transformer using shifted windows. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 10012–10022.",
+              "DOI": "10.1109/ICCV48922.2021.00986"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b52",
+              "series-title": "Pre-train, prompt, and predict: A systematic survey of prompting methods in natural language processing",
+              "author": "Liu",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b53",
+              "series-title": "Decoupled weight decay regularization",
+              "author": "Loshchilov",
+              "year": "2017"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b54",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Mahajan, D., Girshick, R., Ramanathan, V., He, K., Paluri, M., Li, Y., Bharambe, A., Van Der Maaten, L., 2018. Exploring the limits of weakly supervised pretraining. In: Proceedings of the European Conference on Computer Vision (ECCV). pp. 181–196.",
+              "DOI": "10.1007/978-3-030-01216-8_12"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b55",
+              "series-title": "2016 Fourth International Conference on 3D Vision (3DV)",
+              "first-page": "565",
+              "article-title": "V-net: Fully convolutional neural networks for volumetric medical image segmentation",
+              "author": "Milletari",
+              "year": "2016"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b56",
+              "series-title": "MONAI: Medical open network for AI",
+              "author": "MONAI Consortium",
+              "year": "2020"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b57",
+              "series-title": "European Conference on Computer Vision",
+              "first-page": "69",
+              "article-title": "Unsupervised learning of visual representations by solving jigsaw puzzles",
+              "author": "Noroozi",
+              "year": "2016"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b58",
+              "series-title": "Representation learning with contrastive predictive coding",
+              "author": "Oord",
+              "year": "2018"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b59",
+              "series-title": "European Conference on Computer Vision",
+              "first-page": "762",
+              "article-title": "Self-supervision with superpixels: Training few-shot medical image segmentation without annotation",
+              "author": "Ouyang",
+              "year": "2020"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b60",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Pathak, D., Krahenbuhl, P., Donahue, J., Darrell, T., Efros, A.A., 2016. Context encoders: Feature learning by inpainting. In: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. pp. 2536–2544.",
+              "DOI": "10.1109/CVPR.2016.278"
+            },
+            {
+              "issue": "MIDL 2020 special issue",
+              "key": "10.1016/j.media.2023.103024_b61",
+              "first-page": "1",
+              "article-title": "Boosting semi-supervised image segmentation with global and local mutual information regularization",
+              "volume": "1",
+              "author": "Peng",
+              "year": "2021",
+              "journal-title": "Mach. Learn. Biomed. Imaging"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b62",
+              "series-title": "International Conference on Machine Learning",
+              "first-page": "8748",
+              "article-title": "Learning transferable visual models from natural language supervision",
+              "author": "Radford",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b63",
+              "article-title": "Transfusion: Understanding transfer learning for medical imaging",
+              "volume": "32",
+              "author": "Raghu",
+              "year": "2019",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b64",
+              "article-title": "Stand-alone self-attention in vision models",
+              "volume": "32",
+              "author": "Ramachandran",
+              "year": "2019",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b65",
+              "series-title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+              "first-page": "234",
+              "article-title": "U-net: Convolutional networks for biomedical image segmentation",
+              "author": "Ronneberger",
+              "year": "2015"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b66",
+              "article-title": "Data from pancreas-CT. The cancer imaging archive",
+              "author": "Roth",
+              "year": "2016",
+              "journal-title": "IEEE Trans. Image Process."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b67",
+              "series-title": "Artificial Intelligence and Machine Learning for Multi-Domain Operations Applications, Vol. 11006",
+              "first-page": "369",
+              "article-title": "Super-convergence: Very fast training of neural networks using large learning rates",
+              "author": "Smith",
+              "year": "2019"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b68",
+              "article-title": "Prototypical networks for few-shot learning",
+              "volume": "30",
+              "author": "Snell",
+              "year": "2017",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b69",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Sofiiuk, K., Barinova, O., Konushin, A., 2019. Adaptis: Adaptive instance selection network. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 7355–7363.",
+              "DOI": "10.1109/ICCV.2019.00745"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b70",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Strudel, R., Garcia, R., Laptev, I., Schmid, C., 2021. Segmenter: Transformer for semantic segmentation. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 7262–7272.",
+              "DOI": "10.1109/ICCV48922.2021.00717"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b71",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.media.2020.101693",
+              "article-title": "Embracing imperfect datasets: A review of deep learning solutions for medical image segmentation",
+              "volume": "63",
+              "author": "Tajbakhsh",
+              "year": "2020",
+              "journal-title": "Med. Image Anal."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b72",
+              "first-page": "18158",
+              "article-title": "3D self-supervised methods for medical imaging",
+              "volume": "33",
+              "author": "Taleb",
+              "year": "2020",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b73",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Tang, Y., Yang, D., Li, W., Roth, H.R., Landman, B., Xu, D., Nath, V., Hatamizadeh, A., 2022. Self-supervised pre-training of swin transformers for 3d medical image analysis. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 20730–20740.",
+              "DOI": "10.1109/CVPR52688.2022.02007"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b74",
+              "series-title": "Instance normalization: The missing ingredient for fast stylization",
+              "author": "Ulyanov",
+              "year": "2016"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b75",
+              "article-title": "Attention is all you need",
+              "volume": "30",
+              "author": "Vaswani",
+              "year": "2017",
+              "journal-title": "Adv. Neural Inf. Process. Syst."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b76",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Wang, K., Liew, J.H., Zou, Y., Zhou, D., Feng, J., 2019. Panet: Few-shot image semantic segmentation with prototype alignment. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 9197–9206.",
+              "DOI": "10.1109/ICCV.2019.00929"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b77",
+              "series-title": "TotalSegmentator: robust segmentation of 104 anatomical structures in CT images",
+              "author": "Wasserthal",
+              "year": "2022"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b78",
+              "series-title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+              "first-page": "171",
+              "article-title": "Cotr: Efficiently bridging cnn and transformer for 3d medical image segmentation",
+              "author": "Xie",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b79",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1109/TMI.2022.3169003",
+              "article-title": "SAM: Self-supervised learning of pixel-wise anatomical embeddings in radiological images",
+              "author": "Yan",
+              "year": "2022",
+              "journal-title": "IEEE Trans. Med. Imaging"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b80",
+              "series-title": "A survey on deep semi-supervised learning",
+              "author": "Yang",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b81",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Yue, X., Zheng, Z., Zhang, S., Gao, Y., Darrell, T., Keutzer, K., Vincentelli, A.S., 2021. Prototypical cross-domain self-supervised learning for few-shot unsupervised domain adaptation. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 13834–13844.",
+              "DOI": "10.1109/CVPR46437.2021.01362"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b82",
+              "series-title": "Bitfit: Simple parameter-efficient fine-tuning for transformer-based masked language-models",
+              "author": "Zaken",
+              "year": "2021"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b83",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zhai, X., Kolesnikov, A., Houlsby, N., Beyer, L., 2022. Scaling vision transformers. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 12104–12113.",
+              "DOI": "10.1109/CVPR52688.2022.01179"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b84",
+              "series-title": "European Conference on Computer Vision",
+              "first-page": "698",
+              "article-title": "Side-tuning: a baseline for network adaptation via additive side networks",
+              "author": "Zhang",
+              "year": "2020"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b85",
+              "doi-asserted-by": "crossref",
+              "unstructured": "Zheng, S., Lu, J., Zhao, H., Zhu, X., Luo, Z., Wang, Y., Fu, Y., Feng, J., Xiang, T., Torr, P.H.S., Zhang, L., 2021. Rethinking semantic segmentation from a sequence-to-sequence perspective with transformers. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 6881–6890.",
+              "DOI": "10.1109/CVPR46437.2021.00681"
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b86",
+              "doi-asserted-by": "crossref",
+              "DOI": "10.1016/j.media.2020.101840",
+              "article-title": "Models genesis",
+              "volume": "67",
+              "author": "Zhou",
+              "year": "2021",
+              "journal-title": "Med. Image Anal."
+            },
+            {
+              "key": "10.1016/j.media.2023.103024_b87",
+              "series-title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+              "first-page": "420",
+              "article-title": "Self-supervised feature learning for 3d medical images by playing a rubik’s cube",
+              "author": "Zhuang",
+              "year": "2019"
+            }
+          ],
+          "container-title": [
+            "Medical Image Analysis"
+          ],
+          "language": "en",
+          "link": [
+            {
+              "URL": "https://api.elsevier.com/content/article/PII:S1361841523002840?httpAccept=text/xml",
+              "content-type": "text/xml",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://api.elsevier.com/content/article/PII:S1361841523002840?httpAccept=text/plain",
+              "content-type": "text/plain",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            }
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2024,
+                6,
+                2
+              ]
+            ],
+            "date-time": "2024-06-02T05:07:08Z",
+            "timestamp": 1717304828000
+          },
+          "score": 31.080706,
+          "resource": {
+            "primary": {
+              "URL": "https://linkinghub.elsevier.com/retrieve/pii/S1361841523002840"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2024,
+                1
+              ]
+            ]
+          },
+          "references-count": 87,
+          "alternative-id": [
+            "S1361841523002840"
+          ],
+          "URL": "https://doi.org/10.1016/j.media.2023.103024",
+          "ISSN": [
+            "1361-8415"
+          ],
+          "issn-type": [
+            {
+              "value": "1361-8415",
+              "type": "print"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2024,
+                1
+              ]
+            ]
+          },
+          "assertion": [
+            {
+              "value": "Elsevier",
+              "name": "publisher",
+              "label": "This article is maintained by"
+            },
+            {
+              "value": "Prompt tuning for parameter-efficient medical image segmentation",
+              "name": "articletitle",
+              "label": "Article Title"
+            },
+            {
+              "value": "Medical Image Analysis",
+              "name": "journaltitle",
+              "label": "Journal Title"
+            },
+            {
+              "value": "https://doi.org/10.1016/j.media.2023.103024",
+              "name": "articlelink",
+              "label": "CrossRef DOI link to publisher maintained version"
+            },
+            {
+              "value": "article",
+              "name": "content_type",
+              "label": "Content Type"
+            },
+            {
+              "value": "© 2023 Elsevier B.V. All rights reserved.",
+              "name": "copyright",
+              "label": "Copyright"
+            }
+          ],
+          "article-number": "103024"
+        },
+        {
+          "indexed": {
+            "date-parts": [
+              [
+                2026,
+                10,
+                31
+              ]
+            ],
+            "date-time": "2026-10-31T21:15:14Z",
+            "timestamp": 1793481314504,
+            "version": "4.5.0"
+          },
+          "publisher-location": "ISCA",
+          "reference-count": 0,
+          "publisher": "ISCA",
+          "content-domain": {
+            "domain": [],
+            "crossmark-restriction": false
+          },
+          "DOI": "10.21437/interspeech.2025-2549",
+          "type": "proceedings-article",
+          "created": {
+            "date-parts": [
+              [
+                2025,
+                10,
+                22
+              ]
+            ],
+            "date-time": "2025-10-22T11:47:41Z",
+            "timestamp": 1761133661000
+          },
+          "page": "5203-5207",
+          "source": "Crossref",
+          "is-referenced-by-count": 2,
+          "title": [
+            "Adapting Whisper for Parameter-efficient Code-Switching Speech Recognition via Soft Prompt Tuning"
+          ],
+          "prefix": "10.21437",
+          "author": [
+            {
+              "given": "Hongli",
+              "family": "Yang",
+              "sequence": "first",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Yizhou",
+              "family": "Peng",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Hao",
+              "family": "Huang",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "given": "Sheng",
+              "family": "Li",
+              "sequence": "additional",
+              "affiliation": [],
+              "role": [
+                {
+                  "vocabulary": "crossref",
+                  "role": "author"
+                }
+              ]
+            }
+          ],
+          "member": "8866",
+          "published-online": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                17
+              ]
+            ]
+          },
+          "event": {
+            "name": "Interspeech 2025",
+            "acronym": "interspeech_2025"
+          },
+          "container-title": [
+            "Interspeech 2025"
+          ],
+          "deposited": {
+            "date-parts": [
+              [
+                2025,
+                10,
+                22
+              ]
+            ],
+            "date-time": "2025-10-22T11:50:36Z",
+            "timestamp": 1761133836000
+          },
+          "score": 31.032557,
+          "resource": {
+            "primary": {
+              "URL": "https://www.isca-archive.org/interspeech_2025/yang25p_interspeech.html"
+            }
+          },
+          "issued": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                17
+              ]
+            ]
+          },
+          "references-count": 0,
+          "URL": "https://doi.org/10.21437/interspeech.2025-2549",
+          "published": {
+            "date-parts": [
+              [
+                2025,
+                8,
+                17
+              ]
+            ]
+          }
+        }
+      ],
+      "items-per-page": 5,
+      "query": {
+        "start-index": 0,
+        "search-terms": null
+      }
+    }
+  }
+}

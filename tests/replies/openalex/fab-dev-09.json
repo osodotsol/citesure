@@ -1,0 +1,5642 @@
+{
+  "status": 200,
+  "body": {
+    "meta": {
+      "count": 2,
+      "db_response_time_ms": 143,
+      "page": 1,
+      "per_page": 5,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works with (Asma Issa George Mohler \"and\" John Johnson) in the title, abstract, or full text",
+        "x_new_oql": "get works with (Asma Issa George Mohler \"and\" John Johnson) in the title, abstract, or full text",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "fulltext.search",
+              "value": "Asma Issa George Mohler and John Johnson",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=fulltext.search:Asma Issa George Mohler and John Johnson&per_page=5",
+        "order": "best matches first",
+        "order_default": true
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W2016644911",
+        "doi": "https://doi.org/10.5339/gcsp.2014.11",
+        "title": "The living aortic valve: From molecules to function",
+        "display_name": "The living aortic valve: From molecules to function",
+        "alternate_titles": [],
+        "relevance_score": 5.702205,
+        "publication_year": 2014,
+        "publication_date": "2014-01-01",
+        "publication_date_precision": "month",
+        "ids": {
+          "openalex": "https://openalex.org/W2016644911",
+          "doi": "https://doi.org/10.5339/gcsp.2014.11",
+          "mag": "2016644911",
+          "pmid": "https://pubmed.ncbi.nlm.nih.gov/25054122",
+          "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/4104380"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.5339/gcsp.2014.11",
+          "doi": "https://doi.org/10.5339/gcsp.2014.11",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.5339/gcsp.2014.11",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764368370",
+            "display_name": "Global Cardiology Science and Practice",
+            "issn_l": "2305-7823",
+            "issn": [
+              "2305-7823"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "doaj",
+              "poland-20",
+              "russia-white-list-3"
+            ],
+            "host_organization": "https://openalex.org/P4310319310",
+            "host_organization_name": "Magdi Yacoub Institute",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319310"
+            ],
+            "host_organization_lineage_names": [
+              "Magdi Yacoub Institute"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Global Cardiology Science and Practice",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W2016644911"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "review",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref",
+          "pubmed"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "diamond",
+          "oa_url": "https://doi.org/10.5339/gcsp.2014.11",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5060235077",
+              "display_name": "Adrian H. Chester",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-7002-1075",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-7002-1075"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210138380",
+                "display_name": "Qatar Cardiovascular Research Center",
+                "ror": "https://ror.org/038vyt185",
+                "country_code": "QA",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I4210138380"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I47508984",
+                "display_name": "Imperial College London",
+                "ror": "https://ror.org/041kmwe10",
+                "country_code": "GB",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I47508984"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I92528248",
+                "display_name": "Qatar Foundation",
+                "ror": "https://ror.org/01cawbq05",
+                "country_code": "QA",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I92528248"
+                ]
+              }
+            ],
+            "countries": [
+              "GB",
+              "QA"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Adrian H. Chester",
+            "raw_affiliation_strings": [
+              "1National Heart and Lung Institute Imperial College London Heart Science Centre Harefield, UK",
+              "2Qatar Cardiovascular Research Center Qatar Foundation Doha, Qatar"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "1National Heart and Lung Institute Imperial College London Heart Science Centre Harefield, UK",
+                "institution_ids": [
+                  "https://openalex.org/I47508984"
+                ]
+              },
+              {
+                "raw_affiliation_string": "2Qatar Cardiovascular Research Center Qatar Foundation Doha, Qatar",
+                "institution_ids": [
+                  "https://openalex.org/I4210138380",
+                  "https://openalex.org/I92528248"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5110759696",
+              "display_name": "Ismaïl El-Hamamsy",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I2800290161",
+                "display_name": "Montreal Heart Institute",
+                "ror": "https://ror.org/03vs03g62",
+                "country_code": "CA",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I2800290161",
+                  "https://openalex.org/I2801902503",
+                  "https://openalex.org/I4210139015",
+                  "https://openalex.org/I4405279980"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ismail El-Hamamsy",
+            "raw_affiliation_strings": [
+              "Montreal Heart Institute Belanger St. East Montreal, Canada"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Montreal Heart Institute Belanger St. East Montreal, Canada",
+                "institution_ids": [
+                  "https://openalex.org/I2800290161"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5008887268",
+              "display_name": "Jonathan Talbot Butcher",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-9309-6296",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-9309-6296"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I205783295",
+                "display_name": "Cornell University",
+                "ror": "https://ror.org/05bnh6r87",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I205783295"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Jonathan T. Butcher",
+            "raw_affiliation_strings": [
+              "Department of Biomedical Engineering Cornel University Ithaca, NY, USA"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Biomedical Engineering Cornel University Ithaca, NY, USA",
+                "institution_ids": [
+                  "https://openalex.org/I205783295"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5111557618",
+              "display_name": "Najma Latif",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-5622-2150",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-5622-2150"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210138380",
+                "display_name": "Qatar Cardiovascular Research Center",
+                "ror": "https://ror.org/038vyt185",
+                "country_code": "QA",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I4210138380"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I47508984",
+                "display_name": "Imperial College London",
+                "ror": "https://ror.org/041kmwe10",
+                "country_code": "GB",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I47508984"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I92528248",
+                "display_name": "Qatar Foundation",
+                "ror": "https://ror.org/01cawbq05",
+                "country_code": "QA",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I92528248"
+                ]
+              }
+            ],
+            "countries": [
+              "GB",
+              "QA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Najma Latif",
+            "raw_affiliation_strings": [
+              "1National Heart and Lung Institute Imperial College London Heart Science Centre Harefield, UK",
+              "2Qatar Cardiovascular Research Center Qatar Foundation Doha, Qatar"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "1National Heart and Lung Institute Imperial College London Heart Science Centre Harefield, UK",
+                "institution_ids": [
+                  "https://openalex.org/I47508984"
+                ]
+              },
+              {
+                "raw_affiliation_string": "2Qatar Cardiovascular Research Center Qatar Foundation Doha, Qatar",
+                "institution_ids": [
+                  "https://openalex.org/I4210138380",
+                  "https://openalex.org/I92528248"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5009432106",
+              "display_name": "Sérgio Bertazzo",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-4889-8190",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-4889-8190"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I47508984",
+                "display_name": "Imperial College London",
+                "ror": "https://ror.org/041kmwe10",
+                "country_code": "GB",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I47508984"
+                ]
+              }
+            ],
+            "countries": [
+              "GB"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Sergio Bertazzo",
+            "raw_affiliation_strings": [
+              "Department of Materials Imperial College London London, UK"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Materials Imperial College London London, UK",
+                "institution_ids": [
+                  "https://openalex.org/I47508984"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5011158638",
+              "display_name": "Magdi Habib Yacoub",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9070-8245",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9070-8245"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210138380",
+                "display_name": "Qatar Cardiovascular Research Center",
+                "ror": "https://ror.org/038vyt185",
+                "country_code": "QA",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I4210138380"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I47508984",
+                "display_name": "Imperial College London",
+                "ror": "https://ror.org/041kmwe10",
+                "country_code": "GB",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I47508984"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I92528248",
+                "display_name": "Qatar Foundation",
+                "ror": "https://ror.org/01cawbq05",
+                "country_code": "QA",
+                "type": "nonprofit",
+                "lineage": [
+                  "https://openalex.org/I92528248"
+                ]
+              }
+            ],
+            "countries": [
+              "GB",
+              "QA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Magdi H. Yacoub",
+            "raw_affiliation_strings": [
+              "1National Heart and Lung Institute Imperial College London Heart Science Centre Harefield, UK",
+              "2Qatar Cardiovascular Research Center Qatar Foundation Doha, Qatar"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "1National Heart and Lung Institute Imperial College London Heart Science Centre Harefield, UK",
+                "institution_ids": [
+                  "https://openalex.org/I47508984"
+                ]
+              },
+              {
+                "raw_affiliation_string": "2Qatar Cardiovascular Research Center Qatar Foundation Doha, Qatar",
+                "institution_ids": [
+                  "https://openalex.org/I4210138380",
+                  "https://openalex.org/I92528248"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 4,
+        "institutions_distinct_count": 5,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5060235077"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I4210138380",
+          "https://openalex.org/I47508984",
+          "https://openalex.org/I92528248"
+        ],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 1.4293,
+        "is_authors_truncated": false,
+        "has_fulltext": true,
+        "cited_by_count": 120,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.8030888,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": {
+          "min": 97,
+          "max": 98
+        },
+        "biblio": {
+          "volume": "2014",
+          "issue": "1",
+          "first_page": "11",
+          "last_page": "11"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10172",
+          "display_name": "Cardiac Valve Diseases and Treatments",
+          "score": 0.8568999767303467,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2705",
+            "display_name": "Cardiology and Cardiovascular Medicine"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10172",
+            "display_name": "Cardiac Valve Diseases and Treatments",
+            "score": 0.8568999767303467,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2705",
+              "display_name": "Cardiology and Cardiovascular Medicine"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T12264",
+            "display_name": "Tissue Engineering and Regenerative Medicine",
+            "score": 0.13819999992847443,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2746",
+              "display_name": "Surgery"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10618",
+            "display_name": "Aortic Disease and Treatment Approaches",
+            "score": 0.0015999999595806003,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2705",
+              "display_name": "Cardiology and Cardiovascular Medicine"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/aortic-valve",
+            "display_name": "aortic valve",
+            "score": 0.9959999918937683
+          },
+          {
+            "id": "https://openalex.org/keywords/valve-biomechanics",
+            "display_name": "valve biomechanics",
+            "score": 0.7789999842643738
+          },
+          {
+            "id": "https://openalex.org/keywords/hemodynamic-stress",
+            "display_name": "hemodynamic stress",
+            "score": 0.6510000228881836
+          },
+          {
+            "id": "https://openalex.org/keywords/valve-durability",
+            "display_name": "valve durability",
+            "score": 0.7260000109672546
+          },
+          {
+            "id": "https://openalex.org/keywords/aortic-valve-replacement",
+            "display_name": "aortic valve replacement",
+            "score": 0.7260000109672546
+          },
+          {
+            "id": "https://openalex.org/keywords/tissue-engineering",
+            "display_name": "tissue engineering",
+            "score": 0.6850000023841858
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C2780714102",
+            "wikidata": "https://www.wikidata.org/wiki/Q616071",
+            "display_name": "Aortic valve",
+            "level": 2,
+            "score": 0.6845656037330627
+          },
+          {
+            "id": "https://openalex.org/C71924100",
+            "wikidata": "https://www.wikidata.org/wiki/Q11190",
+            "display_name": "Medicine",
+            "level": 0,
+            "score": 0.5420885682106018
+          },
+          {
+            "id": "https://openalex.org/C2776229121",
+            "wikidata": "https://www.wikidata.org/wiki/Q215620",
+            "display_name": "Heart valve",
+            "level": 2,
+            "score": 0.5156301259994507
+          },
+          {
+            "id": "https://openalex.org/C164705383",
+            "wikidata": "https://www.wikidata.org/wiki/Q10379",
+            "display_name": "Cardiology",
+            "level": 1,
+            "score": 0.5016605854034424
+          },
+          {
+            "id": "https://openalex.org/C126322002",
+            "wikidata": "https://www.wikidata.org/wiki/Q11180",
+            "display_name": "Internal medicine",
+            "level": 1,
+            "score": 0.3959794342517853
+          }
+        ],
+        "mesh": [],
+        "locations_count": 6,
+        "locations": [
+          {
+            "id": "doi:10.5339/gcsp.2014.11",
+            "doi": "https://doi.org/10.5339/gcsp.2014.11",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.5339/gcsp.2014.11",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S2764368370",
+              "display_name": "Global Cardiology Science and Practice",
+              "issn_l": "2305-7823",
+              "issn": [
+                "2305-7823"
+              ],
+              "is_oa": true,
+              "is_in_doaj": true,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "doaj",
+                "poland-20",
+                "russia-white-list-3"
+              ],
+              "host_organization": "https://openalex.org/P4310319310",
+              "host_organization_name": "Magdi Yacoub Institute",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319310"
+              ],
+              "host_organization_lineage_names": [
+                "Magdi Yacoub Institute"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Global Cardiology Science and Practice",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:pubmedcentral.nih.gov:4104380",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104380/",
+            "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104380/pdf/",
+            "source": {
+              "id": "https://openalex.org/S2764455111",
+              "display_name": "PubMed Central",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1299303238",
+              "host_organization_name": "National Institutes of Health",
+              "host_organization_lineage": [
+                "https://openalex.org/I1299303238"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Glob Cardiol Sci Pract",
+            "raw_type": "Text"
+          },
+          {
+            "id": "pmid:25054122",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/25054122",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306525036",
+              "display_name": "PubMed",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1299303238",
+              "host_organization_name": "National Institutes of Health",
+              "host_organization_lineage": [
+                "https://openalex.org/I1299303238"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Global cardiology science & practice",
+            "raw_type": "Journal Article"
+          },
+          {
+            "id": "pmh:oai:eprints.ucl.ac.uk.OAI2:1505246",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "http://discovery.ucl.ac.uk/1505246/",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306400024",
+              "display_name": "UCL Discovery (University College London)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I45129253",
+              "host_organization_name": "University College London",
+              "host_organization_lineage": [
+                "https://openalex.org/I45129253"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Glob Cardiol Sci Pract , 2014 (1) pp. 52-77. (2014)",
+            "raw_type": "Article"
+          },
+          {
+            "id": "pmh:oai:spiral.imperial.ac.uk:10044/1/29571",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "http://hdl.handle.net/10044/1/29571",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306401396",
+              "display_name": "Spiral (Imperial College London)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I47508984",
+              "host_organization_name": "Imperial College London",
+              "host_organization_lineage": [
+                "https://openalex.org/I47508984"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "77",
+            "raw_type": "Journal Article"
+          },
+          {
+            "id": "pmh:oai:CiteSeerX.psu:10.1.1.811.7227",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.811.7227",
+            "pdf_url": null,
+            "source": null,
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "ftp://ftp.ncbi.nlm.nih.gov/pub/pmc/be/37/gcsp-2014-052.PMC4104380.pdf",
+            "raw_type": "text"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.5339/gcsp.2014.11",
+          "doi": "https://doi.org/10.5339/gcsp.2014.11",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.5339/gcsp.2014.11",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764368370",
+            "display_name": "Global Cardiology Science and Practice",
+            "issn_l": "2305-7823",
+            "issn": [
+              "2305-7823"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "doaj",
+              "poland-20",
+              "russia-white-list-3"
+            ],
+            "host_organization": "https://openalex.org/P4310319310",
+            "host_organization_name": "Magdi Yacoub Institute",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319310"
+            ],
+            "host_organization_lineage_names": [
+              "Magdi Yacoub Institute"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Global Cardiology Science and Practice",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [
+          {
+            "id": "https://metadata.un.org/sdg/3",
+            "display_name": "Good health and well-being",
+            "score": 0.5683000087738037
+          }
+        ],
+        "study_designs": [],
+        "awards": [
+          {
+            "id": "https://openalex.org/G1945723004",
+            "display_name": "Biomechanical regulation of valvulogenesis",
+            "funder_award_id": "R01HL110328",
+            "funder_id": "https://openalex.org/F4320337338",
+            "funder_display_name": "National Heart, Lung, and Blood Institute"
+          }
+        ],
+        "funders": [
+          {
+            "id": "https://openalex.org/F4320337338",
+            "display_name": "National Heart, Lung, and Blood Institute",
+            "ror": "https://ror.org/012pb6c26"
+          }
+        ],
+        "has_content": {
+          "pdf": true,
+          "grobid_xml": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W2016644911.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W2016644911.grobid-xml"
+        },
+        "referenced_works_count": 177,
+        "referenced_works": [
+          "https://openalex.org/W4658619",
+          "https://openalex.org/W19217443",
+          "https://openalex.org/W40882002",
+          "https://openalex.org/W57904682",
+          "https://openalex.org/W66976633",
+          "https://openalex.org/W103096979",
+          "https://openalex.org/W196835504",
+          "https://openalex.org/W250355193",
+          "https://openalex.org/W1509578353",
+          "https://openalex.org/W1529623919",
+          "https://openalex.org/W1530480609",
+          "https://openalex.org/W1570267305",
+          "https://openalex.org/W1625630534",
+          "https://openalex.org/W1824991881",
+          "https://openalex.org/W1936770188",
+          "https://openalex.org/W1955701221",
+          "https://openalex.org/W1963483392",
+          "https://openalex.org/W1964769195",
+          "https://openalex.org/W1967483573",
+          "https://openalex.org/W1968152818",
+          "https://openalex.org/W1968732273",
+          "https://openalex.org/W1971387446",
+          "https://openalex.org/W1971510126",
+          "https://openalex.org/W1973239027",
+          "https://openalex.org/W1974857224",
+          "https://openalex.org/W1975950260",
+          "https://openalex.org/W1976268048",
+          "https://openalex.org/W1979617511",
+          "https://openalex.org/W1980165205",
+          "https://openalex.org/W1981471190",
+          "https://openalex.org/W1984096144",
+          "https://openalex.org/W1990450739",
+          "https://openalex.org/W1990505549",
+          "https://openalex.org/W1991888662",
+          "https://openalex.org/W1994703716",
+          "https://openalex.org/W1997590090",
+          "https://openalex.org/W1997984433",
+          "https://openalex.org/W1998866899",
+          "https://openalex.org/W1999133914",
+          "https://openalex.org/W2000865482",
+          "https://openalex.org/W2003285968",
+          "https://openalex.org/W2003959047",
+          "https://openalex.org/W2004052349",
+          "https://openalex.org/W2005692673",
+          "https://openalex.org/W2005893713",
+          "https://openalex.org/W2007061495",
+          "https://openalex.org/W2007168660",
+          "https://openalex.org/W2007442673",
+          "https://openalex.org/W2008555822",
+          "https://openalex.org/W2009054378",
+          "https://openalex.org/W2010866783",
+          "https://openalex.org/W2011036055",
+          "https://openalex.org/W2012073619",
+          "https://openalex.org/W2012644373",
+          "https://openalex.org/W2012669950",
+          "https://openalex.org/W2013859018",
+          "https://openalex.org/W2016036581",
+          "https://openalex.org/W2016637403",
+          "https://openalex.org/W2020559241",
+          "https://openalex.org/W2021160320",
+          "https://openalex.org/W2021554725",
+          "https://openalex.org/W2022653517",
+          "https://openalex.org/W2025938052",
+          "https://openalex.org/W2026528246",
+          "https://openalex.org/W2027479515",
+          "https://openalex.org/W2027746569",
+          "https://openalex.org/W2031894700",
+          "https://openalex.org/W2032535848",
+          "https://openalex.org/W2034727196",
+          "https://openalex.org/W2035536816",
+          "https://openalex.org/W2036174481",
+          "https://openalex.org/W2037795529",
+          "https://openalex.org/W2038900568",
+          "https://openalex.org/W2039182800",
+          "https://openalex.org/W2040513651",
+          "https://openalex.org/W2042525400",
+          "https://openalex.org/W2045577258",
+          "https://openalex.org/W2045578180",
+          "https://openalex.org/W2047368989",
+          "https://openalex.org/W2048977489",
+          "https://openalex.org/W2051026229",
+          "https://openalex.org/W2051344562",
+          "https://openalex.org/W2051398299",
+          "https://openalex.org/W2052766715",
+          "https://openalex.org/W2054094872",
+          "https://openalex.org/W2054844811",
+          "https://openalex.org/W2055268224",
+          "https://openalex.org/W2058797108",
+          "https://openalex.org/W2059041221",
+          "https://openalex.org/W2059082931",
+          "https://openalex.org/W2059122391",
+          "https://openalex.org/W2059822443",
+          "https://openalex.org/W2060397934",
+          "https://openalex.org/W2060877230",
+          "https://openalex.org/W2061386539",
+          "https://openalex.org/W2063512204",
+          "https://openalex.org/W2064254741",
+          "https://openalex.org/W2066703419",
+          "https://openalex.org/W2067062055",
+          "https://openalex.org/W2071145526",
+          "https://openalex.org/W2071477857",
+          "https://openalex.org/W2073661664",
+          "https://openalex.org/W2073982480",
+          "https://openalex.org/W2075099594",
+          "https://openalex.org/W2077709091",
+          "https://openalex.org/W2079312626",
+          "https://openalex.org/W2082082688",
+          "https://openalex.org/W2082119208",
+          "https://openalex.org/W2085039460",
+          "https://openalex.org/W2087930036",
+          "https://openalex.org/W2088806472",
+          "https://openalex.org/W2088825224",
+          "https://openalex.org/W2088877001",
+          "https://openalex.org/W2089247555",
+          "https://openalex.org/W2089662907",
+          "https://openalex.org/W2092566787",
+          "https://openalex.org/W2094391275",
+          "https://openalex.org/W2095410686",
+          "https://openalex.org/W2099708939",
+          "https://openalex.org/W2100272414",
+          "https://openalex.org/W2102103202",
+          "https://openalex.org/W2103029322",
+          "https://openalex.org/W2104974378",
+          "https://openalex.org/W2105268475",
+          "https://openalex.org/W2109611034",
+          "https://openalex.org/W2110990603",
+          "https://openalex.org/W2111090017",
+          "https://openalex.org/W2113836385",
+          "https://openalex.org/W2114882059",
+          "https://openalex.org/W2115401766",
+          "https://openalex.org/W2115676371",
+          "https://openalex.org/W2115762764",
+          "https://openalex.org/W2121846875",
+          "https://openalex.org/W2123115029",
+          "https://openalex.org/W2125332169",
+          "https://openalex.org/W2125569116",
+          "https://openalex.org/W2126087366",
+          "https://openalex.org/W2126618234",
+          "https://openalex.org/W2126836757",
+          "https://openalex.org/W2128316931",
+          "https://openalex.org/W2130081638",
+          "https://openalex.org/W2131542696",
+          "https://openalex.org/W2131672223",
+          "https://openalex.org/W2131787811",
+          "https://openalex.org/W2134339170",
+          "https://openalex.org/W2135977565",
+          "https://openalex.org/W2136639644",
+          "https://openalex.org/W2136907284",
+          "https://openalex.org/W2137351695",
+          "https://openalex.org/W2139430471",
+          "https://openalex.org/W2140567864",
+          "https://openalex.org/W2142698335",
+          "https://openalex.org/W2143837955",
+          "https://openalex.org/W2143860165",
+          "https://openalex.org/W2145319683",
+          "https://openalex.org/W2146635117",
+          "https://openalex.org/W2148318841",
+          "https://openalex.org/W2149968632",
+          "https://openalex.org/W2150050975",
+          "https://openalex.org/W2152877348",
+          "https://openalex.org/W2154565413",
+          "https://openalex.org/W2155939240",
+          "https://openalex.org/W2158138986",
+          "https://openalex.org/W2158325787",
+          "https://openalex.org/W2158378290",
+          "https://openalex.org/W2159776277",
+          "https://openalex.org/W2162677827",
+          "https://openalex.org/W2163483931",
+          "https://openalex.org/W2164880055",
+          "https://openalex.org/W2166235205",
+          "https://openalex.org/W2167149037",
+          "https://openalex.org/W2167320377",
+          "https://openalex.org/W2167744079",
+          "https://openalex.org/W2170326026",
+          "https://openalex.org/W2171108436",
+          "https://openalex.org/W2345695534",
+          "https://openalex.org/W2461667807"
+        ],
+        "related_works": [
+          "https://openalex.org/W2546795204",
+          "https://openalex.org/W1538169546",
+          "https://openalex.org/W130278922",
+          "https://openalex.org/W2918461077",
+          "https://openalex.org/W2231269072",
+          "https://openalex.org/W1985115731",
+          "https://openalex.org/W2021378819",
+          "https://openalex.org/W3087917696",
+          "https://openalex.org/W821403531"
+        ],
+        "abstract_inverted_index": {
+          "The": [
+            0,
+            135
+          ],
+          "aortic": [
+            1,
+            40,
+            103,
+            146
+          ],
+          "valve": [
+            2,
+            41,
+            104,
+            141,
+            147,
+            163
+          ],
+          "lies": [
+            3
+          ],
+          "in": [
+            4,
+            26,
+            51,
+            80,
+            87,
+            143
+          ],
+          "a": [
+            5,
+            12,
+            48,
+            61,
+            84,
+            110,
+            139
+          ],
+          "unique": [
+            6
+          ],
+          "hemodynamic": [
+            7
+          ],
+          "environment,": [
+            8,
+            38
+          ],
+          "one": [
+            9
+          ],
+          "characterized": [
+            10,
+            108
+          ],
+          "by": [
+            11
+          ],
+          "range": [
+            13
+          ],
+          "of": [
+            14,
+            54,
+            63,
+            83,
+            90,
+            138,
+            156,
+            177
+          ],
+          "stresses": [
+            15
+          ],
+          "(shear": [
+            16
+          ],
+          "stress,": [
+            17
+          ],
+          "bending": [
+            18
+          ],
+          "forces,": [
+            19
+          ],
+          "loading": [
+            20
+          ],
+          "forces": [
+            21
+          ],
+          "and": [
+            22,
+            28,
+            43,
+            93,
+            99,
+            123,
+            128
+          ],
+          "strain)": [
+            23
+          ],
+          "that": [
+            24,
+            75
+          ],
+          "vary": [
+            25
+          ],
+          "intensity": [
+            27
+          ],
+          "direction": [
+            29
+          ],
+          "throughout": [
+            30
+          ],
+          "the": [
+            31,
+            39,
+            52,
+            81,
+            88,
+            102,
+            115,
+            154,
+            170,
+            174,
+            178
+          ],
+          "cardiac": [
+            32
+          ],
+          "cycle.": [
+            33
+          ],
+          "Yet,": [
+            34
+          ],
+          "despite": [
+            35
+          ],
+          "its": [
+            36,
+            91,
+            120,
+            132
+          ],
+          "changing": [
+            37
+          ],
+          "opens": [
+            42
+          ],
+          "closes": [
+            44
+          ],
+          "over": [
+            45,
+            60
+          ],
+          "100,000": [
+            46
+          ],
+          "times": [
+            47
+          ],
+          "day": [
+            49
+          ],
+          "and,": [
+            50
+          ],
+          "majority": [
+            53
+          ],
+          "human": [
+            55
+          ],
+          "beings,": [
+            56
+          ],
+          "will": [
+            57
+          ],
+          "function": [
+            58
+          ],
+          "normally": [
+            59
+          ],
+          "lifespan": [
+            62
+          ],
+          "70-90": [
+            64
+          ],
+          "years.": [
+            65
+          ],
+          "Until": [
+            66
+          ],
+          "relatively": [
+            67
+          ],
+          "recently": [
+            68
+          ],
+          "heart": [
+            69,
+            162
+          ],
+          "valves": [
+            70
+          ],
+          "were": [
+            71
+          ],
+          "considered": [
+            72
+          ],
+          "passive": [
+            73,
+            129
+          ],
+          "structures": [
+            74
+          ],
+          "play": [
+            76
+          ],
+          "no": [
+            77
+          ],
+          "active": [
+            78,
+            127
+          ],
+          "role": [
+            79
+          ],
+          "functioning": [
+            82,
+            176
+          ],
+          "valve,": [
+            85
+          ],
+          "or": [
+            86
+          ],
+          "maintenance": [
+            89
+          ],
+          "integrity": [
+            92
+          ],
+          "durability.": [
+            94
+          ],
+          "However,": [
+            95
+          ],
+          "through": [
+            96,
+            126
+          ],
+          "clinical": [
+            97,
+            136
+          ],
+          "experience": [
+            98
+          ],
+          "basic": [
+            100
+          ],
+          "research": [
+            101
+          ],
+          "can": [
+            105
+          ],
+          "now": [
+            106
+          ],
+          "be": [
+            107
+          ],
+          "as": [
+            109
+          ],
+          "living,": [
+            111
+          ],
+          "dynamic": [
+            112
+          ],
+          "organ": [
+            113
+          ],
+          "with": [
+            114
+          ],
+          "capacity": [
+            116
+          ],
+          "to": [
+            117,
+            119,
+            160,
+            172
+          ],
+          "adapt": [
+            118
+          ],
+          "complex": [
+            121,
+            175
+          ],
+          "mechanical": [
+            122
+          ],
+          "biomechanical": [
+            124
+          ],
+          "environment": [
+            125
+          ],
+          "communication": [
+            130
+          ],
+          "between": [
+            131
+          ],
+          "constituent": [
+            133
+          ],
+          "parts.": [
+            134
+          ],
+          "relevance": [
+            137
+          ],
+          "living": [
+            140,
+            166
+          ],
+          "substitute": [
+            142
+          ],
+          "patients": [
+            144
+          ],
+          "requiring": [
+            145
+          ],
+          "replacement": [
+            148
+          ],
+          "has": [
+            149
+          ],
+          "been": [
+            150
+          ],
+          "confirmed.": [
+            151
+          ],
+          "This": [
+            152
+          ],
+          "highlights": [
+            153
+          ],
+          "importance": [
+            155
+          ],
+          "using": [
+            157
+          ],
+          "tissue": [
+            158
+          ],
+          "engineering": [
+            159
+          ],
+          "develop": [
+            161
+          ],
+          "substitutes": [
+            164
+          ],
+          "containing": [
+            165
+          ],
+          "cells": [
+            167
+          ],
+          "which": [
+            168
+          ],
+          "have": [
+            169
+          ],
+          "ability": [
+            171
+          ],
+          "assume": [
+            173
+          ],
+          "native": [
+            179
+          ],
+          "valve.": [
+            180
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2016644911",
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 8
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 14
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 10
+          },
+          {
+            "year": 2023,
+            "cited_by_count": 13
+          },
+          {
+            "year": 2022,
+            "cited_by_count": 6
+          },
+          {
+            "year": 2021,
+            "cited_by_count": 9
+          },
+          {
+            "year": 2020,
+            "cited_by_count": 15
+          },
+          {
+            "year": 2019,
+            "cited_by_count": 9
+          },
+          {
+            "year": 2018,
+            "cited_by_count": 9
+          },
+          {
+            "year": 2017,
+            "cited_by_count": 6
+          },
+          {
+            "year": 2016,
+            "cited_by_count": 11
+          },
+          {
+            "year": 2015,
+            "cited_by_count": 9
+          },
+          {
+            "year": 2014,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-21T08:40:32.006807",
+        "created_date": "2016-06-24T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W7171958029",
+        "doi": "https://doi.org/10.1016/j.jwb.2026.101731",
+        "title": "The New GLOBE Project Integrative Model of Outstanding Leadership: A Springboard for Large-Scale Comparative Research in 134 Societies",
+        "display_name": "The New GLOBE Project Integrative Model of Outstanding Leadership: A Springboard for Large-Scale Comparative Research in 134 Societies",
+        "alternate_titles": [],
+        "relevance_score": 3.3919077,
+        "publication_year": 2026,
+        "publication_date": "2026-07-31",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W7171958029",
+          "doi": "https://doi.org/10.1016/j.jwb.2026.101731"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.1016/j.jwb.2026.101731",
+          "doi": "https://doi.org/10.1016/j.jwb.2026.101731",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1016/j.jwb.2026.101731",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S143995394",
+            "display_name": "Journal of World Business",
+            "issn_l": "1090-9516",
+            "issn": [
+              "1090-9516",
+              "1878-5573"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "abdc-a-star",
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "erih-plus",
+              "fnege-1",
+              "jufo-3",
+              "norway-2",
+              "poland-140",
+              "russia-white-list-1",
+              "vabb-shw",
+              "xinrui-top"
+            ],
+            "host_organization": "https://openalex.org/P4310320990",
+            "host_organization_name": "Elsevier BV",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320990"
+            ],
+            "host_organization_lineage_names": [
+              "Elsevier BV"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc",
+          "license_id": "https://openalex.org/licenses/cc-by-nc",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of World Business",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W7171958029"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "crossref"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "hybrid",
+          "oa_url": "https://doi.org/10.1016/j.jwb.2026.101731",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5021378233",
+              "display_name": "Richard Donald Cotton",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-8584-8873",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-8584-8873"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I212119943",
+                "display_name": "University of Victoria",
+                "ror": "https://ror.org/04s5mat29",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I212119943"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Rick Cotton",
+            "raw_affiliation_strings": [
+              "University of Victoria, Gustavson School of Business, PO Box 1700 STN CSC, Victoria, BC, V8W 2Y2, Canada"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0002-8584-8873",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Victoria, Gustavson School of Business, PO Box 1700 STN CSC, Victoria, BC, V8W 2Y2, Canada",
+                "institution_ids": [
+                  "https://openalex.org/I212119943"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5041265404",
+              "display_name": "Mansour Javidan",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-5885-7697",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-5885-7697"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I55732556",
+                "display_name": "Arizona State University",
+                "ror": "https://ror.org/03efmqc40",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I55732556"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mansour Javidan",
+            "raw_affiliation_strings": [
+              "Thunderbird School of Global Management, Arizona State University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Thunderbird School of Global Management, Arizona State University",
+                "institution_ids": [
+                  "https://openalex.org/I55732556"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5062897220",
+              "display_name": "Carolyn P. Egri",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-4357-1033",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-4357-1033"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I18014758",
+                "display_name": "Simon Fraser University",
+                "ror": "https://ror.org/0213rcc28",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [
+              {
+                "id": "https://openalex.org/contributor-roles/conceptualization",
+                "display_name": "Conceptualization"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/data-curation",
+                "display_name": "Data curation"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/formal-analysis",
+                "display_name": "Formal analysis"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/funding-acquisition",
+                "display_name": "Funding acquisition"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/investigation",
+                "display_name": "Investigation"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/methodology",
+                "display_name": "Methodology"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/project-administration",
+                "display_name": "Project administration"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/resources",
+                "display_name": "Resources"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/validation",
+                "display_name": "Validation"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/visualization",
+                "display_name": "Visualization"
+              },
+              {
+                "id": "https://openalex.org/contributor-roles/writing-review-editing",
+                "display_name": "Writing – review & editing"
+              }
+            ],
+            "raw_author_name": "Carolyn P. Egri",
+            "raw_affiliation_strings": [
+              "Beedie School of Business, Simon Fraser University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Beedie School of Business, Simon Fraser University",
+                "institution_ids": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5034611416",
+              "display_name": "Peter W. Dorfman",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I10052268",
+                "display_name": "New Mexico State University",
+                "ror": "https://ror.org/00hpz7z43",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I10052268"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Peter W. Dorfman",
+            "raw_affiliation_strings": [
+              "New Mexico State University (Emeritus)"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "New Mexico State University (Emeritus)",
+                "institution_ids": [
+                  "https://openalex.org/I10052268"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5086614320",
+              "display_name": "Amanda Bullough",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-4842-5254",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-4842-5254"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I86501945",
+                "display_name": "University of Delaware",
+                "ror": "https://ror.org/01sbq1a82",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I86501945"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Amanda Bullough",
+            "raw_affiliation_strings": [
+              "University of Delaware"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0003-4842-5254",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Delaware",
+                "institution_ids": [
+                  "https://openalex.org/I86501945"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5074836447",
+              "display_name": "Anirban Kar",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9445-0405",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9445-0405"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I192455969",
+                "display_name": "York University",
+                "ror": "https://ror.org/05fq50484",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I192455969"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Anirban Kar",
+            "raw_affiliation_strings": [
+              "York University"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0001-9445-0405",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "York University",
+                "institution_ids": [
+                  "https://openalex.org/I192455969"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5091512022",
+              "display_name": "Medha Satish Kumar",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I18014758",
+                "display_name": "Simon Fraser University",
+                "ror": "https://ror.org/0213rcc28",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Medha Satish Kumar",
+            "raw_affiliation_strings": [
+              "Beedie School of Business, Simon Fraser University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Beedie School of Business, Simon Fraser University",
+                "institution_ids": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5012885154",
+              "display_name": "Stacey R. Fitzsimmons",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-7401-323X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-7401-323X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I212119943",
+                "display_name": "University of Victoria",
+                "ror": "https://ror.org/04s5mat29",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I212119943"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Stacey Fitzsimmons",
+            "raw_affiliation_strings": [
+              "University of Victoria, Gustavson School of Business, PO Box 1700 STN CSC, Victoria, BC, V8W 2Y2, Canada"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0002-7401-323X",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Victoria, Gustavson School of Business, PO Box 1700 STN CSC, Victoria, BC, V8W 2Y2, Canada",
+                "institution_ids": [
+                  "https://openalex.org/I212119943"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5060103559",
+              "display_name": "Mila Borislavova Lazarova",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-7865-4790",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-7865-4790"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I18014758",
+                "display_name": "Simon Fraser University",
+                "ror": "https://ror.org/0213rcc28",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mila Lazarova",
+            "raw_affiliation_strings": [
+              "Beedie School of Business, Simon Fraser University"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0001-7865-4790",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Beedie School of Business, Simon Fraser University",
+                "institution_ids": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5042522852",
+              "display_name": "Ali Dastmalchian",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I18014758",
+                "display_name": "Simon Fraser University",
+                "ror": "https://ror.org/0213rcc28",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ali Dastmalchian",
+            "raw_affiliation_strings": [
+              "Beedie School of Business, Simon Fraser University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Beedie School of Business, Simon Fraser University",
+                "institution_ids": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5143016748",
+              "display_name": "Rick Cotton",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I212119943",
+                "display_name": "University of Victoria",
+                "ror": "https://ror.org/04s5mat29",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I212119943"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Rick Cotton",
+            "raw_affiliation_strings": [
+              "University of Victoria, Gustavson School of Business, PO Box 1700 STN CSC, Victoria, BC, V8W 2Y2, Canada"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Victoria, Gustavson School of Business, PO Box 1700 STN CSC, Victoria, BC, V8W 2Y2, Canada",
+                "institution_ids": [
+                  "https://openalex.org/I212119943"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5041265404",
+              "display_name": "Mansour Javidan",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-5885-7697",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-5885-7697"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I55732556",
+                "display_name": "Arizona State University",
+                "ror": "https://ror.org/03efmqc40",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I55732556"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mansour Javidan",
+            "raw_affiliation_strings": [
+              "Thunderbird School of Global Management, Arizona State University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Thunderbird School of Global Management, Arizona State University",
+                "institution_ids": [
+                  "https://openalex.org/I55732556"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5062897220",
+              "display_name": "Carolyn P. Egri",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-4357-1033",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-4357-1033"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I18014758",
+                "display_name": "Simon Fraser University",
+                "ror": "https://ror.org/0213rcc28",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Carolyn Egri",
+            "raw_affiliation_strings": [
+              "Beedie School of Business, Simon Fraser University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Beedie School of Business, Simon Fraser University",
+                "institution_ids": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5034611416",
+              "display_name": "Peter W. Dorfman",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I10052268",
+                "display_name": "New Mexico State University",
+                "ror": "https://ror.org/00hpz7z43",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I10052268"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Peter W. Dorfman",
+            "raw_affiliation_strings": [
+              "New Mexico State University (Emeritus)"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "New Mexico State University (Emeritus)",
+                "institution_ids": [
+                  "https://openalex.org/I10052268"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5086614320",
+              "display_name": "Amanda Bullough",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-4842-5254",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-4842-5254"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I86501945",
+                "display_name": "University of Delaware",
+                "ror": "https://ror.org/01sbq1a82",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I86501945"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Amanda Bullough",
+            "raw_affiliation_strings": [
+              "University of Delaware"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Delaware",
+                "institution_ids": [
+                  "https://openalex.org/I86501945"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5074836447",
+              "display_name": "Anirban Kar",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9445-0405",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9445-0405"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I192455969",
+                "display_name": "York University",
+                "ror": "https://ror.org/05fq50484",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I192455969"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Anirban Kar",
+            "raw_affiliation_strings": [
+              "York University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "York University",
+                "institution_ids": [
+                  "https://openalex.org/I192455969"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5091512022",
+              "display_name": "Medha Satish Kumar",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I18014758",
+                "display_name": "Simon Fraser University",
+                "ror": "https://ror.org/0213rcc28",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Medha Satish Kumar",
+            "raw_affiliation_strings": [
+              "Beedie School of Business, Simon Fraser University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Beedie School of Business, Simon Fraser University",
+                "institution_ids": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5141069827",
+              "display_name": "Stacey Fitzsimmons",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I212119943",
+                "display_name": "University of Victoria",
+                "ror": "https://ror.org/04s5mat29",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I212119943"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Stacey Fitzsimmons",
+            "raw_affiliation_strings": [
+              "University of Victoria, Gustavson School of Business, PO Box 1700 STN CSC, Victoria, BC, V8W 2Y2, Canada"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Victoria, Gustavson School of Business, PO Box 1700 STN CSC, Victoria, BC, V8W 2Y2, Canada",
+                "institution_ids": [
+                  "https://openalex.org/I212119943"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5144630231",
+              "display_name": "Mila Lazarova",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I18014758",
+                "display_name": "Simon Fraser University",
+                "ror": "https://ror.org/0213rcc28",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mila Lazarova",
+            "raw_affiliation_strings": [
+              "Beedie School of Business, Simon Fraser University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Beedie School of Business, Simon Fraser University",
+                "institution_ids": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5042522852",
+              "display_name": "Ali Dastmalchian",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I18014758",
+                "display_name": "Simon Fraser University",
+                "ror": "https://ror.org/0213rcc28",
+                "country_code": "CA",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ],
+            "countries": [
+              "CA"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ali Dastmalchian",
+            "raw_affiliation_strings": [
+              "Beedie School of Business, Simon Fraser University"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Beedie School of Business, Simon Fraser University",
+                "institution_ids": [
+                  "https://openalex.org/I18014758"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5056141263",
+              "display_name": "Anton Grobler",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-3017-3247",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-3017-3247"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Anton Grobler",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5113360501",
+              "display_name": "Heather M. McGregor",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Heather McGregor",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5048445372",
+              "display_name": "Sandhya Sastry",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Sandhya Sastry",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150329267",
+              "display_name": "Sophia Schwer",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Sophia Schwer",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150086964",
+              "display_name": "Michel Hermans",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Michel Hermans",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5038261260",
+              "display_name": "Camelia Ilie",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-5737-6493",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-5737-6493"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Camelia Ilie",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5053036531",
+              "display_name": "Ella Ruth Anaya",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-7514-1519",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-7514-1519"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ella Ruth Anaya",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150371799",
+              "display_name": "Manuel de Sousa Aroso",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Manuel de Sousa Aroso",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5143704363",
+              "display_name": "Maria Constanza Aguilar Bustamante",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Maria Constanza Aguilar Bustamante",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5022959127",
+              "display_name": "Mireia Las Heras",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-7509-8669",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-7509-8669"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mireia Las Heras",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5039707617",
+              "display_name": "Jasenko Ljubica",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-6078-1468",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-6078-1468"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Jasenko Ljubica",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5084987632",
+              "display_name": "Eimear Nolan",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9282-8873",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9282-8873"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Eimear Nolan",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5081010059",
+              "display_name": "Minna Marinova Paunova",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-0682-8939",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-0682-8939"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Minna Paunova",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5044290434",
+              "display_name": "Majdi Anwar Quttainah",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-6280-1060",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-6280-1060"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Majdi Anwar Quttainah",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5069710294",
+              "display_name": "Mladen Adamovic",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-4697-505X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-4697-505X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mladen Adamovic",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5042337629",
+              "display_name": "Ifedapo Adeleye",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-2370-4911",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-2370-4911"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ifedapo Adeleye",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5141062317",
+              "display_name": "Rawia Ahmed",
+              "type": null,
+              "orcid": "https://orcid.org/0009-0005-0915-8247",
+              "observed_orcids": [
+                "https://orcid.org/0009-0005-0915-8247"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Rawia Ahmed",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5040126415",
+              "display_name": "Eda Aksoy",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-1028-3713",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-1028-3713"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Eda Aksoy",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150375675",
+              "display_name": "Anastasija Akulenko",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Anastasija Akulenko",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5026898838",
+              "display_name": "Walter Akuno",
+              "type": null,
+              "orcid": "https://orcid.org/0009-0008-9183-3281",
+              "observed_orcids": [
+                "https://orcid.org/0009-0008-9183-3281"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Walter Akuno",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5012314167",
+              "display_name": "Alexis Abodohoui",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-8743-3559",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-8743-3559"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Alexis Abodohoui",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5014110074",
+              "display_name": "Abdelrahman Zaid Alhadhrami",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Abdelrahman Zaid Alhadhrami",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150381925",
+              "display_name": "Essam Asaad Mohsen Alkaabi",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Issam Asaad Al-Kaabi",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5053668765",
+              "display_name": "Buthina Ziead Alobidyeen",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9333-8796",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9333-8796"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Buthina Alobidyeen",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5055817232",
+              "display_name": "Ilan Alon",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-6927-593X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-6927-593X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ilan Alon",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5038141031",
+              "display_name": "Sara Alshareef",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-5593-7720",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-5593-7720"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Sara Alshareef",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5030631089",
+              "display_name": "Marina Altschul",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Marina Altschul",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150293355",
+              "display_name": "Karina Michelle Lazcano Álvarez",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Karina Michelle Lazcano Alvarez",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5046868717",
+              "display_name": "Wolfgang Amann",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-5729-3578",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-5729-3578"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Wolfgang Amann",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5016110324",
+              "display_name": "Grace Abban-Ampiah",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-1872-769X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-1872-769X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Grace Abban-Ampiah",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150108549",
+              "display_name": "Eric Ananba",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Eric Noel Ananba Ehongo",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5117538270",
+              "display_name": "Naima Andleeb",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Naima Andleeb",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5051432289",
+              "display_name": "Maike Andresen",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9073-4849",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9073-4849"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Maike Andresen",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5005099340",
+              "display_name": "Yetunde Anibaba",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-0503-2736",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-0503-2736"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Yetunde Anibaba",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5027642746",
+              "display_name": "Mirko Antino",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-7578-4899",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-7578-4899"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mirko Antino",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5028604053",
+              "display_name": "Madara Apsalone",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Madara Apsalone",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150214537",
+              "display_name": "Muzaffar Aripkhodjaev",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Muzaffar Aripkhodjaev",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5084293786",
+              "display_name": "Neal Mark Ashkanasy",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-6422-1425",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-6422-1425"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Neal M. Ashkanasy",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150098496",
+              "display_name": "Nurlan Atabaev",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Nurlan Atabaev",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5070187722",
+              "display_name": "Samer Atallah",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-4059-4603",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-4059-4603"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Samer Atallah",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5147216937",
+              "display_name": "Sulaiman Olusegun Atiku",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Sulaiman Olusegun Atiku",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5051701385",
+              "display_name": "Amer Ali Al‐Atwi",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-1799-0066",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-1799-0066"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Amer Ali Al-Atwi",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5013715554",
+              "display_name": "Werner Auer‐Rizzi",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Werner Auer-Rizzi",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150398947",
+              "display_name": "Asma Ayari",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Asma Ayari",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150190654",
+              "display_name": "Raghib Azizi",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Raghib Azizi",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5041046686",
+              "display_name": "Alexandre Anatolievich Bachkirov",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-1367-1108",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-1367-1108"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Alexandre Anatolievich Bachkirov",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150123183",
+              "display_name": "Nick Bacon",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Nicolas Bacon",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150105317",
+              "display_name": "Turkay Bagirova",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Turkay Bagirova",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5108507449",
+              "display_name": "Peter K. Baguma",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-9459-7666",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-9459-7666"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Peter Baguma",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5078615852",
+              "display_name": "Gyula Bakacsi",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-5292-2865",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-5292-2865"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Gyula Bakacsi",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5077520330",
+              "display_name": "Vladimir Bakrač",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-8744-993X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-8744-993X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Vladimir Bakrac",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5058858998",
+              "display_name": "Rhoda Cynthia Bakuwa",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-5433-7309",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-5433-7309"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Rhoda Cynthia Bakuwa",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5082663882",
+              "display_name": "Paul Tristen Balwant",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-0012-1545",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-0012-1545"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Paul Balwant",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5049601340",
+              "display_name": "Grażyna Aniszewska-Banaś",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-2217-5560",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-2217-5560"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Grazyna Aniszewska-Banas",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5048809309",
+              "display_name": "May Bantan",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-5595-1589",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-5595-1589"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "May Bantan",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5053655676",
+              "display_name": "Rupashree Baral",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-7258-0476",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-7258-0476"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Rupashree Baral",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5037225650",
+              "display_name": "Fiona Kate Barlow",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9533-1256",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9533-1256"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Fiona K. Barlow",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5028059750",
+              "display_name": "Mar Bornay‐Barrachina",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-6842-0747",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-6842-0747"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mar Bornay-Barrachina",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5052623165",
+              "display_name": "Ángel Barrasa",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9320-1888",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9320-1888"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Angel Barrasa",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5086580124",
+              "display_name": "Rhenozo Barte",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Rhenozo Barte",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5089574297",
+              "display_name": "Cordula Barzantny",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Cordula Barzantny",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150406248",
+              "display_name": "Sunita Basnet",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Sunita Basnet",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5016826293",
+              "display_name": "Erkan Bayraktar",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-3655-465X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-3655-465X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Erkan Bayraktar",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5046068853",
+              "display_name": "Seçil Bayraktar",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-5669-4465",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-5669-4465"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Secil Bayraktar",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5040902614",
+              "display_name": "Mané Beglaryan",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-9909-6254",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-9909-6254"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mane Beglaryan",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5056969310",
+              "display_name": "Mohammad Reza Behboudi",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-0735-965X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-0735-965X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mohammad Reza Behboudi",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5056009456",
+              "display_name": "Alfredo Behrens",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-1042-0485",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-1042-0485"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Alfredo Behrens",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150125025",
+              "display_name": "Nic Bennett",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Nicholas Bennett",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150132308",
+              "display_name": "Geraldine Bernardo",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Geraldine Bernardo",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5059421591",
+              "display_name": "Tolulope Bewaji",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Tolulope Bewaji",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5066571172",
+              "display_name": "Eliane Maria Pires Giavina Bianchi",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-2622-2459",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-2622-2459"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Eliane Maria Pires Giavina Bianchi",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5150263225",
+              "display_name": "Mathew Bird",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Mathew D. Bird",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5030859151",
+              "display_name": "Ourvashi Bissoon",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-0285-6251",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-0285-6251"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ourvashi Bissoon",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5000503844",
+              "display_name": "Vesselin Ivanov Blagoev",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-3422-7951",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-3422-7951"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Vesselin Blagoev",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5016676131",
+              "display_name": "Ali Ahmad Bodla",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-3999-209X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-3999-209X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Ali Ahmad Bodla",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5080456389",
+              "display_name": "Aldo Boitano de Moras",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Aldo Boitano",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5083799203",
+              "display_name": "Marjan Bojadziev",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-8647-0617",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-8647-0617"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Marjan Bojadjiev",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5011043440",
+              "display_name": "Rossitsa Bolgurova",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-9397-9195",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-9397-9195"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Rossitsa Bolgurova",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5013011186",
+              "display_name": "Helen Bollaert",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-3781-015X",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-3781-015X"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Helen Bollaert",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5059694211",
+              "display_name": "Smaranda Boroş",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-8821-2566",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-8821-2566"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Smaranda Boros",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 2,
+        "institutions_distinct_count": 6,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5021378233",
+          "https://openalex.org/A5143016748"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I212119943"
+        ],
+        "apc_list": {
+          "value": 4850,
+          "currency": "USD",
+          "value_usd": 4850
+        },
+        "apc_paid": {
+          "value": 4850,
+          "currency": "USD",
+          "value_usd": 4850
+        },
+        "fwci": 2.3223,
+        "is_authors_truncated": true,
+        "has_fulltext": true,
+        "cited_by_count": 1,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.79946476,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": {
+          "min": 89,
+          "max": 95
+        },
+        "biblio": {
+          "volume": "62",
+          "issue": "1",
+          "first_page": "101731",
+          "last_page": "101731"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T14031",
+          "display_name": "Global and Cross-Cultural Management",
+          "score": 0.6079000234603882,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1403",
+            "display_name": "Business and International Management"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/14",
+            "display_name": "Business, Management and Accounting"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T14031",
+            "display_name": "Global and Cross-Cultural Management",
+            "score": 0.6079000234603882,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1403",
+              "display_name": "Business and International Management"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/14",
+              "display_name": "Business, Management and Accounting"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T12751",
+            "display_name": "Leadership and Management in Organizations",
+            "score": 0.34689998626708984,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1408",
+              "display_name": "Strategy and Management"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/14",
+              "display_name": "Business, Management and Accounting"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10006",
+            "display_name": "Job Satisfaction and Organizational Behavior",
+            "score": 0.007000000216066837,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1407",
+              "display_name": "Organizational Behavior and Human Resource Management"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/14",
+              "display_name": "Business, Management and Accounting"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/globe-program",
+            "display_name": "GLOBE program",
+            "score": 0.7350000143051147
+          },
+          {
+            "id": "https://openalex.org/keywords/implicit-leadership-theory",
+            "display_name": "implicit leadership theory",
+            "score": 0.8309999704360962
+          },
+          {
+            "id": "https://openalex.org/keywords/cross-cultural-leadership",
+            "display_name": "cross-cultural leadership",
+            "score": 0.8149999976158142
+          },
+          {
+            "id": "https://openalex.org/keywords/leadership-dimensions",
+            "display_name": "leadership dimensions",
+            "score": 0.7329999804496765
+          },
+          {
+            "id": "https://openalex.org/keywords/dark-side-of-leadership",
+            "display_name": "dark side of leadership",
+            "score": 0.7480000257492065
+          },
+          {
+            "id": "https://openalex.org/keywords/leadership-effectiveness",
+            "display_name": "leadership effectiveness",
+            "score": 0.33000001311302185
+          },
+          {
+            "id": "https://openalex.org/keywords/replication",
+            "display_name": "replication",
+            "score": 0.32899999618530273
+          },
+          {
+            "id": "https://openalex.org/keywords/cross-national-comparison",
+            "display_name": "cross-national comparison",
+            "score": 0.5040000081062317
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C2775899829",
+            "wikidata": "https://www.wikidata.org/wiki/Q3109007",
+            "display_name": "Globe",
+            "level": 2,
+            "score": 0.9297999739646912
+          },
+          {
+            "id": "https://openalex.org/C93225998",
+            "wikidata": "https://www.wikidata.org/wiki/Q1941972",
+            "display_name": "Moderation",
+            "level": 2,
+            "score": 0.765999972820282
+          },
+          {
+            "id": "https://openalex.org/C33676613",
+            "wikidata": "https://www.wikidata.org/wiki/Q13415176",
+            "display_name": "Dimension (graph theory)",
+            "level": 2,
+            "score": 0.6466000080108643
+          },
+          {
+            "id": "https://openalex.org/C141256883",
+            "wikidata": "https://www.wikidata.org/wiki/Q5570465",
+            "display_name": "Global Leadership",
+            "level": 2,
+            "score": 0.620199978351593
+          },
+          {
+            "id": "https://openalex.org/C108115952",
+            "wikidata": "https://www.wikidata.org/wiki/Q5155650",
+            "display_name": "Comparative research",
+            "level": 2,
+            "score": 0.5497999787330627
+          },
+          {
+            "id": "https://openalex.org/C7225491",
+            "wikidata": "https://www.wikidata.org/wiki/Q2697537",
+            "display_name": "Leadership studies",
+            "level": 3,
+            "score": 0.5072000026702881
+          },
+          {
+            "id": "https://openalex.org/C2992028219",
+            "wikidata": "https://www.wikidata.org/wiki/Q484275",
+            "display_name": "Leadership theory",
+            "level": 4,
+            "score": 0.48159998655319214
+          },
+          {
+            "id": "https://openalex.org/C45805842",
+            "wikidata": "https://www.wikidata.org/wiki/Q5188165",
+            "display_name": "Cross-cultural leadership",
+            "level": 5,
+            "score": 0.4449000060558319
+          },
+          {
+            "id": "https://openalex.org/C39549134",
+            "wikidata": "https://www.wikidata.org/wiki/Q133080",
+            "display_name": "Public relations",
+            "level": 1,
+            "score": 0.43700000643730164
+          },
+          {
+            "id": "https://openalex.org/C67356462",
+            "wikidata": "https://www.wikidata.org/wiki/Q5807210",
+            "display_name": "Hofstede's cultural dimensions theory",
+            "level": 2,
+            "score": 0.4311000108718872
+          },
+          {
+            "id": "https://openalex.org/C197386563",
+            "wikidata": "https://www.wikidata.org/wiki/Q6508686",
+            "display_name": "Leadership style",
+            "level": 2,
+            "score": 0.4239000082015991
+          },
+          {
+            "id": "https://openalex.org/C2908647359",
+            "wikidata": "https://www.wikidata.org/wiki/Q2625603",
+            "display_name": "Population",
+            "level": 2,
+            "score": 0.4124999940395355
+          },
+          {
+            "id": "https://openalex.org/C144024400",
+            "wikidata": "https://www.wikidata.org/wiki/Q21201",
+            "display_name": "Sociology",
+            "level": 0,
+            "score": 0.40290001034736633
+          },
+          {
+            "id": "https://openalex.org/C198531522",
+            "wikidata": "https://www.wikidata.org/wiki/Q485146",
+            "display_name": "Sample (material)",
+            "level": 2,
+            "score": 0.3855000138282776
+          },
+          {
+            "id": "https://openalex.org/C38775462",
+            "wikidata": "https://www.wikidata.org/wiki/Q1569376",
+            "display_name": "Transformational leadership",
+            "level": 2,
+            "score": 0.38420000672340393
+          },
+          {
+            "id": "https://openalex.org/C177264268",
+            "wikidata": "https://www.wikidata.org/wiki/Q1514741",
+            "display_name": "Set (abstract data type)",
+            "level": 2,
+            "score": 0.37770000100135803
+          },
+          {
+            "id": "https://openalex.org/C2781162219",
+            "wikidata": "https://www.wikidata.org/wiki/Q26250693",
+            "display_name": "Replicate",
+            "level": 2,
+            "score": 0.3693999946117401
+          },
+          {
+            "id": "https://openalex.org/C88251983",
+            "wikidata": "https://www.wikidata.org/wiki/Q7489549",
+            "display_name": "Shared leadership",
+            "level": 3,
+            "score": 0.36719998717308044
+          },
+          {
+            "id": "https://openalex.org/C187736073",
+            "wikidata": "https://www.wikidata.org/wiki/Q2920921",
+            "display_name": "Management",
+            "level": 1,
+            "score": 0.3467000126838684
+          },
+          {
+            "id": "https://openalex.org/C539667460",
+            "wikidata": "https://www.wikidata.org/wiki/Q2414942",
+            "display_name": "Management science",
+            "level": 1,
+            "score": 0.33550000190734863
+          },
+          {
+            "id": "https://openalex.org/C15744967",
+            "wikidata": "https://www.wikidata.org/wiki/Q9418",
+            "display_name": "Psychology",
+            "level": 0,
+            "score": 0.3190999925136566
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0.3181000053882599
+          },
+          {
+            "id": "https://openalex.org/C107309635",
+            "wikidata": "https://www.wikidata.org/wiki/Q484275",
+            "display_name": "Leadership",
+            "level": 3,
+            "score": 0.3052000105381012
+          },
+          {
+            "id": "https://openalex.org/C56739046",
+            "wikidata": "https://www.wikidata.org/wiki/Q192060",
+            "display_name": "Knowledge management",
+            "level": 1,
+            "score": 0.2985999882221222
+          },
+          {
+            "id": "https://openalex.org/C39214371",
+            "wikidata": "https://www.wikidata.org/wiki/Q19483216",
+            "display_name": "Organizational behavior",
+            "level": 2,
+            "score": 0.2770000100135803
+          },
+          {
+            "id": "https://openalex.org/C2781316041",
+            "wikidata": "https://www.wikidata.org/wiki/Q1230584",
+            "display_name": "Diversity (politics)",
+            "level": 2,
+            "score": 0.27410000562667847
+          },
+          {
+            "id": "https://openalex.org/C2779318504",
+            "wikidata": "https://www.wikidata.org/wiki/Q1438035",
+            "display_name": "Research design",
+            "level": 2,
+            "score": 0.25929999351501465
+          },
+          {
+            "id": "https://openalex.org/C125209646",
+            "wikidata": "https://www.wikidata.org/wiki/Q1338878",
+            "display_name": "Cultural diversity",
+            "level": 2,
+            "score": 0.2572999894618988
+          },
+          {
+            "id": "https://openalex.org/C2780271678",
+            "wikidata": "https://www.wikidata.org/wiki/Q6508669",
+            "display_name": "Leadership development",
+            "level": 2,
+            "score": 0.25380000472068787
+          },
+          {
+            "id": "https://openalex.org/C36289849",
+            "wikidata": "https://www.wikidata.org/wiki/Q34749",
+            "display_name": "Social science",
+            "level": 1,
+            "score": 0.2506999969482422
+          }
+        ],
+        "mesh": [],
+        "locations_count": 10,
+        "locations": [
+          {
+            "id": "doi:10.1016/j.jwb.2026.101731",
+            "doi": "https://doi.org/10.1016/j.jwb.2026.101731",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.1016/j.jwb.2026.101731",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S143995394",
+              "display_name": "Journal of World Business",
+              "issn_l": "1090-9516",
+              "issn": [
+                "1090-9516",
+                "1878-5573"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "abdc-a-star",
+                "anvur-class-a",
+                "anvur-scientific",
+                "cwts-core",
+                "erih-plus",
+                "fnege-1",
+                "jufo-3",
+                "norway-2",
+                "poland-140",
+                "russia-white-list-1",
+                "vabb-shw",
+                "xinrui-top"
+              ],
+              "host_organization": "https://openalex.org/P4310320990",
+              "host_organization_name": "Elsevier BV",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320990"
+              ],
+              "host_organization_lineage_names": [
+                "Elsevier BV"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by-nc",
+            "license_id": "https://openalex.org/licenses/cc-by-nc",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Journal of World Business",
+            "raw_type": "journal-article"
+          },
+          {
+            "id": "pmh:oai:zaguan.unizar.es:180202",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "http://zaguan.unizar.es/record/180202",
+            "pdf_url": "https://zaguan.unizar.es/record/180202/files/texto_completo.pdf",
+            "source": {
+              "id": "https://openalex.org/S4306402461",
+              "display_name": "Zaguan (Universidad de Zaragoza)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I255234318",
+              "host_organization_name": "Universidad de Zaragoza",
+              "host_organization_lineage": [
+                "https://openalex.org/I255234318"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by-nc",
+            "license_id": "https://openalex.org/licenses/cc-by-nc",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": null,
+            "raw_type": "info:eu-repo/semantics/article"
+          },
+          {
+            "id": "pmh:oai:archive.ugent.be:01M00D3PCDQ5PCRCZGS75KKWPV",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "http://hdl.handle.net/1854/LU-01M00D3PCDQ5PCRCZGS75KKWPV",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306400478",
+              "display_name": "Ghent University Academic Bibliography (Ghent University)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I32597200",
+              "host_organization_name": "Ghent University",
+              "host_organization_lineage": [
+                "https://openalex.org/I32597200"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "other-oa",
+            "license_id": "https://openalex.org/licenses/other-oa",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "ISSN: 1878-5573",
+            "raw_type": "info:eu-repo/semantics/article"
+          },
+          {
+            "id": "pmh:oai:openaccess.city.ac.uk:38074",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://openaccess.city.ac.uk/id/eprint/38074/",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306401940",
+              "display_name": "City Research Online (City University London)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I180825142",
+              "host_organization_name": "City, University of London",
+              "host_organization_lineage": [
+                "https://openalex.org/I180825142"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "acceptedVersion",
+            "is_accepted": true,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "Article"
+          },
+          {
+            "id": "pmh:oai:repository.usp.ac.fj:15537",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1016/j.jwb.2026.101731",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306402186",
+              "display_name": "University of the South Pacific Electronic Research Repository (The University of the South Pacific)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I44666525",
+              "host_organization_name": "University of the South Pacific",
+              "host_organization_lineage": [
+                "https://openalex.org/I44666525"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "acceptedVersion",
+            "is_accepted": true,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "Journal Article"
+          },
+          {
+            "id": "pmh:oai:rodin.uca.es:10498/40190",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "http://hdl.handle.net/10498/40190",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306400506",
+              "display_name": "RODIN (Universidad de Cádiz)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I39147953",
+              "host_organization_name": "Universidad de Cádiz",
+              "host_organization_lineage": [
+                "https://openalex.org/I39147953"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by-nc-nd",
+            "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+            "version": "acceptedVersion",
+            "is_accepted": true,
+            "is_published": false,
+            "raw_source_name": "Journal of World Business, 2026",
+            "raw_type": "journal article"
+          },
+          {
+            "id": "pmh:SGH6bce2a260bb4418e9e26609a7d86cd2f",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://cris.sgh.waw.pl/info/article/SGH6bce2a260bb4418e9e26609a7d86cd2f/",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407155787",
+              "display_name": "SGH Warsaw School of Economics Knowledge Base",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I18193975",
+              "host_organization_name": "SGH Warsaw School of Economics",
+              "host_organization_lineage": [
+                "https://openalex.org/I18193975"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by-nc",
+            "license_id": "https://openalex.org/licenses/cc-by-nc",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "Journal of World Business",
+            "raw_type": "article"
+          },
+          {
+            "id": "pmh:https://api.nva.unit.no/publication/01a03797d3ac-371efc8c-2285-4cce-8bbd-07dbd68de8bd",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://hdl.handle.net/11250/5560090",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407153562",
+              "display_name": "NVA (Nasjonalt vitenarkiv)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "info:eu-repo/semantics/article"
+          },
+          {
+            "id": "pmh:oai:dadun.unav.edu:10171/126905",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://hdl.handle.net/10171/126905",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306401514",
+              "display_name": "Depósito Académico Digital Universidad de Navarra (University of Navarra)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I88155538",
+              "host_organization_name": "Universidad de Navarra",
+              "host_organization_lineage": [
+                "https://openalex.org/I88155538"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "other-oa",
+            "license_id": "https://openalex.org/licenses/other-oa",
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "info:eu-repo/semantics/article"
+          },
+          {
+            "id": "pmh:oai:unige.iris.cineca.it:11567/1321238",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://hdl.handle.net/11567/1321238",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4377196291",
+              "display_name": "CINECA IRIS Institutial Research Information System (University of Genoa)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I83816512",
+              "host_organization_name": "University of Genoa",
+              "host_organization_lineage": [
+                "https://openalex.org/I83816512"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "JOURNAL OF WORLD BUSINESS",
+            "raw_type": "info:eu-repo/semantics/article"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.1016/j.jwb.2026.101731",
+          "doi": "https://doi.org/10.1016/j.jwb.2026.101731",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1016/j.jwb.2026.101731",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S143995394",
+            "display_name": "Journal of World Business",
+            "issn_l": "1090-9516",
+            "issn": [
+              "1090-9516",
+              "1878-5573"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "abdc-a-star",
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "erih-plus",
+              "fnege-1",
+              "jufo-3",
+              "norway-2",
+              "poland-140",
+              "russia-white-list-1",
+              "vabb-shw",
+              "xinrui-top"
+            ],
+            "host_organization": "https://openalex.org/P4310320990",
+            "host_organization_name": "Elsevier BV",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320990"
+            ],
+            "host_organization_lineage_names": [
+              "Elsevier BV"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc",
+          "license_id": "https://openalex.org/licenses/cc-by-nc",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of World Business",
+          "raw_type": "journal-article"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [
+          {
+            "id": "https://openalex.org/F4320309835",
+            "display_name": "Arizona State University",
+            "ror": "https://ror.org/03efmqc40"
+          },
+          {
+            "id": "https://openalex.org/F4320310932",
+            "display_name": "University of Victoria",
+            "ror": "https://ror.org/04s5mat29"
+          },
+          {
+            "id": "https://openalex.org/F4320322551",
+            "display_name": "Simon Fraser University",
+            "ror": "https://ror.org/0213rcc28"
+          },
+          {
+            "id": "https://openalex.org/F4320328432",
+            "display_name": "Djavad Mowafaghian Foundation",
+            "ror": "https://ror.org/0371eaa84"
+          },
+          {
+            "id": "https://openalex.org/F4320334617",
+            "display_name": "Social Sciences and Humanities Research Council of Canada",
+            "ror": "https://ror.org/04j5jqy92"
+          }
+        ],
+        "has_content": {
+          "pdf": true,
+          "grobid_xml": true
+        },
+        "content_urls": {
+          "pdf": "https://content.openalex.org/works/W7171958029.pdf",
+          "grobid_xml": "https://content.openalex.org/works/W7171958029.grobid-xml"
+        },
+        "referenced_works_count": 108,
+        "referenced_works": [
+          "https://openalex.org/W584763327",
+          "https://openalex.org/W614952511",
+          "https://openalex.org/W620558971",
+          "https://openalex.org/W1524031792",
+          "https://openalex.org/W1530608334",
+          "https://openalex.org/W1586341733",
+          "https://openalex.org/W1775726144",
+          "https://openalex.org/W1968059913",
+          "https://openalex.org/W1971711030",
+          "https://openalex.org/W1988916129",
+          "https://openalex.org/W1999123659",
+          "https://openalex.org/W2000296725",
+          "https://openalex.org/W2000562879",
+          "https://openalex.org/W2004648626",
+          "https://openalex.org/W2005397751",
+          "https://openalex.org/W2011508098",
+          "https://openalex.org/W2016168362",
+          "https://openalex.org/W2022873351",
+          "https://openalex.org/W2022950201",
+          "https://openalex.org/W2024512723",
+          "https://openalex.org/W2026246158",
+          "https://openalex.org/W2026879640",
+          "https://openalex.org/W2033115478",
+          "https://openalex.org/W2038081136",
+          "https://openalex.org/W2039384911",
+          "https://openalex.org/W2039910651",
+          "https://openalex.org/W2045006621",
+          "https://openalex.org/W2058202669",
+          "https://openalex.org/W2060577503",
+          "https://openalex.org/W2063933361",
+          "https://openalex.org/W2067708941",
+          "https://openalex.org/W2069761226",
+          "https://openalex.org/W2070082663",
+          "https://openalex.org/W2071666535",
+          "https://openalex.org/W2072797690",
+          "https://openalex.org/W2080477498",
+          "https://openalex.org/W2081819191",
+          "https://openalex.org/W2086059573",
+          "https://openalex.org/W2087339541",
+          "https://openalex.org/W2114473532",
+          "https://openalex.org/W2120338065",
+          "https://openalex.org/W2124087310",
+          "https://openalex.org/W2129726527",
+          "https://openalex.org/W2153235646",
+          "https://openalex.org/W2161737107",
+          "https://openalex.org/W2164965146",
+          "https://openalex.org/W2165202100",
+          "https://openalex.org/W2170238937",
+          "https://openalex.org/W2173765169",
+          "https://openalex.org/W2186142134",
+          "https://openalex.org/W2464055618",
+          "https://openalex.org/W2482425631",
+          "https://openalex.org/W2530463103",
+          "https://openalex.org/W2535227211",
+          "https://openalex.org/W2560201911",
+          "https://openalex.org/W2570015979",
+          "https://openalex.org/W2600945328",
+          "https://openalex.org/W2602104475",
+          "https://openalex.org/W2733636207",
+          "https://openalex.org/W2752527900",
+          "https://openalex.org/W2753301539",
+          "https://openalex.org/W2766336424",
+          "https://openalex.org/W2798853176",
+          "https://openalex.org/W2800998823",
+          "https://openalex.org/W2882994242",
+          "https://openalex.org/W2900595267",
+          "https://openalex.org/W2904486477",
+          "https://openalex.org/W2988179086",
+          "https://openalex.org/W2989752999",
+          "https://openalex.org/W3027282910",
+          "https://openalex.org/W3034772902",
+          "https://openalex.org/W3107325479",
+          "https://openalex.org/W3108789059",
+          "https://openalex.org/W3138266876",
+          "https://openalex.org/W3159977109",
+          "https://openalex.org/W3204111674",
+          "https://openalex.org/W3215522918",
+          "https://openalex.org/W3216544226",
+          "https://openalex.org/W4205115460",
+          "https://openalex.org/W4206820602",
+          "https://openalex.org/W4220707855",
+          "https://openalex.org/W4225662552",
+          "https://openalex.org/W4235678817",
+          "https://openalex.org/W4240653548",
+          "https://openalex.org/W4249798570",
+          "https://openalex.org/W4254347811",
+          "https://openalex.org/W4283728505",
+          "https://openalex.org/W4285118564",
+          "https://openalex.org/W4289262133",
+          "https://openalex.org/W4302223168",
+          "https://openalex.org/W4309886670",
+          "https://openalex.org/W4312508859",
+          "https://openalex.org/W4361742036",
+          "https://openalex.org/W4385493686",
+          "https://openalex.org/W4387680149",
+          "https://openalex.org/W4389474750",
+          "https://openalex.org/W4400270877",
+          "https://openalex.org/W4401731790",
+          "https://openalex.org/W4403371753",
+          "https://openalex.org/W4405952788",
+          "https://openalex.org/W4406778007",
+          "https://openalex.org/W6921294918",
+          "https://openalex.org/W6990207152",
+          "https://openalex.org/W6992367130",
+          "https://openalex.org/W7018286135",
+          "https://openalex.org/W7072018986",
+          "https://openalex.org/W7083341616",
+          "https://openalex.org/W7130243639"
+        ],
+        "related_works": [
+          "https://openalex.org/W7214790519",
+          "https://openalex.org/W4385218407",
+          "https://openalex.org/W2063933361",
+          "https://openalex.org/W2740545022",
+          "https://openalex.org/W2617002926",
+          "https://openalex.org/W963184957",
+          "https://openalex.org/W1985809266",
+          "https://openalex.org/W2566625880",
+          "https://openalex.org/W2789631474",
+          "https://openalex.org/W1497013706"
+        ],
+        "abstract_inverted_index": {
+          "60": [
+            113
+          ],
+          "134": [
+            44
+          ],
+          "Based": [
+            0
+          ],
+          "on": [
+            1,
+            8,
+            98,
+            120
+          ],
+          "Implicit": [
+            2
+          ],
+          "Leadership": [
+            3,
+            11
+          ],
+          "Theory": [
+            4
+          ],
+          "(ILT),": [
+            5
+          ],
+          "we": [
+            6,
+            118
+          ],
+          "expand": [
+            7
+          ],
+          "the": [
+            9,
+            36,
+            50,
+            56,
+            76,
+            90,
+            125,
+            133,
+            139,
+            183,
+            214,
+            234
+          ],
+          "Global": [
+            10
+          ],
+          "and": [
+            12,
+            20,
+            24,
+            38,
+            60,
+            68,
+            104,
+            130,
+            143,
+            156,
+            168,
+            173,
+            176,
+            204,
+            222,
+            226,
+            230,
+            247
+          ],
+          "Organizational": [
+            13
+          ],
+          "Behavior": [
+            14
+          ],
+          "Effectiveness": [
+            15
+          ],
+          "(GLOBE)": [
+            16
+          ],
+          "2004/2014": [
+            17,
+            127
+          ],
+          "leadership": [
+            18,
+            42,
+            94,
+            128,
+            185,
+            195,
+            249
+          ],
+          "model": [
+            19,
+            34,
+            59,
+            95,
+            129,
+            142,
+            165
+          ],
+          "present": [
+            21
+          ],
+          "a": [
+            22,
+            83,
+            99,
+            201,
+            205
+          ],
+          "reconfigured": [
+            23,
+            141
+          ],
+          "updated": [
+            25
+          ],
+          "GLOBE": [
+            26,
+            58,
+            126
+          ],
+          "Integrative": [
+            27
+          ],
+          "Model": [
+            28
+          ],
+          "of": [
+            29,
+            40,
+            52,
+            65,
+            71,
+            78,
+            87,
+            101,
+            112,
+            182,
+            213
+          ],
+          "Outstanding": [
+            30
+          ],
+          "Leadership.": [
+            31
+          ],
+          "This": [
+            32,
+            164
+          ],
+          "new": [
+            33,
+            93
+          ],
+          "measures": [
+            35
+          ],
+          "contributors": [
+            37
+          ],
+          "inhibitors": [
+            39
+          ],
+          "outstanding": [
+            41
+          ],
+          "across": [
+            43
+          ],
+          "countries/societies": [
+            45
+          ],
+          "–": [
+            46,
+            147
+          ],
+          "more": [
+            47,
+            244
+          ],
+          "than": [
+            48
+          ],
+          "twice": [
+            49
+          ],
+          "number": [
+            51
+          ],
+          "societies": [
+            53,
+            88
+          ],
+          "included": [
+            54
+          ],
+          "in": [
+            55,
+            75,
+            82,
+            108
+          ],
+          "original": [
+            57
+          ],
+          "accounting": [
+            61
+          ],
+          "for": [
+            62,
+            180,
+            187,
+            193,
+            211,
+            233
+          ],
+          "over": [
+            63,
+            69
+          ],
+          "99%": [
+            64
+          ],
+          "world": [
+            66,
+            72,
+            206
+          ],
+          "GDP": [
+            67
+          ],
+          "95%": [
+            70
+          ],
+          "population": [
+            73
+          ],
+          "-": [
+            74
+          ],
+          "hopes": [
+            77
+          ],
+          "fueling": [
+            79
+          ],
+          "comparative": [
+            80
+          ],
+          "research": [
+            81,
+            224
+          ],
+          "much": [
+            84
+          ],
+          "larger": [
+            85
+          ],
+          "set": [
+            86
+          ],
+          "around": [
+            89
+          ],
+          "world.": [
+            91
+          ],
+          "The": [
+            92
+          ],
+          "is": [
+            96,
+            166
+          ],
+          "based": [
+            97
+          ],
+          "sample": [
+            100
+          ],
+          "44,971": [
+            102
+          ],
+          "managers": [
+            103
+          ],
+          "professionals": [
+            105
+          ],
+          "who": [
+            106
+          ],
+          "participated": [
+            107
+          ],
+          "surveys": [
+            109
+          ],
+          "(118": [
+            110
+          ],
+          "versions": [
+            111
+          ],
+          "languages).": [
+            114
+          ],
+          "In": [
+            115
+          ],
+          "this": [
+            116
+          ],
+          "paper,": [
+            117
+          ],
+          "report": [
+            119
+          ],
+          "our": [
+            121
+          ],
+          "attempt": [
+            122
+          ],
+          "to": [
+            123,
+            137,
+            153,
+            155,
+            162,
+            242
+          ],
+          "replicate": [
+            124
+          ],
+          "then": [
+            131
+          ],
+          "describe": [
+            132,
+            218
+          ],
+          "methodological": [
+            134
+          ],
+          "approach": [
+            135
+          ],
+          "utilized": [
+            136
+          ],
+          "create": [
+            138
+          ],
+          "new,": [
+            140
+          ],
+          "its": [
+            144
+          ],
+          "eight": [
+            145,
+            184,
+            215,
+            235
+          ],
+          "dimensions": [
+            146,
+            152,
+            161,
+            186
+          ],
+          "six": [
+            148
+          ],
+          "“light": [
+            149
+          ],
+          "side”": [
+            150,
+            159
+          ],
+          "behavioral": [
+            151,
+            160
+          ],
+          "aspire": [
+            154
+          ],
+          "two": [
+            157
+          ],
+          "“dark": [
+            158
+          ],
+          "avoid/curtail.": [
+            163
+          ],
+          "valid": [
+            167
+          ],
+          "reliable": [
+            169
+          ],
+          "at": [
+            170
+          ],
+          "both": [
+            171
+          ],
+          "individual": [
+            172
+          ],
+          "societal": [
+            174
+          ],
+          "levels": [
+            175
+          ],
+          "scores": [
+            177
+          ],
+          "are": [
+            178
+          ],
+          "provided": [
+            179
+          ],
+          "each": [
+            181,
+            188,
+            194,
+            212
+          ],
+          "society.": [
+            189
+          ],
+          "We": [
+            190,
+            217,
+            237
+          ],
+          "provide": [
+            191
+          ],
+          "descriptions": [
+            192
+          ],
+          "dimension": [
+            196
+          ],
+          "along": [
+            197
+          ],
+          "with": [
+            198,
+            209
+          ],
+          "survey": [
+            199
+          ],
+          "items,": [
+            200
+          ],
+          "methodology": [
+            202
+          ],
+          "supplement,": [
+            203
+          ],
+          "map": [
+            207
+          ],
+          "supplement": [
+            208
+          ],
+          "maps": [
+            210
+          ],
+          "dimensions.": [
+            216,
+            236
+          ],
+          "theoretical": [
+            219
+          ],
+          "implications,": [
+            220
+          ],
+          "limitations,": [
+            221
+          ],
+          "future": [
+            223
+          ],
+          "directions,": [
+            225
+          ],
+          "include": [
+            227
+          ],
+          "example": [
+            228
+          ],
+          "direct": [
+            229
+          ],
+          "moderator": [
+            231
+          ],
+          "hypotheses": [
+            232
+          ],
+          "also": [
+            238
+          ],
+          "offer": [
+            239
+          ],
+          "managerial": [
+            240
+          ],
+          "recommendations": [
+            241
+          ],
+          "foster": [
+            243
+          ],
+          "adaptive,": [
+            245
+          ],
+          "integrative": [
+            246
+          ],
+          "contextualized": [
+            248
+          ],
+          "practice.": [
+            250
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7171958029",
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-23T07:11:59.697180",
+        "created_date": "2026-08-01T00:00:00"
+      }
+    ],
+    "group_by": []
+  }
+}

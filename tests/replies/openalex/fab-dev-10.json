@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "body": {
+    "meta": {
+      "count": 0,
+      "db_response_time_ms": 299,
+      "page": 1,
+      "per_page": 5,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works with (Yi Tay Kelvin Fu Kai Wu Ivan Casanueva Jianfeng Liu Byron Wallace Shuohang Wang Bajrang Singh \"and\" Julian McAuley) in the title, abstract, or full text",
+        "x_new_oql": "get works with (Yi Tay Kelvin Fu Kai Wu Ivan Casanueva Jianfeng Liu Byron Wallace Shuohang Wang Bajrang Singh \"and\" Julian McAuley) in the title, abstract, or full text",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "fulltext.search",
+              "value": "Yi Tay Kelvin Fu Kai Wu Ivan Casanueva Jianfeng Liu Byron Wallace Shuohang Wang Bajrang Singh and Julian McAuley",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=fulltext.search:Yi Tay Kelvin Fu Kai Wu Ivan Casanueva Jianfeng Liu Byron Wallace Shuohang Wang Bajrang Singh and Julian McAuley&per_page=5",
+        "order": "best matches first",
+        "order_default": true
+      },
+      "cost_usd": 0.001
+    },
+    "results": [],
+    "group_by": []
+  }
+}

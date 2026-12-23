@@ -1,0 +1,6709 @@
+{
+  "status": 200,
+  "body": {
+    "meta": {
+      "count": 3577,
+      "db_response_time_ms": 148,
+      "page": 1,
+      "per_page": 5,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works with (Firstname Lastname \"and\" Others) in the title, abstract, or full text",
+        "x_new_oql": "get works with (Firstname Lastname \"and\" Others) in the title, abstract, or full text",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "fulltext.search",
+              "value": "Firstname Lastname and Others",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=fulltext.search:Firstname Lastname and Others&per_page=5",
+        "order": "best matches first",
+        "order_default": true
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W2186960553",
+        "doi": null,
+        "title": "Guidelines for Authors: Preparation of Abstracts",
+        "display_name": "Guidelines for Authors: Preparation of Abstracts",
+        "alternate_titles": [],
+        "relevance_score": 23.853903,
+        "publication_year": 1987,
+        "publication_date": "1987-01-01",
+        "publication_date_precision": null,
+        "ids": {
+          "openalex": "https://openalex.org/W2186960553",
+          "mag": "2186960553"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "mag:2186960553",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "http://esact2015.pacifico-meetings.com/images/site/Guidelines_for_authors_Preparation.pdf",
+          "pdf_url": null,
+          "source": null,
+          "license": null,
+          "license_id": null,
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": null
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W2186960553"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [],
+        "open_access": {
+          "is_oa": false,
+          "oa_status": "closed",
+          "oa_url": null,
+          "any_repository_has_fulltext": false
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": null,
+              "display_name": "Susan Jones",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Susan Jones",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5071977095",
+              "display_name": "Bill Fisher",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [],
+            "countries": [],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Bill Fisher",
+            "raw_affiliation_strings": [],
+            "raw_orcid": null,
+            "affiliations": []
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 0,
+        "institutions_distinct_count": 0,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": false,
+        "cited_by_count": 1,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": {
+          "min": 50,
+          "max": 59
+        },
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T12648",
+          "display_name": "Academic Writing and Publishing",
+          "score": 0.9854000210762024,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3309",
+            "display_name": "Library and Information Sciences"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T12648",
+            "display_name": "Academic Writing and Publishing",
+            "score": 0.9854000210762024,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3309",
+              "display_name": "Library and Information Sciences"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13516",
+            "display_name": "Publishing and Scholarly Communication",
+            "score": 0.0003000000142492354,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3309",
+              "display_name": "Library and Information Sciences"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T13607",
+            "display_name": "Academic Publishing and Open Access",
+            "score": 0.00019999999494757503,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3309",
+              "display_name": "Library and Information Sciences"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/author-guidelines",
+            "display_name": "author guidelines",
+            "score": 0.7390000224113464
+          },
+          {
+            "id": "https://openalex.org/keywords/manuscript-formatting",
+            "display_name": "manuscript formatting",
+            "score": 0.6539999842643738
+          },
+          {
+            "id": "https://openalex.org/keywords/tables-and-figures",
+            "display_name": "tables and figures",
+            "score": 0.7429999709129333
+          },
+          {
+            "id": "https://openalex.org/keywords/si-units",
+            "display_name": "SI units",
+            "score": 0.8600000143051147
+          },
+          {
+            "id": "https://openalex.org/keywords/abbreviations",
+            "display_name": "abbreviations",
+            "score": 0.8080000281333923
+          },
+          {
+            "id": "https://openalex.org/keywords/citation-styles",
+            "display_name": "citation styles",
+            "score": 0.5529999732971191
+          },
+          {
+            "id": "https://openalex.org/keywords/clinical-trial-registration",
+            "display_name": "clinical trial registration",
+            "score": 0.656000018119812
+          },
+          {
+            "id": "https://openalex.org/keywords/ethical-approval",
+            "display_name": "research ethics approval",
+            "score": 0.32899999618530273
+          },
+          {
+            "id": "https://openalex.org/keywords/conflict-of-interest-disclosure",
+            "display_name": "conflict of interest disclosure",
+            "score": 0.46799999475479126
+          },
+          {
+            "id": "https://openalex.org/keywords/peer-review",
+            "display_name": "peer review",
+            "score": 0.32600000500679016
+          },
+          {
+            "id": "https://openalex.org/keywords/editorial-policy",
+            "display_name": "editorial policy",
+            "score": 0.4259999990463257
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C2777530160",
+            "wikidata": "https://www.wikidata.org/wiki/Q41796",
+            "display_name": "Sentence",
+            "level": 2,
+            "score": 0.582574725151062
+          },
+          {
+            "id": "https://openalex.org/C45235069",
+            "wikidata": "https://www.wikidata.org/wiki/Q278425",
+            "display_name": "Table (database)",
+            "level": 2,
+            "score": 0.5145518183708191
+          },
+          {
+            "id": "https://openalex.org/C2780861071",
+            "wikidata": "https://www.wikidata.org/wiki/Q1062934",
+            "display_name": "Character (mathematics)",
+            "level": 2,
+            "score": 0.491294801235199
+          },
+          {
+            "id": "https://openalex.org/C198352243",
+            "wikidata": "https://www.wikidata.org/wiki/Q37105",
+            "display_name": "Line (geometry)",
+            "level": 2,
+            "score": 0.44966378808021545
+          },
+          {
+            "id": "https://openalex.org/C134400042",
+            "wikidata": "https://www.wikidata.org/wiki/Q2372244",
+            "display_name": "Symbol (formal)",
+            "level": 2,
+            "score": 0.4446839392185211
+          },
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.4136776924133301
+          },
+          {
+            "id": "https://openalex.org/C94375191",
+            "wikidata": "https://www.wikidata.org/wiki/Q11205",
+            "display_name": "Arithmetic",
+            "level": 1,
+            "score": 0.4093383848667145
+          },
+          {
+            "id": "https://openalex.org/C114614502",
+            "wikidata": "https://www.wikidata.org/wiki/Q76592",
+            "display_name": "Combinatorics",
+            "level": 1,
+            "score": 0.40642455220222473
+          },
+          {
+            "id": "https://openalex.org/C23123220",
+            "wikidata": "https://www.wikidata.org/wiki/Q816826",
+            "display_name": "Information retrieval",
+            "level": 1,
+            "score": 0.36745649576187134
+          },
+          {
+            "id": "https://openalex.org/C33923547",
+            "wikidata": "https://www.wikidata.org/wiki/Q395",
+            "display_name": "Mathematics",
+            "level": 0,
+            "score": 0.3522300720214844
+          },
+          {
+            "id": "https://openalex.org/C204321447",
+            "wikidata": "https://www.wikidata.org/wiki/Q30642",
+            "display_name": "Natural language processing",
+            "level": 1,
+            "score": 0.2801172733306885
+          },
+          {
+            "id": "https://openalex.org/C77088390",
+            "wikidata": "https://www.wikidata.org/wiki/Q8513",
+            "display_name": "Database",
+            "level": 1,
+            "score": 0.10760673880577087
+          },
+          {
+            "id": "https://openalex.org/C199360897",
+            "wikidata": "https://www.wikidata.org/wiki/Q9143",
+            "display_name": "Programming language",
+            "level": 1,
+            "score": 0.10402551293373108
+          },
+          {
+            "id": "https://openalex.org/C2524010",
+            "wikidata": "https://www.wikidata.org/wiki/Q8087",
+            "display_name": "Geometry",
+            "level": 1,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 1,
+        "locations": [
+          {
+            "id": "mag:2186960553",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "http://esact2015.pacifico-meetings.com/images/site/Guidelines_for_authors_Preparation.pdf",
+            "pdf_url": null,
+            "source": null,
+            "license": null,
+            "license_id": null,
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": null
+          }
+        ],
+        "best_oa_location": null,
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": false,
+          "pdf": false
+        },
+        "content_urls": null,
+        "referenced_works_count": 1,
+        "referenced_works": [
+          "https://openalex.org/W2134812217"
+        ],
+        "related_works": [
+          "https://openalex.org/W7099657789",
+          "https://openalex.org/W7096143954",
+          "https://openalex.org/W7097239021",
+          "https://openalex.org/W7098597803",
+          "https://openalex.org/W7099189093",
+          "https://openalex.org/W7097475033",
+          "https://openalex.org/W7099974584",
+          "https://openalex.org/W7095520503",
+          "https://openalex.org/W7099704204",
+          "https://openalex.org/W7095537587"
+        ],
+        "abstract_inverted_index": {
+          "1": [
+            222
+          ],
+          "2": [
+            228
+          ],
+          "3": [
+            235
+          ],
+          "16": [
+            388
+          ],
+          "300": [
+            281
+          ],
+          "400": [
+            60
+          ],
+          "title": [
+            0
+          ],
+          "here": [
+            1
+          ],
+          "in": [
+            2,
+            52,
+            124,
+            159,
+            178,
+            202,
+            274
+          ],
+          "sentence": [
+            3
+          ],
+          "case": [
+            4,
+            325
+          ],
+          "(no": [
+            5
+          ],
+          "unnecessary": [
+            6
+          ],
+          "capitalization),": [
+            7
+          ],
+          "no": [
+            8,
+            11
+          ],
+          "underlining": [
+            9
+          ],
+          "and": [
+            10,
+            74,
+            92,
+            99,
+            133,
+            146,
+            163,
+            170,
+            187,
+            252,
+            261,
+            342,
+            382
+          ],
+          "full": [
+            12
+          ],
+          "stop": [
+            13
+          ],
+          "at": [
+            14,
+            82,
+            280,
+            350
+          ],
+          "the": [
+            15,
+            76,
+            119,
+            122,
+            199,
+            258,
+            266,
+            275,
+            278,
+            314,
+            331,
+            340,
+            351,
+            354,
+            367,
+            378,
+            384,
+            394
+          ],
+          "end": [
+            16,
+            90,
+            352
+          ],
+          "Firstname": [
+            17,
+            20,
+            23
+          ],
+          "A": [
+            18
+          ],
+          "Lastname,": [
+            19,
+            22
+          ],
+          "B": [
+            21
+          ],
+          "C": [
+            24
+          ],
+          "Lastname": [
+            25,
+            400,
+            402,
+            404,
+            418,
+            425
+          ],
+          "Department,": [
+            26
+          ],
+          "University,": [
+            27,
+            32
+          ],
+          "Town,": [
+            28,
+            33,
+            38
+          ],
+          "State,": [
+            29,
+            39
+          ],
+          "Zipcode,": [
+            30
+          ],
+          "USA": [
+            31
+          ],
+          "County,": [
+            34
+          ],
+          "Postcode,": [
+            35
+          ],
+          "UK": [
+            36
+          ],
+          "Company,": [
+            37
+          ],
+          "Canada,": [
+            40
+          ],
+          "Postcode": [
+            41
+          ],
+          "*Email": [
+            42
+          ],
+          "address": [
+            43
+          ],
+          "of": [
+            44,
+            121,
+            257,
+            265,
+            277,
+            290,
+            333,
+            353,
+            380,
+            407,
+            421,
+            429
+          ],
+          "corresponding": [
+            45
+          ],
+          "author": [
+            46
+          ],
+          "if": [
+            47,
+            106,
+            242,
+            287,
+            302,
+            383
+          ],
+          "being": [
+            48
+          ],
+          "included": [
+            49,
+            105,
+            158,
+            177
+          ],
+          "The": [
+            50
+          ],
+          "text": [
+            51,
+            77,
+            259,
+            279
+          ],
+          "this": [
+            53,
+            346
+          ],
+          "abstract": [
+            54,
+            315
+          ],
+          "should": [
+            55,
+            128,
+            139,
+            147,
+            156,
+            195,
+            348,
+            374,
+            390
+          ],
+          "not": [
+            56,
+            94,
+            207,
+            262
+          ],
+          "be": [
+            57,
+            104,
+            129,
+            140,
+            148,
+            157,
+            176,
+            190,
+            196,
+            263,
+            271,
+            293,
+            337,
+            362,
+            375,
+            391
+          ],
+          "more": [
+            58
+          ],
+          "than": [
+            59
+          ],
+          "words,": [
+            61
+          ],
+          "unless": [
+            62
+          ],
+          "otherwise": [
+            63
+          ],
+          "specified": [
+            64
+          ],
+          "by": [
+            65
+          ],
+          "your": [
+            66
+          ],
+          "conference": [
+            67
+          ],
+          "organizer.": [
+            68
+          ],
+          "Please": [
+            69
+          ],
+          "use": [
+            70
+          ],
+          "single": [
+            71
+          ],
+          "line": [
+            72,
+            83
+          ],
+          "spacing": [
+            73
+          ],
+          "type": [
+            75,
+            117
+          ],
+          "unjustified": [
+            78
+          ],
+          "without": [
+            79
+          ],
+          "hyphenating": [
+            80
+          ],
+          "words": [
+            81
+          ],
+          "breaks.": [
+            84
+          ],
+          "Use": [
+            85
+          ],
+          "hard": [
+            86
+          ],
+          "returns": [
+            87
+          ],
+          "only": [
+            88
+          ],
+          "to": [
+            89,
+            95,
+            110,
+            154,
+            165,
+            311,
+            319,
+            345
+          ],
+          "headings": [
+            91,
+            182
+          ],
+          "paragraphs,": [
+            93
+          ],
+          "rearrange": [
+            96
+          ],
+          "lines.": [
+            97
+          ],
+          "Greek": [
+            98
+          ],
+          "other": [
+            100
+          ],
+          "special": [
+            101,
+            114
+          ],
+          "characters": [
+            102
+          ],
+          "may": [
+            103,
+            189
+          ],
+          "you": [
+            107
+          ],
+          "are": [
+            108,
+            135
+          ],
+          "unable": [
+            109
+          ],
+          "reproduce": [
+            111
+          ],
+          "a": [
+            112,
+            203,
+            217,
+            236,
+            244,
+            296,
+            324,
+            343
+          ],
+          "particular": [
+            113
+          ],
+          "character,": [
+            115
+          ],
+          "please": [
+            116
+          ],
+          "out": [
+            118
+          ],
+          "name": [
+            120
+          ],
+          "symbol": [
+            123
+          ],
+          "full.": [
+            125
+          ],
+          "SI": [
+            126
+          ],
+          "units": [
+            127
+          ],
+          "used": [
+            130,
+            141
+          ],
+          "throughout": [
+            131
+          ],
+          "(litre": [
+            132
+          ],
+          "molar": [
+            134
+          ],
+          "permitted,": [
+            136
+          ],
+          "however).": [
+            137
+          ],
+          "Abbreviations": [
+            138
+          ],
+          "as": [
+            142,
+            144,
+            184,
+            213,
+            295
+          ],
+          "sparingly": [
+            143
+          ],
+          "possible": [
+            145
+          ],
+          "defined": [
+            149
+          ],
+          "when": [
+            150
+          ],
+          "first": [
+            151
+          ],
+          "used.": [
+            152
+          ],
+          "Citations": [
+            153
+          ],
+          "references": [
+            155
+          ],
+          "square": [
+            160
+          ],
+          "brackets": [
+            161
+          ],
+          "[1,2],": [
+            162
+          ],
+          "citations": [
+            164
+          ],
+          "any": [
+            166
+          ],
+          "figures": [
+            167
+          ],
+          "(Figure": [
+            168
+          ],
+          "1)": [
+            169
+          ],
+          "tables": [
+            171
+          ],
+          "(Table": [
+            172
+          ],
+          "1),": [
+            173
+          ],
+          "must": [
+            174,
+            254,
+            270,
+            292,
+            336
+          ],
+          "also": [
+            175
+          ],
+          "round": [
+            179
+          ],
+          "brackets.": [
+            180
+          ],
+          "Structured": [
+            181
+          ],
+          "such": [
+            183
+          ],
+          "Background,": [
+            185
+          ],
+          "Results": [
+            186
+          ],
+          "Conclusions": [
+            188
+          ],
+          "added.": [
+            191
+          ],
+          "Table": [
+            192
+          ],
+          "1.": [
+            193,
+            249,
+            399
+          ],
+          "Tables": [
+            194
+          ],
+          "formatted": [
+            197
+          ],
+          "using": [
+            198
+          ],
+          "table": [
+            200
+          ],
+          "function": [
+            201
+          ],
+          "word": [
+            204
+          ],
+          "processing": [
+            205
+          ],
+          "program": [
+            206
+          ],
+          "created": [
+            208
+          ],
+          "with": [
+            209
+          ],
+          "tabs": [
+            210
+          ],
+          "or": [
+            211,
+            396
+          ],
+          "submitted": [
+            212
+          ],
+          "graphical": [
+            214,
+            267
+          ],
+          "items.": [
+            215
+          ],
+          "X": [
+            216
+          ],
+          "Y": [
+            218
+          ],
+          "Z": [
+            219
+          ],
+          "p*": [
+            220
+          ],
+          "Parameter": [
+            221,
+            227,
+            234
+          ],
+          "≤9": [
+            223
+          ],
+          "10-12": [
+            224
+          ],
+          "≥13": [
+            225
+          ],
+          "0.01": [
+            226
+          ],
+          "b": [
+            229,
+            237,
+            246
+          ],
+          "1.20": [
+            230
+          ],
+          "1.07": [
+            231
+          ],
+          "0.98": [
+            232
+          ],
+          "0.0001": [
+            233
+          ],
+          "c": [
+            238
+          ],
+          "0.05": [
+            239
+          ],
+          "Short": [
+            240,
+            300
+          ],
+          "legend": [
+            241,
+            253,
+            301
+          ],
+          "required.": [
+            243,
+            303
+          ],
+          "footnote.": [
+            245,
+            247
+          ],
+          "Figure": [
+            248,
+            250
+          ],
+          "titles": [
+            251
+          ],
+          "form": [
+            255
+          ],
+          "part": [
+            256,
+            264
+          ],
+          "file": [
+            260
+          ],
+          "figure.": [
+            268
+          ],
+          "Figures": [
+            269
+          ],
+          "supplied": [
+            272
+          ],
+          "electronically": [
+            273
+          ],
+          "body": [
+            276
+          ],
+          "dpi": [
+            282
+          ],
+          "minimum.": [
+            283
+          ],
+          "Each": [
+            284
+          ],
+          "figure": [
+            285
+          ],
+          "(even": [
+            286
+          ],
+          "made": [
+            288
+          ],
+          "up": [
+            289
+          ],
+          "parts)": [
+            291
+          ],
+          "inserted": [
+            294
+          ],
+          "single,": [
+            297
+          ],
+          "composite": [
+            298
+          ],
+          "file.": [
+            299
+          ],
+          "Trial": [
+            304
+          ],
+          "registration": [
+            305
+          ],
+          "Current": [
+            306
+          ],
+          "Controlled": [
+            307
+          ],
+          "Trials": [
+            308
+          ],
+          "ISCRTN73824458": [
+            309
+          ],
+          "Consent": [
+            310
+          ],
+          "publish": [
+            312
+          ],
+          "If": [
+            313,
+            366
+          ],
+          "contains": [
+            316
+          ],
+          "details": [
+            317,
+            335
+          ],
+          "relating": [
+            318
+          ],
+          "individual": [
+            320
+          ],
+          "participants": [
+            321,
+            341
+          ],
+          "(for": [
+            322
+          ],
+          "example": [
+            323
+          ],
+          "report),": [
+            326
+          ],
+          "written": [
+            327
+          ],
+          "informed": [
+            328
+          ],
+          "consent": [
+            329,
+            359,
+            371,
+            389
+          ],
+          "for": [
+            330,
+            358,
+            372
+          ],
+          "publication": [
+            332,
+            373
+          ],
+          "these": [
+            334
+          ],
+          "obtained": [
+            338,
+            376,
+            392
+          ],
+          "from": [
+            339,
+            377,
+            393
+          ],
+          "statement": [
+            344
+          ],
+          "effect": [
+            347
+          ],
+          "appear": [
+            349
+          ],
+          "abstract.": [
+            355
+          ],
+          "Our": [
+            356
+          ],
+          "guidelines": [
+            357
+          ],
+          "statements": [
+            360
+          ],
+          "can": [
+            361
+          ],
+          "found": [
+            363
+          ],
+          "here:": [
+            364
+          ],
+          "http://www.biomedcentral.com/about/editorialpolicies#Ethics.": [
+            365
+          ],
+          "patient": [
+            368,
+            385
+          ],
+          "is": [
+            369,
+            386
+          ],
+          "deceased": [
+            370
+          ],
+          "next": [
+            379
+          ],
+          "kin": [
+            381
+          ],
+          "under": [
+            387
+          ],
+          "parent": [
+            395
+          ],
+          "guardian.": [
+            397
+          ],
+          "References": [
+            398
+          ],
+          "A,": [
+            401
+          ],
+          "B,": [
+            403
+          ],
+          "C.": [
+            405
+          ],
+          "Title": [
+            406,
+            420
+          ],
+          "journal": [
+            408
+          ],
+          "article.": [
+            409
+          ],
+          "Journal": [
+            410
+          ],
+          "Medline": [
+            411
+          ],
+          "abbreviation.": [
+            412
+          ],
+          "Year;": [
+            413
+          ],
+          "Volume:first": [
+            414
+          ],
+          "page-last": [
+            415,
+            439
+          ],
+          "page.": [
+            416,
+            440
+          ],
+          "2.": [
+            417,
+            432
+          ],
+          "E.": [
+            419
+          ],
+          "book": [
+            422
+          ],
+          "chapter.": [
+            423
+          ],
+          "In:": [
+            424
+          ],
+          "F,": [
+            426
+          ],
+          "editors.": [
+            427
+          ],
+          "Name": [
+            428
+          ],
+          "Book.": [
+            430
+          ],
+          "Volume": [
+            431
+          ],
+          "2nd": [
+            433
+          ],
+          "edition.": [
+            434
+          ],
+          "Place:": [
+            435
+          ],
+          "Publisher;": [
+            436
+          ],
+          "Year.": [
+            437
+          ],
+          "p.first": [
+            438
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2186960553",
+        "counts_by_year": [
+          {
+            "year": 2025,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-11-21T10:27:49.728292",
+        "created_date": "2016-06-24T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W3158157605",
+        "doi": "https://doi.org/10.13012/b2idb-9246015_v1",
+        "title": "ORCIDs mapped to PubMed authors",
+        "display_name": "ORCIDs mapped to PubMed authors",
+        "alternate_titles": [],
+        "relevance_score": 23.355156,
+        "publication_year": 2021,
+        "publication_date": "2021-01-01",
+        "publication_date_precision": "year",
+        "ids": {
+          "openalex": "https://openalex.org/W3158157605",
+          "doi": "https://doi.org/10.13012/b2idb-9246015_v1",
+          "mag": "3158157605"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "mag:3158157605",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://databank.illinois.edu/datasets/IDB-9246015",
+          "pdf_url": null,
+          "source": null,
+          "license": null,
+          "license_id": null,
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": null
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W3158157605"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "dataset",
+        "is_traditional": false,
+        "indexed_in": [
+          "datacite"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://doi.org/10.13012/b2idb-9246015_v1",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5079566229",
+              "display_name": "Vetle I. Torvik",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0002-0035-1850",
+              "observed_orcids": [
+                "https://orcid.org/0000-0002-0035-1850"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I157725225",
+                "display_name": "University of Illinois Urbana-Champaign",
+                "ror": "https://ror.org/047426m28",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I157725225"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I2801919071",
+                "display_name": "University of Illinois System",
+                "ror": "https://ror.org/05e94g991",
+                "country_code": "US",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I2801919071"
+                ]
+              }
+            ],
+            "countries": [
+              "US"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Torvik, Vetle",
+            "raw_affiliation_strings": [
+              "University of Illinois"
+            ],
+            "raw_orcid": "https://orcid.org/0000-0002-0035-1850",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "University of Illinois",
+                "institution_ids": [
+                  "https://openalex.org/I157725225",
+                  "https://openalex.org/I2801919071"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 2,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5079566229"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I157725225",
+          "https://openalex.org/I2801919071"
+        ],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": null,
+        "is_authors_truncated": false,
+        "has_fulltext": false,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": null,
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T14330",
+          "display_name": "Library Science and Information Systems",
+          "score": 0.586899995803833,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1710",
+            "display_name": "Information Systems"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T14330",
+            "display_name": "Library Science and Information Systems",
+            "score": 0.586899995803833,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1710",
+              "display_name": "Information Systems"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10102",
+            "display_name": "scientometrics and bibliometrics research",
+            "score": 0.23190000653266907,
+            "subfield": {
+              "id": "https://openalex.org/subfields/3309",
+              "display_name": "Library and Information Sciences"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/33",
+              "display_name": "Social Sciences"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/2",
+              "display_name": "Social Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11719",
+            "display_name": "Data Quality and Management",
+            "score": 0.1590999960899353,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1710",
+              "display_name": "Information Systems"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/orcid",
+            "display_name": "ORCID",
+            "score": 0.921999990940094
+          },
+          {
+            "id": "https://openalex.org/keywords/pubmed",
+            "display_name": "PubMed",
+            "score": 0.5789999961853027
+          },
+          {
+            "id": "https://openalex.org/keywords/authorship-claims",
+            "display_name": "authorship claims",
+            "score": 0.375
+          },
+          {
+            "id": "https://openalex.org/keywords/bibliographic-records",
+            "display_name": "bibliographic records",
+            "score": 0.5070000290870667
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.37027499079704285
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "mag:3158157605",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://databank.illinois.edu/datasets/IDB-9246015",
+            "pdf_url": null,
+            "source": null,
+            "license": null,
+            "license_id": null,
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": null
+          },
+          {
+            "id": "doi:10.13012/b2idb-9246015_v1",
+            "doi": "https://doi.org/10.13012/b2idb-9246015_v1",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.13012/b2idb-9246015_v1",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407051719",
+              "display_name": "Illinois Data Bank",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "Dataset"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.13012/b2idb-9246015_v1",
+          "doi": "https://doi.org/10.13012/b2idb-9246015_v1",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.13012/b2idb-9246015_v1",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S7407051719",
+            "display_name": "Illinois Data Bank",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "Dataset"
+        },
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [
+          {
+            "id": "https://openalex.org/G2926569433",
+            "display_name": "Innovation in an Aging Society",
+            "funder_award_id": "P01AG039347",
+            "funder_id": "https://openalex.org/F4320337337",
+            "funder_display_name": "National Institute on Aging"
+          }
+        ],
+        "funders": [
+          {
+            "id": "https://openalex.org/F4320332161",
+            "display_name": "National Institutes of Health",
+            "ror": "https://ror.org/01cwqze88"
+          },
+          {
+            "id": "https://openalex.org/F4320337337",
+            "display_name": "National Institute on Aging",
+            "ror": "https://ror.org/049v75w11"
+          }
+        ],
+        "has_content": {
+          "grobid_xml": false,
+          "pdf": false
+        },
+        "content_urls": null,
+        "referenced_works_count": 0,
+        "referenced_works": [],
+        "related_works": [
+          "https://openalex.org/W3134513713",
+          "https://openalex.org/W4404200541",
+          "https://openalex.org/W3132473847",
+          "https://openalex.org/W2041971736",
+          "https://openalex.org/W4415801493",
+          "https://openalex.org/W3126847336",
+          "https://openalex.org/W2912588642",
+          "https://openalex.org/W2044661709",
+          "https://openalex.org/W2410937635",
+          "https://openalex.org/W7215735432"
+        ],
+        "abstract_inverted_index": {
+          "2": [
+            837
+          ],
+          "3": [
+            613
+          ],
+          "5": [
+            739
+          ],
+          "6": [
+            763
+          ],
+          "7": [
+            787
+          ],
+          "12": [
+            452,
+            483
+          ],
+          "88": [
+            818
+          ],
+          "2018": [
+            12,
+            15
+          ],
+          "2019": [
+            25
+          ],
+          "The": [
+            0,
+            137,
+            337,
+            351,
+            391
+          ],
+          "dataset": [
+            1,
+            101,
+            352,
+            393
+          ],
+          "is": [
+            2,
+            42,
+            88,
+            95,
+            102
+          ],
+          "based": [
+            3
+          ],
+          "on": [
+            4,
+            39,
+            97,
+            112,
+            125,
+            316,
+            499,
+            794,
+            857
+          ],
+          "a": [
+            5,
+            40,
+            43,
+            170,
+            243,
+            259,
+            306,
+            321,
+            395
+          ],
+          "snapshot": [
+            6
+          ],
+          "of": [
+            7,
+            105,
+            198,
+            216,
+            305,
+            312,
+            329,
+            347,
+            527,
+            829
+          ],
+          "PubMed": [
+            8,
+            541,
+            883
+          ],
+          "taken": [
+            9,
+            359
+          ],
+          "in": [
+            10,
+            83,
+            292,
+            324,
+            340,
+            387,
+            822
+          ],
+          "December": [
+            11
+          ],
+          "(NLMs": [
+            13,
+            518
+          ],
+          "baseline": [
+            14
+          ],
+          "plus": [
+            16
+          ],
+          "updates": [
+            17
+          ],
+          "throughout": [
+            18
+          ],
+          "2018),": [
+            19
+          ],
+          "and": [
+            20,
+            51,
+            66,
+            128,
+            152,
+            188,
+            332,
+            382,
+            550,
+            580,
+            590,
+            608,
+            616,
+            629,
+            646,
+            836,
+            870
+          ],
+          "for": [
+            21,
+            401,
+            752,
+            777,
+            886
+          ],
+          "ORCIDs,": [
+            22
+          ],
+          "primarily,": [
+            23
+          ],
+          "the": [
+            24,
+            92,
+            98,
+            103,
+            116,
+            126,
+            141,
+            182,
+            213,
+            227,
+            313,
+            327,
+            330,
+            341,
+            344,
+            500,
+            533
+          ],
+          "ORCID": [
+            26,
+            33,
+            50,
+            73,
+            117,
+            142,
+            389,
+            512,
+            528
+          ],
+          "Public": [
+            27,
+            513
+          ],
+          "Data": [
+            28,
+            514
+          ],
+          "File": [
+            29,
+            515
+          ],
+          "https://orcid.org/.": [
+            30
+          ],
+          "Matching": [
+            31
+          ],
+          "an": [
+            32,
+            35,
+            49,
+            144,
+            205,
+            290,
+            299,
+            301
+          ],
+          "to": [
+            34,
+            53,
+            56,
+            108,
+            143,
+            231,
+            252,
+            266,
+            269,
+            289,
+            362,
+            370
+          ],
+          "individual": [
+            36,
+            109,
+            206
+          ],
+          "author": [
+            37,
+            80,
+            110,
+            123,
+            135,
+            869
+          ],
+          "name": [
+            38,
+            81,
+            94,
+            118,
+            124,
+            447,
+            478,
+            497,
+            751,
+            766,
+            776,
+            792,
+            821,
+            830
+          ],
+          "PMID": [
+            41,
+            317,
+            493,
+            858
+          ],
+          "non-trivial": [
+            44
+          ],
+          "process.": [
+            45
+          ],
+          "Anyone": [
+            46
+          ],
+          "can": [
+            47
+          ],
+          "create": [
+            48
+          ],
+          "claim": [
+            52,
+            62,
+            68,
+            165,
+            178,
+            230,
+            369
+          ],
+          "have": [
+            54,
+            358,
+            377
+          ],
+          "contributed": [
+            55,
+            288
+          ],
+          "any": [
+            57,
+            122
+          ],
+          "published": [
+            58,
+            378
+          ],
+          "work.": [
+            59
+          ],
+          "Many": [
+            60
+          ],
+          "records": [
+            61,
+            74
+          ],
+          "too": [
+            63,
+            69,
+            166,
+            179
+          ],
+          "many": [
+            64,
+            248
+          ],
+          "articles": [
+            65
+          ],
+          "most": [
+            67,
+            841
+          ],
+          "few.": [
+            70
+          ],
+          "Even": [
+            71
+          ],
+          "though": [
+            72,
+            242
+          ],
+          "are": [
+            75,
+            131,
+            148,
+            155,
+            233,
+            249,
+            250
+          ],
+          "(most?)": [
+            76
+          ],
+          "often": [
+            77
+          ],
+          "populated": [
+            78
+          ],
+          "by": [
+            79,
+            827,
+            864,
+            892
+          ],
+          "searches": [
+            82
+          ],
+          "popular": [
+            84
+          ],
+          "bibliographic": [
+            85
+          ],
+          "databases,": [
+            86
+          ],
+          "there": [
+            87,
+            130,
+            147,
+            154
+          ],
+          "no": [
+            89,
+            149,
+            820
+          ],
+          "confirmation": [
+            90
+          ],
+          "that": [
+            91,
+            163,
+            177,
+            226,
+            229,
+            397,
+            876
+          ],
+          "person's": [
+            93
+          ],
+          "listed": [
+            96,
+            385
+          ],
+          "article.": [
+            99
+          ],
+          "This": [
+            100
+          ],
+          "product": [
+            104
+          ],
+          "mapping": [
+            106
+          ],
+          "ORCIDs": [
+            107,
+            162,
+            176,
+            191,
+            210,
+            228
+          ],
+          "names": [
+            111,
+            381
+          ],
+          "PMIDs,": [
+            113
+          ],
+          "even": [
+            114,
+            241
+          ],
+          "when": [
+            115,
+            129,
+            146,
+            153,
+            193
+          ],
+          "does": [
+            119
+          ],
+          "not": [
+            120,
+            234,
+            383
+          ],
+          "match": [
+            121,
+            553,
+            562,
+            570,
+            583,
+            593,
+            611,
+            618,
+            628,
+            633,
+            645,
+            648,
+            742,
+            745,
+            767,
+            770,
+            793,
+            825,
+            853
+          ],
+          "PMID,": [
+            127
+          ],
+          "multiple": [
+            132,
+            156,
+            209,
+            380
+          ],
+          "(good)": [
+            133
+          ],
+          "candidate": [
+            134
+          ],
+          "names.": [
+            136
+          ],
+          "algorithm": [
+            138
+          ],
+          "avoids": [
+            139
+          ],
+          "assigning": [
+            140
+          ],
+          "article": [
+            145,
+            291,
+            331
+          ],
+          "good": [
+            150,
+            158
+          ],
+          "candidates": [
+            151
+          ],
+          "equally": [
+            157
+          ],
+          "matches.": [
+            159
+          ],
+          "For": [
+            160
+          ],
+          "some": [
+            161,
+            364
+          ],
+          "clearly": [
+            164,
+            207
+          ],
+          "much,": [
+            167
+          ],
+          "it": [
+            168,
+            211
+          ],
+          "triggers": [
+            169
+          ],
+          "very": [
+            171
+          ],
+          "strict": [
+            172
+          ],
+          "matching": [
+            173
+          ],
+          "procedure": [
+            174
+          ],
+          "(for": [
+            175
+          ],
+          "much": [
+            180,
+            232
+          ],
+          "but": [
+            181,
+            356,
+            746,
+            771,
+            824
+          ],
+          "majority": [
+            183
+          ],
+          "appear": [
+            184,
+            202,
+            245,
+            265
+          ],
+          "correct,": [
+            185
+          ],
+          "e.g.,": [
+            186,
+            656,
+            756,
+            781,
+            797
+          ],
+          "0000-0002-2788-5457),": [
+            187
+          ],
+          "sometimes": [
+            189,
+            747,
+            772
+          ],
+          "deletes": [
+            190,
+            212
+          ],
+          "altogether": [
+            192
+          ],
+          "all": [
+            194
+          ],
+          "(or": [
+            195
+          ],
+          "nearly": [
+            196
+          ],
+          "all)": [
+            197
+          ],
+          "its": [
+            199
+          ],
+          "claimed": [
+            200
+          ],
+          "PMIDs": [
+            201
+          ],
+          "incorrect.": [
+            203
+          ],
+          "When": [
+            204
+          ],
+          "has": [
+            208,
+            354
+          ],
+          "least": [
+            214,
+            834
+          ],
+          "complete": [
+            215
+          ],
+          "them": [
+            217,
+            386
+          ],
+          "(e.g.,": [
+            218,
+            272,
+            279,
+            308,
+            554,
+            563,
+            571,
+            584,
+            594,
+            649,
+            854
+          ],
+          "0000-0002-1651-2428": [
+            219
+          ],
+          "vs": [
+            220,
+            558,
+            574,
+            597,
+            603,
+            622,
+            638,
+            652,
+            660,
+            667,
+            674,
+            680,
+            687,
+            694,
+            712,
+            718,
+            730,
+            736,
+            759,
+            784,
+            808,
+            814
+          ],
+          "0000-0001-6258-4628).": [
+            221
+          ],
+          "It": [
+            222
+          ],
+          "should": [
+            223
+          ],
+          "be": [
+            224,
+            267,
+            335,
+            399
+          ],
+          "noted": [
+            225
+          ],
+          "necessarily": [
+            235
+          ],
+          "due": [
+            236,
+            251,
+            268
+          ],
+          "nefarious": [
+            237
+          ],
+          "or": [
+            238,
+            275,
+            282,
+            286,
+            303,
+            319,
+            522,
+            600,
+            790,
+            872
+          ],
+          "trolling": [
+            239
+          ],
+          "intentions,": [
+            240
+          ],
+          "few": [
+            244
+          ],
+          "so.": [
+            246
+          ],
+          "Certainly": [
+            247
+          ],
+          "laziness,": [
+            253
+          ],
+          "such": [
+            254,
+            297
+          ],
+          "as": [
+            255,
+            298,
+            310,
+            320,
+            703,
+            802
+          ],
+          "claiming": [
+            256
+          ],
+          "everything": [
+            257
+          ],
+          "with": [
+            258,
+            529,
+            875
+          ],
+          "particular": [
+            260
+          ],
+          "last": [
+            261,
+            789
+          ],
+          "name.": [
+            262
+          ],
+          "Some": [
+            263
+          ],
+          "cases": [
+            264
+          ],
+          "test": [
+            270
+          ],
+          "engineers": [
+            271
+          ],
+          "0000-0001-7243-8157;": [
+            273
+          ],
+          "0000-0002-1595-6203),": [
+            274
+          ],
+          "librarians": [
+            276
+          ],
+          "assisting": [
+            277
+          ],
+          "faculty": [
+            278
+          ],
+          ";": [
+            280
+          ],
+          "0000-0003-3289-5681),": [
+            281
+          ],
+          "group/laboratory": [
+            283
+          ],
+          "IDs": [
+            284
+          ],
+          "(0000-0003-4234-1746),": [
+            285
+          ],
+          "having": [
+            287
+          ],
+          "capacities": [
+            293
+          ],
+          "other": [
+            294
+          ],
+          "than": [
+            295,
+            839
+          ],
+          "authorship": [
+            296
+          ],
+          "Investigator,": [
+            300
+          ],
+          "Editor,": [
+            302
+          ],
+          "part": [
+            304,
+            311,
+            614
+          ],
+          "Collective": [
+            307
+          ],
+          "0000-0003-2125-4256": [
+            309
+          ],
+          "FlyBase": [
+            314
+          ],
+          "Consortium": [
+            315
+          ],
+          "22127867),": [
+            318
+          ],
+          "\"Reply": [
+            322
+          ],
+          "To\"": [
+            323
+          ],
+          "which": [
+            325
+          ],
+          "case": [
+            326
+          ],
+          "identity": [
+            328
+          ],
+          "authors": [
+            333,
+            348,
+            375
+          ],
+          "might": [
+            334
+          ],
+          "conflated.": [
+            336
+          ],
+          "NLM": [
+            338
+          ],
+          "has,": [
+            339
+          ],
+          "past,": [
+            342
+          ],
+          "limited": [
+            343
+          ],
+          "total": [
+            345
+          ],
+          "number": [
+            346
+          ],
+          "indexed": [
+            349
+          ],
+          "too.": [
+            350
+          ],
+          "certainly": [
+            353
+          ],
+          "errors": [
+            355
+          ],
+          "I": [
+            357,
+            860
+          ],
+          "great": [
+            360
+          ],
+          "care": [
+            361
+          ],
+          "fix": [
+            363
+          ],
+          "glaring": [
+            365
+          ],
+          "ones": [
+            366
+          ],
+          "(individuals": [
+            367
+          ],
+          "who": [
+            368,
+            376
+          ],
+          "much),": [
+            371
+          ],
+          "while": [
+            372
+          ],
+          "still": [
+            373
+          ],
+          "capturing": [
+            374
+          ],
+          "under": [
+            379
+          ],
+          "explicitly": [
+            384
+          ],
+          "their": [
+            388
+          ],
+          "profile.": [
+            390
+          ],
+          "final": [
+            392
+          ],
+          "provides": [
+            394
+          ],
+          "\"matchscore\"": [
+            396
+          ],
+          "could": [
+            398
+          ],
+          "used": [
+            400
+          ],
+          "further": [
+            402
+          ],
+          "clean-up.": [
+            403
+          ],
+          "Four": [
+            404
+          ],
+          "files:": [
+            405
+          ],
+          "person.tsv:": [
+            406
+          ],
+          "7,194,692": [
+            407
+          ],
+          "rows,": [
+            408,
+            427,
+            458,
+            489
+          ],
+          "including": [
+            409,
+            428,
+            459,
+            490
+          ],
+          "header": [
+            410,
+            429,
+            460,
+            491
+          ],
+          "1.": [
+            411,
+            430,
+            461,
+            492
+          ],
+          "orcid": [
+            412,
+            431,
+            462,
+            503,
+            510,
+            823
+          ],
+          "2.": [
+            413,
+            432,
+            463,
+            494
+          ],
+          "lastname": [
+            414,
+            589,
+            607,
+            615,
+            627,
+            644,
+            741
+          ],
+          "3.": [
+            415,
+            434,
+            465,
+            502
+          ],
+          "firstname": [
+            416,
+            549,
+            561,
+            568,
+            592,
+            617,
+            631,
+            647
+          ],
+          "4.": [
+            417,
+            436,
+            467,
+            504
+          ],
+          "creditname": [
+            418
+          ],
+          "5.": [
+            419,
+            438,
+            469,
+            508
+          ],
+          "othernames": [
+            420
+          ],
+          "6.": [
+            421,
+            440,
+            471
+          ],
+          "otherids": [
+            422
+          ],
+          "7.": [
+            423,
+            442,
+            473
+          ],
+          "emails": [
+            424
+          ],
+          "employment.tsv:": [
+            425
+          ],
+          "2,884,981": [
+            426
+          ],
+          "putcode": [
+            433,
+            464
+          ],
+          "role": [
+            435,
+            466
+          ],
+          "start-date": [
+            437,
+            468
+          ],
+          "end-date": [
+            439,
+            470
+          ],
+          "id": [
+            441,
+            472
+          ],
+          "source": [
+            443,
+            474
+          ],
+          "8.": [
+            444,
+            475
+          ],
+          "dept": [
+            445,
+            476
+          ],
+          "9.": [
+            446,
+            477
+          ],
+          "10.": [
+            448,
+            479
+          ],
+          "city": [
+            449,
+            480,
+            852
+          ],
+          "11.": [
+            450,
+            481
+          ],
+          "region": [
+            451,
+            482
+          ],
+          "country": [
+            453,
+            484
+          ],
+          "13.": [
+            454,
+            485
+          ],
+          "affiliation": [
+            455,
+            486
+          ],
+          "education.tsv:": [
+            456
+          ],
+          "3,202,253": [
+            457
+          ],
+          "pubmed2orcid.tsv:": [
+            487
+          ],
+          "13,133,065": [
+            488
+          ],
+          "au_order": [
+            495
+          ],
+          "(author": [
+            496
+          ],
+          "position": [
+            498
+          ],
+          "article)": [
+            501
+          ],
+          "matchscore": [
+            505
+          ],
+          "(see": [
+            506
+          ],
+          "below)": [
+            507
+          ],
+          "source:": [
+            509
+          ],
+          "(2019": [
+            511
+          ],
+          "https://orcid.org/),": [
+            516
+          ],
+          "pubmed": [
+            517
+          ],
+          "distributed": [
+            519
+          ],
+          "XML": [
+            520
+          ],
+          "files),": [
+            521
+          ],
+          "patci": [
+            523
+          ],
+          "(an": [
+            524
+          ],
+          "earlier": [
+            525
+          ],
+          "version": [
+            526
+          ],
+          "citations": [
+            530
+          ],
+          "processed": [
+            531
+          ],
+          "through": [
+            532
+          ],
+          "Patci": [
+            534,
+            545
+          ],
+          "tool)": [
+            535
+          ],
+          "12,037,375": [
+            536
+          ],
+          "from": [
+            537,
+            540,
+            544
+          ],
+          "orcid;": [
+            538
+          ],
+          "1,06,5892": [
+            539
+          ],
+          "XML;": [
+            542
+          ],
+          "29,797": [
+            543
+          ],
+          "matchscore:": [
+            546
+          ],
+          "000:": [
+            547
+          ],
+          "lastname,": [
+            548,
+            560,
+            567,
+            578
+          ],
+          "middle": [
+            551,
+            581
+          ],
+          "init": [
+            552,
+            582,
+            610
+          ],
+          "Eric": [
+            555
+          ],
+          "T": [
+            556,
+            809,
+            878
+          ],
+          "MacKenzie": [
+            557
+          ],
+          "00:": [
+            559
+          ],
+          "Keith": [
+            564
+          ],
+          "Ward)": [
+            565
+          ],
+          "0:": [
+            566
+          ],
+          "reversed": [
+            569
+          ],
+          "Conde": [
+            572
+          ],
+          "Santiago": [
+            573,
+            575
+          ],
+          "Conde)": [
+            576
+          ],
+          "1:": [
+            577
+          ],
+          "first": [
+            579,
+            609,
+            750,
+            765,
+            775,
+            791
+          ],
+          "L.": [
+            585
+          ],
+          "F.": [
+            586
+          ],
+          "Panchenko)": [
+            587
+          ],
+          "11:": [
+            588
+          ],
+          "partial": [
+            591,
+            643
+          ],
+          "Mike": [
+            595
+          ],
+          "Boland": [
+            596,
+            599
+          ],
+          "Michael": [
+            598
+          ],
+          "Mel": [
+            601
+          ],
+          "Ziman": [
+            602
+          ],
+          "Melanie": [
+            604
+          ],
+          "Ziman)": [
+            605
+          ],
+          "12:": [
+            606
+          ],
+          "15:": [
+            612
+          ],
+          "(David": [
+            619
+          ],
+          "Grahame": [
+            620,
+            624
+          ],
+          "Hardie": [
+            621
+          ],
+          "D": [
+            623,
+            696
+          ],
+          "Hardie)": [
+            625
+          ],
+          "2:": [
+            626
+          ],
+          "multipart": [
+            630
+          ],
+          "initial": [
+            632
+          ],
+          "Maria": [
+            634,
+            723,
+            782,
+            785
+          ],
+          "Dolores": [
+            635
+          ],
+          "Suarez": [
+            636,
+            641
+          ],
+          "Ortega": [
+            637
+          ],
+          "M.": [
+            639
+          ],
+          "D.": [
+            640
+          ],
+          "22:": [
+            642
+          ],
+          "Erika": [
+            650,
+            653
+          ],
+          "Friedmann": [
+            651
+          ],
+          "Friedman)": [
+            654
+          ],
+          "23:": [
+            655
+          ],
+          "Antonio": [
+            657
+          ],
+          "Garcia": [
+            658,
+            659,
+            663,
+            726
+          ],
+          "A": [
+            661,
+            669,
+            689,
+            719,
+            737
+          ],
+          "G": [
+            662
+          ],
+          "25:": [
+            664
+          ],
+          "Allan": [
+            665
+          ],
+          "Downie": [
+            666,
+            670
+          ],
+          "J": [
+            668
+          ],
+          "26:": [
+            671
+          ],
+          "Oliver": [
+            672,
+            675
+          ],
+          "Racz": [
+            673
+          ],
+          "Bacz": [
+            676
+          ],
+          "27:": [
+            677
+          ],
+          "Rita": [
+            678
+          ],
+          "Ostrovskaya": [
+            679
+          ],
+          "R": [
+            681,
+            731
+          ],
+          "U": [
+            682
+          ],
+          "Ostrovskaia": [
+            683
+          ],
+          "29:": [
+            684
+          ],
+          "Andrew": [
+            685
+          ],
+          "Staehelin": [
+            686
+          ],
+          "L": [
+            688
+          ],
+          "Staehlin": [
+            690
+          ],
+          "3:": [
+            691
+          ],
+          "M": [
+            692
+          ],
+          "Tronko": [
+            693
+          ],
+          "N": [
+            695
+          ],
+          "Tron'ko": [
+            697
+          ],
+          "4:": [
+            698
+          ],
+          "Sharon": [
+            699,
+            704,
+            707,
+            710,
+            713
+          ],
+          "Dent": [
+            700
+          ],
+          "(Also": [
+            701,
+            800
+          ],
+          "known": [
+            702,
+            801
+          ],
+          "Y.R.": [
+            705
+          ],
+          "Dent;": [
+            706
+          ],
+          "Y": [
+            708
+          ],
+          "Roth;": [
+            709
+          ],
+          "Yoder)": [
+            711
+          ],
+          "Yoder": [
+            714
+          ],
+          "45:": [
+            715
+          ],
+          "Okulov": [
+            716,
+            721
+          ],
+          "Aleksei": [
+            717
+          ],
+          "B": [
+            720
+          ],
+          "48:": [
+            722
+          ],
+          "Del": [
+            724
+          ],
+          "Rosario": [
+            725
+          ],
+          "De": [
+            727
+          ],
+          "Vicuna": [
+            728
+          ],
+          "Pinedo": [
+            729
+          ],
+          "Garcia-Vicuna": [
+            732
+          ],
+          "49:": [
+            733
+          ],
+          "Anatoliy": [
+            734
+          ],
+          "Ivashchenko": [
+            735
+          ],
+          "Ivashenko": [
+            738
+          ],
+          "=": [
+            740,
+            764,
+            788,
+            819,
+            846,
+            861,
+            879,
+            889
+          ],
+          "only": [
+            743,
+            768
+          ],
+          "(weak": [
+            744,
+            769
+          ],
+          "captures": [
+            748,
+            773
+          ],
+          "alternative": [
+            749,
+            774
+          ],
+          "better": [
+            753,
+            778
+          ],
+          "subsequent": [
+            754,
+            779
+          ],
+          "matches);": [
+            755,
+            780
+          ],
+          "Bill": [
+            757
+          ],
+          "Hieb": [
+            758,
+            762
+          ],
+          "W": [
+            760,
+            888
+          ],
+          "F": [
+            761
+          ],
+          "Borawska": [
+            783
+          ],
+          "Koscielak": [
+            786
+          ],
+          "\"other": [
+            795
+          ],
+          "names\";": [
+            796
+          ],
+          "Hromokovska": [
+            798
+          ],
+          "Tetiana": [
+            799
+          ],
+          "Gromokovskaia,": [
+            803
+          ],
+          "T.": [
+            804
+          ],
+          "S.,": [
+            805
+          ],
+          "Громоковська": [
+            806
+          ],
+          "Тетяна)": [
+            807
+          ],
+          "Gromokovskaia": [
+            810
+          ],
+          "77:": [
+            811
+          ],
+          "Siva": [
+            812
+          ],
+          "Subramanian": [
+            813
+          ],
+          "Kolinjavadi": [
+            815
+          ],
+          "N.": [
+            816
+          ],
+          "Sivasubramanian": [
+            817
+          ],
+          "caught": [
+            826
+          ],
+          "uniqueness": [
+            828
+          ],
+          "across": [
+            831
+          ],
+          "paper": [
+            832
+          ],
+          "(at": [
+            833
+          ],
+          "90%": [
+            835
+          ],
+          "more": [
+            838,
+            873
+          ],
+          "next": [
+            840
+          ],
+          "common": [
+            842
+          ],
+          "name)": [
+            843,
+            877
+          ],
+          "prefix:": [
+            844
+          ],
+          "C": [
+            845
+          ],
+          "ambiguity": [
+            847,
+            862,
+            880,
+            890
+          ],
+          "reduced": [
+            848
+          ],
+          "(possibly": [
+            849
+          ],
+          "eliminated)": [
+            850
+          ],
+          "using": [
+            851,
+            882
+          ],
+          "H": [
+            855
+          ],
+          "Yang": [
+            856
+          ],
+          "24972200)": [
+            859
+          ],
+          "eliminated": [
+            863,
+            881
+          ],
+          "excluding": [
+            865
+          ],
+          "investigators": [
+            866,
+            874
+          ],
+          "(ie..,": [
+            867
+          ],
+          "one": [
+            868,
+            871
+          ],
+          "pos": [
+            884
+          ],
+          "(T": [
+            885
+          ],
+          "tie-breaker)": [
+            887
+          ],
+          "resolved": [
+            891
+          ],
+          "authority2018": [
+            893
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3158157605",
+        "counts_by_year": [],
+        "updated_date": "2026-11-23T12:01:36.302904",
+        "created_date": "2021-05-10T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W3022014321",
+        "doi": null,
+        "title": "Complex matching of RDF datatype properties",
+        "display_name": "Complex matching of RDF datatype properties",
+        "alternate_titles": [],
+        "relevance_score": 23.2181,
+        "publication_year": 2011,
+        "publication_date": "2011-10-24",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W3022014321",
+          "mag": "3022014321"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "mag:3022014321",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://dblp.uni-trier.de/db/conf/semweb/om2011.html#NunesCCBL11",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306419738",
+            "display_name": "International Conference on Ontology Matching",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "conference"
+          },
+          "license": null,
+          "license_id": null,
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "International Conference on Ontology Matching",
+          "raw_type": null
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W3022014321"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "conference-paper",
+        "is_traditional": true,
+        "indexed_in": [],
+        "open_access": {
+          "is_oa": false,
+          "oa_status": "closed",
+          "oa_url": null,
+          "any_repository_has_fulltext": false
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5069811040",
+              "display_name": "Bernardo Pereira Nunes",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9764-9401",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9764-9401"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I2699952",
+                "display_name": "Pontifícia Universidade Católica do Rio de Janeiro",
+                "ror": "https://ror.org/01dg47b60",
+                "country_code": "BR",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I2699952"
+                ]
+              }
+            ],
+            "countries": [
+              "BR"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Bernardo Pereira Nunes",
+            "raw_affiliation_strings": [
+              "Department of Informatics, PUC-Rio, Rio de Janeiro, RJ, Brazil"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Informatics, PUC-Rio, Rio de Janeiro, RJ, Brazil",
+                "institution_ids": [
+                  "https://openalex.org/I2699952"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5048288749",
+              "display_name": "Alexander Arturo Mera Caraballo",
+              "type": null,
+              "orcid": null,
+              "observed_orcids": []
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I2699952",
+                "display_name": "Pontifícia Universidade Católica do Rio de Janeiro",
+                "ror": "https://ror.org/01dg47b60",
+                "country_code": "BR",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I2699952"
+                ]
+              }
+            ],
+            "countries": [
+              "BR"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Alexander Mera",
+            "raw_affiliation_strings": [
+              "Department of Informatics, PUC-Rio, Rio de Janeiro, RJ, Brazil"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Informatics, PUC-Rio, Rio de Janeiro, RJ, Brazil",
+                "institution_ids": [
+                  "https://openalex.org/I2699952"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5077506036",
+              "display_name": "Marco Antonio Casanova",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0003-0765-9636",
+              "observed_orcids": [
+                "https://orcid.org/0000-0003-0765-9636"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I2699952",
+                "display_name": "Pontifícia Universidade Católica do Rio de Janeiro",
+                "ror": "https://ror.org/01dg47b60",
+                "country_code": "BR",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I2699952"
+                ]
+              }
+            ],
+            "countries": [
+              "BR"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Marco A. Casanova",
+            "raw_affiliation_strings": [
+              "Department of Informatics, PUC-Rio, Rio de Janeiro, RJ, Brazil"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Informatics, PUC-Rio, Rio de Janeiro, RJ, Brazil",
+                "institution_ids": [
+                  "https://openalex.org/I2699952"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "middle",
+            "author": {
+              "id": "https://openalex.org/A5036927629",
+              "display_name": "Karin Koogan Breitman",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-9578-3623",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-9578-3623"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I2699952",
+                "display_name": "Pontifícia Universidade Católica do Rio de Janeiro",
+                "ror": "https://ror.org/01dg47b60",
+                "country_code": "BR",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I2699952"
+                ]
+              }
+            ],
+            "countries": [
+              "BR"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Karin Breitman",
+            "raw_affiliation_strings": [
+              "Department of Informatics, PUC-Rio, Rio de Janeiro, RJ, Brazil"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Department of Informatics, PUC-Rio, Rio de Janeiro, RJ, Brazil",
+                "institution_ids": [
+                  "https://openalex.org/I2699952"
+                ]
+              }
+            ]
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A5027726692",
+              "display_name": "Luiz André P. Paes Leme",
+              "type": null,
+              "orcid": "https://orcid.org/0000-0001-6014-7256",
+              "observed_orcids": [
+                "https://orcid.org/0000-0001-6014-7256"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I161127581",
+                "display_name": "Universidade Federal Fluminense",
+                "ror": "https://ror.org/02rjhbb08",
+                "country_code": "BR",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I161127581"
+                ]
+              }
+            ],
+            "countries": [
+              "BR"
+            ],
+            "is_corresponding": false,
+            "contributor_roles": [],
+            "raw_author_name": "Luiz André P. Paes Leme",
+            "raw_affiliation_strings": [
+              "Instituto de Computação - UFF - Rio de Janeiro, RJ - Brazil"
+            ],
+            "raw_orcid": null,
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Instituto de Computação - UFF - Rio de Janeiro, RJ - Brazil",
+                "institution_ids": [
+                  "https://openalex.org/I161127581"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 2,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0.2558,
+        "is_authors_truncated": false,
+        "has_fulltext": false,
+        "cited_by_count": 7,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0.36367596,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": {
+          "min": 78,
+          "max": 79
+        },
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": "254",
+          "last_page": "255"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10215",
+          "display_name": "Semantic Web and Ontologies",
+          "score": 0.9868000149726868,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10215",
+            "display_name": "Semantic Web and Ontologies",
+            "score": 0.9868000149726868,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1702",
+              "display_name": "Artificial Intelligence"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T11719",
+            "display_name": "Data Quality and Management",
+            "score": 0.0035000001080334187,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1710",
+              "display_name": "Information Systems"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T14330",
+            "display_name": "Library Science and Information Systems",
+            "score": 0.0008999999845400453,
+            "subfield": {
+              "id": "https://openalex.org/subfields/1710",
+              "display_name": "Information Systems"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/17",
+              "display_name": "Computer Science"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/3",
+              "display_name": "Physical Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/ontology-mapping",
+            "display_name": "ontology mapping",
+            "score": 0.8650000095367432
+          },
+          {
+            "id": "https://openalex.org/keywords/property-mapping",
+            "display_name": "property mapping",
+            "score": 0.9039999842643738
+          },
+          {
+            "id": "https://openalex.org/keywords/rdf",
+            "display_name": "RDF",
+            "score": 0.5260000228881836
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C41008148",
+            "wikidata": "https://www.wikidata.org/wiki/Q21198",
+            "display_name": "Computer science",
+            "level": 0,
+            "score": 0.7509130835533142
+          },
+          {
+            "id": "https://openalex.org/C186644900",
+            "wikidata": "https://www.wikidata.org/wiki/Q194152",
+            "display_name": "Parsing",
+            "level": 2,
+            "score": 0.7186856269836426
+          },
+          {
+            "id": "https://openalex.org/C147497476",
+            "wikidata": "https://www.wikidata.org/wiki/Q54872",
+            "display_name": "RDF",
+            "level": 3,
+            "score": 0.6665881276130676
+          },
+          {
+            "id": "https://openalex.org/C189950617",
+            "wikidata": "https://www.wikidata.org/wiki/Q937228",
+            "display_name": "Property (philosophy)",
+            "level": 2,
+            "score": 0.6521784067153931
+          },
+          {
+            "id": "https://openalex.org/C165064840",
+            "wikidata": "https://www.wikidata.org/wiki/Q1321061",
+            "display_name": "Matching (statistics)",
+            "level": 2,
+            "score": 0.6449406147003174
+          },
+          {
+            "id": "https://openalex.org/C14103023",
+            "wikidata": "https://www.wikidata.org/wiki/Q11681459",
+            "display_name": "Pairing",
+            "level": 3,
+            "score": 0.5868526101112366
+          },
+          {
+            "id": "https://openalex.org/C168167062",
+            "wikidata": "https://www.wikidata.org/wiki/Q1117970",
+            "display_name": "Component (thermodynamics)",
+            "level": 2,
+            "score": 0.5355544090270996
+          },
+          {
+            "id": "https://openalex.org/C80444323",
+            "wikidata": "https://www.wikidata.org/wiki/Q2878974",
+            "display_name": "Theoretical computer science",
+            "level": 1,
+            "score": 0.46140021085739136
+          },
+          {
+            "id": "https://openalex.org/C116834253",
+            "wikidata": "https://www.wikidata.org/wiki/Q2039217",
+            "display_name": "Identification (biology)",
+            "level": 2,
+            "score": 0.4263332486152649
+          },
+          {
+            "id": "https://openalex.org/C2775997480",
+            "wikidata": "https://www.wikidata.org/wiki/Q586277",
+            "display_name": "Degree (music)",
+            "level": 2,
+            "score": 0.4236797094345093
+          },
+          {
+            "id": "https://openalex.org/C134400042",
+            "wikidata": "https://www.wikidata.org/wiki/Q2372244",
+            "display_name": "Symbol (formal)",
+            "level": 2,
+            "score": 0.4211828112602234
+          },
+          {
+            "id": "https://openalex.org/C25810664",
+            "wikidata": "https://www.wikidata.org/wiki/Q44325",
+            "display_name": "Ontology",
+            "level": 2,
+            "score": 0.4149463176727295
+          },
+          {
+            "id": "https://openalex.org/C11413529",
+            "wikidata": "https://www.wikidata.org/wiki/Q8366",
+            "display_name": "Algorithm",
+            "level": 1,
+            "score": 0.35088586807250977
+          },
+          {
+            "id": "https://openalex.org/C154945302",
+            "wikidata": "https://www.wikidata.org/wiki/Q11660",
+            "display_name": "Artificial intelligence",
+            "level": 1,
+            "score": 0.2716066539287567
+          },
+          {
+            "id": "https://openalex.org/C2129575",
+            "wikidata": "https://www.wikidata.org/wiki/Q54837",
+            "display_name": "Semantic Web",
+            "level": 2,
+            "score": 0.21066179871559143
+          },
+          {
+            "id": "https://openalex.org/C33923547",
+            "wikidata": "https://www.wikidata.org/wiki/Q395",
+            "display_name": "Mathematics",
+            "level": 0,
+            "score": 0.19464752078056335
+          },
+          {
+            "id": "https://openalex.org/C199360897",
+            "wikidata": "https://www.wikidata.org/wiki/Q9143",
+            "display_name": "Programming language",
+            "level": 1,
+            "score": 0.09652042388916016
+          },
+          {
+            "id": "https://openalex.org/C54101563",
+            "wikidata": "https://www.wikidata.org/wiki/Q124131",
+            "display_name": "Superconductivity",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C62520636",
+            "wikidata": "https://www.wikidata.org/wiki/Q944",
+            "display_name": "Quantum mechanics",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C111472728",
+            "wikidata": "https://www.wikidata.org/wiki/Q9471",
+            "display_name": "Epistemology",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C86803240",
+            "wikidata": "https://www.wikidata.org/wiki/Q420",
+            "display_name": "Biology",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C59822182",
+            "wikidata": "https://www.wikidata.org/wiki/Q441",
+            "display_name": "Botany",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C138885662",
+            "wikidata": "https://www.wikidata.org/wiki/Q5891",
+            "display_name": "Philosophy",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C24890656",
+            "wikidata": "https://www.wikidata.org/wiki/Q82811",
+            "display_name": "Acoustics",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C121332964",
+            "wikidata": "https://www.wikidata.org/wiki/Q413",
+            "display_name": "Physics",
+            "level": 0,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C97355855",
+            "wikidata": "https://www.wikidata.org/wiki/Q11473",
+            "display_name": "Thermodynamics",
+            "level": 1,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C105795698",
+            "wikidata": "https://www.wikidata.org/wiki/Q12483",
+            "display_name": "Statistics",
+            "level": 1,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "mag:3022014321",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "https://dblp.uni-trier.de/db/conf/semweb/om2011.html#NunesCCBL11",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306419738",
+              "display_name": "International Conference on Ontology Matching",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "International Conference on Ontology Matching",
+            "raw_type": null
+          },
+          {
+            "id": "pmh:oai:CiteSeerX.psu:10.1.1.231.8799",
+            "doi": null,
+            "is_oa": false,
+            "landing_page_url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.231.8799",
+            "pdf_url": null,
+            "source": null,
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": "http://ceur-ws.org/Vol-814/om2011_poster10.pdf",
+            "raw_type": "text"
+          }
+        ],
+        "best_oa_location": null,
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": false,
+          "pdf": false
+        },
+        "content_urls": null,
+        "referenced_works_count": 2,
+        "referenced_works": [
+          "https://openalex.org/W2139567169",
+          "https://openalex.org/W4232845329"
+        ],
+        "related_works": [
+          "https://openalex.org/W2400279364",
+          "https://openalex.org/W2890120174",
+          "https://openalex.org/W2544678430",
+          "https://openalex.org/W2401894117",
+          "https://openalex.org/W88470205",
+          "https://openalex.org/W7098596130",
+          "https://openalex.org/W128561820",
+          "https://openalex.org/W2392474913",
+          "https://openalex.org/W2096538598",
+          "https://openalex.org/W2396805576"
+        ],
+        "abstract_inverted_index": {
+          "lapaesleme": [
+            0
+          ],
+          "@": [
+            1
+          ],
+          "ic.uff.br": [
+            2
+          ],
+          "Abstract.": [
+            3
+          ],
+          "Property": [
+            4
+          ],
+          "mapping": [
+            5,
+            40
+          ],
+          "is": [
+            6,
+            16
+          ],
+          "a": [
+            7,
+            75
+          ],
+          "fundamental": [
+            8
+          ],
+          "component": [
+            9
+          ],
+          "of": [
+            10,
+            24,
+            34,
+            41,
+            66
+          ],
+          "ontology": [
+            11
+          ],
+          "matching,": [
+            12
+          ],
+          "and": [
+            13,
+            55
+          ],
+          "yet": [
+            14
+          ],
+          "there": [
+            15
+          ],
+          "little": [
+            17
+          ],
+          "support": [
+            18
+          ],
+          "that": [
+            19
+          ],
+          "goes": [
+            20
+          ],
+          "beyond": [
+            21
+          ],
+          "the": [
+            22,
+            39,
+            63,
+            67
+          ],
+          "identification": [
+            23
+          ],
+          "single": [
+            25
+          ],
+          "property": [
+            26,
+            82
+          ],
+          "matches.": [
+            27
+          ],
+          "Real": [
+            28
+          ],
+          "data": [
+            29
+          ],
+          "often": [
+            30
+          ],
+          "requires": [
+            31
+          ],
+          "some": [
+            32
+          ],
+          "degree": [
+            33
+          ],
+          "composition,": [
+            35
+          ],
+          "trivially": [
+            36
+          ],
+          "exemplified": [
+            37
+          ],
+          "by": [
+            38
+          ],
+          "FirstName,": [
+            42
+          ],
+          "LastName": [
+            43
+          ],
+          "to": [
+            44,
+            49,
+            59
+          ],
+          "FullName": [
+            45
+          ],
+          "on": [
+            46
+          ],
+          "one": [
+            47
+          ],
+          "end,": [
+            48
+          ],
+          "complex": [
+            50,
+            80
+          ],
+          "machings,": [
+            51
+          ],
+          "such": [
+            52
+          ],
+          "as": [
+            53
+          ],
+          "parsing": [
+            54
+          ],
+          "pairing": [
+            56
+          ],
+          "symbol/digit": [
+            57
+          ],
+          "strings": [
+            58
+          ],
+          "SSN": [
+            60
+          ],
+          "numbers,": [
+            61
+          ],
+          "at": [
+            62
+          ],
+          "other": [
+            64
+          ],
+          "end": [
+            65
+          ],
+          "spectrum.": [
+            68
+          ],
+          "In": [
+            69
+          ],
+          "this": [
+            70
+          ],
+          "paper,": [
+            71
+          ],
+          "we": [
+            72
+          ],
+          "briefly": [
+            73
+          ],
+          "introduce": [
+            74
+          ],
+          "two-phase": [
+            76
+          ],
+          "instance-based": [
+            77
+          ],
+          "technique": [
+            78
+          ],
+          "for": [
+            79
+          ],
+          "datatype": [
+            81
+          ],
+          "matching.": [
+            83
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3022014321",
+        "counts_by_year": [
+          {
+            "year": 2021,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2020,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2019,
+            "cited_by_count": 3
+          },
+          {
+            "year": 2018,
+            "cited_by_count": 1
+          },
+          {
+            "year": 2013,
+            "cited_by_count": 1
+          }
+        ],
+        "updated_date": "2026-12-23T07:11:59.697180",
+        "created_date": "2020-05-13T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W7147522962",
+        "doi": "https://doi.org/10.5281/zenodo.19347355",
+        "title": "Comparative Analysis of Anamnesis and Urodynamic Findings in Patients with Urinary Incontinence",
+        "display_name": "Comparative Analysis of Anamnesis and Urodynamic Findings in Patients with Urinary Incontinence",
+        "alternate_titles": [],
+        "relevance_score": 13.762334,
+        "publication_year": 2026,
+        "publication_date": "2026-03-31",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W7147522962",
+          "doi": "https://doi.org/10.5281/zenodo.19347355"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.5281/zenodo.19347355",
+          "doi": "https://doi.org/10.5281/zenodo.19347355",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.5281/zenodo.19347355",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400562",
+            "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I67311998",
+            "host_organization_name": "European Organization for Nuclear Research",
+            "host_organization_lineage": [
+              "https://openalex.org/I67311998"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "JournalArticle"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W7147522962"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "article",
+        "is_traditional": true,
+        "indexed_in": [
+          "datacite"
+        ],
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://doi.org/10.5281/zenodo.19347355",
+          "any_repository_has_fulltext": true
+        },
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A5099088299",
+              "display_name": "Teymur Bornaun",
+              "type": null,
+              "orcid": "https://orcid.org/0009-0007-8081-8003",
+              "observed_orcids": [
+                "https://orcid.org/0009-0007-8081-8003"
+              ]
+            },
+            "acted_on_behalf_of": [],
+            "institutions": [
+              {
+                "id": "https://openalex.org/I4210112601",
+                "display_name": "Bağcılar Eğitim ve Araştırma Hastanesi",
+                "ror": "https://ror.org/0238k6k75",
+                "country_code": "TR",
+                "type": "healthcare",
+                "lineage": [
+                  "https://openalex.org/I4210112601"
+                ]
+              },
+              {
+                "id": "https://openalex.org/I4210128276",
+                "display_name": "Sağlık Bilimleri Üniversitesi",
+                "ror": "https://ror.org/03k7bde87",
+                "country_code": "TR",
+                "type": "education",
+                "lineage": [
+                  "https://openalex.org/I4210128276"
+                ]
+              }
+            ],
+            "countries": [
+              "TR"
+            ],
+            "is_corresponding": true,
+            "contributor_roles": [],
+            "raw_author_name": "Teymur, Bornaun",
+            "raw_affiliation_strings": [
+              "Istanbul University Health Sciences Istanbul Bagcilar Training and Research Hospital"
+            ],
+            "raw_orcid": "https://orcid.org/0009-0007-8081-8003",
+            "affiliations": [
+              {
+                "raw_affiliation_string": "Istanbul University Health Sciences Istanbul Bagcilar Training and Research Hospital",
+                "institution_ids": [
+                  "https://openalex.org/I4210112601",
+                  "https://openalex.org/I4210128276"
+                ]
+              }
+            ]
+          }
+        ],
+        "institutions": [],
+        "countries_distinct_count": 1,
+        "institutions_distinct_count": 2,
+        "corresponding_author_ids": [
+          "https://openalex.org/A5099088299"
+        ],
+        "corresponding_institution_ids": [
+          "https://openalex.org/I4210112601",
+          "https://openalex.org/I4210128276"
+        ],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": 0,
+        "is_authors_truncated": false,
+        "has_fulltext": false,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": {
+          "value": 0,
+          "is_in_top_1_percent": false,
+          "is_in_top_10_percent": false
+        },
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": null,
+          "issue": null,
+          "first_page": null,
+          "last_page": null
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": false,
+        "is_xpac": false,
+        "primary_topic": {
+          "id": "https://openalex.org/T10418",
+          "display_name": "Pelvic floor disorders treatments",
+          "score": 0.8964999914169312,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2748",
+            "display_name": "Urology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        "topics": [
+          {
+            "id": "https://openalex.org/T10418",
+            "display_name": "Pelvic floor disorders treatments",
+            "score": 0.8964999914169312,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2748",
+              "display_name": "Urology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10279",
+            "display_name": "Urinary Bladder and Prostate Research",
+            "score": 0.10209999978542328,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2748",
+              "display_name": "Urology"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          },
+          {
+            "id": "https://openalex.org/T10459",
+            "display_name": "Sexual function and dysfunction studies",
+            "score": 0.00009999999747378752,
+            "subfield": {
+              "id": "https://openalex.org/subfields/2738",
+              "display_name": "Psychiatry and Mental health"
+            },
+            "field": {
+              "id": "https://openalex.org/fields/27",
+              "display_name": "Medicine"
+            },
+            "domain": {
+              "id": "https://openalex.org/domains/4",
+              "display_name": "Health Sciences"
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "id": "https://openalex.org/keywords/urinary-incontinence",
+            "display_name": "urinary incontinence",
+            "score": 0.9990000128746033
+          },
+          {
+            "id": "https://openalex.org/keywords/medical-history",
+            "display_name": "medical history",
+            "score": 0.8259999752044678
+          },
+          {
+            "id": "https://openalex.org/keywords/urodynamics",
+            "display_name": "urodynamics",
+            "score": 0.7929999828338623
+          },
+          {
+            "id": "https://openalex.org/keywords/diagnostic-correlation",
+            "display_name": "diagnostic correlation",
+            "score": 0.5669999718666077
+          },
+          {
+            "id": "https://openalex.org/keywords/women",
+            "display_name": "women",
+            "score": 0.746999979019165
+          }
+        ],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C145333580",
+            "wikidata": "https://www.wikidata.org/wiki/Q260946",
+            "display_name": "Anamnesis",
+            "level": 2,
+            "score": 0.8847000002861023
+          },
+          {
+            "id": "https://openalex.org/C2778531004",
+            "wikidata": "https://www.wikidata.org/wiki/Q281490",
+            "display_name": "Urinary incontinence",
+            "level": 2,
+            "score": 0.7703999876976013
+          },
+          {
+            "id": "https://openalex.org/C71924100",
+            "wikidata": "https://www.wikidata.org/wiki/Q11190",
+            "display_name": "Medicine",
+            "level": 0,
+            "score": 0.7498000264167786
+          },
+          {
+            "id": "https://openalex.org/C2911213092",
+            "wikidata": "https://www.wikidata.org/wiki/Q3552361",
+            "display_name": "Urodynamic studies",
+            "level": 3,
+            "score": 0.6376000046730042
+          },
+          {
+            "id": "https://openalex.org/C534262118",
+            "wikidata": "https://www.wikidata.org/wiki/Q177719",
+            "display_name": "Medical diagnosis",
+            "level": 2,
+            "score": 0.5568000078201294
+          },
+          {
+            "id": "https://openalex.org/C77411442",
+            "wikidata": "https://www.wikidata.org/wiki/Q181100",
+            "display_name": "Urinary system",
+            "level": 2,
+            "score": 0.3846000134944916
+          },
+          {
+            "id": "https://openalex.org/C2779225474",
+            "wikidata": "https://www.wikidata.org/wiki/Q842424",
+            "display_name": "Urinalysis",
+            "level": 3,
+            "score": 0.34689998626708984
+          },
+          {
+            "id": "https://openalex.org/C1862650",
+            "wikidata": "https://www.wikidata.org/wiki/Q186005",
+            "display_name": "Physical therapy",
+            "level": 1,
+            "score": 0.2856999933719635
+          },
+          {
+            "id": "https://openalex.org/C126894567",
+            "wikidata": "https://www.wikidata.org/wiki/Q105650",
+            "display_name": "Urology",
+            "level": 1,
+            "score": 0.28279998898506165
+          },
+          {
+            "id": "https://openalex.org/C2779294709",
+            "wikidata": "https://www.wikidata.org/wiki/Q3552361",
+            "display_name": "Urodynamic testing",
+            "level": 3,
+            "score": 0.27390000224113464
+          },
+          {
+            "id": "https://openalex.org/C2992897362",
+            "wikidata": "https://www.wikidata.org/wiki/Q188952",
+            "display_name": "Clinical history",
+            "level": 2,
+            "score": 0.2685000002384186
+          },
+          {
+            "id": "https://openalex.org/C143299363",
+            "wikidata": "https://www.wikidata.org/wiki/Q900584",
+            "display_name": "Attribution",
+            "level": 2,
+            "score": 0.2660999894142151
+          },
+          {
+            "id": "https://openalex.org/C40993552",
+            "wikidata": "https://www.wikidata.org/wiki/Q514654",
+            "display_name": "Gold standard (test)",
+            "level": 2,
+            "score": 0.26589998602867126
+          },
+          {
+            "id": "https://openalex.org/C61434518",
+            "wikidata": "https://www.wikidata.org/wiki/Q932510",
+            "display_name": "General surgery",
+            "level": 1,
+            "score": 0.2646999955177307
+          },
+          {
+            "id": "https://openalex.org/C2779523193",
+            "wikidata": "https://www.wikidata.org/wiki/Q3797702",
+            "display_name": "Stress incontinence",
+            "level": 3,
+            "score": 0.2632000148296356
+          },
+          {
+            "id": "https://openalex.org/C3020110884",
+            "wikidata": "https://www.wikidata.org/wiki/Q695416",
+            "display_name": "Outpatient clinic",
+            "level": 2,
+            "score": 0.2581999897956848
+          },
+          {
+            "id": "https://openalex.org/C527108885",
+            "wikidata": "https://www.wikidata.org/wiki/Q835153",
+            "display_name": "Physical examination",
+            "level": 2,
+            "score": 0.2531999945640564
+          },
+          {
+            "id": "https://openalex.org/C2776135927",
+            "wikidata": "https://www.wikidata.org/wiki/Q5242559",
+            "display_name": "Referral",
+            "level": 2,
+            "score": 0.25110000371932983
+          }
+        ],
+        "mesh": [],
+        "locations_count": 2,
+        "locations": [
+          {
+            "id": "doi:10.5281/zenodo.19347355",
+            "doi": "https://doi.org/10.5281/zenodo.19347355",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.5281/zenodo.19347355",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306400562",
+              "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I67311998",
+              "host_organization_name": "European Organization for Nuclear Research",
+              "host_organization_lineage": [
+                "https://openalex.org/I67311998"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "JournalArticle"
+          },
+          {
+            "id": "doi:10.5281/zenodo.19347356",
+            "doi": "https://doi.org/10.5281/zenodo.19347356",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.5281/zenodo.19347356",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306400562",
+              "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I67311998",
+              "host_organization_name": "European Organization for Nuclear Research",
+              "host_organization_lineage": [
+                "https://openalex.org/I67311998"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": null,
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "JournalArticle"
+          }
+        ],
+        "best_oa_location": {
+          "id": "doi:10.5281/zenodo.19347355",
+          "doi": "https://doi.org/10.5281/zenodo.19347355",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.5281/zenodo.19347355",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400562",
+            "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I67311998",
+            "host_organization_name": "European Organization for Nuclear Research",
+            "host_organization_lineage": [
+              "https://openalex.org/I67311998"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "JournalArticle"
+        },
+        "sustainable_development_goals": [
+          {
+            "score": 0.9537000060081482,
+            "id": "https://metadata.un.org/sdg/3",
+            "display_name": "Good health and well-being"
+          }
+        ],
+        "study_designs": [
+          {
+            "id": "https://openalex.org/study-designs/observational-study",
+            "display_name": "Observational Study"
+          }
+        ],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": false,
+          "pdf": false
+        },
+        "content_urls": null,
+        "referenced_works_count": 0,
+        "referenced_works": [],
+        "related_works": [
+          "https://openalex.org/W4230902421",
+          "https://openalex.org/W2289137485",
+          "https://openalex.org/W2738514574",
+          "https://openalex.org/W2395120501",
+          "https://openalex.org/W2048747217",
+          "https://openalex.org/W1965988818",
+          "https://openalex.org/W1528286934",
+          "https://openalex.org/W2982396652",
+          "https://openalex.org/W2130915969"
+        ],
+        "abstract_inverted_index": {
+          "1": [
+            62
+          ],
+          "2025": [
+            38
+          ],
+          "Comparative": [
+            0
+          ],
+          "Analysis": [
+            1
+          ],
+          "of": [
+            2,
+            53,
+            64,
+            88,
+            158,
+            259,
+            276
+          ],
+          "Anamnesis": [
+            3
+          ],
+          "and": [
+            4,
+            51,
+            66,
+            75,
+            115,
+            128,
+            146,
+            153,
+            173,
+            182,
+            192,
+            235,
+            263,
+            284
+          ],
+          "Urodynamic": [
+            5
+          ],
+          "Findings": [
+            6,
+            228
+          ],
+          "in": [
+            7,
+            94,
+            134,
+            149,
+            168,
+            242,
+            266,
+            296
+          ],
+          "Patients": [
+            8
+          ],
+          "with": [
+            9,
+            106,
+            136,
+            215
+          ],
+          "Urinary": [
+            10,
+            161
+          ],
+          "Incontinence": [
+            11
+          ],
+          "Teymur": [
+            12
+          ],
+          "Bornaun": [
+            13
+          ],
+          "1*": [
+            14
+          ],
+          "Academic": [
+            15
+          ],
+          "Editor:": [
+            16
+          ],
+          "Firstname": [
+            17
+          ],
+          "Lastname": [
+            18
+          ],
+          "Received:": [
+            19
+          ],
+          "date": [
+            20,
+            22,
+            24,
+            26
+          ],
+          "Revised:": [
+            21
+          ],
+          "Accepted:": [
+            23
+          ],
+          "Published:": [
+            25
+          ],
+          "Citation:": [
+            27
+          ],
+          "To": [
+            28
+          ],
+          "be": [
+            29
+          ],
+          "added": [
+            30
+          ],
+          "by": [
+            31,
+            39,
+            102,
+            189,
+            197
+          ],
+          "editorial": [
+            32
+          ],
+          "staff": [
+            33
+          ],
+          "during": [
+            34
+          ],
+          "production.": [
+            35
+          ],
+          "Copyright:": [
+            36
+          ],
+          "©": [
+            37
+          ],
+          "the": [
+            40,
+            49,
+            54,
+            96,
+            110,
+            155,
+            190,
+            224,
+            246,
+            257,
+            267,
+            274,
+            291
+          ],
+          "authors.": [
+            41
+          ],
+          "Submitted": [
+            42
+          ],
+          "for": [
+            43,
+            248,
+            251,
+            293
+          ],
+          "possible": [
+            44
+          ],
+          "open": [
+            45
+          ],
+          "access": [
+            46
+          ],
+          "publication": [
+            47
+          ],
+          "under": [
+            48
+          ],
+          "terms": [
+            50
+          ],
+          "conditions": [
+            52
+          ],
+          "Creative": [
+            55
+          ],
+          "Commons": [
+            56
+          ],
+          "Attribution": [
+            57
+          ],
+          "(CC": [
+            58
+          ],
+          "BY)": [
+            59
+          ],
+          "license": [
+            60
+          ],
+          "(https://creativecommons.org/licenses/by/4.0/).": [
+            61
+          ],
+          "Department": [
+            63
+          ],
+          "Obstetrics": [
+            65
+          ],
+          "Gynecology,": [
+            67
+          ],
+          "Istanbul": [
+            68,
+            72,
+            78
+          ],
+          "University": [
+            69
+          ],
+          "Health": [
+            70
+          ],
+          "Sciences": [
+            71
+          ],
+          "Bagcilar": [
+            73
+          ],
+          "Training": [
+            74
+          ],
+          "Research": [
+            76
+          ],
+          "Hospital,": [
+            77
+          ],
+          "34200,": [
+            79
+          ],
+          "Turkey": [
+            80
+          ],
+          "*": [
+            81
+          ],
+          "Correspondence:": [
+            82
+          ],
+          "teymurbornaun1@gmail.com": [
+            83
+          ],
+          "Featured": [
+            84
+          ],
+          "Application": [
+            85
+          ],
+          "The": [
+            86,
+            207,
+            254
+          ],
+          "findings": [
+            87,
+            118,
+            148
+          ],
+          "this": [
+            89,
+            287,
+            297
+          ],
+          "study": [
+            90,
+            208,
+            288
+          ],
+          "may": [
+            91
+          ],
+          "support": [
+            92
+          ],
+          "clinicians": [
+            93
+          ],
+          "improving": [
+            95
+          ],
+          "diagnostic": [
+            97,
+            126,
+            156,
+            270
+          ],
+          "approach": [
+            98,
+            279
+          ],
+          "to": [
+            99,
+            143,
+            280
+          ],
+          "urinary": [
+            100,
+            137,
+            151,
+            268
+          ],
+          "incontinence": [
+            101,
+            152,
+            269
+          ],
+          "integrating": [
+            103,
+            260
+          ],
+          "patient": [
+            104,
+            122,
+            159,
+            213,
+            221
+          ],
+          "anamnesis": [
+            105,
+            145,
+            262
+          ],
+          "urodynamic": [
+            107,
+            117,
+            147,
+            205,
+            218,
+            236,
+            264
+          ],
+          "testing.": [
+            108,
+            206
+          ],
+          "Understanding": [
+            109
+          ],
+          "relationship": [
+            111
+          ],
+          "between": [
+            112,
+            233
+          ],
+          "clinical": [
+            113
+          ],
+          "history": [
+            114
+          ],
+          "objective": [
+            116
+          ],
+          "can": [
+            119,
+            177
+          ],
+          "help": [
+            120
+          ],
+          "optimize": [
+            121
+          ],
+          "evaluation,": [
+            123
+          ],
+          "reduce": [
+            124
+          ],
+          "unnecessary": [
+            125
+          ],
+          "procedures,": [
+            127,
+            203
+          ],
+          "facilitate": [
+            129
+          ],
+          "more": [
+            130
+          ],
+          "personalized": [
+            131
+          ],
+          "treatment": [
+            132,
+            282
+          ],
+          "strategies": [
+            133
+          ],
+          "women": [
+            135
+          ],
+          "incontinence.": [
+            138
+          ],
+          "Abstract": [
+            139
+          ],
+          "This": [
+            140
+          ],
+          "research": [
+            141,
+            255
+          ],
+          "aims": [
+            142
+          ],
+          "compare": [
+            144
+          ],
+          "diagnosing": [
+            150
+          ],
+          "assess": [
+            154
+          ],
+          "utility": [
+            157
+          ],
+          "histories.": [
+            160
+          ],
+          "incontinence,": [
+            162
+          ],
+          "defined": [
+            163
+          ],
+          "as": [
+            164,
+            185,
+            193,
+            223
+          ],
+          "involuntary": [
+            165
+          ],
+          "urine": [
+            166
+          ],
+          "leakage": [
+            167
+          ],
+          "women,": [
+            169
+          ],
+          "poses": [
+            170
+          ],
+          "medical,": [
+            171
+          ],
+          "hygienic,": [
+            172
+          ],
+          "social": [
+            174
+          ],
+          "challenges.": [
+            175
+          ],
+          "It": [
+            176,
+            272
+          ],
+          "originate": [
+            178
+          ],
+          "from": [
+            179,
+            212,
+            217
+          ],
+          "various": [
+            180
+          ],
+          "causes": [
+            181
+          ],
+          "manifests": [
+            183
+          ],
+          "both": [
+            184,
+            261
+          ],
+          "a": [
+            186,
+            194,
+            230,
+            277
+          ],
+          "symptom,": [
+            187
+          ],
+          "reported": [
+            188
+          ],
+          "patient,": [
+            191
+          ],
+          "sign,": [
+            195
+          ],
+          "observable": [
+            196
+          ],
+          "others.": [
+            198
+          ],
+          "Diagnosis": [
+            199
+          ],
+          "typically": [
+            200
+          ],
+          "involves": [
+            201
+          ],
+          "laboratory": [
+            202
+          ],
+          "including": [
+            204
+          ],
+          "juxtaposes": [
+            209
+          ],
+          "diagnoses": [
+            210
+          ],
+          "derived": [
+            211
+          ],
+          "histories": [
+            214
+          ],
+          "those": [
+            216
+          ],
+          "evaluations,": [
+            219
+          ],
+          "utilizing": [
+            220
+          ],
+          "files": [
+            222
+          ],
+          "primary": [
+            225
+          ],
+          "data": [
+            226,
+            265
+          ],
+          "source.": [
+            227
+          ],
+          "indicate": [
+            229
+          ],
+          "notable": [
+            231
+          ],
+          "correlation": [
+            232
+          ],
+          "historical": [
+            234
+          ],
+          "diagnoses.": [
+            237
+          ],
+          "Nonetheless,": [
+            238
+          ],
+          "discrepancies": [
+            239
+          ],
+          "were": [
+            240
+          ],
+          "observed": [
+            241
+          ],
+          "some": [
+            243
+          ],
+          "cases,": [
+            244
+          ],
+          "suggesting": [
+            245
+          ],
+          "need": [
+            247
+          ],
+          "tailored": [
+            249
+          ],
+          "evaluations": [
+            250
+          ],
+          "each": [
+            252
+          ],
+          "patient.": [
+            253
+          ],
+          "underscores": [
+            256
+          ],
+          "importance": [
+            258
+          ],
+          "process.": [
+            271
+          ],
+          "highlights": [
+            273
+          ],
+          "necessity": [
+            275
+          ],
+          "patient-specific": [
+            278
+          ],
+          "enhance": [
+            281
+          ],
+          "outcomes": [
+            283
+          ],
+          "suggests": [
+            285
+          ],
+          "that": [
+            286
+          ],
+          "could": [
+            289
+          ],
+          "pave": [
+            290
+          ],
+          "way": [
+            292
+          ],
+          "further": [
+            294
+          ],
+          "investigations": [
+            295
+          ],
+          "field.": [
+            298
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7147522962",
+        "counts_by_year": [],
+        "updated_date": "2026-12-08T11:01:30.141942",
+        "created_date": "2026-04-02T00:00:00"
+      },
+      {
+        "id": "https://openalex.org/W4255041513",
+        "doi": "https://doi.org/10.1086/698729",
+        "title": "Notes on Contributors",
+        "display_name": "Notes on Contributors",
+        "alternate_titles": [],
+        "relevance_score": 13.285098,
+        "publication_year": 2018,
+        "publication_date": "2018-09-07",
+        "publication_date_precision": "day",
+        "ids": {
+          "openalex": "https://openalex.org/W4255041513",
+          "doi": "https://doi.org/10.1086/698729"
+        },
+        "language": "en",
+        "primary_location": {
+          "id": "doi:10.1086/698729",
+          "doi": "https://doi.org/10.1086/698729",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1086/698729",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S184849641",
+            "display_name": "Ethics",
+            "issn_l": "0014-1704",
+            "issn": [
+              "0014-1704",
+              "1526-422X",
+              "1539-297X",
+              "1556-4444",
+              "1937-433X"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "abdc-a",
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "erih-plus",
+              "jufo-3",
+              "norway-2",
+              "poland-140",
+              "russia-white-list-1",
+              "vabb-shw",
+              "xinrui-top"
+            ],
+            "host_organization": "https://openalex.org/P4310315672",
+            "host_organization_name": "University of Chicago Press",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310315672",
+              "https://openalex.org/P4310315690"
+            ],
+            "host_organization_lineage_names": [
+              "University of Chicago Press",
+              "University of Chicago"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Ethics",
+          "raw_type": "journal-article"
+        },
+        "parent_works": [],
+        "lineage": [
+          "https://openalex.org/W4255041513"
+        ],
+        "child_works_count": 0,
+        "pull_notice_works": [],
+        "type": "paratext",
+        "is_traditional": false,
+        "indexed_in": [
+          "crossref"
+        ],
+        "open_access": {
+          "is_oa": false,
+          "oa_status": "closed",
+          "oa_url": null,
+          "any_repository_has_fulltext": false
+        },
+        "authorships": [],
+        "institutions": [],
+        "countries_distinct_count": 0,
+        "institutions_distinct_count": 0,
+        "corresponding_author_ids": [],
+        "corresponding_institution_ids": [],
+        "apc_list": null,
+        "apc_paid": null,
+        "fwci": null,
+        "is_authors_truncated": false,
+        "has_fulltext": false,
+        "cited_by_count": 0,
+        "reviewed_by_count": 0,
+        "citation_normalized_percentile": null,
+        "cited_by_percentile_year": null,
+        "biblio": {
+          "volume": "129",
+          "issue": "1",
+          "first_page": "173",
+          "last_page": "173"
+        },
+        "is_retracted": false,
+        "is_pulled": false,
+        "has_ai_disclosure": false,
+        "ai_disclosure": null,
+        "is_paratext": true,
+        "is_xpac": false,
+        "primary_topic": null,
+        "topics": [],
+        "keywords": [],
+        "concepts": [
+          {
+            "id": "https://openalex.org/C201717286",
+            "wikidata": "https://www.wikidata.org/wiki/Q938185",
+            "display_name": "Rationality",
+            "level": 2,
+            "score": 0.620453417301178
+          },
+          {
+            "id": "https://openalex.org/C188084074",
+            "wikidata": "https://www.wikidata.org/wiki/Q194294",
+            "display_name": "Bioethics",
+            "level": 2,
+            "score": 0.5463134050369263
+          },
+          {
+            "id": "https://openalex.org/C144024400",
+            "wikidata": "https://www.wikidata.org/wiki/Q21201",
+            "display_name": "Sociology",
+            "level": 0,
+            "score": 0.5169231295585632
+          },
+          {
+            "id": "https://openalex.org/C2992131799",
+            "wikidata": "https://www.wikidata.org/wiki/Q9465",
+            "display_name": "Moral philosophy",
+            "level": 2,
+            "score": 0.4862124025821686
+          },
+          {
+            "id": "https://openalex.org/C121242521",
+            "wikidata": "https://www.wikidata.org/wiki/Q1427574",
+            "display_name": "Philosophy of medicine",
+            "level": 3,
+            "score": 0.45682764053344727
+          },
+          {
+            "id": "https://openalex.org/C138885662",
+            "wikidata": "https://www.wikidata.org/wiki/Q5891",
+            "display_name": "Philosophy",
+            "level": 0,
+            "score": 0.32185080647468567
+          },
+          {
+            "id": "https://openalex.org/C111472728",
+            "wikidata": "https://www.wikidata.org/wiki/Q9471",
+            "display_name": "Epistemology",
+            "level": 1,
+            "score": 0.19953835010528564
+          },
+          {
+            "id": "https://openalex.org/C199539241",
+            "wikidata": "https://www.wikidata.org/wiki/Q7748",
+            "display_name": "Law",
+            "level": 1,
+            "score": 0.1832563877105713
+          },
+          {
+            "id": "https://openalex.org/C17744445",
+            "wikidata": "https://www.wikidata.org/wiki/Q36442",
+            "display_name": "Political science",
+            "level": 0,
+            "score": 0.1459915041923523
+          },
+          {
+            "id": "https://openalex.org/C71924100",
+            "wikidata": "https://www.wikidata.org/wiki/Q11190",
+            "display_name": "Medicine",
+            "level": 0,
+            "score": 0.11542972922325134
+          },
+          {
+            "id": "https://openalex.org/C204787440",
+            "wikidata": "https://www.wikidata.org/wiki/Q188504",
+            "display_name": "Alternative medicine",
+            "level": 2,
+            "score": 0
+          },
+          {
+            "id": "https://openalex.org/C142724271",
+            "wikidata": "https://www.wikidata.org/wiki/Q7208",
+            "display_name": "Pathology",
+            "level": 1,
+            "score": 0
+          }
+        ],
+        "mesh": [],
+        "locations_count": 1,
+        "locations": [
+          {
+            "id": "doi:10.1086/698729",
+            "doi": "https://doi.org/10.1086/698729",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1086/698729",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S184849641",
+              "display_name": "Ethics",
+              "issn_l": "0014-1704",
+              "issn": [
+                "0014-1704",
+                "1526-422X",
+                "1539-297X",
+                "1556-4444",
+                "1937-433X"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "abdc-a",
+                "anvur-class-a",
+                "anvur-scientific",
+                "cwts-core",
+                "erih-plus",
+                "jufo-3",
+                "norway-2",
+                "poland-140",
+                "russia-white-list-1",
+                "vabb-shw",
+                "xinrui-top"
+              ],
+              "host_organization": "https://openalex.org/P4310315672",
+              "host_organization_name": "University of Chicago Press",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310315672",
+                "https://openalex.org/P4310315690"
+              ],
+              "host_organization_lineage_names": [
+                "University of Chicago Press",
+                "University of Chicago"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Ethics",
+            "raw_type": "journal-article"
+          }
+        ],
+        "best_oa_location": null,
+        "sustainable_development_goals": [],
+        "study_designs": [],
+        "awards": [],
+        "funders": [],
+        "has_content": {
+          "grobid_xml": false,
+          "pdf": false
+        },
+        "content_urls": null,
+        "referenced_works_count": 0,
+        "referenced_works": [],
+        "related_works": [
+          "https://openalex.org/W2311929887",
+          "https://openalex.org/W4249632918",
+          "https://openalex.org/W2504821645",
+          "https://openalex.org/W4410232947",
+          "https://openalex.org/W1601762408",
+          "https://openalex.org/W4398246842",
+          "https://openalex.org/W2184067440",
+          "https://openalex.org/W2004915943",
+          "https://openalex.org/W4244630490"
+        ],
+        "abstract_inverted_index": {
+          "2018": [
+            279
+          ],
+          "Previous": [
+            0,
+            270
+          ],
+          "article": [
+            1,
+            271
+          ],
+          "FreeNotes": [
+            2
+          ],
+          "on": [
+            3,
+            99,
+            204,
+            262
+          ],
+          "ContributorsPDFPDF": [
+            4
+          ],
+          "PLUSFull": [
+            5
+          ],
+          "Text": [
+            6
+          ],
+          "Add": [
+            7
+          ],
+          "to": [
+            8,
+            284
+          ],
+          "favoritesDownload": [
+            9
+          ],
+          "CitationTrack": [
+            10
+          ],
+          "CitationsPermissionsReprints": [
+            11
+          ],
+          "Share": [
+            12
+          ],
+          "onFacebookTwitterLinked": [
+            13
+          ],
+          "InRedditEmailQR": [
+            14
+          ],
+          "Code": [
+            15
+          ],
+          "SectionsMoreLouise": [
+            16
+          ],
+          "Hanson": [
+            17
+          ],
+          "received": [
+            18,
+            94
+          ],
+          "her": [
+            19
+          ],
+          "DPhil": [
+            20
+          ],
+          "from": [
+            21
+          ],
+          "Oxford": [
+            22,
+            124
+          ],
+          "and": [
+            23,
+            41,
+            81,
+            102,
+            105,
+            136,
+            169,
+            174,
+            188,
+            194,
+            211,
+            219,
+            255
+          ],
+          "currently": [
+            24,
+            223
+          ],
+          "is": [
+            25,
+            46,
+            132,
+            150,
+            222,
+            238
+          ],
+          "the": [
+            26,
+            52,
+            67,
+            77,
+            86,
+            141,
+            151,
+            156,
+            180,
+            216,
+            230
+          ],
+          "Chandaria": [
+            27
+          ],
+          "Fellow": [
+            28
+          ],
+          "in": [
+            29,
+            113,
+            127,
+            140,
+            153,
+            227,
+            242
+          ],
+          "Philosophy": [
+            30
+          ],
+          "at": [
+            31,
+            51,
+            66,
+            76,
+            85,
+            146,
+            229,
+            244
+          ],
+          "Fitzwilliam": [
+            32
+          ],
+          "College,": [
+            33
+          ],
+          "Cambridge.": [
+            34
+          ],
+          "Her": [
+            35,
+            162,
+            201
+          ],
+          "research": [
+            36,
+            49,
+            64,
+            138,
+            202,
+            248
+          ],
+          "interests": [
+            37
+          ],
+          "include": [
+            38,
+            164
+          ],
+          "metaethics,": [
+            39,
+            103
+          ],
+          "aesthetics,": [
+            40
+          ],
+          "epistemology.": [
+            42
+          ],
+          "[email": [
+            43,
+            268,
+            288
+          ],
+          "protected]Benjamin": [
+            44
+          ],
+          "Kiesewetter": [
+            45
+          ],
+          "a": [
+            47,
+            63,
+            73,
+            83,
+            239,
+            259
+          ],
+          "postdoctoral": [
+            48
+          ],
+          "fellow": [
+            50
+          ],
+          "Humboldt": [
+            53,
+            87
+          ],
+          "University": [
+            54,
+            78,
+            88,
+            125,
+            232
+          ],
+          "of": [
+            55,
+            79,
+            89,
+            119,
+            134,
+            144,
+            155,
+            159,
+            179,
+            182,
+            208,
+            215,
+            233,
+            252
+          ],
+          "Berlin.": [
+            56
+          ],
+          "Previously,": [
+            57
+          ],
+          "he": [
+            58,
+            92
+          ],
+          "has": [
+            59
+          ],
+          "held": [
+            60
+          ],
+          "positions": [
+            61
+          ],
+          "as": [
+            62,
+            72,
+            82,
+            107,
+            109
+          ],
+          "associate": [
+            65
+          ],
+          "Australian": [
+            68
+          ],
+          "National": [
+            69
+          ],
+          "University,": [
+            70
+          ],
+          "Canberra,": [
+            71
+          ],
+          "visiting": [
+            74
+          ],
+          "professor": [
+            75,
+            133
+          ],
+          "Hamburg,": [
+            80
+          ],
+          "lecturer": [
+            84
+          ],
+          "Berlin,": [
+            90
+          ],
+          "where": [
+            91
+          ],
+          "also": [
+            93
+          ],
+          "his": [
+            95
+          ],
+          "doctorate.": [
+            96
+          ],
+          "He": [
+            97
+          ],
+          "works": [
+            98
+          ],
+          "moral": [
+            100
+          ],
+          "philosophy": [
+            101,
+            135,
+            207,
+            214,
+            243
+          ],
+          "reasons": [
+            104
+          ],
+          "rationality,": [
+            106
+          ],
+          "well": [
+            108
+          ],
+          "other": [
+            110
+          ],
+          "normative": [
+            111
+          ],
+          "issues": [
+            112,
+            251
+          ],
+          "philosophy.": [
+            114
+          ],
+          "His": [
+            115,
+            247
+          ],
+          "book": [
+            116
+          ],
+          "The": [
+            117,
+            176
+          ],
+          "Normativity": [
+            118
+          ],
+          "Rationality": [
+            120
+          ],
+          "was": [
+            121
+          ],
+          "published": [
+            122
+          ],
+          "with": [
+            123,
+            250,
+            258
+          ],
+          "Press": [
+            126
+          ],
+          "2017.": [
+            128
+          ],
+          "Contact:": [
+            129
+          ],
+          "[firstname][dot][lastname][at]hu-berlin[dot]deRebecca": [
+            130
+          ],
+          "Kukla": [
+            131
+          ],
+          "senior": [
+            137
+          ],
+          "scholar": [
+            139
+          ],
+          "Kennedy": [
+            142,
+            157
+          ],
+          "Institute": [
+            143,
+            158
+          ],
+          "Ethics": [
+            145,
+            160,
+            274
+          ],
+          "Georgetown": [
+            147
+          ],
+          "University.": [
+            148,
+            246
+          ],
+          "She": [
+            149,
+            221
+          ],
+          "editor": [
+            152
+          ],
+          "chief": [
+            154
+          ],
+          "Journal.": [
+            161
+          ],
+          "books": [
+            163
+          ],
+          "Mass": [
+            165
+          ],
+          "Hysteria:": [
+            166
+          ],
+          "Medicine,": [
+            167
+          ],
+          "Culture,": [
+            168
+          ],
+          "Mothers’": [
+            170
+          ],
+          "Bodies": [
+            171
+          ],
+          "(2005),": [
+            172
+          ],
+          "‘Yo!’": [
+            173
+          ],
+          "‘Lo!’:": [
+            175
+          ],
+          "Pragmatic": [
+            177
+          ],
+          "Topography": [
+            178
+          ],
+          "Space": [
+            181
+          ],
+          "Reasons": [
+            183
+          ],
+          "(with": [
+            184
+          ],
+          "Mark": [
+            185
+          ],
+          "Lance,": [
+            186
+          ],
+          "2009),": [
+            187
+          ],
+          "City": [
+            189,
+            231
+          ],
+          "Living:": [
+            190
+          ],
+          "How": [
+            191
+          ],
+          "Urban": [
+            192,
+            195
+          ],
+          "Spaces": [
+            193
+          ],
+          "Dwellers": [
+            196
+          ],
+          "Make": [
+            197
+          ],
+          "One": [
+            198
+          ],
+          "Another": [
+            199
+          ],
+          "(forthcoming).": [
+            200
+          ],
+          "focuses": [
+            203
+          ],
+          "social": [
+            205
+          ],
+          "epistemology,": [
+            206
+          ],
+          "language,": [
+            209
+          ],
+          "feminist": [
+            210
+          ],
+          "antioppressive": [
+            212
+          ],
+          "philosophy,": [
+            213
+          ],
+          "applied": [
+            217
+          ],
+          "sciences,": [
+            218
+          ],
+          "bioethics.": [
+            220
+          ],
+          "completing": [
+            224
+          ],
+          "an": [
+            225
+          ],
+          "MA": [
+            226
+          ],
+          "geography": [
+            228
+          ],
+          "New": [
+            234
+          ],
+          "York.": [
+            235
+          ],
+          "Philip": [
+            236
+          ],
+          "Yaure": [
+            237
+          ],
+          "PhD": [
+            240
+          ],
+          "student": [
+            241
+          ],
+          "Columbia": [
+            245
+          ],
+          "engages": [
+            249
+          ],
+          "political": [
+            253,
+            256,
+            266
+          ],
+          "agency": [
+            254
+          ],
+          "participation,": [
+            257
+          ],
+          "special": [
+            260
+          ],
+          "focus": [
+            261
+          ],
+          "antebellum": [
+            263
+          ],
+          "Black": [
+            264
+          ],
+          "abolitionist": [
+            265
+          ],
+          "thought.": [
+            267
+          ],
+          "protected]": [
+            269
+          ],
+          "DetailsFiguresReferencesCited": [
+            272
+          ],
+          "by": [
+            273
+          ],
+          "Volume": [
+            275
+          ],
+          "129,": [
+            276
+          ],
+          "Number": [
+            277
+          ],
+          "1October": [
+            278
+          ],
+          "Article": [
+            280
+          ],
+          "DOIhttps://doi.org/10.1086/698729": [
+            281
+          ],
+          "For": [
+            282
+          ],
+          "permission": [
+            283
+          ],
+          "reuse,": [
+            285
+          ],
+          "please": [
+            286
+          ],
+          "contact": [
+            287
+          ],
+          "protected]PDF": [
+            289
+          ],
+          "download": [
+            290
+          ],
+          "Crossref": [
+            291
+          ],
+          "reports": [
+            292
+          ],
+          "no": [
+            293
+          ],
+          "articles": [
+            294
+          ],
+          "citing": [
+            295
+          ],
+          "this": [
+            296
+          ],
+          "article.": [
+            297
+          ]
+        },
+        "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4255041513",
+        "counts_by_year": [],
+        "updated_date": "2026-11-28T09:27:14.034486",
+        "created_date": "2022-05-12T00:00:00"
+      }
+    ],
+    "group_by": []
+  }
+}
