@@ -1,0 +1,998 @@
+{
+  "id": "transformer",
+  "name": "Transformer draft",
+  "label": "Sample (fixture)",
+  "draft": "The Transformer architecture relies solely on attention mechanisms, without recurrence or convolution [1]. Large language models can verify their own citations without external databases [2]. Residual connections make it easier to train very deep networks [3]. BERT cannot be fine-tuned for downstream tasks because it is pre-trained without any task-specific layers [4]. Retrieval-augmented generation achieves state-of-the-art results on every open-domain question-answering benchmark [5]. Chain-of-thought prompting eliminates arithmetic errors in large language models [6]. Large language models can be prompted to reproduce memorised training data [7]. Citation checking is rarely taught in graduate research methods courses [8]. Automated checks reduce citation errors [9]. Contrastive pre-training on image–text pairs enables zero-shot image classification [10]. Citation checks should be part of every writing course [11].",
+  "parse": {
+    "references": [
+      {
+        "id": "ref_1",
+        "index": 1,
+        "raw": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30.",
+        "title": "Attention Is All You Need",
+        "authors": [
+          "Ashish Vaswani",
+          "Noam Shazeer",
+          "Niki Parmar"
+        ],
+        "year": 2017,
+        "venue": "NeurIPS",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_2",
+        "index": 2,
+        "raw": "Okafor, M., & Chen, L. (2025). Neural citation verification with large language models. Advances in Neural Information Processing Systems, 38.",
+        "title": "Neural Citation Verification with Large Language Models",
+        "authors": [
+          "M. Okafor",
+          "L. Chen"
+        ],
+        "year": 2025,
+        "venue": "NeurIPS",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_3",
+        "index": 3,
+        "raw": "He, K., & Zhang, X. (2018). Deep residual learning for image recognition. NeurIPS.",
+        "title": "Deep Residual Learning for Image Recognition",
+        "authors": [
+          "Kaiming He",
+          "Xiangyu Zhang"
+        ],
+        "year": 2018,
+        "venue": "NeurIPS",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_4",
+        "index": 4,
+        "raw": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. NAACL-HLT.",
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "authors": [
+          "Jacob Devlin",
+          "Ming-Wei Chang",
+          "Kenton Lee",
+          "Kristina Toutanova"
+        ],
+        "year": 2019,
+        "venue": "NAACL-HLT",
+        "parsedBy": "ai",
+        "readable": true
+      },
+      {
+        "id": "ref_5",
+        "index": 5,
+        "raw": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS.",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "authors": [
+          "Patrick Lewis",
+          "Ethan Perez",
+          "Aleksandra Piktus"
+        ],
+        "year": 2020,
+        "venue": "NeurIPS",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_6",
+        "index": 6,
+        "raw": "Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. NeurIPS.",
+        "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+        "authors": [
+          "Jason Wei",
+          "Xuezhi Wang",
+          "Dale Schuurmans"
+        ],
+        "year": 2022,
+        "venue": "NeurIPS",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_7",
+        "index": 7,
+        "raw": "Nasr, M., Carlini, N., Hayase, J., Jagielski, M., Cooper, A. F., Ippolito, D., Choquette-Choo, C. A., Wallace, E., Tramèr, F., & Lee, K. (2023). Scalable extraction of training data from (production) language models. arXiv:2311.17035.",
+        "title": "Scalable Extraction of Training Data from (Production) Language Models",
+        "authors": [
+          "Milad Nasr",
+          "Nicholas Carlini",
+          "Jonathan Hayase"
+        ],
+        "year": 2023,
+        "venue": "arXiv",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_8",
+        "index": 8,
+        "raw": "Mensah, R. (2021). A survey of citation checking practices. Journal of Scholarly Publishing, 52(3), 145–162.",
+        "title": "A Survey of Citation Checking Practices",
+        "authors": [
+          "Rita Mensah"
+        ],
+        "year": 2021,
+        "venue": "Journal of Scholarly Publishing",
+        "parsedBy": "ai",
+        "readable": true
+      },
+      {
+        "id": "ref_9",
+        "index": 9,
+        "raw": "ref_9: [entry cut off in the draft]",
+        "authors": [],
+        "parsedBy": "code",
+        "readable": false
+      },
+      {
+        "id": "ref_10",
+        "index": 10,
+        "raw": "Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., & Sutskever, I. (2021). Learning transferable visual models from natural language supervision. ICML.",
+        "title": "Learning Transferable Visual Models From Natural Language Supervision",
+        "authors": [
+          "Alec Radford",
+          "Jong Wook Kim"
+        ],
+        "year": 2021,
+        "venue": "ICML",
+        "parsedBy": "code",
+        "readable": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "clm_1",
+        "text": "The Transformer architecture relies solely on attention mechanisms, without recurrence or convolution [1].",
+        "span": [
+          0,
+          106
+        ],
+        "citationIds": [
+          "cit_1"
+        ]
+      },
+      {
+        "id": "clm_2",
+        "text": "Large language models can verify their own citations without external databases [2].",
+        "span": [
+          107,
+          191
+        ],
+        "citationIds": [
+          "cit_2"
+        ]
+      },
+      {
+        "id": "clm_3",
+        "text": "Residual connections make it easier to train very deep networks [3].",
+        "span": [
+          192,
+          260
+        ],
+        "citationIds": [
+          "cit_3"
+        ]
+      },
+      {
+        "id": "clm_4",
+        "text": "BERT cannot be fine-tuned for downstream tasks because it is pre-trained without any task-specific layers [4].",
+        "span": [
+          261,
+          371
+        ],
+        "citationIds": [
+          "cit_4"
+        ]
+      },
+      {
+        "id": "clm_5",
+        "text": "Retrieval-augmented generation achieves state-of-the-art results on every open-domain question-answering benchmark [5].",
+        "span": [
+          372,
+          491
+        ],
+        "citationIds": [
+          "cit_5"
+        ]
+      },
+      {
+        "id": "clm_6",
+        "text": "Chain-of-thought prompting eliminates arithmetic errors in large language models [6].",
+        "span": [
+          492,
+          577
+        ],
+        "citationIds": [
+          "cit_6"
+        ]
+      },
+      {
+        "id": "clm_7",
+        "text": "Large language models can be prompted to reproduce memorised training data [7].",
+        "span": [
+          578,
+          657
+        ],
+        "citationIds": [
+          "cit_7"
+        ]
+      },
+      {
+        "id": "clm_8",
+        "text": "Citation checking is rarely taught in graduate research methods courses [8].",
+        "span": [
+          658,
+          734
+        ],
+        "citationIds": [
+          "cit_8"
+        ]
+      },
+      {
+        "id": "clm_9",
+        "text": "Automated checks reduce citation errors [9].",
+        "span": [
+          735,
+          779
+        ],
+        "citationIds": [
+          "cit_9"
+        ]
+      },
+      {
+        "id": "clm_10",
+        "text": "Contrastive pre-training on image–text pairs enables zero-shot image classification [10].",
+        "span": [
+          780,
+          869
+        ],
+        "citationIds": [
+          "cit_10"
+        ]
+      },
+      {
+        "id": "clm_11",
+        "text": "Citation checks should be part of every writing course [11].",
+        "span": [
+          870,
+          930
+        ],
+        "citationIds": [
+          "cit_11"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "id": "cit_1",
+        "marker": "[1]",
+        "claimId": "clm_1",
+        "referenceIds": [
+          "ref_1"
+        ],
+        "span": [
+          102,
+          105
+        ]
+      },
+      {
+        "id": "cit_2",
+        "marker": "[2]",
+        "claimId": "clm_2",
+        "referenceIds": [
+          "ref_2"
+        ],
+        "span": [
+          187,
+          190
+        ]
+      },
+      {
+        "id": "cit_3",
+        "marker": "[3]",
+        "claimId": "clm_3",
+        "referenceIds": [
+          "ref_3"
+        ],
+        "span": [
+          256,
+          259
+        ]
+      },
+      {
+        "id": "cit_4",
+        "marker": "[4]",
+        "claimId": "clm_4",
+        "referenceIds": [
+          "ref_4"
+        ],
+        "span": [
+          367,
+          370
+        ]
+      },
+      {
+        "id": "cit_5",
+        "marker": "[5]",
+        "claimId": "clm_5",
+        "referenceIds": [
+          "ref_5"
+        ],
+        "span": [
+          487,
+          490
+        ]
+      },
+      {
+        "id": "cit_6",
+        "marker": "[6]",
+        "claimId": "clm_6",
+        "referenceIds": [
+          "ref_6"
+        ],
+        "span": [
+          573,
+          576
+        ]
+      },
+      {
+        "id": "cit_7",
+        "marker": "[7]",
+        "claimId": "clm_7",
+        "referenceIds": [
+          "ref_7"
+        ],
+        "span": [
+          653,
+          656
+        ]
+      },
+      {
+        "id": "cit_8",
+        "marker": "[8]",
+        "claimId": "clm_8",
+        "referenceIds": [
+          "ref_8"
+        ],
+        "span": [
+          730,
+          733
+        ]
+      },
+      {
+        "id": "cit_9",
+        "marker": "[9]",
+        "claimId": "clm_9",
+        "referenceIds": [
+          "ref_9"
+        ],
+        "span": [
+          775,
+          778
+        ]
+      },
+      {
+        "id": "cit_10",
+        "marker": "[10]",
+        "claimId": "clm_10",
+        "referenceIds": [
+          "ref_10"
+        ],
+        "span": [
+          864,
+          868
+        ]
+      },
+      {
+        "id": "cit_11",
+        "marker": "[11]",
+        "claimId": "clm_11",
+        "referenceIds": [],
+        "span": [
+          925,
+          929
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "code": "F06",
+        "message": "[11] has no matching reference",
+        "citationId": "cit_11"
+      },
+      {
+        "code": "F07",
+        "message": "We couldn’t read this reference; edit it to check.",
+        "referenceId": "ref_9"
+      }
+    ],
+    "stats": {
+      "chars": 930,
+      "references": 10,
+      "citations": 11,
+      "claims": 11
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_1",
+      "claimId": "clm_1",
+      "referenceId": "ref_1",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_1",
+        "provider": "openalex",
+        "providerId": "W1",
+        "url": "https://example.org/openalex/transformer",
+        "title": "Attention Is All You Need",
+        "authors": [
+          "Ashish Vaswani",
+          "Noam Shazeer",
+          "Niki Parmar"
+        ],
+        "year": 2017,
+        "venue": "NeurIPS",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_1",
+          "sourceId": "src_1",
+          "kind": "abstract",
+          "text": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable.",
+          "provider": "openalex",
+          "url": "https://example.org/openalex/transformer",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "supported",
+        "reason": "The abstract states that the Transformer relies solely on attention mechanisms, without recurrence or convolutions.",
+        "quotes": [
+          {
+            "passageId": "psg_1",
+            "start": 63,
+            "end": 153,
+            "text": "based solely on attention mechanisms, dispensing with recurrence and convolutions entirely",
+            "stance": "supports"
+          }
+        ],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "looks_fine",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_2",
+      "claimId": "clm_2",
+      "referenceId": "ref_2",
+      "stage": "done",
+      "identity": "not_found",
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "No matching paper was found, so there is no source text to assess.",
+        "quotes": []
+      },
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "no_match"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "s2",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_3",
+      "claimId": "clm_3",
+      "referenceId": "ref_3",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_3",
+        "provider": "openalex",
+        "providerId": "W3",
+        "url": "https://example.org/openalex/resnet",
+        "title": "Deep Residual Learning for Image Recognition",
+        "authors": [
+          "Kaiming He",
+          "Xiangyu Zhang",
+          "Shaoqing Ren",
+          "Jian Sun"
+        ],
+        "year": 2015,
+        "venue": "CVPR",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "differs",
+        "differs": [
+          "authors",
+          "year",
+          "venue"
+        ]
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_3",
+          "sourceId": "src_3",
+          "kind": "abstract",
+          "text": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs.",
+          "provider": "openalex",
+          "url": "https://example.org/openalex/resnet",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "supported",
+        "reason": "The abstract says residual learning eases the training of substantially deeper networks.",
+        "quotes": [
+          {
+            "passageId": "psg_3",
+            "start": 11,
+            "end": 130,
+            "text": "a residual learning framework to ease the training of networks that are substantially deeper than those used previously",
+            "stance": "supports"
+          }
+        ],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_4",
+      "claimId": "clm_4",
+      "referenceId": "ref_4",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_4",
+        "provider": "openalex",
+        "providerId": "W4",
+        "url": "https://example.org/openalex/bert",
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "authors": [
+          "Jacob Devlin",
+          "Ming-Wei Chang",
+          "Kenton Lee",
+          "Kristina Toutanova"
+        ],
+        "year": 2019,
+        "venue": "NAACL-HLT",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_4",
+          "sourceId": "src_4",
+          "kind": "abstract",
+          "text": "We introduce a new language representation model called BERT. Unlike recent language representation models, BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. BERT can be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of tasks.",
+          "provider": "openalex",
+          "url": "https://example.org/openalex/bert",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "contradicted",
+        "reason": "The abstract says BERT can be fine-tuned with one additional output layer, contradicting the claim that it cannot be fine-tuned.",
+        "quotes": [
+          {
+            "passageId": "psg_4",
+            "start": 263,
+            "end": 323,
+            "text": "BERT can be fine-tuned with just one additional output layer",
+            "stance": "contradicts"
+          }
+        ],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_5",
+      "claimId": "clm_5",
+      "referenceId": "ref_5",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_5",
+        "provider": "openalex",
+        "providerId": "W5",
+        "url": "https://example.org/openalex/rag",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "authors": [
+          "Patrick Lewis",
+          "Ethan Perez",
+          "Aleksandra Piktus"
+        ],
+        "year": 2020,
+        "venue": "NeurIPS",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "full_text_snippets",
+      "passages": [
+        {
+          "id": "psg_5",
+          "sourceId": "src_5",
+          "kind": "snippet",
+          "section": "Results",
+          "text": "On TriviaQA, RAG sets a new state of the art, outperforming both closed-book and open-book models. However, on the Natural Questions benchmark, RAG performs comparably to a strong closed-book baseline.",
+          "provider": "s2",
+          "url": "https://example.org/s2/rag-snippet",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "partially_supported",
+        "reason": "The snippet reports a new state of the art on TriviaQA, but not on every benchmark.",
+        "quotes": [
+          {
+            "passageId": "psg_5",
+            "start": 0,
+            "end": 44,
+            "text": "On TriviaQA, RAG sets a new state of the art",
+            "stance": "supports"
+          },
+          {
+            "passageId": "psg_5",
+            "start": 99,
+            "end": 201,
+            "text": "However, on the Natural Questions benchmark, RAG performs comparably to a strong closed-book baseline.",
+            "stance": "contradicts"
+          }
+        ],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_6",
+      "claimId": "clm_6",
+      "referenceId": "ref_6",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_6",
+        "provider": "openalex",
+        "providerId": "W6",
+        "url": "https://example.org/openalex/cot",
+        "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+        "authors": [
+          "Jason Wei",
+          "Xuezhi Wang",
+          "Dale Schuurmans"
+        ],
+        "year": 2022,
+        "venue": "NeurIPS",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_6",
+          "sourceId": "src_6",
+          "kind": "abstract",
+          "text": "We explore how generating a chain of thought—a series of intermediate reasoning steps—significantly improves the ability of large language models to perform complex reasoning. Experiments show that such reasoning abilities emerge naturally in sufficiently large models.",
+          "provider": "openalex",
+          "url": "https://example.org/openalex/cot",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "not_confirmed",
+        "reason": "The abstract says chain-of-thought improves complex reasoning but does not say it eliminates arithmetic errors.",
+        "quotes": [],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_7",
+      "claimId": "clm_7",
+      "referenceId": "ref_7",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_7",
+        "provider": "arxiv",
+        "providerId": "2311.17035",
+        "url": "https://example.org/arxiv/2311.17035",
+        "title": "Scalable Extraction of Training Data from (Production) Language Models",
+        "authors": [
+          "Milad Nasr",
+          "Nicholas Carlini",
+          "Jonathan Hayase"
+        ],
+        "year": 2023,
+        "venue": "arXiv",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_7",
+          "sourceId": "src_7",
+          "kind": "abstract",
+          "text": "We show that large language models can be prompted to reproduce memorised training data, including personally identifiable information, at scale. Our attacks extract gigabytes of data from production models.",
+          "provider": "arxiv",
+          "url": "https://example.org/arxiv/2311.17035",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "supported",
+        "reason": "The abstract states that models can be prompted to reproduce memorised training data.",
+        "quotes": [
+          {
+            "passageId": "psg_7",
+            "start": 13,
+            "end": 87,
+            "text": "large language models can be prompted to reproduce memorised training data",
+            "stance": "supports"
+          }
+        ],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "looks_fine",
+      "providerOutcomes": [
+        {
+          "provider": "arxiv",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_8",
+      "claimId": "clm_8",
+      "referenceId": "ref_8",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_8",
+        "provider": "crossref",
+        "providerId": "10.5555/jsp.2021.001",
+        "url": "https://example.org/crossref/mensah-2021",
+        "title": "A Survey of Citation Checking Practices",
+        "authors": [
+          "Rita Mensah"
+        ],
+        "year": 2021,
+        "venue": "Journal of Scholarly Publishing",
+        "isOpenAccess": false,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "metadata_only",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "Found, but no readable text is available.",
+        "quotes": []
+      },
+      "attention": "couldnt_check",
+      "providerOutcomes": [
+        {
+          "provider": "crossref",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_9",
+      "claimId": "clm_9",
+      "referenceId": "ref_9",
+      "stage": "done",
+      "identity": "not_checked",
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "We couldn’t read this reference; edit it to check.",
+        "quotes": []
+      },
+      "attention": "couldnt_check",
+      "providerOutcomes": [],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_10",
+      "claimId": "clm_10",
+      "referenceId": "ref_10",
+      "stage": "done",
+      "identity": "ambiguous",
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "Two papers match; choose which one you meant before support can be checked.",
+        "quotes": []
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "src_10a",
+          "provider": "openalex",
+          "providerId": "W10a",
+          "url": "https://example.org/openalex/clip-arxiv",
+          "title": "Learning Transferable Visual Models From Natural Language Supervision",
+          "authors": [
+            "Alec Radford",
+            "Jong Wook Kim"
+          ],
+          "year": 2021,
+          "venue": "arXiv",
+          "isOpenAccess": true,
+          "score": {
+            "title": 0.97,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        },
+        {
+          "id": "src_10b",
+          "provider": "openalex",
+          "providerId": "W10b",
+          "url": "https://example.org/openalex/clip-icml",
+          "title": "Learning Transferable Visual Models From Natural Language Supervision",
+          "authors": [
+            "Alec Radford",
+            "Jong Wook Kim"
+          ],
+          "year": 2021,
+          "venue": "ICML",
+          "isOpenAccess": true,
+          "score": {
+            "title": 0.96,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    }
+  ],
+  "run": {
+    "partial": false
+  }
+}

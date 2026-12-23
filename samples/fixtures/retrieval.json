@@ -1,0 +1,973 @@
+{
+  "id": "retrieval",
+  "name": "Retrieval and evaluation draft",
+  "label": "Sample (fixture)",
+  "draft": "Dense dual-encoder retrieval outperforms sparse BM25 retrieval on open-domain question answering [1]. Retrieval-augmented models eliminate the need for evaluation on held-out sets [2]. BLEU offers a quick and inexpensive automatic evaluation of machine translation [3]. Large language models trained on web-scale text have no environmental costs [4]. RETRO matches GPT-3 on every language modelling and generation task with far fewer parameters [5]. Codex writes bug-free code for every programming problem [6]. Foundation model transparency can be measured across a set of standard indicators [7]. Pretraining corpora are routinely audited for licensing [8]. Citation audits improve reproducibility [9]. Emergent abilities appear abruptly as model scale increases [10]. Automated citation checks save reviewers time [11].",
+  "parse": {
+    "references": [
+      {
+        "id": "ref_1",
+        "index": 1,
+        "raw": "Karpukhin, V., Oğuz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W. (2020). Dense passage retrieval for open-domain question answering. EMNLP.",
+        "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "authors": [
+          "Vladimir Karpukhin",
+          "Barlas Oğuz",
+          "Sewon Min"
+        ],
+        "year": 2020,
+        "venue": "EMNLP",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_2",
+        "index": 2,
+        "raw": "Varga, T., & Nwosu, C. (2024). Benchmarking retrieval without held-out sets. Transactions on Information Systems, 42(2).",
+        "title": "Benchmarking Retrieval Without Held-Out Sets",
+        "authors": [
+          "T. Varga",
+          "C. Nwosu"
+        ],
+        "year": 2024,
+        "venue": "Transactions on Information Systems",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_3",
+        "index": 3,
+        "raw": "Papineni, K., Roukos, S., Ward, T., & Zhu, W.-J. (2005). BLEU: a method for automatic evaluation of machine translation. EMNLP.",
+        "title": "BLEU: a Method for Automatic Evaluation of Machine Translation",
+        "authors": [
+          "Kishore Papineni",
+          "Salim Roukos",
+          "Todd Ward",
+          "Wei-Jing Zhu"
+        ],
+        "year": 2005,
+        "venue": "EMNLP",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_4",
+        "index": 4,
+        "raw": "Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? FAccT.",
+        "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
+        "authors": [
+          "Emily M. Bender",
+          "Timnit Gebru",
+          "Angelina McMillan-Major",
+          "Shmargaret Shmitchell"
+        ],
+        "year": 2021,
+        "venue": "FAccT",
+        "parsedBy": "ai",
+        "readable": true
+      },
+      {
+        "id": "ref_5",
+        "index": 5,
+        "raw": "Borgeaud, S., Mensch, A., Hoffmann, J., Cai, T., Rutherford, E., Millican, K., van den Driessche, G., Lespiau, J.-B., Damoc, B., Clark, A., et al. (2022). Improving language models by retrieving from trillions of tokens. ICML.",
+        "title": "Improving Language Models by Retrieving from Trillions of Tokens",
+        "authors": [
+          "Sebastian Borgeaud",
+          "Arthur Mensch",
+          "Jordan Hoffmann"
+        ],
+        "year": 2022,
+        "venue": "ICML",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_6",
+        "index": 6,
+        "raw": "Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., Edwards, H., Burda, B., Joseph, N., Brockman, G., et al. (2021). Evaluating large language models trained on code. arXiv:2107.03374.",
+        "title": "Evaluating Large Language Models Trained on Code",
+        "authors": [
+          "Mark Chen",
+          "Jerry Tworek",
+          "Heewoo Jun"
+        ],
+        "year": 2021,
+        "venue": "arXiv",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_7",
+        "index": 7,
+        "raw": "Bommasani, R., Klyman, K., Longpre, S., Kapoor, S., Maslej, N., Xiong, B., Zhang, D., & Liang, P. (2023). The foundation model transparency index. arXiv:2310.12941.",
+        "title": "The Foundation Model Transparency Index",
+        "authors": [
+          "Rishi Bommasani",
+          "Kevin Klyman"
+        ],
+        "year": 2023,
+        "venue": "arXiv",
+        "parsedBy": "ai",
+        "readable": true
+      },
+      {
+        "id": "ref_8",
+        "index": 8,
+        "raw": "Adeyemi, S. (2024). A pretraining corpus audit. Journal of Data Ethics, 3(1), 1–18.",
+        "title": "A Pretraining Corpus Audit",
+        "authors": [
+          "S. Adeyemi"
+        ],
+        "year": 2024,
+        "venue": "Journal of Data Ethics",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_9",
+        "index": 9,
+        "raw": "ref_9: [entry cut off in the draft]",
+        "authors": [],
+        "parsedBy": "code",
+        "readable": false
+      },
+      {
+        "id": "ref_10",
+        "index": 10,
+        "raw": "Wei, J., Tay, Y., Bommasani, R., Raffel, C., Zoph, B., Borgeaud, S., Yogatama, D., Bosma, M., Zhou, D., Metzler, D., et al. (2022). Emergent abilities of large language models. arXiv:2206.07682.",
+        "title": "Emergent Abilities of Large Language Models",
+        "authors": [
+          "Jason Wei",
+          "Yi Tay",
+          "Rishi Bommasani"
+        ],
+        "year": 2022,
+        "venue": "arXiv",
+        "parsedBy": "code",
+        "readable": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "clm_1",
+        "text": "Dense dual-encoder retrieval outperforms sparse BM25 retrieval on open-domain question answering [1].",
+        "span": [
+          0,
+          101
+        ],
+        "citationIds": [
+          "cit_1"
+        ]
+      },
+      {
+        "id": "clm_2",
+        "text": "Retrieval-augmented models eliminate the need for evaluation on held-out sets [2].",
+        "span": [
+          102,
+          184
+        ],
+        "citationIds": [
+          "cit_2"
+        ]
+      },
+      {
+        "id": "clm_3",
+        "text": "BLEU offers a quick and inexpensive automatic evaluation of machine translation [3].",
+        "span": [
+          185,
+          269
+        ],
+        "citationIds": [
+          "cit_3"
+        ]
+      },
+      {
+        "id": "clm_4",
+        "text": "Large language models trained on web-scale text have no environmental costs [4].",
+        "span": [
+          270,
+          350
+        ],
+        "citationIds": [
+          "cit_4"
+        ]
+      },
+      {
+        "id": "clm_5",
+        "text": "RETRO matches GPT-3 on every language modelling and generation task with far fewer parameters [5].",
+        "span": [
+          351,
+          449
+        ],
+        "citationIds": [
+          "cit_5"
+        ]
+      },
+      {
+        "id": "clm_6",
+        "text": "Codex writes bug-free code for every programming problem [6].",
+        "span": [
+          450,
+          511
+        ],
+        "citationIds": [
+          "cit_6"
+        ]
+      },
+      {
+        "id": "clm_7",
+        "text": "Foundation model transparency can be measured across a set of standard indicators [7].",
+        "span": [
+          512,
+          598
+        ],
+        "citationIds": [
+          "cit_7"
+        ]
+      },
+      {
+        "id": "clm_8",
+        "text": "Pretraining corpora are routinely audited for licensing [8].",
+        "span": [
+          599,
+          659
+        ],
+        "citationIds": [
+          "cit_8"
+        ]
+      },
+      {
+        "id": "clm_9",
+        "text": "Citation audits improve reproducibility [9].",
+        "span": [
+          660,
+          704
+        ],
+        "citationIds": [
+          "cit_9"
+        ]
+      },
+      {
+        "id": "clm_10",
+        "text": "Emergent abilities appear abruptly as model scale increases [10].",
+        "span": [
+          705,
+          770
+        ],
+        "citationIds": [
+          "cit_10"
+        ]
+      },
+      {
+        "id": "clm_11",
+        "text": "Automated citation checks save reviewers time [11].",
+        "span": [
+          771,
+          822
+        ],
+        "citationIds": [
+          "cit_11"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "id": "cit_1",
+        "marker": "[1]",
+        "claimId": "clm_1",
+        "referenceIds": [
+          "ref_1"
+        ],
+        "span": [
+          97,
+          100
+        ]
+      },
+      {
+        "id": "cit_2",
+        "marker": "[2]",
+        "claimId": "clm_2",
+        "referenceIds": [
+          "ref_2"
+        ],
+        "span": [
+          180,
+          183
+        ]
+      },
+      {
+        "id": "cit_3",
+        "marker": "[3]",
+        "claimId": "clm_3",
+        "referenceIds": [
+          "ref_3"
+        ],
+        "span": [
+          265,
+          268
+        ]
+      },
+      {
+        "id": "cit_4",
+        "marker": "[4]",
+        "claimId": "clm_4",
+        "referenceIds": [
+          "ref_4"
+        ],
+        "span": [
+          346,
+          349
+        ]
+      },
+      {
+        "id": "cit_5",
+        "marker": "[5]",
+        "claimId": "clm_5",
+        "referenceIds": [
+          "ref_5"
+        ],
+        "span": [
+          445,
+          448
+        ]
+      },
+      {
+        "id": "cit_6",
+        "marker": "[6]",
+        "claimId": "clm_6",
+        "referenceIds": [
+          "ref_6"
+        ],
+        "span": [
+          507,
+          510
+        ]
+      },
+      {
+        "id": "cit_7",
+        "marker": "[7]",
+        "claimId": "clm_7",
+        "referenceIds": [
+          "ref_7"
+        ],
+        "span": [
+          594,
+          597
+        ]
+      },
+      {
+        "id": "cit_8",
+        "marker": "[8]",
+        "claimId": "clm_8",
+        "referenceIds": [
+          "ref_8"
+        ],
+        "span": [
+          655,
+          658
+        ]
+      },
+      {
+        "id": "cit_9",
+        "marker": "[9]",
+        "claimId": "clm_9",
+        "referenceIds": [
+          "ref_9"
+        ],
+        "span": [
+          700,
+          703
+        ]
+      },
+      {
+        "id": "cit_10",
+        "marker": "[10]",
+        "claimId": "clm_10",
+        "referenceIds": [
+          "ref_10"
+        ],
+        "span": [
+          765,
+          769
+        ]
+      },
+      {
+        "id": "cit_11",
+        "marker": "[11]",
+        "claimId": "clm_11",
+        "referenceIds": [],
+        "span": [
+          817,
+          821
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "code": "F06",
+        "message": "[11] has no matching reference",
+        "citationId": "cit_11"
+      },
+      {
+        "code": "F07",
+        "message": "We couldn’t read this reference; edit it to check.",
+        "referenceId": "ref_9"
+      }
+    ],
+    "stats": {
+      "chars": 822,
+      "references": 10,
+      "citations": 11,
+      "claims": 11
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_1",
+      "claimId": "clm_1",
+      "referenceId": "ref_1",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_1",
+        "provider": "openalex",
+        "providerId": "W21",
+        "url": "https://example.org/openalex/dpr",
+        "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "authors": [
+          "Vladimir Karpukhin",
+          "Barlas Oğuz",
+          "Sewon Min"
+        ],
+        "year": 2020,
+        "venue": "EMNLP",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "full_text_snippets",
+      "passages": [
+        {
+          "id": "psg_1",
+          "sourceId": "src_1",
+          "kind": "snippet",
+          "section": "Results",
+          "text": "On the Natural Questions and TriviaQA datasets, DPR outperforms a strong BM25 retrieval system by a large margin in top-20 retrieval accuracy. The gains hold across both datasets.",
+          "provider": "s2",
+          "url": "https://example.org/s2/dpr-snippet",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "supported",
+        "reason": "The Results snippet reports that DPR outperforms BM25 by a large margin.",
+        "quotes": [
+          {
+            "passageId": "psg_1",
+            "start": 48,
+            "end": 112,
+            "text": "DPR outperforms a strong BM25 retrieval system by a large margin",
+            "stance": "supports"
+          }
+        ],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "looks_fine",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_2",
+      "claimId": "clm_2",
+      "referenceId": "ref_2",
+      "stage": "done",
+      "identity": "not_found",
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "No matching paper was found, so there is no source text to assess.",
+        "quotes": []
+      },
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "no_match"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "s2",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_3",
+      "claimId": "clm_3",
+      "referenceId": "ref_3",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_3",
+        "provider": "openalex",
+        "providerId": "W23",
+        "url": "https://example.org/openalex/bleu",
+        "title": "BLEU: a Method for Automatic Evaluation of Machine Translation",
+        "authors": [
+          "Kishore Papineni",
+          "Salim Roukos",
+          "Todd Ward",
+          "Wei-Jing Zhu"
+        ],
+        "year": 2002,
+        "venue": "ACL",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "differs",
+        "differs": [
+          "year",
+          "venue"
+        ]
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_3",
+          "sourceId": "src_3",
+          "kind": "abstract",
+          "text": "We propose a method for automatic evaluation of machine translation quality that is quick and inexpensive. It can be applied to any language pair.",
+          "provider": "openalex",
+          "url": "https://example.org/openalex/bleu",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "supported",
+        "reason": "The abstract describes BLEU as a quick and inexpensive automatic evaluation method.",
+        "quotes": [
+          {
+            "passageId": "psg_3",
+            "start": 11,
+            "end": 105,
+            "text": "a method for automatic evaluation of machine translation quality that is quick and inexpensive",
+            "stance": "supports"
+          }
+        ],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_4",
+      "claimId": "clm_4",
+      "referenceId": "ref_4",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_4",
+        "provider": "openalex",
+        "providerId": "W24",
+        "url": "https://example.org/openalex/parrots",
+        "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
+        "authors": [
+          "Emily M. Bender",
+          "Timnit Gebru",
+          "Angelina McMillan-Major",
+          "Shmargaret Shmitchell"
+        ],
+        "year": 2021,
+        "venue": "FAccT",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_4",
+          "sourceId": "src_4",
+          "kind": "abstract",
+          "text": "We consider the environmental and financial costs of training ever-larger language models, and argue that these costs fall disproportionately on marginalized communities. We also discuss the risks of encoding harmful stereotypes.",
+          "provider": "openalex",
+          "url": "https://example.org/openalex/parrots",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "contradicted",
+        "reason": "The abstract discusses the environmental and financial costs of training ever-larger language models, contradicting the claim of no costs.",
+        "quotes": [
+          {
+            "passageId": "psg_4",
+            "start": 16,
+            "end": 89,
+            "text": "environmental and financial costs of training ever-larger language models",
+            "stance": "contradicts"
+          }
+        ],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_5",
+      "claimId": "clm_5",
+      "referenceId": "ref_5",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_5",
+        "provider": "openalex",
+        "providerId": "W25",
+        "url": "https://example.org/openalex/retro",
+        "title": "Improving Language Models by Retrieving from Trillions of Tokens",
+        "authors": [
+          "Sebastian Borgeaud",
+          "Arthur Mensch",
+          "Jordan Hoffmann"
+        ],
+        "year": 2022,
+        "venue": "ICML",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "full_text_snippets",
+      "passages": [
+        {
+          "id": "psg_5",
+          "sourceId": "src_5",
+          "kind": "snippet",
+          "section": "Results",
+          "text": "RETRO with 7.5B parameters matches the performance of GPT-3 on the Pile, despite using 25 times fewer parameters. However, it lags behind on tasks requiring open-ended generation.",
+          "provider": "s2",
+          "url": "https://example.org/s2/retro-snippet",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "partially_supported",
+        "reason": "The snippet reports parity on the Pile but a gap on open-ended generation, so the claim holds only in part.",
+        "quotes": [
+          {
+            "passageId": "psg_5",
+            "start": 0,
+            "end": 71,
+            "text": "RETRO with 7.5B parameters matches the performance of GPT-3 on the Pile",
+            "stance": "supports"
+          },
+          {
+            "passageId": "psg_5",
+            "start": 114,
+            "end": 179,
+            "text": "However, it lags behind on tasks requiring open-ended generation.",
+            "stance": "contradicts"
+          }
+        ],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_6",
+      "claimId": "clm_6",
+      "referenceId": "ref_6",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_6",
+        "provider": "arxiv",
+        "providerId": "2107.03374",
+        "url": "https://example.org/arxiv/2107.03374",
+        "title": "Evaluating Large Language Models Trained on Code",
+        "authors": [
+          "Mark Chen",
+          "Jerry Tworek",
+          "Heewoo Jun"
+        ],
+        "year": 2021,
+        "venue": "arXiv",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_6",
+          "sourceId": "src_6",
+          "kind": "abstract",
+          "text": "We introduce Codex, a GPT language model fine-tuned on publicly available code from GitHub, and study its Python code-writing capabilities. A distinct production version of Codex powers GitHub Copilot.",
+          "provider": "arxiv",
+          "url": "https://example.org/arxiv/2107.03374",
+          "retrievedAt": "2026-12-23T12:00:00.000Z"
+        }
+      ],
+      "support": {
+        "label": "not_confirmed",
+        "reason": "The abstract describes Codex's code-writing capabilities but does not say it writes bug-free code.",
+        "quotes": [],
+        "model": "gemini-2.5-flash",
+        "promptVersion": "v1"
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "arxiv",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_7",
+      "claimId": "clm_7",
+      "referenceId": "ref_7",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_7",
+        "provider": "arxiv",
+        "providerId": "2310.12941",
+        "url": "https://example.org/arxiv/2310.12941",
+        "title": "The Foundation Model Transparency Index",
+        "authors": [
+          "Rishi Bommasani",
+          "Kevin Klyman"
+        ],
+        "year": 2023,
+        "venue": "arXiv",
+        "isOpenAccess": false,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "metadata_only",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "Found, but no readable text is available.",
+        "quotes": []
+      },
+      "attention": "couldnt_check",
+      "providerOutcomes": [
+        {
+          "provider": "arxiv",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_8",
+      "claimId": "clm_8",
+      "referenceId": "ref_8",
+      "stage": "couldnt_check",
+      "identity": "lookup_failed",
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "A database timed out while looking up this paper.",
+        "quotes": []
+      },
+      "attention": "couldnt_check",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "no_match"
+        },
+        {
+          "provider": "crossref",
+          "status": "failed"
+        },
+        {
+          "provider": "s2",
+          "status": "no_match"
+        }
+      ],
+      "error": {
+        "code": "F13",
+        "retryable": true
+      },
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_9",
+      "claimId": "clm_9",
+      "referenceId": "ref_9",
+      "stage": "done",
+      "identity": "not_checked",
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "We couldn’t read this reference; edit it to check.",
+        "quotes": []
+      },
+      "attention": "couldnt_check",
+      "providerOutcomes": [],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "chk_10",
+      "claimId": "clm_10",
+      "referenceId": "ref_10",
+      "stage": "done",
+      "identity": "ambiguous",
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "Two papers match; choose which one you meant before support can be checked.",
+        "quotes": []
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "src_10a",
+          "provider": "openalex",
+          "providerId": "W30a",
+          "url": "https://example.org/openalex/emergent-arxiv",
+          "title": "Emergent Abilities of Large Language Models",
+          "authors": [
+            "Jason Wei",
+            "Yi Tay"
+          ],
+          "year": 2022,
+          "venue": "arXiv",
+          "isOpenAccess": true,
+          "score": {
+            "title": 0.96,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        },
+        {
+          "id": "src_10b",
+          "provider": "openalex",
+          "providerId": "W30b",
+          "url": "https://example.org/openalex/emergent-tmlr",
+          "title": "Emergent Abilities of Large Language Models",
+          "authors": [
+            "Jason Wei",
+            "Yi Tay"
+          ],
+          "year": 2022,
+          "venue": "TMLR",
+          "isOpenAccess": true,
+          "score": {
+            "title": 0.95,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        }
+      ],
+      "updatedAt": "2026-12-23T12:00:00.000Z"
+    }
+  ],
+  "run": {
+    "partial": true
+  }
+}
