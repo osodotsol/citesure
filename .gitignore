@@ -19,3 +19,8 @@ bench/results/*.tmp
 # OS
 .DS_Store
 Thumbs.db
+
+# next.js generated
+next-env.d.ts
+*.tsbuildinfo
+.vercel
