@@ -38,6 +38,7 @@ test("landing → sample → results", async ({ page }) => {
   await supported.locator("summary").click();
   await expect(supported.getByText("Abstract via OpenAlex")).toBeVisible();
   await expect(supported.getByText("Open source")).toBeVisible();
+  await expect(supported.getByText("What we didn’t read")).toBeVisible();
 });
 
 test("keyboard path through Results", async ({ page }) => {

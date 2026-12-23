@@ -2,7 +2,7 @@
 
 Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tick items as they finish; move **Current** when a gate passes (via `/milestone-gate`). All times WAT.
 
-**Current: M0**
+**Current: M2**
 
 ## Schedule
 
@@ -20,7 +20,7 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 | M6 | Refinement, demonstration, submission | 25 Dec 09:30–18:00 | Video uploaded; Devpost complete; submitted; links checked in a private window |
 | — | Buffer | 25 Dec 18:00–23:00 | Fixes only |
 
-### M0: Product and system definition (2.5 h) ← CURRENT
+### M0: Product and system definition (2.5 h)
 
 - [ ] Samuel answers the OPEN decisions: go at 74.5, name, Vercel, Gemini billing, Semantic Scholar key request, Adaption.
 - [ ] Samuel tries GPTZero’s citation check on one sample for 15 minutes; notes what it shows.
@@ -45,7 +45,7 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 
 * **Skeptical focus:** does a stranger understand the three results in 10 seconds? Is anything shown that the engine won’t produce?
 
-### M2: Verification engine foundation (7.5 h)
+### M2: Verification engine foundation (7.5 h) ← CURRENT
 
 - [ ] Corpus documents and reference lists in `bench/corpus/` (Samuel labels support cases while the agent codes).
 - [ ] Parser: reference section, entry splitting (numbered, author-year), DOI and arXiv extraction, marker linking, claim sentences, issues; AI fallback.

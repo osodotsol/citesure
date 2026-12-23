@@ -66,7 +66,7 @@ export default function Home() {
           </p>
           <dl className="mt-8 grid gap-6 sm:grid-cols-3">
             <div className="border-t border-border pt-4">
-              <dt className="font-serif text-xl font-semibold">Found?</dt>
+              <dt className="font-serif text-xl font-semibold">Paper found?</dt>
               <dd className="mt-1 text-sm text-muted-foreground">
                 Does a matching published work exist in the databases we search?
               </dd>

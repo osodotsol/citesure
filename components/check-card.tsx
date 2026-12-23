@@ -320,7 +320,7 @@ export function CheckCard({
 
         <div className="rounded-lg border border-dashed border-border px-4 py-3">
           <h4 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Not checked
+            What we didn’t read
           </h4>
           <p className="mt-1 text-sm text-muted-foreground">{notCheckedNote(check)}</p>
         </div>

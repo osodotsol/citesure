@@ -15,6 +15,7 @@ import {
   RESULT_TYPE_OPTIONS,
   attentionLabel,
   countAttention,
+  countRetryable,
   filterChecks,
   formatReferenceAuthors,
   runProgress,
@@ -570,18 +571,22 @@ export function CheckWorkspace() {
                 <span>
                   {countAttention(revealed, "couldnt_check")} of {revealed.length} couldn’t be checked.
                 </span>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    setResultsNotice(
-                      "Retry will re-run the checks marked Couldn’t check once the engine is connected.",
-                    )
-                  }
-                >
-                  Retry those
-                </Button>
+                {countRetryable(revealed) > 0 && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      setResultsNotice(
+                        `Retry will re-run the ${countRetryable(revealed)} ${
+                          countRetryable(revealed) === 1 ? "check" : "checks"
+                        } that can be retried once the engine is connected.`,
+                      )
+                    }
+                  >
+                    Retry those
+                  </Button>
+                )}
               </div>
             )}
 

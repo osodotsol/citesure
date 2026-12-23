@@ -244,7 +244,7 @@ describe("Markdown report", () => {
     expect(report).toContain("10 references: 7 found");
     expect(report).toContain("**Sentence:**");
     expect(report).toContain("**Found:** Yes");
-    expect(report).toContain("**Not checked:**");
+    expect(report).toContain("**What we didn’t read:**");
     expect(report).toContain("## Warnings");
     expect(report).toContain("[11] has no matching reference");
     expect(report.match(/^## \d+\./gm)).toHaveLength(transformer.checks.length);

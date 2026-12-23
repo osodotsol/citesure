@@ -57,7 +57,7 @@ export function buildMarkdownReport(
         ),
       );
     }
-    lines.push(row("Not checked", notCheckedNote(check)));
+    lines.push(row("What we didn’t read", notCheckedNote(check)));
     lines.push("");
   });
 

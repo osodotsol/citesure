@@ -45,7 +45,7 @@ export default function AboutPage() {
           </h2>
           <dl className="space-y-3">
             <div className="border-t border-border pt-3">
-              <dt className="font-medium">Found?</dt>
+              <dt className="font-medium">Paper found?</dt>
               <dd className="text-sm text-muted-foreground">
                 Does a matching published work exist? The answer can be yes, no, two possible matches, a
                 failed lookup, or not checked.
