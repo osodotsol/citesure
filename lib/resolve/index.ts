@@ -1,0 +1,123 @@
+import type { Check, Provider, Reference } from "@/lib/model";
+import { LruCache } from "./cache";
+import { lookupArxiv } from "./adapters/arxiv";
+import { lookupCrossref } from "./adapters/crossref";
+import { lookupOpenAlex } from "./adapters/openalex";
+import { lookupS2 } from "./adapters/s2";
+import { matchCandidates, toSourceRecord } from "./matching";
+import { Pacer } from "./pacer";
+import type { ProviderLookup, ResolveContext, ResolveRequest } from "./types";
+
+export type ResolveResult = Pick<
+  Check,
+  "identity" | "source" | "candidates" | "accuracy" | "providerOutcomes" | "error"
+>;
+
+const DEFAULT_PROVIDERS: Provider[] = ["openalex", "crossref", "s2", "arxiv"];
+
+function providersFor(context: ResolveContext): Provider[] {
+  if (context.providers) return context.providers;
+  if (context.env?.S2_API_KEY) return DEFAULT_PROVIDERS;
+  return DEFAULT_PROVIDERS.filter((provider) => provider !== "s2");
+}
+
+function notApplicableAccuracy() {
+  return { status: "not_applicable" as const, differs: [] };
+}
+
+function providerOutcomes(
+  lookups: ProviderLookup[],
+  selected: Set<Provider>,
+): Check["providerOutcomes"] {
+  return lookups.map((lookup) => ({
+    provider: lookup.provider,
+    status: lookup.status === "failed" ? "failed" : selected.has(lookup.provider) ? "matched" : "no_match",
+  }));
+}
+
+export async function resolveReference(
+  reference: ResolveRequest,
+  context: ResolveContext = {},
+): Promise<ResolveResult> {
+  const providers = providersFor(context);
+  if (!reference.readable || (!reference.title && !reference.doi && !reference.arxivId)) {
+    return {
+      identity: "not_checked",
+      accuracy: notApplicableAccuracy(),
+      providerOutcomes: [],
+    };
+  }
+  if (providers.length === 0) {
+    return {
+      identity: "lookup_failed",
+      accuracy: notApplicableAccuracy(),
+      providerOutcomes: [],
+      error: { code: "F13", retryable: true },
+    };
+  }
+
+  const lookups: ProviderLookup[] = [];
+  for (const provider of providers) {
+    if (provider === "openalex") lookups.push(await lookupOpenAlex(reference, context));
+    if (provider === "crossref") lookups.push(await lookupCrossref(reference, context));
+    if (provider === "s2") lookups.push(await lookupS2(reference, context));
+    if (provider === "arxiv") lookups.push(await lookupArxiv(reference, context));
+  }
+
+  const allCandidates = lookups.flatMap((lookup) => lookup.candidates);
+  const verdict = matchCandidates(reference, allCandidates);
+  const failed = lookups.some((lookup) => lookup.status === "failed");
+
+  if (verdict.kind === "matches" || verdict.kind === "differs") {
+    const source = toSourceRecord(verdict.candidate, verdict.score);
+    const selected = new Set<Provider>([source.provider]);
+    return {
+      identity: "found",
+      source,
+      accuracy:
+        verdict.kind === "matches"
+          ? { status: "matches", differs: [] }
+          : verdict.differs.length > 0
+            ? { status: "differs", differs: verdict.differs }
+            : { status: "minor_differences", differs: [] },
+      providerOutcomes: providerOutcomes(lookups, selected),
+    };
+  }
+
+  if (verdict.kind === "ambiguous") {
+    const candidates = verdict.candidates.map((candidate, index) =>
+      toSourceRecord(candidate, verdict.scores[index]),
+    );
+    const selected = new Set<Provider>(candidates.map((candidate) => candidate.provider));
+    return {
+      identity: "ambiguous",
+      candidates,
+      accuracy: notApplicableAccuracy(),
+      providerOutcomes: providerOutcomes(lookups, selected),
+    };
+  }
+
+  return {
+    identity: failed ? "lookup_failed" : "not_found",
+    accuracy: notApplicableAccuracy(),
+    providerOutcomes: providerOutcomes(lookups, new Set<Provider>()),
+    ...(failed ? { error: { code: "F13", retryable: true } } : {}),
+  };
+}
+
+export function createResolveContext(options: ResolveContext = {}): Required<
+  Pick<ResolveContext, "pacer" | "cache" | "env">
+> & ResolveContext {
+  return {
+    ...options,
+    pacer: options.pacer ?? new Pacer(),
+    cache: options.cache ?? new LruCache<ProviderLookup>(500),
+    env: options.env ?? {
+      OPENALEX_API_KEY: process.env.OPENALEX_API_KEY,
+      CROSSREF_MAILTO: process.env.CROSSREF_MAILTO,
+      S2_API_KEY: process.env.S2_API_KEY,
+    },
+  };
+}
+
+export type ResolveReferenceInput = Reference;
