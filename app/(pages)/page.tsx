@@ -1,10 +1,93 @@
+import Link from "next/link";
+import { CheckCard } from "@/components/check-card";
+import { buttonVariants } from "@/components/ui/button";
+import { Chip } from "@/components/ui/chip";
+import { getSample } from "@/lib/samples";
+import { cn } from "@/lib/utils";
+
 export default function Home() {
+  const sample = getSample("transformer");
+  const heroCheck = sample.checks.find((check) => check.id === "chk_4") ?? sample.checks[0];
+  const claim = sample.parse.claims.find((item) => item.id === heroCheck.claimId);
+  const citation = sample.parse.citations.find(
+    (item) => item.claimId === heroCheck.claimId && item.referenceIds.includes(heroCheck.referenceId),
+  );
+  const reference = sample.parse.references.find((item) => item.id === heroCheck.referenceId);
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-      <h1 className="text-5xl font-semibold tracking-tight">CiteSure</h1>
-      <p className="max-w-xl text-lg text-muted-foreground">
-        Your references are real. But do they say what you claim?
-      </p>
+    <main id="main-content" className="flex-1">
+      <section className="mx-auto w-full max-w-6xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 lg:pt-20">
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
+          <div className="space-y-6">
+            <h1 className="max-w-2xl font-serif text-4xl leading-[1.12] font-semibold tracking-tight sm:text-5xl lg:text-[3.4rem]">
+              Your references are real. But do they say what you claim?
+            </h1>
+            <p className="max-w-xl text-lg text-muted-foreground">
+              A real paper can still be cited for something it never says. Paste your draft: we find each
+              source, check its details, and show whether its text backs your sentence, with the evidence.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/check" className={cn(buttonVariants({ size: "lg" }))}>
+                Check my citations
+              </Link>
+              <Link
+                href="/check?sample=transformer&report=1"
+                className="rounded-sm text-base text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                See a sample report
+              </Link>
+            </div>
+            <p className="max-w-xl text-sm text-muted-foreground">
+              Checks abstracts and open-access snippets, not paywalled full text. Never judges honesty.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Chip tone="sample">Sample (fixture)</Chip>
+              <span className="text-xs text-muted-foreground">Card from a sample report</span>
+            </div>
+            <CheckCard
+              check={heroCheck}
+              claim={claim}
+              citation={citation}
+              reference={reference}
+              preview
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="scroll-mt-6 border-t border-border bg-card/60">
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+          <h2 className="text-2xl font-semibold">What we check</h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            Each citation gets separate results, never merged into a single verdict.
+          </p>
+          <dl className="mt-8 grid gap-6 sm:grid-cols-3">
+            <div className="border-t border-border pt-4">
+              <dt className="font-serif text-xl font-semibold">Found?</dt>
+              <dd className="mt-1 text-sm text-muted-foreground">
+                Does a matching published work exist in the databases we search?
+              </dd>
+            </div>
+            <div className="border-t border-border pt-4">
+              <dt className="font-serif text-xl font-semibold">Details match?</dt>
+              <dd className="mt-1 text-sm text-muted-foreground">
+                Do the title, authors, year and venue describe the record we found?
+              </dd>
+            </div>
+            <div className="border-t border-border pt-4">
+              <dt className="font-serif text-xl font-semibold">Supported by the text we could read?</dt>
+              <dd className="mt-1 text-sm text-muted-foreground">
+                Does the abstract or open-access snippet back the sentence that cites it?
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* Proof strip: hidden until benchmark results exist (M5). */}
     </main>
   );
 }

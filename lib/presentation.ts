@@ -1,0 +1,417 @@
+import type {
+  Attention,
+  Check,
+  EvidencePassage,
+  EvidenceScope,
+  Identity,
+  ParseResult,
+  Provider,
+  Quote,
+  Reference,
+  SourceRecord,
+} from "@/lib/model";
+
+/** Product limit from the spec; the browser blocks over this before sending. */
+export const MAX_DRAFT_CHARS = 60_000;
+
+export const PROVIDER_NAMES: Record<Provider, string> = {
+  openalex: "OpenAlex",
+  crossref: "Crossref",
+  s2: "Semantic Scholar",
+  arxiv: "arXiv",
+};
+
+export const ATTENTION_ORDER: Record<Attention, number> = {
+  needs_attention: 0,
+  couldnt_check: 1,
+  review: 2,
+  looks_fine: 3,
+};
+
+export type AttentionTone = "attention" | "review" | "fine" | "couldnt";
+
+export const ATTENTION_META: Record<Attention, { label: string; tone: AttentionTone }> = {
+  needs_attention: { label: "Needs attention", tone: "attention" },
+  review: { label: "Review", tone: "review" },
+  looks_fine: { label: "Looks fine", tone: "fine" },
+  couldnt_check: { label: "Couldn’t check", tone: "couldnt" },
+};
+
+export function attentionLabel(attention: Attention): string {
+  return ATTENTION_META[attention].label;
+}
+
+export function attentionTone(attention: Attention): AttentionTone {
+  return ATTENTION_META[attention].tone;
+}
+
+function fieldList(fields: string[]): string {
+  if (fields.length <= 1) return fields.join("");
+  if (fields.length === 2) return `${fields[0]} and ${fields[1]}`;
+  return `${fields.slice(0, -1).join(", ")}, and ${fields[fields.length - 1]}`;
+}
+
+function titleCase(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+/** One-line reason for the attention chip, derived in code from the three results. */
+export function attentionReason(check: Check): string {
+  switch (check.attention) {
+    case "needs_attention":
+      if (check.identity === "not_found") return "No database we searched has this paper.";
+      if (check.accuracy.status === "differs") {
+        return `The reference differs from the record found (${fieldList(check.accuracy.differs)}).`;
+      }
+      if (check.support.label === "contradicted") return "The available text contradicts the claim.";
+      return "This citation needs attention.";
+    case "review": {
+      if (check.identity === "ambiguous") {
+        const count = check.candidates?.length ?? 0;
+        return count === 2
+          ? "Two papers match; which did you mean?"
+          : `${count} papers match; which did you mean?`;
+      }
+      if (check.support.label === "partially_supported") {
+        return "The available text supports only part of the claim.";
+      }
+      if (check.support.label === "not_confirmed") return "The available text doesn’t cover this claim.";
+      return "Check this one yourself.";
+    }
+    case "couldnt_check":
+      if (check.identity === "lookup_failed") return "A service failed while looking up this paper.";
+      if (check.identity === "not_checked") return "We couldn’t read this reference; edit it to check.";
+      if (check.evidenceScope === "metadata_only") return "Found, but no readable text is available.";
+      if (check.evidenceScope === "none") return "No readable source text is available.";
+      return "We couldn’t check this one.";
+    case "looks_fine":
+      return "Found, details match, and the text supports the claim.";
+    default:
+      return "This check has not finished.";
+  }
+}
+
+export type ResultRow = { value: string; detail?: string };
+
+export function formatFound(check: Check): ResultRow {
+  const identity: Identity = check.identity;
+  switch (identity) {
+    case "found":
+      return {
+        value: "Yes",
+        detail: check.source ? `Record from ${PROVIDER_NAMES[check.source.provider]}` : undefined,
+      };
+    case "not_found":
+      return { value: "No", detail: "No database we searched has this paper." };
+    case "ambiguous": {
+      const count = check.candidates?.length ?? 0;
+      return {
+        value: count === 2 ? "Two possible matches" : `${count} possible matches`,
+        detail: "Which did you mean?",
+      };
+    }
+    case "lookup_failed":
+      return { value: "Couldn’t look up", detail: "A service failed while searching." };
+    case "not_checked":
+      return { value: "Not checked", detail: "We couldn’t read this reference." };
+    default:
+      return { value: "Not checked" };
+  }
+}
+
+export function formatDetails(check: Check): ResultRow {
+  switch (check.accuracy.status) {
+    case "matches":
+      return { value: "Match" };
+    case "minor_differences":
+      return { value: "Match (formatting differences only)" };
+    case "differs":
+      return {
+        value: "Differ",
+        detail: `Differing fields: ${fieldList(check.accuracy.differs)}.`,
+      };
+    case "not_applicable":
+      return { value: "Not applicable", detail: "No record to compare." };
+    default:
+      return { value: "Not applicable" };
+  }
+}
+
+export function scopeWord(scope: EvidenceScope): string {
+  switch (scope) {
+    case "abstract_only":
+      return "abstract";
+    case "full_text_snippets":
+      return "full-text snippet";
+    case "metadata_only":
+      return "metadata only";
+    case "none":
+      return "available text";
+    default:
+      return "available text";
+  }
+}
+
+export function formatSupport(check: Check): ResultRow {
+  const scope = scopeWord(check.evidenceScope);
+  switch (check.support.label) {
+    case "supported":
+      return { value: `Supported by the ${scope}`, detail: check.support.reason };
+    case "partially_supported":
+      return { value: `Partly supported by the ${scope}`, detail: check.support.reason };
+    case "not_confirmed":
+      return {
+        value:
+          check.evidenceScope === "abstract_only"
+            ? "Not confirmed by the abstract — full text not available. Check the paper."
+            : `Not confirmed by the ${scope} — check the paper.`,
+        detail: check.support.reason,
+      };
+    case "contradicted":
+      return { value: `Contradicted by the ${scope}`, detail: check.support.reason };
+    case "cannot_assess":
+      if (check.evidenceScope === "metadata_only" || check.evidenceScope === "none") {
+        return { value: "Can’t assess — no source text available", detail: check.support.reason };
+      }
+      return { value: "Can’t assess — evidence couldn’t be verified", detail: check.support.reason };
+    default:
+      return { value: "Can’t assess — no source text available", detail: check.support.reason };
+  }
+}
+
+/** What was not checked, shown on every card. */
+export function notCheckedNote(check: Check): string {
+  switch (check.evidenceScope) {
+    case "abstract_only":
+      return "Full text was not checked; only the abstract was available.";
+    case "full_text_snippets":
+      return "Only the retrieved snippet was checked, not the full paper.";
+    case "metadata_only":
+      return "No abstract or full text was available; only metadata could be read.";
+    case "none":
+      if (check.identity === "not_found") {
+        return "No source text was available because no matching paper was found.";
+      }
+      if (check.identity === "ambiguous") {
+        return "No source text was checked until you choose a match.";
+      }
+      if (check.identity === "lookup_failed") {
+        return "Lookup did not finish, so no source text was available.";
+      }
+      if (check.identity === "not_checked") {
+        return "The reference couldn’t be read, so its source text was not checked.";
+      }
+      return "No source text was available.";
+    default:
+      return "No source text was available.";
+  }
+}
+
+export function passageSourceLine(passage: EvidencePassage): string {
+  const provider = PROVIDER_NAMES[passage.provider];
+  if (passage.kind === "abstract") return `Abstract via ${provider}`;
+  const section = passage.section ? `, section “${passage.section}”` : "";
+  return `Snippet${section}, via ${provider}`;
+}
+
+export function formatRetrievedAt(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  const formatted = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "UTC",
+  }).format(date);
+  return `${formatted} UTC`;
+}
+
+export type TextSegment = { text: string; highlighted: boolean };
+
+/** Split text around non-overlapping ranges, preserving every character as text. */
+export function highlightSegments(
+  text: string,
+  ranges: { start: number; end: number }[],
+): TextSegment[] {
+  const valid = ranges
+    .filter((range) => range.start >= 0 && range.end <= text.length && range.end > range.start)
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+  const segments: TextSegment[] = [];
+  let cursor = 0;
+  for (const range of valid) {
+    if (range.start < cursor) continue;
+    if (range.start > cursor) {
+      segments.push({ text: text.slice(cursor, range.start), highlighted: false });
+    }
+    segments.push({ text: text.slice(range.start, range.end), highlighted: true });
+    cursor = range.end;
+  }
+  if (cursor < text.length) segments.push({ text: text.slice(cursor), highlighted: false });
+  return segments.filter((segment) => segment.text.length > 0);
+}
+
+export function passageSegments(passage: EvidencePassage, quotes: Quote[]): TextSegment[] {
+  return highlightSegments(
+    passage.text,
+    quotes.filter((quote) => quote.passageId === passage.id),
+  );
+}
+
+/** Highlight every occurrence of the citation marker in the claim sentence. */
+export function markerSegments(text: string, marker: string): TextSegment[] {
+  if (!marker) return [{ text, highlighted: false }];
+  const ranges: { start: number; end: number }[] = [];
+  let cursor = 0;
+  while (cursor <= text.length) {
+    const index = text.indexOf(marker, cursor);
+    if (index < 0) break;
+    ranges.push({ start: index, end: index + marker.length });
+    cursor = index + marker.length;
+  }
+  return highlightSegments(text, ranges);
+}
+
+export function sortChecks(checks: Check[]): Check[] {
+  return [...checks].sort((a, b) => {
+    const rankA = a.attention ? ATTENTION_ORDER[a.attention] : 99;
+    const rankB = b.attention ? ATTENTION_ORDER[b.attention] : 99;
+    return rankA - rankB;
+  });
+}
+
+export function summarizeChecks(parse: ParseResult, checks: Check[]): string {
+  const countIdentity = (identity: Identity) =>
+    checks.filter((check) => check.identity === identity).length;
+  const found = countIdentity("found");
+  const notFound = countIdentity("not_found");
+  const ambiguous = countIdentity("ambiguous");
+  const lookupFailed = countIdentity("lookup_failed");
+  const notChecked = countIdentity("not_checked");
+
+  let referencePart = `${parse.references.length} references: ${found} found, ${notFound} not found, ${ambiguous} ${
+    ambiguous === 1 ? "needs" : "need"
+  } a choice`;
+  if (lookupFailed > 0) referencePart += `, ${lookupFailed} couldn’t be looked up`;
+  if (notChecked > 0) referencePart += `, ${notChecked} not checked`;
+
+  const countAttention = (attention: Attention) =>
+    checks.filter((check) => check.attention === attention).length;
+  const needsAttention = countAttention("needs_attention");
+  const review = countAttention("review");
+  const looksFine = countAttention("looks_fine");
+  const couldntCheck = countAttention("couldnt_check");
+  const citationPart = `${checks.length} citations: ${needsAttention} ${
+    needsAttention === 1 ? "needs" : "need"
+  } attention, ${review} to review, ${looksFine} ${looksFine === 1 ? "looks" : "look"} fine, ${couldntCheck} couldn’t be checked`;
+
+  return `${referencePart}. ${citationPart}.`;
+}
+
+export type ResultTypeFilter =
+  | "all"
+  | "not_found"
+  | "details_differ"
+  | "ambiguous"
+  | "supported"
+  | "partially_supported"
+  | "not_confirmed"
+  | "contradicted"
+  | "cannot_assess";
+
+export const RESULT_TYPE_OPTIONS: { value: ResultTypeFilter; label: string }[] = [
+  { value: "all", label: "All result types" },
+  { value: "not_found", label: "Found: no" },
+  { value: "details_differ", label: "Details differ" },
+  { value: "ambiguous", label: "Two possible matches" },
+  { value: "supported", label: "Supported" },
+  { value: "partially_supported", label: "Partly supported" },
+  { value: "not_confirmed", label: "Not confirmed" },
+  { value: "contradicted", label: "Contradicted" },
+  { value: "cannot_assess", label: "Can’t assess" },
+];
+
+export function matchesResultType(check: Check, filter: ResultTypeFilter): boolean {
+  switch (filter) {
+    case "all":
+      return true;
+    case "not_found":
+      return check.identity === "not_found";
+    case "details_differ":
+      return check.accuracy.status === "differs";
+    case "ambiguous":
+      return check.identity === "ambiguous";
+    default:
+      return check.support.label === filter;
+  }
+}
+
+export function filterChecks(
+  checks: Check[],
+  attention: Attention | "all",
+  resultType: ResultTypeFilter,
+): Check[] {
+  return checks.filter(
+    (check) =>
+      (attention === "all" || check.attention === attention) &&
+      matchesResultType(check, resultType),
+  );
+}
+
+export function countAttention(checks: Check[], attention: Attention): number {
+  return checks.filter((check) => check.attention === attention).length;
+}
+
+export function countRetryable(checks: Check[]): number {
+  return checks.filter((check) => check.stage === "couldnt_check" && check.error?.retryable).length;
+}
+
+export type RunProgress = {
+  finding: { done: number; total: number };
+  evidence: { done: number; total: number };
+  claims: { done: number; total: number };
+};
+
+/** Tracker counts computed from the checks revealed so far. */
+export function runProgress(revealed: Check[], total: number): RunProgress {
+  const readable = (check: Check) =>
+    check.evidenceScope === "abstract_only" || check.evidenceScope === "full_text_snippets";
+  return {
+    finding: {
+      done: revealed.filter((check) => check.identity !== "not_checked").length,
+      total,
+    },
+    evidence: { done: revealed.filter(readable).length, total },
+    claims: {
+      done: revealed.filter((check) => check.identity === "found" && readable(check)).length,
+      total,
+    },
+  };
+}
+
+export function safeHref(url: string): string | undefined {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function formatAuthors(authors: string[]): string {
+  return authors.length > 0 ? authors.join(", ") : "Authors not listed";
+}
+
+export function formatSourceAuthors(source: SourceRecord): string {
+  return formatAuthors(source.authors);
+}
+
+export function formatReferenceAuthors(reference: Reference): string {
+  return formatAuthors(reference.authors);
+}
+
+export function fieldLabel(field: string): string {
+  return titleCase(field);
+}
