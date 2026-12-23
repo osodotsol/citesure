@@ -8,6 +8,6 @@ export default defineConfig({
   resolve: { alias: { "@": root } },
   test: {
     environment: "node",
-    include: ["tests/unit/**/*.test.ts", "lib/**/*.test.ts"],
+    include: ["tests/unit/**/*.test.ts", "tests/contract/**/*.test.ts", "lib/**/*.test.ts"],
   },
 });
