@@ -47,12 +47,12 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 
 ### M2: Verification engine foundation (7.5 h) ← CURRENT
 
-- [ ] Corpus documents and reference lists in `bench/corpus/` (Samuel labels support cases while the agent codes).
-- [ ] Parser: reference section, entry splitting (numbered, author-year), DOI and arXiv extraction, marker linking, claim sentences, issues; AI fallback.
+- [ ] Corpus documents and reference lists in `bench/corpus/` (Samuel labels support cases while the agent codes). (M2a added 8 parsing drafts with expected parses; support-label corpus still to do.)
+- [x] Parser: reference section, entry splitting (numbered, author-year), DOI and arXiv extraction, marker linking, claim sentences, issues; AI fallback. (Code parser + injected AI fallback interface; no real Gemini call.)
 - [ ] Resolver: OpenAlex, Crossref, Semantic Scholar, arXiv adapters; matching rule; R9; per-provider pacing; in-memory cache.
 - [ ] Evidence: abstract rebuild; snippets if the spike passed; evidence scope.
 - [ ] Recorded replies (MSW) and contract tests for every adapter’s success and failure.
-- [ ] Wire Review screen to the real parser.
+- [x] Wire Review screen to the real parser. (Typed/pasted drafts call `POST /api/parse`; sample buttons keep fixtures; run disabled with “Engine not connected yet”.)
 
 * **Skeptical focus:** parsing accuracy on real drafts; is the matching rule catching NeurIPS-style near-miss fakes?
 

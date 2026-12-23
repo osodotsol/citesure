@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T19:26:50.767Z",
-  "commit": "45d5671c189f329618caa5a75bb0ff490ca57fc6",
+  "generatedAt": "2026-12-23T19:29:37.208Z",
+  "commit": "10e34d9fe2aae478a61a4555cd3c4e3c86e96106",
   "script": "bench/scripts/parse-accuracy.ts",
   "corpus": {
     "documents": 8,
