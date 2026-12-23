@@ -35,12 +35,13 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 
 ### M1: Experience design and frontend foundation (6 h)
 
-- [ ] Design tokens, type, status chips per the Screens spec.
-- [ ] Fixtures in `samples/fixtures/`, schema-valid, labelled “Sample (fixture)” until M4 replaces them; covering every attention level, all support labels, ambiguous, orphan markers, partial run.
-- [ ] Landing, workspace (Input, Review, Running with simulated stream, Results), card and evidence panel, Proof placeholder (“benchmarks not yet run”), About.
-- [ ] Responsive check at 1440, 1024, 390 px; keyboard path through Results.
-- [ ] Playwright: landing → sample → results.
-- [ ] **Demo storyboard** (scene list against the Demo plan) and a rough 2-minute screen walkthrough; list what confused.
+- [x] Design tokens, type, status chips per the Screens spec. (Off-white/ink/deep-blue tokens, dark mode from the same tokens, Source Serif 4 + Inter via `next/font`, shared Card/Chip/Button.)
+- [x] Fixtures in `samples/fixtures/`, schema-valid, labelled “Sample (fixture)” until M4 replaces them; covering every attention level, all support labels, ambiguous, orphan markers, partial run. (`transformer.json` full run, `retrieval.json` partial run; validated in `tests/unit/samples.test.ts`.)
+- [x] Landing, workspace (Input, Review, Running with simulated stream, Results), card and evidence panel, Proof placeholder (“benchmarks not yet run”), About.
+- [x] Responsive check at 1440, 1024, 390 px; keyboard path through Results. (Playwright tests + manual screenshots.)
+- [x] Playwright: landing → sample → results. (`tests/e2e/check.spec.ts`.)
+- [x] **Demo storyboard** (scene list against the Demo plan) and list of what confused (`docs/STORYBOARD.md`).
+- [ ] Rough 2-minute screen walkthrough recorded. (Not recorded in M1; rehearsal outline is in `docs/STORYBOARD.md`.)
 
 * **Skeptical focus:** does a stranger understand the three results in 10 seconds? Is anything shown that the engine won’t produce?
 
