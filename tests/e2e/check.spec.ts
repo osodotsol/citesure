@@ -93,6 +93,26 @@ test("partial fixture shows the partial banner and Retry only when retryable", a
   ).toHaveCount(0);
 });
 
+test("typed draft is parsed through /api/parse and shown in Review", async ({ page }) => {
+  await page.goto("/check");
+  const draft = [
+    "Transformers replace recurrence with self-attention [1].",
+    "A missing entry is cited too [9].",
+    "",
+    "References",
+    "",
+    "[1] Vaswani, A., Shazeer, N., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.",
+  ].join("\n");
+  await page.getByLabel("Paste your draft, including the reference list.").fill(draft);
+  await page.getByRole("button", { name: "Read my references" }).click();
+
+  await expect(page.getByRole("heading", { level: 1, name: "Review what we read" })).toBeVisible();
+  await expect(page.getByText("Attention is all you need")).toBeVisible();
+  await expect(page.getByText("[9] has no matching reference")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Engine not connected yet" })).toBeDisabled();
+  await expect(page.getByTestId("sample-fixture-label")).toHaveCount(0);
+});
+
 test("input blocks empty and over-limit drafts in the browser", async ({ page }) => {
   await page.goto("/check");
   await page.getByRole("button", { name: "Read my references" }).click();

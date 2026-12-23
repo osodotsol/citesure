@@ -8,7 +8,7 @@ import { ReferenceEditor } from "@/components/reference-editor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
-import type { Attention, Check, ParseResult, Reference } from "@/lib/model";
+import { ParseResultSchema, type Attention, type Check, type ParseResult, type Reference } from "@/lib/model";
 import {
   ATTENTION_META,
   MAX_DRAFT_CHARS,
@@ -33,6 +33,8 @@ type WorkspaceState = {
   step: Step;
   draft: string;
   sample: SampleFixture | null;
+  parse: ParseResult | null;
+  parsing: boolean;
   revealedCount: number;
   cancelled: boolean;
   inputError: string | null;
@@ -44,6 +46,8 @@ function emptyState(): WorkspaceState {
     step: "input",
     draft: "",
     sample: null,
+    parse: null,
+    parsing: false,
     revealedCount: 0,
     cancelled: false,
     inputError: null,
@@ -60,6 +64,7 @@ function initialState(sampleParam: string | null, reportParam: string | null): W
     step: report ? "results" : "review",
     draft: sample.draft,
     sample,
+    parse: sample.parse,
     revealedCount: report ? sample.checks.length : 0,
   };
 }
@@ -138,6 +143,7 @@ export function CheckWorkspace() {
   }, [state.step, state.revealedCount, state.sample]);
 
   const sample = state.sample;
+  const parse = state.parse ?? sample?.parse ?? null;
   const revealed = sample ? sample.checks.slice(0, state.revealedCount) : [];
   const total = sample?.checks.length ?? 0;
   const progress = runProgress(revealed, total);
@@ -158,20 +164,25 @@ export function CheckWorkspace() {
       step: "review",
       draft: loaded.draft,
       sample: loaded,
+      parse: loaded.parse,
     });
   }
 
   function handleDraftChange(value: string) {
-    setState((previous) => ({
-      ...previous,
-      draft: value,
-      sample: previous.sample && value === previous.sample.draft ? previous.sample : null,
-      inputError: null,
-      inputNotice: null,
-    }));
+    setState((previous) => {
+      const sameSample = Boolean(previous.sample && value === previous.sample.draft);
+      return {
+        ...previous,
+        draft: value,
+        sample: sameSample ? previous.sample : null,
+        parse: sameSample ? previous.parse : null,
+        inputError: null,
+        inputNotice: null,
+      };
+    });
   }
 
-  function handleReadReferences() {
+  async function handleReadReferences() {
     if (state.sample && state.draft === state.sample.draft) {
       setState((previous) => ({ ...previous, step: "review", inputError: null, inputNotice: null }));
       return;
@@ -189,12 +200,67 @@ export function CheckWorkspace() {
       }));
       return;
     }
-    setState((previous) => ({
-      ...previous,
-      inputError: null,
-      inputNotice:
-        "The parser is not connected in this build yet. Load a sample (fixture) to see Review, Running and Results.",
-    }));
+
+    const text = state.draft;
+    setState((previous) => ({ ...previous, parsing: true, inputError: null, inputNotice: null }));
+    try {
+      const response = await fetch("/api/parse", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      const payload: unknown = await response.json().catch(() => null);
+      if (!response.ok) {
+        const message =
+          payload &&
+          typeof payload === "object" &&
+          "error" in payload &&
+          payload.error &&
+          typeof payload.error === "object" &&
+          "message" in payload.error &&
+          typeof payload.error.message === "string"
+            ? payload.error.message
+            : "We couldn’t read this draft. Try again.";
+        setState((previous) =>
+          previous.draft === text
+            ? { ...previous, parsing: false, inputError: message }
+            : { ...previous, parsing: false },
+        );
+        return;
+      }
+      const parsed = ParseResultSchema.safeParse(payload);
+      if (!parsed.success) {
+        setState((previous) =>
+          previous.draft === text
+            ? {
+                ...previous,
+                parsing: false,
+                inputError: "The parser returned an unexpected result. Try again.",
+              }
+            : { ...previous, parsing: false },
+        );
+        return;
+      }
+      setState((previous) =>
+        previous.draft === text
+          ? {
+              ...previous,
+              step: "review",
+              sample: null,
+              parse: parsed.data,
+              parsing: false,
+              inputError: null,
+              inputNotice: null,
+            }
+          : { ...previous, parsing: false },
+      );
+    } catch {
+      setState((previous) => ({
+        ...previous,
+        parsing: false,
+        inputError: "We couldn’t reach the parser. Check your connection and try again.",
+      }));
+    }
   }
 
   function startRun() {
@@ -224,18 +290,18 @@ export function CheckWorkspace() {
 
   function updateReference(referenceId: string, patch: Partial<Reference>) {
     setState((previous) => {
-      if (!previous.sample) return previous;
+      const patchParse = (source: ParseResult): ParseResult => ({
+        ...source,
+        references: source.references.map((reference) =>
+          reference.id === referenceId ? { ...reference, ...patch } : reference,
+        ),
+      });
       return {
         ...previous,
-        sample: {
-          ...previous.sample,
-          parse: {
-            ...previous.sample.parse,
-            references: previous.sample.parse.references.map((reference) =>
-              reference.id === referenceId ? { ...reference, ...patch } : reference,
-            ),
-          },
-        },
+        parse: previous.parse ? patchParse(previous.parse) : previous.parse,
+        sample: previous.sample
+          ? { ...previous.sample, parse: patchParse(previous.sample.parse) }
+          : null,
       };
     });
   }
@@ -318,10 +384,20 @@ export function CheckWorkspace() {
                       {state.inputNotice}
                     </p>
                   )}
+                  {state.parsing && (
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Reading your draft…
+                    </p>
+                  )}
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <Button type="button" size="lg" onClick={handleReadReferences}>
-                    Read my references
+                  <Button
+                    type="button"
+                    size="lg"
+                    disabled={state.parsing}
+                    onClick={() => void handleReadReferences()}
+                  >
+                    {state.parsing ? "Reading…" : "Read my references"}
                   </Button>
                 </div>
               </CardContent>
@@ -352,7 +428,7 @@ export function CheckWorkspace() {
           </div>
         )}
 
-        {state.step === "review" && sample && (
+        {state.step === "review" && parse && (
           <div className="space-y-6">
             <p className="max-w-3xl text-muted-foreground">
               Check what we understood before running the checks. You can edit any reference that was
@@ -363,9 +439,9 @@ export function CheckWorkspace() {
               <CardContent className="pt-5 sm:pt-6">
                 <dl className="grid grid-cols-3 gap-4">
                   {[
-                    { label: "References", value: sample.parse.stats.references },
-                    { label: "Citations", value: sample.parse.stats.citations },
-                    { label: "Sentences", value: sample.parse.stats.claims },
+                    { label: "References", value: parse.stats.references },
+                    { label: "Citations", value: parse.stats.citations },
+                    { label: "Sentences", value: parse.stats.claims },
                   ].map((stat) => (
                     <div key={stat.label}>
                       <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -383,7 +459,7 @@ export function CheckWorkspace() {
                 References
               </h2>
               <ol className="divide-y divide-border rounded-xl border border-border bg-card">
-                {sample.parse.references.map((reference) => {
+                {parse.references.map((reference) => {
                   const editing = editingRefId === reference.id;
                   return (
                     <li key={reference.id} className="space-y-3 px-4 py-3 sm:px-5">
@@ -454,11 +530,11 @@ export function CheckWorkspace() {
               <h2 id="warnings-heading" className="text-xl font-semibold">
                 Warnings
               </h2>
-              {sample.parse.issues.length === 0 ? (
+              {parse.issues.length === 0 ? (
                 <p className="text-sm text-muted-foreground">No warnings.</p>
               ) : (
                 <ul className="space-y-2 rounded-xl border border-attention-border bg-card px-4 py-3 text-sm">
-                  {sample.parse.issues.map((issue, index) => (
+                  {parse.issues.map((issue, index) => (
                     <li key={`${issue.code}-${index}`} className="flex flex-wrap gap-2">
                       <span className="font-medium text-attention">{issue.code}</span>
                       <span>{issue.message}</span>
@@ -469,9 +545,15 @@ export function CheckWorkspace() {
             </section>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Button type="button" size="lg" onClick={startRun}>
-                Check {sample.checks.length} citations
-              </Button>
+              {sample ? (
+                <Button type="button" size="lg" onClick={startRun}>
+                  Check {sample.checks.length} citations
+                </Button>
+              ) : (
+                <Button type="button" size="lg" disabled>
+                  Engine not connected yet
+                </Button>
+              )}
               <Button
                 type="button"
                 variant="ghost"
@@ -483,6 +565,12 @@ export function CheckWorkspace() {
                 Back to edit
               </Button>
             </div>
+            {!sample && (
+              <p className="text-sm text-muted-foreground">
+                The check engine is not connected yet. Your parsed references and warnings are ready to
+                review.
+              </p>
+            )}
           </div>
         )}
 
