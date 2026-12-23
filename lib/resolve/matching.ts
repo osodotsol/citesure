@@ -88,12 +88,39 @@ export function scoreCandidate(
   };
 }
 
+const VENUE_ALIASES: Record<string, string[]> = {
+  iclr: ["international conference on learning representations"],
+  neurips: [
+    "advances in neural information processing systems",
+    "neural information processing systems",
+  ],
+  icml: ["international conference on machine learning"],
+  cvpr: [
+    "ieee conference on computer vision and pattern recognition",
+    "conference on computer vision and pattern recognition",
+  ],
+  emnlp: ["conference on empirical methods in natural language processing"],
+  acl: ["annual meeting of the association for computational linguistics"],
+  naacl: ["north american chapter of the association for computational linguistics"],
+  tmlr: ["transactions on machine learning research"],
+  arxiv: ["arxiv"],
+};
+
 function venueMatches(referenceVenue: string | undefined, candidateVenue: string | undefined): boolean {
   if (!referenceVenue || !candidateVenue) return true;
   const left = normalizeTitle(referenceVenue);
   const right = normalizeTitle(candidateVenue);
   if (!left || !right) return true;
-  return left === right || left.includes(right) || right.includes(left);
+  if (left === right || left.includes(right) || right.includes(left)) return true;
+  const leftAliases = VENUE_ALIASES[left] ?? [];
+  if (leftAliases.some((alias) => alias === right || right.includes(alias) || alias.includes(right))) {
+    return true;
+  }
+  const rightAliases = VENUE_ALIASES[right] ?? [];
+  if (rightAliases.some((alias) => alias === left || left.includes(alias) || alias.includes(left))) {
+    return true;
+  }
+  return false;
 }
 
 export function differsFields(
@@ -111,19 +138,25 @@ export function differsFields(
   return fields;
 }
 
-function candidateKey(candidate: ProviderCandidate): string {
-  if (candidate.doi) return `doi:${candidate.doi.toLowerCase()}`;
-  if (candidate.arxivId) return `arxiv:${candidate.arxivId}`;
-  return `${normalizeTitle(candidate.title)}:${candidate.year ?? ""}`;
+function candidateKeys(candidate: ProviderCandidate): string[] {
+  const keys: string[] = [];
+  if (candidate.doi) keys.push(`doi:${candidate.doi.toLowerCase()}`);
+  if (candidate.arxivId) keys.push(`arxiv:${candidate.arxivId}`);
+  const arxivDoi = candidate.doi?.match(/10\.48550\/arxiv\.(\d{4}\.\d{4,5})/iu)?.[1];
+  if (arxivDoi) keys.push(`arxiv:${arxivDoi}`);
+  if (!candidate.doi && !candidate.arxivId) {
+    keys.push(`${normalizeTitle(candidate.title)}:${candidate.year ?? ""}`);
+  }
+  return keys;
 }
 
 export function deduplicateCandidates(candidates: ProviderCandidate[]): ProviderCandidate[] {
   const seen = new Set<string>();
   const unique: ProviderCandidate[] = [];
   for (const candidate of candidates) {
-    const key = candidateKey(candidate);
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const keys = candidateKeys(candidate);
+    if (keys.some((key) => seen.has(key))) continue;
+    for (const key of keys) seen.add(key);
     unique.push(candidate);
   }
   return unique;
@@ -155,11 +188,26 @@ export function matchCandidates(
   const [best, second] = scored;
   if (!best) return { kind: "no_match" };
 
+  const venuePreference =
+    reference.venue !== undefined &&
+    second !== undefined &&
+    venueMatches(reference.venue, best.candidate.venue) !==
+      venueMatches(reference.venue, second.candidate.venue);
+  const bestYearDelta = best.score.yearDelta ?? 99;
+  const secondYearDelta = second?.score.yearDelta ?? 99;
+  const yearPreference =
+    reference.venue !== undefined &&
+    second !== undefined &&
+    !venueMatches(reference.venue, best.candidate.venue) &&
+    !venueMatches(reference.venue, second.candidate.venue) &&
+    bestYearDelta < secondYearDelta;
   const ambiguous =
     second !== undefined &&
     best.score.title >= MATCH_THRESHOLDS.ambiguousTitle &&
     second.score.title >= MATCH_THRESHOLDS.ambiguousTitle &&
-    best.score.title - second.score.title <= MATCH_THRESHOLDS.ambiguousGap;
+    best.score.title - second.score.title <= MATCH_THRESHOLDS.ambiguousGap &&
+    !venuePreference &&
+    !yearPreference;
   if (ambiguous) {
     return {
       kind: "ambiguous",

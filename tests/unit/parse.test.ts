@@ -45,6 +45,14 @@ describe("findReferenceSection", () => {
     const section = findReferenceSection(draft)!;
     expect(draft.slice(section.bodyStart, section.end)).not.toContain("Appendix");
   });
+
+  it("handles a form feed before the References heading and stops at the NeurIPS checklist", () => {
+    const draft = "Body.\n\fReferences\n\n[1] Smith, J. (2020). Title. Venue.\n\nNeurIPS Paper Checklist\n1. Claims";
+    const section = findReferenceSection(draft)!;
+    expect(section).not.toBeNull();
+    expect(draft.slice(section.bodyStart, section.end)).toContain("[1] Smith");
+    expect(draft.slice(section.bodyStart, section.end)).not.toContain("NeurIPS Paper Checklist");
+  });
 });
 
 describe("splitReferences", () => {
@@ -150,6 +158,19 @@ describe("extractFields", () => {
     expect(extractFields("He, K. (2016). Deep residual learning. CVPR. https://doi.org/10.1109/CVPR.2016.90.").doi).toBe(
       "10.1109/CVPR.2016.90",
     );
+  });
+
+  it("handles IEEE-style entries without a year parenthesis after the authors", () => {
+    const fields = extractFields(
+      "OpenAI Team. Language models are few-shot learners. In NeurIPS, 2020.",
+    );
+    expect(fields).toMatchObject({
+      authors: ["OpenAI Team"],
+      title: "Language models are few-shot learners",
+      venue: "In NeurIPS",
+      year: 2020,
+      readable: true,
+    });
   });
 });
 

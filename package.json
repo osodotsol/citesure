@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "spike": "tsx bench/spikes/s2-snippets.ts",
-    "bench:parse": "tsx bench/scripts/parse-accuracy.ts"
+    "bench:parse": "tsx bench/scripts/parse-accuracy.ts",
+    "bench:resolve": "tsx bench/scripts/resolve-bench.ts",
+    "bench:parse-check": "tsx bench/scripts/parse-spot-check.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

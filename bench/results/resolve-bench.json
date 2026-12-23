@@ -1,0 +1,2134 @@
+{
+  "generatedAt": "2026-12-23T20:57:46.525Z",
+  "commit": "2280ae6054a40c5e08e0b462124167e356653030",
+  "script": "bench/scripts/resolve-bench.ts",
+  "dev": {
+    "cases": 27,
+    "genuineRecall": 0.9,
+    "fabricatedFlagged": 0.3,
+    "falseAlarms": 1,
+    "alteredDetected": 0.2,
+    "alteredFields": {
+      "year": {
+        "expected": 3,
+        "detected": 0
+      },
+      "title": {
+        "expected": 2,
+        "detected": 1
+      }
+    },
+    "ambiguousHandled": 1,
+    "foundWithAbstract": 1,
+    "providerFailures": {
+      "openalex": 25,
+      "crossref": 1
+    },
+    "results": [
+      {
+        "id": "gen-dev-01",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "failed"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-02",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-03",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Towards a Unified View of Parameter-Efficient Transfer Learning",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-04",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "KronA: Parameter Efficient Tuning with Kronecker Adapter",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-05",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Parameter-Efficient Fine-Tuning for Foundation Models",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-06",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-07",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "FeDeRA:Efficient Fine-tuning of Language Models in Federated Learning Leveraging Weight Decomposition",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-08",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "LoRA Learns Less and Forgets Less",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-09",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-10",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "genuine reference expected found/matches, got lookup_failed/not_applicable"
+      },
+      {
+        "id": "fab-dev-01",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors",
+            "venue"
+          ],
+          "sourceTitle": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-02",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-03",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-04",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-05",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-06",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-07",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-08",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-09",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-10",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-01",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-dev-02",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-dev-03",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "identity expected found, got lookup_failed"
+      },
+      {
+        "id": "alt-dev-04",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "KronA: Parameter-Efficient Tuning with Kronecker Adapter",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-dev-05",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ],
+          "sourceTitle": "Parameter-Efficient Fine-Tuning for Foundation Models",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "amb-dev-01",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "amb-dev-02",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      }
+    ],
+    "misses": [
+      {
+        "id": "gen-dev-10",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "genuine reference expected found/matches, got lookup_failed/not_applicable"
+      },
+      {
+        "id": "alt-dev-01",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-dev-02",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-dev-03",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "identity expected found, got lookup_failed"
+      },
+      {
+        "id": "alt-dev-04",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "KronA: Parameter-Efficient Tuning with Kronecker Adapter",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      }
+    ]
+  },
+  "test": {
+    "cases": 28,
+    "genuineRecall": 1,
+    "fabricatedFlagged": 0,
+    "falseAlarms": 2,
+    "alteredDetected": 0,
+    "alteredFields": {
+      "year": {
+        "expected": 4,
+        "detected": 0
+      },
+      "title": {
+        "expected": 1,
+        "detected": 0
+      }
+    },
+    "ambiguousHandled": 1,
+    "foundWithAbstract": 1,
+    "providerFailures": {
+      "openalex": 28
+    },
+    "results": [
+      {
+        "id": "gen-test-01",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "A Comparative Study between Full-Parameter and LoRA-based Fine-Tuning on Chinese Instruction Data for Instruction Following Large Language Model",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-02",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "LoRA Land: 310 Fine-tuned LLMs that Rival GPT-4, A Technical Report",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-03",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-04",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-05",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-06",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-07",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "FedPara: Low-Rank Hadamard Product for Communication-Efficient Federated Learning",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-08",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Delta-LoRA: Fine-Tuning High-Rank Parameters with the Delta of Low-Rank Matrices",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-09",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year",
+            "venue"
+          ],
+          "sourceTitle": "Parameter-Efficient Fine-Tuning with Discrete Fourier Transform",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "genuine reference expected found/matches, got found/differs"
+      },
+      {
+        "id": "gen-test-10",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "MoRA: High-Rank Updating for Parameter-Efficient Fine-Tuning",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-01",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-02",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-03",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-04",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-05",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-06",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-07",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-08",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-09",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "fabricated reference was reported as a matching work"
+      },
+      {
+        "id": "fab-test-10",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-01",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-test-02",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "FeDeRA:Efficient Fine-tuning of Language Models in Federated Learning Leveraging Weight Decomposition",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-test-03",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "identity expected found, got lookup_failed"
+      },
+      {
+        "id": "alt-test-04",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-test-05",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "identity expected found, got lookup_failed"
+      },
+      {
+        "id": "amb-test-01",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "amb-test-02",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      },
+      {
+        "id": "amb-test-03",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": false
+      }
+    ],
+    "misses": [
+      {
+        "id": "gen-test-09",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year",
+            "venue"
+          ],
+          "sourceTitle": "Parameter-Efficient Fine-Tuning with Discrete Fourier Transform",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "genuine reference expected found/matches, got found/differs"
+      },
+      {
+        "id": "fab-test-09",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "fabricated reference was reported as a matching work"
+      },
+      {
+        "id": "alt-test-01",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-test-02",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "FeDeRA:Efficient Fine-tuning of Language Models in Federated Learning Leveraging Weight Decomposition",
+          "sourceProvider": "arxiv",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-test-03",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "identity expected found, got lookup_failed"
+      },
+      {
+        "id": "alt-test-04",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+          "sourceProvider": "crossref",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "accuracy expected differs, got matches"
+      },
+      {
+        "id": "alt-test-05",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "lookup_failed",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "failed"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ]
+        },
+        "miss": true,
+        "reason": "identity expected found, got lookup_failed"
+      }
+    ]
+  }
+}

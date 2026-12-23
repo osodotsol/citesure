@@ -14,7 +14,8 @@ import type {
 
 const REFERENCE_HEADING =
   /^(?:#{1,6}[ \t]*)?(?:[ \t]*(?:\d+|[IVXLC]+)[.)][ \t]+)?(references|bibliography|works[ \t]+cited|literature[ \t]+cited|reference[ \t]+list)[ \t]*:?[ \t]*$/gim;
-const SECTION_END = /^[ \t]*(?:#{1,6}[ \t]*)?(appendix|acknowledg(?:e)?ments?|supplementary)\b/gim;
+const SECTION_END =
+  /^[ \t]*(?:#{1,6}[ \t]*)?(appendix|acknowledg(?:e)?ments?|supplementary|neurips paper checklist)\b/gim;
 const NUMBERED_LINE = /^[ \t]*(?:\[(\d+)\]|\((\d+)\)|(\d+)[.)])[ \t]+(.*)$/;
 const AUTHOR_START =
   /^(?:[\p{Lu}][\p{L}'’\-]+(?:\s+[\p{Lu}][\p{L}'’\-]+)*,|[\p{Lu}][^()]{0,80}\((?:19|20)\d{2})/u;
@@ -31,12 +32,9 @@ export type ReferenceSection = {
 /** Find the English reference-list heading and the slice that holds the list. */
 export function findReferenceSection(draft: string): ReferenceSection | null {
   const text = normalizeNewlines(draft);
-  let lastHeading: RegExpExecArray | null = null;
-  for (const match of text.matchAll(REFERENCE_HEADING)) {
-    lastHeading = match as RegExpExecArray;
-  }
-  if (!lastHeading || lastHeading.index === undefined) return null;
-  const headingStart = lastHeading.index;
+  const firstHeading = [...text.matchAll(REFERENCE_HEADING)][0];
+  if (!firstHeading || firstHeading.index === undefined) return null;
+  const headingStart = firstHeading.index;
   const lineEnd = text.indexOf("\n", headingStart);
   const bodyStart = lineEnd === -1 ? text.length : lineEnd + 1;
   let end = text.length;
@@ -168,7 +166,8 @@ function cleanVenue(value: string): string | undefined {
     .replace(/\bdoi:\s*\S+/giu, " ")
     .replace(/\barxiv:\s*\d{4}\.\d{4,5}(?:v\d+)?\.?/giu, " ")
     .replace(/https?:\/\/arxiv\.org\/(?:abs|pdf)\/\S+/giu, " ");
-  const cleaned = stripTrailingPunctuation(collapseWhitespace(withoutIdentifiers));
+  const withoutYear = withoutIdentifiers.replace(/,?\s*(?:19|20)\d{2}\.?$/u, " ");
+  const cleaned = stripTrailingPunctuation(collapseWhitespace(withoutYear));
   return cleaned || undefined;
 }
 
@@ -181,19 +180,33 @@ export function extractFields(raw: string): ExtractedReferenceFields {
   const doi = normalizeDoi(text) || undefined;
   const arxivId = normalizeArxivId(text) || undefined;
 
-  const yearParen = text.match(YEAR_PAREN);
-  const yearMatch = yearParen ?? text.match(/\b(?:19|20)\d{2}\b/u);
+  const yearParen = text.match(YEAR_PAREN) ?? text.match(/\((?:19|20)\d{2}\)/u);
+  const yearMatch =
+    yearParen ??
+    text.match(/\b(?:19|20)\d{2}\b/u) ??
+    text.match(/\((?:jan|feb|mar|apr|may|june|july|aug|sept|oct|nov|dec)?\.?\s*((?:19|20)\d{2})\)/iu);
   const year = yearMatch
     ? Number.parseInt(yearMatch[0].replace(/[()a-z]/giu, ""), 10)
     : undefined;
 
   const authorYear = text.match(/^(.*?)\s*(\((?:19|20)\d{2}[a-z]?\))/u);
-  const authors = authorYear ? parseAuthorSegment(authorYear[1]) : [];
+  let authors: string[] = [];
   let rest = "";
+
   if (authorYear) {
+    authors = parseAuthorSegment(authorYear[1]);
     rest = text.slice(authorYear[0].length).replace(/^[\s.]+/u, "");
   } else {
-    rest = text.replace(/^[“”"']+/u, "");
+    // IEEE-like fallback: "Authors. Title. Venue, year." with no year
+    // parenthesis after the authors.
+    const firstDot = text.indexOf(". ");
+    if (firstDot > 0) {
+      authors = parseAuthorSegment(text.slice(0, firstDot));
+      const afterAuthors = text.slice(firstDot + 2);
+      rest = afterAuthors;
+    } else {
+      rest = text.replace(/^[“”"']+/u, "");
+    }
   }
 
   let title: string | undefined;

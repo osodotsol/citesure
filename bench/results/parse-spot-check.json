@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2026-12-23T21:03:57.494Z",
+  "commit": "2280ae6054a40c5e08e0b462124167e356653030",
+  "script": "bench/scripts/parse-spot-check.ts",
+  "papers": [
+    {
+      "id": "primacy-magnitude",
+      "source": "https://papers.neurips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf",
+      "actualReferenceCount": 84,
+      "parsedReferenceCount": 60,
+      "cappedAt60": true,
+      "stats": {
+        "chars": 123218,
+        "references": 60,
+        "citations": 81,
+        "claims": 45
+      },
+      "firstTen": [
+        {
+          "index": 1,
+          "raw": "OpenAI Team. Language models are few-shot learners. In NeurIPS, 2020.",
+          "title": "Language models are few-shot learners",
+          "readable": true
+        },
+        {
+          "index": 2,
+          "raw": "OpenAI Team. Gpt-4 technical report. arXiv preprint arXiv:2303.08774, 2023.",
+          "title": "Gpt-4 technical report",
+          "readable": true
+        },
+        {
+          "index": 3,
+          "raw": "Meta Team. Llama 2: Open foundation and fine-tuned chat models. arXiv preprint arXiv:2307.09288, 2023.",
+          "title": "Llama 2: Open foundation and fine-tuned chat models",
+          "readable": true
+        },
+        {
+          "index": 4,
+          "raw": "Qwen Team. Qwen technical report. arXiv preprint arXiv:2309.16609, 2023.",
+          "title": "Qwen technical report",
+          "readable": true
+        },
+        {
+          "index": 5,
+          "raw": "DeepSeek Team. Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning. arXiv preprint arXiv:2501.12948, 2025.",
+          "title": "Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning",
+          "readable": true
+        },
+        {
+          "index": 6,
+          "raw": "S Mangrulkar, S Gugger, L Debut, Yo Belkada, S Paul, and B Bossan. Peft: state-of-the-art parameter- efficient fine-tuning methods. https: // github. com/ huggingface/ peft , 2023.",
+          "title": "Peft: state-of-the-art parameter- efficient fine-tuning methods",
+          "readable": true
+        },
+        {
+          "index": 7,
+          "raw": "Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, and Weizhu Chen. Lora: Low-rank adaptation of large language models. In ICLR, 2022.",
+          "title": "Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, and Weizhu Chen",
+          "readable": true
+        },
+        {
+          "index": 8,
+          "raw": "Brian Lester, Rami Al-Rfou, and Noah Constant. The power of scale for parameter-efficient prompt tuning. In EMNLP, 2021.",
+          "title": "The power of scale for parameter-efficient prompt tuning",
+          "readable": true
+        },
+        {
+          "index": 9,
+          "raw": "Junxian He, Chunting Zhou, Xuezhe Ma, Taylor Berg-Kirkpatrick, and Graham Neubig. Towards a unified view of parameter-efficient transfer learning. In ICLR, 2022.",
+          "title": "Towards a unified view of parameter-efficient transfer learning",
+          "readable": true
+        },
+        {
+          "index": 10,
+          "raw": "Ali Edalati, Marzieh S. Tahaei, Ivan Kobyzev, V. Nia, James J. Clark, and Mehdi Rezagholizadeh. Krona: Parameter efficient tuning with kronecker adapter. In NeurIPS Workshop, 2023.",
+          "title": "Tahaei, Ivan Kobyzev, V",
+          "readable": true
+        }
+      ]
+    },
+    {
+      "id": "neuralplexer3",
+      "source": "https://papers.neurips.cc/paper_files/paper/2025/file/0010031a1b4910aa67edbda26a705518-Paper-Conference.pdf",
+      "actualReferenceCount": 40,
+      "parsedReferenceCount": 43,
+      "cappedAt60": false,
+      "stats": {
+        "chars": 125113,
+        "references": 43,
+        "citations": 32,
+        "claims": 27
+      },
+      "firstTen": [
+        {
+          "index": 1,
+          "raw": "Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold",
+          "title": "et al",
+          "readable": true
+        },
+        {
+          "index": 2,
+          "raw": "Nature 630, 493�500. https://www.nature.com/articles/s41586-024-07487-w (June 2024).",
+          "title": "https://www.nature.com/articles/s41586-024-07487-w (June 2024)",
+          "readable": true
+        },
+        {
+          "index": 3,
+          "raw": "Transforming Computational Drug Discovery with NeuralPLexer2 2024. https : / / www . iambic.ai/post/np2.",
+          "title": "https : / / www",
+          "readable": true
+        },
+        {
+          "index": 4,
+          "raw": "Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. Nature 596, 583�589. https://www.nature.com/articles/s41586-021-03819-2 (Aug. 2021).",
+          "title": "et al",
+          "readable": true
+        },
+        {
+          "index": 5,
+          "raw": "Qiao, Z., Nie, W., Vahdat, A., Miller III, T. F. & Anandkumar, A. State-specific protein� ligand complex structure prediction with a multiscale deep generative model. Nature Machine Intelligence 6, 195�208. https://www.nature.com/articles/s42256-024-00792-z (2024).",
+          "title": null,
+          "readable": false
+        },
+        {
+          "index": 6,
+          "raw": "Krishna, R. et al. Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science 384, eadl2528. https://www.science.org/doi/10.1126/science.adl2528 (2024).",
+          "title": null,
+          "readable": false
+        },
+        {
+          "index": 7,
+          "raw": "Lu, W. et al. DynamicBind: Predicting ligand-specific protein-ligand complex structure with a deep equivariant generative model. Nature Communications 15, 1071. https://www.nature. com/articles/s41467-024-45461-2 (2024).",
+          "title": null,
+          "readable": false
+        },
+        {
+          "index": 8,
+          "raw": "Errington, D., Schneider, C., Bouysset, C. & Dreyer, F. Assessing interaction recovery of predicted protein-ligand poses Sept. 2024. https://zenodo.org/doi/10.5281/zenodo. 13843798.",
+          "title": "& Dreyer, F",
+          "readable": true
+        },
+        {
+          "index": 9,
+          "raw": "Mirdita, M. et al. ColabFold: making protein folding accessible to all. Nature Methods 19, 679�682. https://www.nature.com/articles/s41592-022-01488-1 (June 2022). 10",
+          "title": "et al",
+          "readable": true
+        },
+        {
+          "index": 10,
+          "raw": "Buttenschoen, M., M. Morris, G. & M. Deane, C. PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences. Chemical Science 15, 3130�",
+          "title": "Morris, G",
+          "readable": true
+        }
+      ]
+    },
+    {
+      "id": "come",
+      "source": "https://papers.neurips.cc/paper_files/paper/2025/file/00194580e10ce254fc5cefb93d3dd996-Paper-Conference.pdf",
+      "actualReferenceCount": 37,
+      "parsedReferenceCount": 38,
+      "cappedAt60": false,
+      "stats": {
+        "chars": 96394,
+        "references": 38,
+        "citations": 70,
+        "claims": 37
+      },
+      "firstTen": [
+        {
+          "index": 1,
+          "raw": "Ben Agro, Quinlan Sykora, Sergio Casas, Thomas Gilles, and Raquel Urtasun. Uno: Unsupervised occupancy fields for perception and forecasting. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 14487�14496, 2024.",
+          "title": "Uno: Unsupervised occupancy fields for perception and forecasting",
+          "readable": true
+        },
+        {
+          "index": 2,
+          "raw": "Ben Agro, Quinlan Sykora, Sergio Casas, Thomas Gilles, and Raquel Urtasun. Uno: Unsupervised occupancy fields for perception and forecasting. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 14487�14496, 2024.",
+          "title": "Uno: Unsupervised occupancy fields for perception and forecasting",
+          "readable": true
+        },
+        {
+          "index": 3,
+          "raw": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom. nuscenes: A multimodal dataset for autonomous driving. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 11621�11631, 2020.",
+          "title": "nuscenes: A multimodal dataset for autonomous driving",
+          "readable": true
+        },
+        {
+          "index": 4,
+          "raw": "Songen Gu, Wei Yin, Bu Jin, Xiaoyang Guo, Junming Wang, Haodong Li, Qian Zhang, and Xiaoxiao Long. Dome: Taming diffusion model into high-fidelity controllable occupancy world model. arXiv preprint arXiv:2410.10429, 2024.",
+          "title": "Dome: Taming diffusion model into high-fidelity controllable occupancy world model",
+          "readable": true
+        },
+        {
+          "index": 5,
+          "raw": "Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic models. In Proceedings of the 34th International Conference on Neural Information Processing Systems, NIPS '20, Red Hook, NY, USA, 2020. Curran Associates Inc.",
+          "title": "Denoising diffusion probabilistic models",
+          "readable": true
+        },
+        {
+          "index": 6,
+          "raw": "Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado. Gaia-1: A generative world model for autonomous driving. arXiv preprint arXiv:2309.17080, 2023.",
+          "title": "Gaia-1: A generative world model for autonomous driving",
+          "readable": true
+        },
+        {
+          "index": 7,
+          "raw": "Junjie Huang, Guan Huang, Zheng Zhu, Yun Ye, and Dalong Du. Bevdet: High-performance multi-camera 3d object detection in bird-eye-view. arXiv preprint arXiv:2112.11790, 2021.",
+          "title": "Bevdet: High-performance multi-camera 3d object detection in bird-eye-view",
+          "readable": true
+        },
+        {
+          "index": 8,
+          "raw": "Bu Jin, Xiaotao Hu, Yupeng Zheng, Xiaoyang Guo, Qian Zhang, Yao Yao, Diming Zhang, Xiaoxiao Long, Wei Yin, et al. Occvar: Scalable 4d occupancy prediction via next-scale prediction.",
+          "title": "Occvar: Scalable 4d occupancy prediction via next-scale prediction",
+          "readable": true
+        },
+        {
+          "index": 9,
+          "raw": "Tarasha Khurana, Peiyun Hu, David Held, and Deva Ramanan. Point cloud forecasting as a proxy for 4d occupancy forecasting. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 1116�1124, 2023.",
+          "title": "Point cloud forecasting as a proxy for 4d occupancy forecasting",
+          "readable": true
+        },
+        {
+          "index": 10,
+          "raw": "Tarasha Khurana, Peiyun Hu, David Held, and Deva Ramanan. Point cloud forecasting as a proxy for 4d occupancy forecasting. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 1116�1124, 2023.",
+          "title": "Point cloud forecasting as a proxy for 4d occupancy forecasting",
+          "readable": true
+        }
+      ]
+    }
+  ]
+}

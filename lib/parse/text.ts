@@ -1,7 +1,7 @@
 /** Small text helpers shared by the parser stages. */
 
 export function normalizeNewlines(text: string): string {
-  return text.replace(/\r\n?/g, "\n");
+  return text.replace(/\r\n?/g, "\n").replace(/\f/g, "\n");
 }
 
 export function collapseWhitespace(text: string): string {
