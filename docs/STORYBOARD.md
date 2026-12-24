@@ -2,8 +2,9 @@
 
 The final video (M6) shows only the real deployed product. This storyboard maps the
 PLAN.md demo script to the M1 screens so the flow can be rehearsed now. Every M1
-screen is labelled **Sample (fixture)**; M4 replaces the fixtures with real runs and
-removes that label.
+screen is labelled **Sample (fixture)**. Since M4 the sample picker shows saved real
+runs instead; the fixtures below open only at `/check?sample=transformer` and
+`/check?sample=retrieval`. Rewrite the scenes around the demo draft once it has been run.
 
 ## Scene list against the PLAN.md demo script
 
