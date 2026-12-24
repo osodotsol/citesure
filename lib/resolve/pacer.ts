@@ -5,7 +5,7 @@ export const PROVIDER_PACING_MS: Record<Provider, number> = {
   openalex: 100,
   crossref: 333,
   s2: 1_100,
-  arxiv: 3_000,
+  arxiv: 4_000,
 };
 
 /** Maximum in-flight requests per provider. */

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-24T03:54:40.818Z",
-  "commit": "392c2bbbe4e1c3709c36c0b1402842610164e298",
+  "generatedAt": "2026-12-24T04:42:19.577Z",
+  "commit": "90ca6696de773744d0867913aa4664952e2a7dd4",
   "script": "bench/scripts/resolve-bench.ts",
   "openAlexKeyPresent": true,
   "dev": {
     "cases": 32,
     "genuineRecall": 1,
-    "fabricatedFlagged": 0.9,
+    "fabricatedFlagged": 1,
     "falseAlarms": 0,
-    "alteredDetected": 0.5714,
+    "alteredDetected": 0.8571,
     "alteredFields": {
       "title": {
         "expected": 3,
@@ -20,7 +20,7 @@
       },
       "authors": {
         "expected": 2,
-        "detected": 0
+        "detected": 2
       }
     },
     "toleratedFalseAlarms": 0,
@@ -33,10 +33,9 @@
       "openalex"
     ],
     "providerRequests": 96,
-    "providerFailures": {
-      "crossref": 8
-    },
-    "providerFailureRate": 0.0833,
+    "providerFailures": {},
+    "providerFailureCauses": [],
+    "providerFailureRate": 0,
     "results": [
       {
         "id": "gen-dev-01",
@@ -65,7 +64,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -90,13 +90,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -127,7 +128,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -152,13 +154,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "matched"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -189,7 +192,8 @@
               "provider": "arxiv",
               "status": "matched"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -214,13 +218,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -245,13 +250,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -282,7 +288,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -313,7 +320,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -338,13 +346,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -378,7 +387,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -406,7 +416,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -434,7 +445,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -446,7 +458,7 @@
           "accuracy": "not_applicable"
         },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -456,13 +468,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -490,7 +503,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -518,7 +532,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -546,7 +561,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -574,7 +590,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -602,7 +619,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -630,7 +648,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -661,7 +680,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": true,
         "reason": "identity expected found, got not_found"
@@ -698,7 +718,8 @@
               "provider": "arxiv",
               "status": "matched"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -734,7 +755,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -770,7 +792,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -786,8 +809,10 @@
         },
         "actual": {
           "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ],
           "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
           "sourceProvider": "openalex",
           "evidenceScope": "abstract_only",
@@ -804,10 +829,10 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": true,
-        "reason": "accuracy expected differs, got matches"
+        "miss": false
       },
       {
         "id": "alt-dev-09",
@@ -821,8 +846,10 @@
         },
         "actual": {
           "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ],
           "sourceTitle": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
           "sourceProvider": "openalex",
           "evidenceScope": "abstract_only",
@@ -839,10 +866,10 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": true,
-        "reason": "accuracy expected differs, got matches"
+        "miss": false
       },
       {
         "id": "alt-dev-10",
@@ -870,13 +897,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -904,7 +932,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -932,7 +961,8 @@
               "provider": "arxiv",
               "status": "matched"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -963,7 +993,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -994,7 +1025,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1019,13 +1051,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       }
@@ -1058,89 +1091,36 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": true,
         "reason": "identity expected found, got not_found"
-      },
-      {
-        "id": "alt-dev-08",
-        "category": "altered",
-        "expected": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "authors"
-          ]
-        },
-        "actual": {
-          "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
-          "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
-          "sourceProvider": "openalex",
-          "evidenceScope": "abstract_only",
-          "providerOutcomes": [
-            {
-              "provider": "openalex",
-              "status": "matched"
-            },
-            {
-              "provider": "crossref",
-              "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
-            }
-          ]
-        },
-        "miss": true,
-        "reason": "accuracy expected differs, got matches"
-      },
-      {
-        "id": "alt-dev-09",
-        "category": "altered",
-        "expected": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "authors"
-          ]
-        },
-        "actual": {
-          "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
-          "sourceTitle": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
-          "sourceProvider": "openalex",
-          "evidenceScope": "abstract_only",
-          "providerOutcomes": [
-            {
-              "provider": "openalex",
-              "status": "matched"
-            },
-            {
-              "provider": "crossref",
-              "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
-            }
-          ]
-        },
-        "miss": true,
-        "reason": "accuracy expected differs, got matches"
       }
-    ]
+    ],
+    "valid": true,
+    "validityWarnings": [],
+    "genuineTotal": 10,
+    "genuineFound": 10,
+    "falseAlarmCases": [],
+    "fabricatedTotal": 10,
+    "fabricatedFlaggedCount": 10,
+    "fabricatedMissedCount": 0,
+    "missedFabricatedCases": [],
+    "alteredTotal": 7,
+    "alteredDetectedCount": 6,
+    "toleratedTotal": 3,
+    "ambiguousTotal": 2,
+    "ambiguousHandledCount": 2,
+    "foundWorks": 20,
+    "foundWithAbstractCount": 20
   },
   "test": {
     "cases": 33,
     "genuineRecall": 1,
-    "fabricatedFlagged": 0.1,
+    "fabricatedFlagged": 0.8,
     "falseAlarms": 2,
-    "alteredDetected": 0.8333,
+    "alteredDetected": 1,
     "alteredFields": {
       "title": {
         "expected": 3,
@@ -1152,7 +1132,7 @@
       },
       "authors": {
         "expected": 1,
-        "detected": 0
+        "detected": 1
       }
     },
     "toleratedFalseAlarms": 0,
@@ -1166,10 +1146,24 @@
     ],
     "providerRequests": 99,
     "providerFailures": {
-      "crossref": 10,
-      "arxiv": 11
+      "arxiv": 4
     },
-    "providerFailureRate": 0.2121,
+    "providerFailureCauses": [
+      {
+        "provider": "arxiv",
+        "code": "F13",
+        "kind": "timeout",
+        "count": 2
+      },
+      {
+        "provider": "arxiv",
+        "code": "F14",
+        "kind": "rate_limited",
+        "status": 429,
+        "count": 2
+      }
+    ],
+    "providerFailureRate": 0.0404,
     "results": [
       {
         "id": "gen-test-01",
@@ -1198,7 +1192,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1229,7 +1224,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1254,13 +1250,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1291,7 +1288,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1322,7 +1320,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1353,7 +1352,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1366,8 +1366,10 @@
         },
         "actual": {
           "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ],
           "sourceTitle": "FedPara: Low-Rank Hadamard Product for Communication-Efficient Federated Learning",
           "sourceProvider": "openalex",
           "evidenceScope": "abstract_only",
@@ -1384,9 +1386,11 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false
+        "miss": true,
+        "reason": "genuine reference expected found/matches, got found/differs"
       },
       {
         "id": "gen-test-08",
@@ -1415,7 +1419,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1449,7 +1454,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": true,
         "reason": "genuine reference expected found/matches, got found/differs"
@@ -1481,7 +1487,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1509,7 +1516,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1521,7 +1529,7 @@
           "accuracy": "not_applicable"
         },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -1531,13 +1539,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1549,7 +1558,7 @@
           "accuracy": "not_applicable"
         },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -1563,9 +1572,10 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
+              "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1577,7 +1587,7 @@
           "accuracy": "not_applicable"
         },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -1591,9 +1601,10 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
+              "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1605,7 +1616,7 @@
           "accuracy": "not_applicable"
         },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -1619,9 +1630,10 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
+              "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1633,7 +1645,7 @@
           "accuracy": "not_applicable"
         },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -1647,9 +1659,10 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
+              "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1671,11 +1684,20 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "failed"
+            }
+          ],
+          "providerFailures": [
+            {
+              "provider": "arxiv",
+              "code": "F13",
+              "retryable": true,
+              "kind": "timeout",
+              "message": "timed out after 15000 ms"
             }
           ]
         },
@@ -1705,6 +1727,16 @@
               "provider": "arxiv",
               "status": "failed"
             }
+          ],
+          "providerFailures": [
+            {
+              "provider": "arxiv",
+              "code": "F14",
+              "retryable": true,
+              "kind": "rate_limited",
+              "status": 429,
+              "message": "HTTP 429"
+            }
           ]
         },
         "miss": false
@@ -1718,8 +1750,11 @@
         },
         "actual": {
           "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
+          "accuracy": "differs",
+          "differs": [
+            "authors",
+            "venue"
+          ],
           "sourceTitle": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
           "sourceProvider": "openalex",
           "evidenceScope": "abstract_only",
@@ -1730,16 +1765,24 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "failed"
             }
+          ],
+          "providerFailures": [
+            {
+              "provider": "arxiv",
+              "code": "F13",
+              "retryable": true,
+              "kind": "timeout",
+              "message": "timed out after 15000 ms"
+            }
           ]
         },
-        "miss": true,
-        "reason": "fabricated reference was reported as a matching work"
+        "miss": false
       },
       {
         "id": "fab-test-10",
@@ -1749,7 +1792,7 @@
           "accuracy": "differs"
         },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -1763,9 +1806,10 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
+              "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1795,11 +1839,21 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "failed"
+            }
+          ],
+          "providerFailures": [
+            {
+              "provider": "arxiv",
+              "code": "F14",
+              "retryable": true,
+              "kind": "rate_limited",
+              "status": 429,
+              "message": "HTTP 429"
             }
           ]
         },
@@ -1832,13 +1886,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1868,13 +1923,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1890,8 +1946,10 @@
         },
         "actual": {
           "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ],
           "sourceTitle": "AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning",
           "sourceProvider": "openalex",
           "evidenceScope": "abstract_only",
@@ -1908,10 +1966,10 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": true,
-        "reason": "accuracy expected differs, got matches"
+        "miss": false
       },
       {
         "id": "alt-test-09",
@@ -1943,9 +2001,10 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
+              "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -1981,7 +2040,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -2009,7 +2069,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -2035,9 +2096,10 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
+              "status": "matched"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -2065,7 +2127,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -2096,7 +2159,8 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -2121,13 +2185,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -2152,13 +2217,14 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       },
@@ -2183,18 +2249,54 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": false
       }
     ],
     "misses": [
+      {
+        "id": "gen-test-07",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ],
+          "sourceTitle": "FedPara: Low-Rank Hadamard Product for Communication-Efficient Federated Learning",
+          "sourceProvider": "openalex",
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "providerFailures": []
+        },
+        "miss": true,
+        "reason": "genuine reference expected found/matches, got found/differs"
+      },
       {
         "id": "gen-test-09",
         "category": "genuine",
@@ -2225,81 +2327,74 @@
               "provider": "arxiv",
               "status": "no_match"
             }
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": true,
         "reason": "genuine reference expected found/matches, got found/differs"
-      },
-      {
-        "id": "fab-test-09",
-        "category": "fabricated",
-        "expected": {
-          "identity": "differs",
-          "accuracy": "differs"
-        },
-        "actual": {
-          "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
-          "sourceTitle": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
-          "sourceProvider": "openalex",
-          "evidenceScope": "abstract_only",
-          "providerOutcomes": [
-            {
-              "provider": "openalex",
-              "status": "matched"
-            },
-            {
-              "provider": "crossref",
-              "status": "failed"
-            },
-            {
-              "provider": "arxiv",
-              "status": "failed"
-            }
-          ]
-        },
-        "miss": true,
-        "reason": "fabricated reference was reported as a matching work"
-      },
-      {
-        "id": "alt-test-08",
-        "category": "altered",
-        "expected": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "authors"
-          ]
-        },
-        "actual": {
-          "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
-          "sourceTitle": "AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning",
-          "sourceProvider": "openalex",
-          "evidenceScope": "abstract_only",
-          "providerOutcomes": [
-            {
-              "provider": "openalex",
-              "status": "matched"
-            },
-            {
-              "provider": "crossref",
-              "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
-            }
-          ]
-        },
-        "miss": true,
-        "reason": "accuracy expected differs, got matches"
       }
-    ]
+    ],
+    "valid": true,
+    "validityWarnings": [],
+    "genuineTotal": 10,
+    "genuineFound": 10,
+    "falseAlarmCases": [
+      "gen-test-07",
+      "gen-test-09"
+    ],
+    "fabricatedTotal": 10,
+    "fabricatedFlaggedCount": 8,
+    "fabricatedMissedCount": 2,
+    "missedFabricatedCases": [
+      "fab-test-07",
+      "fab-test-08"
+    ],
+    "alteredTotal": 6,
+    "alteredDetectedCount": 6,
+    "toleratedTotal": 4,
+    "ambiguousTotal": 3,
+    "ambiguousHandledCount": 3,
+    "foundWorks": 21,
+    "foundWithAbstractCount": 21
   },
   "valid": true,
   "warnings": [],
-  "overallProviderFailureRate": 0.1487
+  "overallProviderFailureRate": 0.0205,
+  "testMetricsBeforeRelabels": {
+    "genuineFound": "10/10",
+    "falseAlarms": "2/10",
+    "falseAlarmCases": [
+      "gen-test-07",
+      "gen-test-09"
+    ],
+    "fabricatedFlagged": "8/10",
+    "fabricatedMissed": "2/10",
+    "missedFabricatedCases": [
+      "fab-test-07",
+      "fab-test-08"
+    ],
+    "alteredDetected": "6/6",
+    "toleratedFalseAlarms": "0/4",
+    "ambiguousHandled": "3/3",
+    "foundWithAbstract": "21/21"
+  },
+  "testMetricsAfterRelabels": {
+    "genuineFound": "10/10",
+    "falseAlarms": "2/10",
+    "falseAlarmCases": [
+      "gen-test-07",
+      "gen-test-09"
+    ],
+    "fabricatedFlagged": "8/10",
+    "fabricatedMissed": "2/10",
+    "missedFabricatedCases": [
+      "fab-test-07",
+      "fab-test-08"
+    ],
+    "alteredDetected": "6/6",
+    "toleratedFalseAlarms": "0/4",
+    "ambiguousHandled": "3/3",
+    "foundWithAbstract": "21/21"
+  },
+  "relabelsApplied": []
 }

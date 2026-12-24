@@ -300,12 +300,12 @@ describe("arXiv adapter contract", () => {
 
 describe("provider retry, backoff and queue infrastructure", () => {
   it("uses the required pacing and concurrency defaults", () => {
-    expect(PROVIDER_PACING_MS.arxiv).toBeGreaterThanOrEqual(3_000);
+    expect(PROVIDER_PACING_MS.arxiv).toBeGreaterThanOrEqual(4_000);
     expect(PROVIDER_MAX_CONCURRENT.arxiv).toBe(1);
     expect(PROVIDER_MAX_CONCURRENT.crossref).toBeGreaterThanOrEqual(1);
     expect(PROVIDER_MAX_CONCURRENT.crossref).toBeLessThanOrEqual(2);
     expect(PROVIDER_TIMEOUT_MS.crossref).toBe(15_000);
-    expect(PROVIDER_TIMEOUT_MS.arxiv).toBe(15_000);
+    expect(PROVIDER_TIMEOUT_MS.arxiv).toBe(20_000);
   });
 
   it("Crossref retries a 429 and honours Retry-After", async () => {

@@ -20,3 +20,11 @@ CiteSure checks a draft's citations: for each citation–reference pair it asks 
 | Sample data | None yet (fixtures exist in `tests/fixtures/` for tests only) |
 
 Anything not listed as built is not built.
+
+## Benchmark metric definitions (`resolve-bench`)
+
+- **False alarm** — a genuine reference flagged `needs_attention` (`not_found` or `differs`). It does not include `lookup_failed` or `ambiguous`.
+- **Missed fabricated** — a fabricated reference not flagged (`not_found` or `differs`). `lookup_failed` is not flagged under R9.
+- Counts are reported as **n/N**, never as percentages.
+- **Per-split validity** — a split is invalid when `OPENALEX_API_KEY` is missing or more than 20% of its provider requests failed. Invalid split numbers are hidden in console output and must not be reported.
+- Altered detection and tolerated-case false alarms are reported separately. No thresholds or matching are tuned on the test split.

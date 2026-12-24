@@ -18,7 +18,7 @@ export const PROVIDER_TIMEOUT_MS: Record<Provider, number> = {
   openalex: 8_000,
   crossref: 15_000,
   s2: 8_000,
-  arxiv: 15_000,
+  arxiv: 20_000,
 };
 
 const DEFAULT_ATTEMPTS = 3;
