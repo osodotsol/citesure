@@ -24,12 +24,12 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 (Copied from PLAN.md → Privacy and security → Data inventory.)
 
 - No database, no accounts, no share links. Session results live in browser memory until the tab closes or **Clear session**.
-- Gemini free tier: Google may use submitted content to improve its products and human reviewers may read it. A warning on the Check page not to paste confidential work must be in place before drafts are sent to Gemini (planned for M4; PLAN.md → The Gemini free-tier issue).
+- Gemini free tier: Google may use submitted content to improve its products and human reviewers may read it. The Check page says so, asks people not to paste confidential work, and sends nothing to Gemini until they accept. Both API routes enforce this: `/api/runs` rejects a request without it, and `/api/parse` then uses our own code only.
 - The "nothing is stored" claim appears in the UI only after the M5 privacy test passes (logs inspected after a full run; code review finds no storage call).
 
 ## Other controls
 
-- Every request is validated by the zod schemas in `lib/model`; the server enforces the 60,000-character and 60-reference limits. The 80-check limit comes with `/api/runs` in M4.
+- Every request is validated by the zod schemas in `lib/model`; the server enforces the 60,000-character and 60-reference limits. `/api/runs` takes at most 80 checks and 500,000 characters.
 - Planned, not built yet: basic per-IP rate limiting on the API routes (in memory; weak on serverless, accepted for the hackathon) and `npm audit` in CI.
 - User and provider text is never rendered as HTML (no `dangerouslySetInnerHTML`).
 - The server never accepts evidence text or verdicts from the browser; it fetches and computes them itself.

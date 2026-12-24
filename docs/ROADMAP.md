@@ -67,9 +67,9 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 
 ### M4: End-to-end integration (4 h)
 
-- [ ] `/api/runs` streaming, 3 checks at a time; cancel; resume remaining; retry failed; recheck one.
-- [ ] Browser state for the session; cards update from events.
-- [ ] Regenerate both samples with the real pipeline; replace fixtures in the UI; remove “fixture” labels.
+- [x] `/api/runs` streaming, 3 checks at a time; cancel; resume remaining; retry failed; recheck one. (Tested with simulated services; no live run yet.)
+- [x] Browser state for the session; cards update from events. (`lib/session`; memory only.)
+- [ ] Regenerate both samples with the real pipeline; replace fixtures in the UI; remove “fixture” labels. (`npm run samples:generate` ready; waiting for a keyed run by Samuel.)
 - [ ] Time a 30-citation draft; record in DECISIONS.md.
 - [ ] Preview deploy (approval needed).
 
