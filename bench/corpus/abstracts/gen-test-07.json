@@ -1,0 +1,36 @@
+{
+  "paperId": "gen-test-07",
+  "split": "test",
+  "source": {
+    "id": "src_openalex_W3209119160",
+    "provider": "openalex",
+    "providerId": "W3209119160",
+    "url": "https://openalex.org/W3209119160",
+    "title": "FedPara: Low-Rank Hadamard Product for Communication-Efficient Federated Learning",
+    "authors": [
+      "Nam Hyeon-Woo",
+      "Moon Ye-Bin",
+      "Tae-Hyun Oh"
+    ],
+    "year": 2022,
+    "venue": "International Conference on Learning Representations",
+    "doi": "10.48550/arxiv.2108.06098",
+    "isOpenAccess": true,
+    "score": {
+      "title": 1,
+      "authorOverlap": 1,
+      "yearDelta": 0
+    }
+  },
+  "passage": {
+    "id": "psg_src_openalex_W3209119160_openalex",
+    "sourceId": "src_openalex_W3209119160",
+    "kind": "abstract",
+    "section": "Abstract",
+    "text": "In this work, we propose a communication-efficient parameterization, FedPara, for federated learning (FL) to overcome the burdens on frequent model uploads and downloads. Our method re-parameterizes weight parameters of layers using low-rank weights followed by the Hadamard product. Compared to the conventional low-rank parameterization, our FedPara method is not restricted to low-rank constraints, and thereby it has a far larger capacity. This property enables to achieve comparable performance while requiring 3 to 10 times lower communication costs than the model with the original layers, which is not achievable by the traditional low-rank methods. The efficiency of our method can be further improved by combining with other efficient FL optimizers. In addition, we extend our method to a personalized FL application, pFedPara, which separates parameters into global and local ones. We show that pFedPara outperforms competing personalized FL methods with more than three times fewer parameters.",
+    "provider": "openalex",
+    "url": "https://openalex.org/W3209119160",
+    "retrievedAt": "2026-12-24T10:16:04.311Z"
+  },
+  "textSha256": "dbfe386142e06a7ed9658e11c3876f42a9695bc9898a793f144218e76a611dc0"
+}

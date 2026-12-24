@@ -1,0 +1,39 @@
+{
+  "paperId": "gen-dev-05",
+  "split": "dev",
+  "source": {
+    "id": "src_openalex_W4406794439",
+    "provider": "openalex",
+    "providerId": "W4406794439",
+    "url": "https://openalex.org/W4406794439",
+    "title": "Parameter-Efficient Fine-Tuning for Foundation Models",
+    "authors": [
+      "Dan Zhang",
+      "Tao Feng",
+      "Lilong Xue",
+      "Yuandong Wang",
+      "Yuxiao Dong",
+      "Jie Tang"
+    ],
+    "year": 2026,
+    "venue": "International Journal of Computer Vision",
+    "doi": "10.1007/s11263-026-03004-w",
+    "isOpenAccess": true,
+    "score": {
+      "title": 1,
+      "authorOverlap": 1,
+      "yearDelta": 1
+    }
+  },
+  "passage": {
+    "id": "psg_src_openalex_W4406794439_arxiv",
+    "sourceId": "src_openalex_W4406794439",
+    "kind": "abstract",
+    "section": "Abstract",
+    "text": "This survey delves into the realm of Parameter-Efficient Fine-Tuning (PEFT) within the context of Foundation Models (FMs). PEFT, a cost-effective fine-tuning technique, minimizes parameters and computational complexity while striving for optimal downstream task performance. FMs, like ChatGPT, DALL-E, and LLaVA specialize in language understanding, generative tasks, and multimodal tasks, trained on diverse datasets spanning text, images, and videos. The diversity of FMs guides various adaptation strategies for PEFT. Therefore, this survey aims to provide a comprehensive overview of PEFT techniques applied to diverse FMs and address critical gaps in understanding the techniques, trends, and applications. We start by providing a detailed development of FMs and PEFT. Subsequently, we systematically review the key categories and core mechanisms of PEFT across diverse FMs to offer a comprehensive understanding of trends. We also explore the most recent applications across various FMs to demonstrate the versatility of PEFT, shedding light on the integration of systematic PEFT methods with a range of FMs. Furthermore, we identify potential research and development directions for improving PEFTs in the future. This survey provides a valuable resource for both newcomers and experts seeking to understand and use the power of PEFT across FMs. All reviewed papers are listed at \\url{https://github.com/THUDM/Awesome-Parameter-Efficient-Fine-Tuning-for-Foundation-Models}.",
+    "provider": "arxiv",
+    "url": "https://openalex.org/W4406794439",
+    "retrievedAt": "2026-12-24T10:15:15.301Z"
+  },
+  "textSha256": "bc2c645c357485e8d55c9cca38ca490904e20be933e0c7802723689b54b91f31"
+}

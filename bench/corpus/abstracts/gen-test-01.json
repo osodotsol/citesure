@@ -1,0 +1,37 @@
+{
+  "paperId": "gen-test-01",
+  "split": "test",
+  "source": {
+    "id": "src_openalex_W4366456545",
+    "provider": "openalex",
+    "providerId": "W4366456545",
+    "url": "https://openalex.org/W4366456545",
+    "title": "A Comparative Study between Full-Parameter and LoRA-based Fine-Tuning on Chinese Instruction Data for Instruction Following Large Language Model",
+    "authors": [
+      "Xianghui Sun",
+      "Yunjie Ji",
+      "Baochang Ma",
+      "Xiangang Li"
+    ],
+    "year": 2023,
+    "venue": "arXiv",
+    "doi": "10.48550/arxiv.2304.08109",
+    "isOpenAccess": true,
+    "score": {
+      "title": 1,
+      "authorOverlap": 1,
+      "yearDelta": 0
+    }
+  },
+  "passage": {
+    "id": "psg_src_openalex_W4366456545_openalex",
+    "sourceId": "src_openalex_W4366456545",
+    "kind": "abstract",
+    "section": "Abstract",
+    "text": "Recently, the instruction-tuning of large language models is a crucial area of research in the field of natural language processing. Due to resource and cost limitations, several researchers have employed parameter-efficient tuning techniques, such as LoRA, for instruction tuning, and have obtained encouraging results In comparison to full-parameter fine-tuning, LoRA-based tuning demonstrates salient benefits in terms of training costs. In this study, we undertook experimental comparisons between full-parameter fine-tuning and LoRA-based tuning methods, utilizing LLaMA as the base model. The experimental results show that the selection of the foundational model, training dataset scale, learnable parameter quantity, and model training cost are all important factors. We hope that the experimental conclusions of this paper can provide inspiration for training large language models, especially in the field of Chinese, and help researchers find a better trade-off strategy between training cost and model performance. To facilitate the reproduction of the paper's results, the dataset, model and code will be released.",
+    "provider": "openalex",
+    "url": "https://openalex.org/W4366456545",
+    "retrievedAt": "2026-12-24T10:15:11.519Z"
+  },
+  "textSha256": "37d27888395439b35affe547d4b798391a6ab90463de3dd089e9228ccda27f1b"
+}

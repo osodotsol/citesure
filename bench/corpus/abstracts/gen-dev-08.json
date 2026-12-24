@@ -1,0 +1,45 @@
+{
+  "paperId": "gen-dev-08",
+  "split": "dev",
+  "source": {
+    "id": "src_openalex_W4397028161",
+    "provider": "openalex",
+    "providerId": "W4397028161",
+    "url": "https://openalex.org/W4397028161",
+    "title": "LoRA Learns Less and Forgets Less",
+    "authors": [
+      "Dan Biderman",
+      "Jacob P. Portes",
+      "Jose Javier Gonzalez Ortiz",
+      "Mansheej Paul",
+      "Philip Greengard",
+      "Connor Jennings",
+      "Daniel King",
+      "Sam Havens",
+      "Vitaliy Chiley",
+      "Jonathan Frankle",
+      "Cody Blakeney",
+      "John Patrick Cunningham"
+    ],
+    "year": 2024,
+    "venue": "Transactions on machine learning research",
+    "doi": "10.48550/arxiv.2405.09673",
+    "isOpenAccess": true,
+    "score": {
+      "title": 1,
+      "authorOverlap": 1,
+      "yearDelta": 0
+    }
+  },
+  "passage": {
+    "id": "psg_src_openalex_W4397028161_openalex",
+    "sourceId": "src_openalex_W4397028161",
+    "kind": "abstract",
+    "section": "Abstract",
+    "text": "Low-Rank Adaptation (LoRA) is a widely-used parameter-efficient finetuning method for large language models. LoRA saves memory by training only low rank perturbations to selected weight matrices. In this work, we compare the performance of LoRA and full finetuning on two target domains, programming and mathematics. We consider both the instruction finetuning (approximately 100K prompt-response pairs) and continued pretraining (20B unstructured tokens) data regimes. Our results show that, in the standard low-rank settings, LoRA substantially underperforms full finetuning. Nevertheless, LoRA better maintains the base model's performance on tasks outside the target domain. We show that LoRA mitigates forgetting more than common regularization techniques such as weight decay and dropout; it also helps maintain more diverse generations. Finally, we show that full finetuning learns perturbations with a rank that is 10-100X greater than typical LoRA configurations, possibly explaining some of the reported gaps. We conclude by proposing best practices for finetuning with LoRA.",
+    "provider": "openalex",
+    "url": "https://openalex.org/W4397028161",
+    "retrievedAt": "2026-12-24T10:15:42.090Z"
+  },
+  "textSha256": "50d5225525b0d3d36eff47b501faefabf48e9c540c2d154ce33e192427464171"
+}

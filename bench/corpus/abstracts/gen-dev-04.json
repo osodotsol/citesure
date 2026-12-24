@@ -1,0 +1,37 @@
+{
+  "paperId": "gen-dev-04",
+  "split": "dev",
+  "source": {
+    "id": "src_arxiv_221210650",
+    "provider": "arxiv",
+    "providerId": "2212.10650",
+    "url": "https://arxiv.org/abs/2212.10650",
+    "title": "KronA: Parameter Efficient Tuning with Kronecker Adapter",
+    "authors": [
+      "Ali Edalati",
+      "Marzieh Tahaei",
+      "Ivan Kobyzev",
+      "Vahid Partovi Nia",
+      "James J. Clark",
+      "Mehdi Rezagholizadeh"
+    ],
+    "year": 2022,
+    "venue": "arXiv",
+    "score": {
+      "title": 1,
+      "authorOverlap": 1,
+      "yearDelta": 1
+    }
+  },
+  "passage": {
+    "id": "psg_src_arxiv_221210650_arxiv",
+    "sourceId": "src_arxiv_221210650",
+    "kind": "abstract",
+    "section": "Abstract",
+    "text": "Fine-tuning a Pre-trained Language Model (PLM) on a specific downstream task has been a well-known paradigm in Natural Language Processing. However, with the ever-growing size of PLMs, training the entire model on several downstream tasks becomes very expensive and resource-hungry. Recently, different Parameter Efficient Tuning (PET) techniques are proposed to improve the efficiency of fine-tuning PLMs. One popular category of PET methods is the low-rank adaptation methods which insert learnable truncated SVD modules into the original model either sequentially or in parallel. However, low-rank decomposition suffers from limited representation power. In this work, we address this problem using the Kronecker product instead of the low-rank representation. We introduce KronA, a Kronecker product-based adapter module for efficient fine-tuning of Transformer-based PLMs. We apply the proposed methods for fine-tuning T5 on the GLUE benchmark to show that incorporating the Kronecker-based modules can outperform state-of-the-art PET methods.",
+    "provider": "arxiv",
+    "url": "https://arxiv.org/abs/2212.10650",
+    "retrievedAt": "2026-12-24T10:15:22.785Z"
+  },
+  "textSha256": "1bab90781d6bc6de87d0d0162278ad7007dc2c68762c7bf4400ba907315132ce"
+}

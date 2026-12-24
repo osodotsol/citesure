@@ -1,0 +1,42 @@
+{
+  "paperId": "gen-test-04",
+  "split": "test",
+  "source": {
+    "id": "src_openalex_W4383994075",
+    "provider": "openalex",
+    "providerId": "W4383994075",
+    "url": "https://openalex.org/W4383994075",
+    "title": "AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning",
+    "authors": [
+      "Yuwei Guo",
+      "Ceyuan Yang",
+      "Anyi Rao",
+      "Liang, Zhengyang",
+      "Yaohui Wang",
+      "Yu Qiao",
+      "Maneesh Agrawala",
+      "Dahua Lin",
+      "Bo Dai"
+    ],
+    "year": 2024,
+    "venue": "International Conference on Learning Representations",
+    "doi": "10.48550/arxiv.2307.04725",
+    "isOpenAccess": true,
+    "score": {
+      "title": 1,
+      "authorOverlap": 1,
+      "yearDelta": 0
+    }
+  },
+  "passage": {
+    "id": "psg_src_openalex_W4383994075_openalex",
+    "sourceId": "src_openalex_W4383994075",
+    "kind": "abstract",
+    "section": "Abstract",
+    "text": "With the advance of text-to-image (T2I) diffusion models (e.g., Stable Diffusion) and corresponding personalization techniques such as DreamBooth and LoRA, everyone can manifest their imagination into high-quality images at an affordable cost. However, adding motion dynamics to existing high-quality personalized T2Is and enabling them to generate animations remains an open challenge. In this paper, we present AnimateDiff, a practical framework for animating personalized T2I models without requiring model-specific tuning. At the core of our framework is a plug-and-play motion module that can be trained once and seamlessly integrated into any personalized T2Is originating from the same base T2I. Through our proposed training strategy, the motion module effectively learns transferable motion priors from real-world videos. Once trained, the motion module can be inserted into a personalized T2I model to form a personalized animation generator. We further propose MotionLoRA, a lightweight fine-tuning technique for AnimateDiff that enables a pre-trained motion module to adapt to new motion patterns, such as different shot types, at a low training and data collection cost. We evaluate AnimateDiff and MotionLoRA on several public representative personalized T2I models collected from the community. The results demonstrate that our approaches help these models generate temporally smooth animation clips while preserving the visual quality and motion diversity. Codes and pre-trained weights are available at https://github.com/guoyww/AnimateDiff.",
+    "provider": "openalex",
+    "url": "https://openalex.org/W4383994075",
+    "retrievedAt": "2026-12-24T10:15:48.261Z"
+  },
+  "textSha256": "43ebf070eb4cd01388dd03659a9d8752bd35d6ce696d643986c4683d0e93ba78"
+}

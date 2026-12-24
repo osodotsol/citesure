@@ -1,0 +1,36 @@
+{
+  "paperId": "gen-dev-02",
+  "split": "dev",
+  "source": {
+    "id": "src_openalex_W3152956381",
+    "provider": "openalex",
+    "providerId": "W3152956381",
+    "url": "https://openalex.org/W3152956381",
+    "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+    "authors": [
+      "Brian Lester",
+      "Rami Al‐Rfou",
+      "Noah Constant"
+    ],
+    "year": 2021,
+    "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+    "doi": "10.18653/v1/2021.emnlp-main.243",
+    "isOpenAccess": true,
+    "score": {
+      "title": 1,
+      "authorOverlap": 1,
+      "yearDelta": 0
+    }
+  },
+  "passage": {
+    "id": "psg_src_openalex_W3152956381_openalex",
+    "sourceId": "src_openalex_W3152956381",
+    "kind": "abstract",
+    "section": "Abstract",
+    "text": "In this work, we explore “prompt tuning,” a simple yet effective mechanism for learning “soft prompts” to condition frozen language models to perform specific downstream tasks. Unlike the discrete text prompts used by GPT-3, soft prompts are learned through backpropagation and can be tuned to incorporate signals from any number of labeled examples. Our end-to-end learned approach outperforms GPT-3’s few-shot learning by a large margin. More remarkably, through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale: as models exceed billions of parameters, our method “closes the gap” and matches the strong performance of model tuning (where all model weights are tuned). This finding is especially relevant because large models are costly to share and serve and the ability to reuse one frozen model for multiple downstream tasks can ease this burden. Our method can be seen as a simplification of the recently proposed “prefix tuning” of Li and Liang (2021) and we provide a comparison to this and other similar approaches. Finally, we show that conditioning a frozen model with soft prompts confers benefits in robustness to domain transfer and enables efficient “prompt ensembling.” We release code and model checkpoints to reproduce our experiments.",
+    "provider": "openalex",
+    "url": "https://openalex.org/W3152956381",
+    "retrievedAt": "2026-12-24T10:14:59.753Z"
+  },
+  "textSha256": "62b55d7f8bf59f9e3cceb458c47e76d3917ed826958fa4952c359a230deb0396"
+}

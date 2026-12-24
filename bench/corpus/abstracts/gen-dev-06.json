@@ -1,0 +1,40 @@
+{
+  "paperId": "gen-dev-06",
+  "split": "dev",
+  "source": {
+    "id": "src_openalex_W4385848613",
+    "provider": "openalex",
+    "providerId": "W4385848613",
+    "url": "https://openalex.org/W4385848613",
+    "title": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+    "authors": [
+      "Sara Babakniya",
+      "Ahmed Roushdy Elkordy",
+      "Yahya H. Ezzeldin",
+      "Qingfeng Liu",
+      "Kee-Bong Song",
+      "Mostafa El‐Khamy",
+      "Salman Avestimehr"
+    ],
+    "year": 2023,
+    "venue": "arXiv",
+    "doi": "10.48550/arxiv.2308.06522",
+    "isOpenAccess": true,
+    "score": {
+      "title": 1,
+      "authorOverlap": 1,
+      "yearDelta": 0
+    }
+  },
+  "passage": {
+    "id": "psg_src_openalex_W4385848613_openalex",
+    "sourceId": "src_openalex_W4385848613",
+    "kind": "abstract",
+    "section": "Abstract",
+    "text": "Transfer learning via fine-tuning pre-trained transformer models has gained significant success in delivering state-of-the-art results across various NLP tasks. In the absence of centralized data, Federated Learning (FL) can benefit from distributed and private data of the FL edge clients for fine-tuning. However, due to the limited communication, computation, and storage capabilities of edge devices and the huge sizes of popular transformer models, efficient fine-tuning is crucial to make federated training feasible. This work explores the opportunities and challenges associated with applying parameter efficient fine-tuning (PEFT) methods in different FL settings for language tasks. Specifically, our investigation reveals that as the data across users becomes more diverse, the gap between fully fine-tuning the model and employing PEFT methods widens. To bridge this performance gap, we propose a method called SLoRA, which overcomes the key limitations of LoRA in high heterogeneous data scenarios through a novel data-driven initialization technique. Our experimental results demonstrate that SLoRA achieves performance comparable to full fine-tuning, with significant sparse updates with approximately $\\sim 1\\%$ density while reducing training time by up to $90\\%$.",
+    "provider": "openalex",
+    "url": "https://openalex.org/W4385848613",
+    "retrievedAt": "2026-12-24T10:15:27.753Z"
+  },
+  "textSha256": "11e2191ef4b60d541c673ebace07e0aa055b67add1650e7788f70b529c1ac0ca"
+}
