@@ -7,18 +7,30 @@ export { normalizeForMatch } from "./normalize";
 /** A shorter fragment, such as "the model", would match almost any abstract. */
 const MIN_QUOTE_CHARS = 12;
 
-/** Letters and digits of scripts that put spaces between words. */
+/** Letters, marks and digits of scripts that put spaces between words. */
 const WORD_CHAR =
-  /^(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}])[\p{L}\p{N}]$/u;
+  /^(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}])[\p{L}\p{M}\p{N}]$/u;
 
+/**
+ * Whether cutting the text here would split a word, a hyphenated or contracted
+ * word ("non-linear", "doesn't") or a number ("1.5"). Cutting "non-linear"
+ * after the hyphen would turn a quote into its opposite.
+ */
 function splitsWord(text: string, position: number): boolean {
-  return WORD_CHAR.test(text[position - 1] ?? "") && WORD_CHAR.test(text[position] ?? "");
+  const at = (offset: number) => text[position + offset] ?? "";
+  const word = (offset: number) => WORD_CHAR.test(at(offset));
+  const joins = (offset: number) =>
+    word(offset - 1) &&
+    word(offset + 1) &&
+    (/['-]/u.test(at(offset)) ||
+      (/[.,]/u.test(at(offset)) && /\d/u.test(at(offset - 1)) && /\d/u.test(at(offset + 1))));
+  return (word(-1) && word(0)) || joins(-1) || joins(0);
 }
 
 /**
  * Find a model's sentence in the passage it names. Only an exact match after
  * normalisation counts, and it may not start or end inside a word ("supervised"
- * must not match "unsupervised"). The result is the passage's own text.
+ * must not match "unsupervised" or "non-supervised"). The result is the passage's own text.
  */
 export function verifyQuote(
   candidate: CandidateQuote,

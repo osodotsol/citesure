@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { JudgeOutcome, Judgment } from "@/lib/judge";
+import { formatSupport } from "@/lib/presentation";
 import type { ResolveResult } from "@/lib/resolve";
 import { assembleCheck, type AssembleInput } from "@/lib/rules/assemble";
 import { SUPPORT_QUOTE_TEXT, makeCheck, makePassage } from "./helpers";
@@ -131,6 +132,7 @@ describe("assembleCheck: failures (R5)", () => {
       support: { label: "cannot_assess", quotes: [] },
       error: { code, retryable: true },
     });
+    expect(formatSupport(check).value).toBe("Can’t assess — the AI check didn’t finish");
   });
 
   it("a missing judgment for readable text is a failure, not a verdict", () => {

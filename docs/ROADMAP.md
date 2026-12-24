@@ -2,7 +2,7 @@
 
 Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tick items as they finish; move **Current** when a gate passes (via `/milestone-gate`). All times WAT.
 
-**Current: M2**
+**Current: M3**
 
 ## Schedule
 
@@ -45,9 +45,9 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 
 * **Skeptical focus:** does a stranger understand the three results in 10 seconds? Is anything shown that the engine won’t produce?
 
-### M2: Verification engine foundation (7.5 h) ← CURRENT
+### M2: Verification engine foundation (7.5 h)
 
-- [ ] Corpus documents and reference lists in `bench/corpus/` (Samuel labels support cases while the agent codes). (M2a added 8 parsing drafts; M2b added 55 reference-resolution cases with dev/test splits; support-label corpus still to do.)
+- [x] Corpus documents and reference lists in `bench/corpus/` (Samuel labels support cases while the agent codes). (M2a added 8 parsing drafts; M2b added 55 reference-resolution cases with dev/test splits; M3 added 34 support-label cases.)
 - [x] Parser: reference section, entry splitting (numbered, author-year), DOI and arXiv extraction, marker linking, claim sentences, issues; AI fallback. (Code parser + injected AI fallback interface; no real Gemini call.)
 - [x] Resolver: OpenAlex, Crossref, Semantic Scholar, arXiv adapters; matching rule; R9; per-provider pacing; in-memory cache. (S2 excluded without `S2_API_KEY`; OpenAlex/Crossref/arXiv live.)
 - [x] Evidence: abstract rebuild; snippets if the spike passed; evidence scope. (Abstracts only; snippets remain OUT per D9.)
@@ -56,7 +56,7 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 
 * **Skeptical focus:** parsing accuracy on real drafts; is the matching rule catching NeurIPS-style near-miss fakes?
 
-### M3: Claim-support assessment (3.5 h)
+### M3: Claim-support assessment (3.5 h) ← CURRENT
 
 - [x] Judge prompt and contract; batch of 4; output repair once; model chain. (`lib/judge`, `lib/gemini`; offline tests only, no live call yet.)
 - [x] Grounding as specified; drop rate logged. (`lib/ground`; the drop rate is measured by `bench:judge`.)

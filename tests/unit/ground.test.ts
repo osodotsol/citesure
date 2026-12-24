@@ -56,6 +56,22 @@ describe("verifyQuote", () => {
     expect(verifyQuote(quote("the rate was 1.5"), passageOf("the rate was 1.57 overall"))).toBeUndefined();
   });
 
+  it.each([
+    ["after a hyphen", "linear models perform best", "We show non-linear models perform best."],
+    ["after an apostrophe", "t improve the results", "It doesn\u2019t improve the results."],
+    ["inside a decimal number", "The error rate was 1", "The error rate was 1.5 overall."],
+    ["before a hyphen", "The method is cost", "The method is cost-free."],
+  ])("does not cut a word or number %s", (_name, sentence, text) => {
+    expect(verifyQuote(quote(sentence), passageOf(text))).toBeUndefined();
+  });
+
+  it("still accepts quotes next to quotation marks, dashes and full stops", () => {
+    const text = "They call it 'a simple baseline' - and it works. Scores rose by 1.5.";
+    for (const sentence of ["a simple baseline", "and it works.", "Scores rose by 1.5"]) {
+      expect(verifyQuote(quote(sentence), passageOf(text))).toBeDefined();
+    }
+  });
+
   it("matches text in scripts without spaces", () => {
     const text = "我们提出了一种新的低秩适应方法用于微调大型语言模型。";
     expect(verifyQuote(quote("一种新的低秩适应方法用于微调"), passageOf(text))).toBeDefined();

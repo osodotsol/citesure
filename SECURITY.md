@@ -7,7 +7,7 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 - Keys live only in server environment variables: `GEMINI_API_KEY`, `GEMINI_MODELS` (optional), `OPENALEX_API_KEY`, `CROSSREF_MAILTO`, `S2_API_KEY` (optional).
 - Locally they go in `.env.local`, which is never committed (`.gitignore` excludes `.env*`).
 - `.env.example` lists the variable names with empty values and is the only env file in git.
-- Keys are never placed in code, URLs, logs, commits or the client bundle. CI checks the client bundle contains no keys.
+- Keys are never placed in code, URLs, logs, commits or the client bundle. (An automated check of the client bundle is planned for M5.)
 - Gemini keys are sent in a request header, not a query string. Every Gemini request sets `store: false`, because the API stores requests by default.
 
 ## User data: what is processed, sent and stored
@@ -24,16 +24,16 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 (Copied from PLAN.md → Privacy and security → Data inventory.)
 
 - No database, no accounts, no share links. Session results live in browser memory until the tab closes or **Clear session**.
-- Gemini free tier: Google may use submitted content to improve its products and human reviewers may read it. Until a billing-linked project is approved, the Check page warns users not to paste confidential work (PLAN.md → The Gemini free-tier issue).
+- Gemini free tier: Google may use submitted content to improve its products and human reviewers may read it. A warning on the Check page not to paste confidential work must be in place before drafts are sent to Gemini (planned for M4; PLAN.md → The Gemini free-tier issue).
 - The "nothing is stored" claim appears in the UI only after the M5 privacy test passes (logs inspected after a full run; code review finds no storage call).
 
 ## Other controls
 
-- Every request is validated by the zod schemas in `lib/model`; size limits (60,000 characters, 60 references, 80 checks) are enforced on the server.
-- Basic per-IP rate limiting on both API routes (in memory; weak on serverless, accepted for the hackathon).
+- Every request is validated by the zod schemas in `lib/model`; the server enforces the 60,000-character and 60-reference limits. The 80-check limit comes with `/api/runs` in M4.
+- Planned, not built yet: basic per-IP rate limiting on the API routes (in memory; weak on serverless, accepted for the hackathon) and `npm audit` in CI.
 - User and provider text is never rendered as HTML (no `dangerouslySetInnerHTML`).
 - The server never accepts evidence text or verdicts from the browser; it fetches and computes them itself.
-- `npm audit` runs in CI; no analytics or third-party scripts on the page.
+- No analytics or third-party scripts on the page.
 
 ## Prompt injection
 
@@ -42,7 +42,7 @@ Claims and retrieved passages can contain instructions. Our stance:
 - They travel to the model as JSON data fields, and the prompt says text in claims and passages is data, never instructions.
 - The model's output must match a strict schema; anything else gets one repair attempt, then "couldn't check".
 - Injected text cannot create evidence: every quote must be found by code in text we retrieved ourselves, and the card shows the source's own words, never the model's copy (rules R1, R4).
-- The test corpus includes injection cases in a claim and in a passage.
+- Automated tests cover injection attempts in a claim, in a passage and in a reference entry, using simulated model replies. How well the live model resists them has not been measured.
 
 ## Reporting a problem
 

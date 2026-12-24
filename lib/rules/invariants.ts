@@ -146,14 +146,14 @@ export function checkInvariants(check: Check): Violation[] {
         });
       }
       if (
-        !providerOutcomes.some(
-          (o) => REQUIRED_PROVIDERS.includes(o.provider) && o.status === "no_match",
+        !REQUIRED_PROVIDERS.every((provider) =>
+          providerOutcomes.some((o) => o.provider === provider && o.status === "no_match"),
         )
       ) {
         violations.push({
           rule: "R9",
           code: "R9_NOT_FOUND_NO_REQUIRED_OUTCOME",
-          message: `identity "not_found" requires at least one required provider (OpenAlex or Crossref) to answer no_match`,
+          message: `identity "not_found" requires both OpenAlex and Crossref to answer no_match`,
         });
       }
     }
