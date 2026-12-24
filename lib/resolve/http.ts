@@ -11,9 +11,16 @@ export type FetchProviderOptions = {
   fetchImpl?: FetchLike;
   pacer?: Pacer;
   headers?: Record<string, string>;
+  retryBackoffMs?: number[];
 };
 
-const DEFAULT_TIMEOUT_MS = 8_000;
+export const PROVIDER_TIMEOUT_MS: Record<Provider, number> = {
+  openalex: 8_000,
+  crossref: 15_000,
+  s2: 8_000,
+  arxiv: 15_000,
+};
+
 const DEFAULT_ATTEMPTS = 3;
 const BACKOFF_MS = [2_000, 4_000];
 
@@ -25,38 +32,70 @@ function isRetryableStatus(status: number): boolean {
   return status === 429 || status === 503 || status >= 500;
 }
 
+/** Parse Retry-After seconds or HTTP-date into milliseconds. */
+export function parseRetryAfter(value: string | null): number | undefined {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  const seconds = Number(trimmed);
+  if (Number.isFinite(seconds) && seconds >= 0) {
+    return Math.min(seconds * 1000, 60_000);
+  }
+  const date = Date.parse(trimmed);
+  if (!Number.isNaN(date)) {
+    return Math.max(0, Math.min(date - Date.now(), 60_000));
+  }
+  return undefined;
+}
+
+function backoffFor(attempt: number, backoff: number[]): number {
+  return backoff[Math.min(attempt - 1, backoff.length - 1)] ?? 0;
+}
+
 /**
- * Fetch a provider URL with an 8 s timeout, per-provider pacing and the
- * specified retry/backoff behaviour (429 and 5xx are retried; 404 is returned
- * so adapters can treat it as no match).
+ * Fetch a provider URL with a provider-specific timeout, per-provider pacing
+ * and concurrency limits, Retry-After support and retry/backoff behaviour.
+ * 429 and 5xx are retried up to `attempts`; 404 is returned so adapters can
+ * treat it as no match.
  */
 export async function fetchProvider(
   url: string,
   {
     provider,
-    timeoutMs = DEFAULT_TIMEOUT_MS,
+    timeoutMs = PROVIDER_TIMEOUT_MS[provider],
     attempts = DEFAULT_ATTEMPTS,
     fetchImpl = fetch,
     pacer,
     headers,
+    retryBackoffMs = BACKOFF_MS,
   }: FetchProviderOptions,
 ): Promise<Response> {
   let lastError: unknown;
+
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    await pacer?.wait(provider);
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    let delay: number | undefined;
     try {
-      const response = await fetchImpl(url, {
-        headers,
-        signal: controller.signal,
-      });
+      const runAttempt = async (): Promise<Response> => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetchImpl(url, {
+            headers,
+            signal: controller.signal,
+          });
+        } finally {
+          clearTimeout(timer);
+        }
+      };
+      const response = pacer ? await pacer.run(provider, runAttempt) : await runAttempt();
       if (!isRetryableStatus(response.status) || attempt === attempts) {
         return response;
       }
       lastError = new ProviderError(provider, "server_error", `HTTP ${response.status}`, {
         status: response.status,
       });
+      delay =
+        parseRetryAfter(response.headers.get("retry-after")) ??
+        backoffFor(attempt, retryBackoffMs);
     } catch (error) {
       const aborted = error instanceof DOMException && error.name === "AbortError";
       lastError = new ProviderError(
@@ -66,11 +105,9 @@ export async function fetchProvider(
         { cause: error },
       );
       if (attempt === attempts) break;
-    } finally {
-      clearTimeout(timer);
+      delay = backoffFor(attempt, retryBackoffMs);
     }
-    const backoff = BACKOFF_MS[Math.min(attempt - 1, BACKOFF_MS.length - 1)];
-    await sleep(backoff);
+    if (delay !== undefined) await sleep(delay);
   }
 
   if (lastError instanceof ProviderError) throw lastError;

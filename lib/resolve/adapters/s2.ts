@@ -71,6 +71,7 @@ export async function lookupS2(
       pacer: context.pacer,
       timeoutMs: context.timeoutMs,
       attempts: context.attempts,
+      retryBackoffMs: context.retryBackoffMs,
       headers: context.env?.S2_API_KEY ? { "x-api-key": context.env.S2_API_KEY } : undefined,
     });
     if (isNoMatch(response)) {
@@ -99,7 +100,13 @@ export async function lookupS2(
         provider: PROVIDER,
         status: "failed",
         candidates: [],
-        error: { code: error.code, retryable: error.retryable },
+        error: {
+          code: error.code,
+          retryable: error.retryable,
+          kind: error.kind,
+          status: error.status,
+          message: error.message,
+        },
       };
     }
     return {

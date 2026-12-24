@@ -40,6 +40,14 @@ type CaseResult = {
     sourceProvider?: string;
     evidenceScope?: string;
     providerOutcomes: { provider: string; status: string }[];
+    providerFailures: {
+      provider: string;
+      code: string;
+      retryable: boolean;
+      kind?: string;
+      status?: number;
+      message?: string;
+    }[];
   };
   miss: boolean;
   reason?: string;
@@ -59,6 +67,7 @@ type SplitMetrics = {
   databasesSearched: string[];
   providerRequests: number;
   providerFailures: Record<string, number>;
+  providerFailureCauses: { provider: string; code: string; kind?: string; status?: number; count: number }[];
   providerFailureRate: number | null;
   results: CaseResult[];
   misses: CaseResult[];
@@ -142,6 +151,7 @@ async function runSplit(
         provider: outcome.provider,
         status: outcome.status,
       })),
+      providerFailures: resolved.providerFailures ?? [],
     };
 
     let miss = false;
@@ -228,6 +238,10 @@ async function runSplit(
   ).length;
 
   const providerFailures: Record<string, number> = {};
+  const causeCounts = new Map<
+    string,
+    { provider: string; code: string; kind?: string; status?: number; count: number }
+  >();
   let providerRequests = 0;
   const databases = new Set<string>();
   for (const result of results) {
@@ -236,6 +250,21 @@ async function runSplit(
       databases.add(outcome.provider);
       if (outcome.status === "failed") {
         providerFailures[outcome.provider] = (providerFailures[outcome.provider] ?? 0) + 1;
+      }
+    }
+    for (const failure of result.actual.providerFailures) {
+      const key = `${failure.provider}|${failure.code}|${failure.kind ?? ""}|${failure.status ?? ""}`;
+      const existing = causeCounts.get(key);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        causeCounts.set(key, {
+          provider: failure.provider,
+          code: failure.code,
+          ...(failure.kind ? { kind: failure.kind } : {}),
+          ...(failure.status !== undefined ? { status: failure.status } : {}),
+          count: 1,
+        });
       }
     }
   }
@@ -255,6 +284,9 @@ async function runSplit(
     databasesSearched: [...databases].sort(),
     providerRequests,
     providerFailures,
+    providerFailureCauses: [...causeCounts.values()].sort(
+      (a, b) => b.count - a.count || a.provider.localeCompare(b.provider),
+    ),
     providerFailureRate: ratio(totalProviderFailures, providerRequests),
     results,
     misses: results.filter((result) => result.miss),

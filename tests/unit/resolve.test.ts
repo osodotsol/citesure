@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { LruCache } from "@/lib/resolve/cache";
-import { fetchProvider } from "@/lib/resolve/http";
+import { fetchProvider, parseRetryAfter } from "@/lib/resolve/http";
 import { Pacer } from "@/lib/resolve/pacer";
 import {
   differsFields,
@@ -61,6 +61,9 @@ describe("matching", () => {
     const score = scoreCandidate(reference, work);
     expect(score.authorOverlap).toBe(1);
     expect(differsFields(reference, work, score)).toContain("authors");
+    const verdict = matchCandidates(reference, [work]);
+    expect(verdict.kind).toBe("differs");
+    if (verdict.kind === "differs") expect(verdict.differs).toContain("authors");
   });
 
   it("extracts surnames from APA and full names", () => {
@@ -175,6 +178,35 @@ describe("Pacer", () => {
     await vi.advanceTimersByTimeAsync(10);
     await expect(second).resolves.toBeUndefined();
     vi.useRealTimers();
+  });
+
+  it("enforces the per-provider concurrency limit", async () => {
+    const pacer = new Pacer({ openalex: 0, crossref: 0, s2: 0, arxiv: 0 }, { arxiv: 1 });
+    let active = 0;
+    let maxActive = 0;
+    const task = () =>
+      pacer.run("arxiv", async () => {
+        active += 1;
+        maxActive = Math.max(maxActive, active);
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        active -= 1;
+        return "ok";
+      });
+    await Promise.all([task(), task(), task()]);
+    expect(maxActive).toBe(1);
+  });
+});
+
+describe("parseRetryAfter", () => {
+  it("parses seconds and HTTP dates, ignoring invalid values", () => {
+    expect(parseRetryAfter("2")).toBe(2000);
+    expect(parseRetryAfter("0")).toBe(0);
+    expect(parseRetryAfter("not-a-date")).toBeUndefined();
+    expect(parseRetryAfter(null)).toBeUndefined();
+    const future = new Date(Date.now() + 5_000).toUTCString();
+    const parsed = parseRetryAfter(future);
+    expect(parsed).toBeGreaterThanOrEqual(0);
+    expect(parsed).toBeLessThanOrEqual(5_000);
   });
 });
 

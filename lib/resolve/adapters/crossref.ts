@@ -69,6 +69,9 @@ export async function lookupCrossref(
   } else {
     return { provider: PROVIDER, status: "no_match", candidates: [] };
   }
+  if (context.env?.CROSSREF_MAILTO) {
+    url += `${url.includes("?") ? "&" : "?"}mailto=${encodeURIComponent(context.env.CROSSREF_MAILTO)}`;
+  }
 
   try {
     const response = await fetchProvider(url, {
@@ -77,6 +80,7 @@ export async function lookupCrossref(
       pacer: context.pacer,
       timeoutMs: context.timeoutMs,
       attempts: context.attempts,
+      retryBackoffMs: context.retryBackoffMs,
       headers: context.env?.CROSSREF_MAILTO
         ? { "User-Agent": `CiteSure/0.1 (mailto:${context.env.CROSSREF_MAILTO})` }
         : undefined,
@@ -108,7 +112,13 @@ export async function lookupCrossref(
         provider: PROVIDER,
         status: "failed",
         candidates: [],
-        error: { code: error.code, retryable: error.retryable },
+        error: {
+          code: error.code,
+          retryable: error.retryable,
+          kind: error.kind,
+          status: error.status,
+          message: error.message,
+        },
       };
     }
     return {

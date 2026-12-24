@@ -81,6 +81,7 @@ export async function lookupArxiv(
       pacer: context.pacer,
       timeoutMs: context.timeoutMs,
       attempts: context.attempts,
+      retryBackoffMs: context.retryBackoffMs,
     });
     if (isNoMatch(response)) {
       const result: ProviderLookup = { provider: PROVIDER, status: "no_match", candidates: [] };
@@ -103,7 +104,13 @@ export async function lookupArxiv(
         provider: PROVIDER,
         status: "failed",
         candidates: [],
-        error: { code: error.code, retryable: error.retryable },
+        error: {
+          code: error.code,
+          retryable: error.retryable,
+          kind: error.kind,
+          status: error.status,
+          message: error.message,
+        },
       };
     }
     return {

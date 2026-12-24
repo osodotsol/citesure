@@ -249,6 +249,12 @@ export function matchCandidates(
   const { title, authorOverlap, yearDelta } = best.score;
   const yearOk = yearDelta === null || yearDelta <= MATCH_THRESHOLDS.yearTolerance;
   if (title >= MATCH_THRESHOLDS.foundTitle && authorOverlap === 1 && yearOk) {
+    const differs = differsFields(reference, best.candidate, best.score);
+    // Dev evidence: wrong first author must not be reported as a match even
+    // when a co-author surname is shared.
+    if (differs.includes("authors")) {
+      return { kind: "differs", candidate: best.candidate, score: best.score, differs };
+    }
     return { kind: "matches", candidate: best.candidate, score: best.score, differs: [] };
   }
   if (title >= MATCH_THRESHOLDS.foundTitle) {

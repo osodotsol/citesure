@@ -8,10 +8,21 @@ import { matchCandidates, toSourceRecord } from "./matching";
 import { Pacer } from "./pacer";
 import type { ProviderLookup, ResolveContext, ResolveRequest } from "./types";
 
+export type ProviderFailureDetail = {
+  provider: Provider;
+  code: string;
+  retryable: boolean;
+  kind?: string;
+  status?: number;
+  message?: string;
+};
+
 export type ResolveResult = Pick<
   Check,
   "identity" | "source" | "candidates" | "accuracy" | "providerOutcomes" | "error"
->;
+> & {
+  providerFailures?: ProviderFailureDetail[];
+};
 
 const DEFAULT_PROVIDERS: Provider[] = ["openalex", "crossref", "s2", "arxiv"];
 
@@ -67,6 +78,16 @@ export async function resolveReference(
   const allCandidates = lookups.flatMap((lookup) => lookup.candidates);
   const verdict = matchCandidates(reference, allCandidates);
   const failed = lookups.some((lookup) => lookup.status === "failed");
+  const providerFailures: ProviderFailureDetail[] = lookups
+    .filter((lookup) => lookup.status === "failed" && lookup.error)
+    .map((lookup) => ({
+      provider: lookup.provider,
+      code: lookup.error?.code ?? "F15",
+      retryable: lookup.error?.retryable ?? true,
+      ...(lookup.error?.kind ? { kind: lookup.error.kind } : {}),
+      ...(lookup.error?.status !== undefined ? { status: lookup.error.status } : {}),
+      ...(lookup.error?.message ? { message: lookup.error.message } : {}),
+    }));
 
   if (verdict.kind === "matches" || verdict.kind === "differs") {
     const source = toSourceRecord(verdict.candidate, verdict.score);
@@ -81,6 +102,7 @@ export async function resolveReference(
             ? { status: "differs", differs: verdict.differs }
             : { status: "minor_differences", differs: [] },
       providerOutcomes: providerOutcomes(lookups, selected),
+      ...(providerFailures.length > 0 ? { providerFailures } : {}),
     };
   }
 
@@ -94,6 +116,7 @@ export async function resolveReference(
       candidates,
       accuracy: notApplicableAccuracy(),
       providerOutcomes: providerOutcomes(lookups, selected),
+      ...(providerFailures.length > 0 ? { providerFailures } : {}),
     };
   }
 
@@ -101,6 +124,7 @@ export async function resolveReference(
     identity: failed ? "lookup_failed" : "not_found",
     accuracy: notApplicableAccuracy(),
     providerOutcomes: providerOutcomes(lookups, new Set<Provider>()),
+    ...(providerFailures.length > 0 ? { providerFailures } : {}),
     ...(failed ? { error: { code: "F13", retryable: true } } : {}),
   };
 }

@@ -7,7 +7,8 @@ import { lookupArxiv } from "@/lib/resolve/adapters/arxiv";
 import { lookupCrossref } from "@/lib/resolve/adapters/crossref";
 import { lookupOpenAlex } from "@/lib/resolve/adapters/openalex";
 import { lookupS2 } from "@/lib/resolve/adapters/s2";
-import { Pacer } from "@/lib/resolve/pacer";
+import { PROVIDER_TIMEOUT_MS } from "@/lib/resolve/http";
+import { PROVIDER_MAX_CONCURRENT, PROVIDER_PACING_MS, Pacer } from "@/lib/resolve/pacer";
 import type { ResolveContext, ResolveRequest } from "@/lib/resolve/types";
 
 const repliesDir = path.resolve(__dirname, "..", "replies");
@@ -294,5 +295,161 @@ describe("arXiv adapter contract", () => {
     server.use(http.get("https://export.arxiv.org/*", () => HttpResponse.xml("not xml")));
     const result = await lookupArxiv(reference, context());
     expect(result.status).toBe("no_match");
+  });
+});
+
+describe("provider retry, backoff and queue infrastructure", () => {
+  it("uses the required pacing and concurrency defaults", () => {
+    expect(PROVIDER_PACING_MS.arxiv).toBeGreaterThanOrEqual(3_000);
+    expect(PROVIDER_MAX_CONCURRENT.arxiv).toBe(1);
+    expect(PROVIDER_MAX_CONCURRENT.crossref).toBeGreaterThanOrEqual(1);
+    expect(PROVIDER_MAX_CONCURRENT.crossref).toBeLessThanOrEqual(2);
+    expect(PROVIDER_TIMEOUT_MS.crossref).toBe(15_000);
+    expect(PROVIDER_TIMEOUT_MS.arxiv).toBe(15_000);
+  });
+
+  it("Crossref retries a 429 and honours Retry-After", async () => {
+    const recorded = loadRecorded("crossref", "gen-dev-02");
+    let calls = 0;
+    server.use(
+      http.get("https://api.crossref.org/*", () => {
+        calls += 1;
+        if (calls === 1) {
+          return HttpResponse.json({}, { status: 429, headers: { "Retry-After": "1" } });
+        }
+        return HttpResponse.json(recorded.body as object);
+      }),
+    );
+    const started = Date.now();
+    const result = await lookupCrossref(reference, context({ attempts: 2 }));
+    const elapsed = Date.now() - started;
+    expect(result.status).toBe("matched");
+    expect(calls).toBe(2);
+    expect(elapsed).toBeGreaterThanOrEqual(900);
+  });
+
+  it("Crossref retries a 503 and succeeds", async () => {
+    const recorded = loadRecorded("crossref", "gen-dev-02");
+    let calls = 0;
+    server.use(
+      http.get("https://api.crossref.org/*", () => {
+        calls += 1;
+        if (calls === 1) return HttpResponse.json({}, { status: 503 });
+        return HttpResponse.json(recorded.body as object);
+      }),
+    );
+    const result = await lookupCrossref(reference, context({ attempts: 2, retryBackoffMs: [0] }));
+    expect(result.status).toBe("matched");
+    expect(calls).toBe(2);
+  });
+
+  it("Crossref retries a timeout and succeeds", async () => {
+    const recorded = loadRecorded("crossref", "gen-dev-02");
+    let calls = 0;
+    server.use(
+      http.get("https://api.crossref.org/*", async () => {
+        calls += 1;
+        if (calls === 1) {
+          await delay(100);
+          return HttpResponse.json({});
+        }
+        return HttpResponse.json(recorded.body as object);
+      }),
+    );
+    const result = await lookupCrossref(
+      reference,
+      context({ attempts: 2, timeoutMs: 10, retryBackoffMs: [0] }),
+    );
+    expect(result.status).toBe("matched");
+    expect(calls).toBe(2);
+  });
+
+  it("keeps a provider failed after all retries are exhausted", async () => {
+    let calls = 0;
+    server.use(
+      http.get("https://api.crossref.org/*", () => {
+        calls += 1;
+        return HttpResponse.json({}, { status: 503 });
+      }),
+    );
+    const result = await lookupCrossref(
+      reference,
+      context({ attempts: 3, retryBackoffMs: [0, 0] }),
+    );
+    expect(calls).toBe(3);
+    expect(result.status).toBe("failed");
+    expect(result.error?.code).toBe("F15");
+  });
+
+  it("Crossref sends mailto in the query and User-Agent", async () => {
+    const recorded = loadRecorded("crossref", "gen-dev-02");
+    let seenUrl = "";
+    let seenAgent = "";
+    server.use(
+      http.get("https://api.crossref.org/*", ({ request }) => {
+        seenUrl = request.url;
+        seenAgent = request.headers.get("user-agent") ?? "";
+        return HttpResponse.json(recorded.body as object);
+      }),
+    );
+    const result = await lookupCrossref(reference, {
+      ...context(),
+      env: { CROSSREF_MAILTO: "test@example.com" },
+    });
+    expect(result.status).toBe("matched");
+    expect(new URL(seenUrl).searchParams.get("mailto")).toBe("test@example.com");
+    expect(seenAgent).toContain("mailto:test@example.com");
+  });
+
+  it("limits Crossref concurrency to at most 2", async () => {
+    const recorded = loadRecorded("crossref", "gen-dev-02");
+    let active = 0;
+    let maxActive = 0;
+    server.use(
+      http.get("https://api.crossref.org/*", async () => {
+        active += 1;
+        maxActive = Math.max(maxActive, active);
+        await delay(30);
+        active -= 1;
+        return HttpResponse.json(recorded.body as object);
+      }),
+    );
+    const pacer = new Pacer(
+      { openalex: 0, crossref: 0, s2: 0, arxiv: 0 },
+      { crossref: 2 },
+    );
+    const results = await Promise.all(
+      Array.from({ length: 4 }, () => lookupCrossref(reference, context({ pacer, attempts: 1 }))),
+    );
+    expect(results.every((result) => result.status === "matched")).toBe(true);
+    expect(maxActive).toBeLessThanOrEqual(2);
+  });
+
+  it("serialises arXiv requests with at least the configured spacing", async () => {
+    const recorded = loadRecorded("arxiv", "gen-dev-02");
+    let active = 0;
+    let maxActive = 0;
+    const starts: number[] = [];
+    server.use(
+      http.get("https://export.arxiv.org/*", async () => {
+        starts.push(Date.now());
+        active += 1;
+        maxActive = Math.max(maxActive, active);
+        await delay(5);
+        active -= 1;
+        return HttpResponse.xml(String(recorded.body));
+      }),
+    );
+    const pacer = new Pacer(
+      { openalex: 0, crossref: 0, s2: 0, arxiv: 50 },
+      { arxiv: 1 },
+    );
+    const results = await Promise.all(
+      Array.from({ length: 3 }, () => lookupArxiv(reference, context({ pacer, attempts: 1 }))),
+    );
+    expect(results.every((result) => result.status === "matched")).toBe(true);
+    expect(maxActive).toBe(1);
+    expect(starts[1] - starts[0]).toBeGreaterThanOrEqual(40);
+    expect(starts[2] - starts[1]).toBeGreaterThanOrEqual(40);
   });
 });

@@ -21,7 +21,13 @@ export type ProviderLookup = {
   provider: Provider;
   status: "matched" | "no_match" | "failed";
   candidates: ProviderCandidate[];
-  error?: { code: string; retryable: boolean };
+  error?: {
+    code: string;
+    retryable: boolean;
+    kind?: string;
+    status?: number;
+    message?: string;
+  };
 };
 
 export type ResolveEnvironment = {
@@ -38,6 +44,7 @@ export type ResolveContext = {
   providers?: Provider[];
   timeoutMs?: number;
   attempts?: number;
+  retryBackoffMs?: number[];
 };
 
 export type ResolveRequest = Pick<
