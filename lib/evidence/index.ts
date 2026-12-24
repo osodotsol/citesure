@@ -1,3 +1,4 @@
+import { openAlexDoiPath } from "@/lib/resolve/adapters/openalex";
 import type { CheckError, EvidencePassage, EvidenceScope, SourceRecord } from "@/lib/model";
 import { isProviderError } from "@/lib/resolve/errors";
 import { fetchProvider, readJson, readText, type FetchLike } from "@/lib/resolve/http";
@@ -65,11 +66,11 @@ async function tryOpenAlex(
   const arxivId = arxivIdOf(source);
   let url: string | undefined;
   if (source.doi) {
-    url = `https://api.openalex.org/works/doi:${source.doi}`;
+    url = `https://api.openalex.org/works/${openAlexDoiPath(source.doi)}`;
   } else if (source.provider === "openalex" && source.providerId) {
-    url = `https://api.openalex.org/works/${source.providerId}`;
+    url = `https://api.openalex.org/works/${encodeURIComponent(source.providerId)}`;
   } else if (arxivId) {
-    url = `https://api.openalex.org/works/doi:${arxivDoi(arxivId)}`;
+    url = `https://api.openalex.org/works/${openAlexDoiPath(arxivDoi(arxivId))}`;
   } else if (source.title) {
     url = `https://api.openalex.org/works?search=${encodeURIComponent(source.title)}&per-page=1`;
   }

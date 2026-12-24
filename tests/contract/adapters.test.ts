@@ -143,6 +143,22 @@ describe("OpenAlex arXiv id lookup", () => {
     expect(urls).toEqual(["https://api.openalex.org/works/doi:10.48550/arXiv.2106.09685"]);
   });
 
+  it("keeps ? and # in a DOI from changing the address or dropping the key", async () => {
+    let asked = new URL("http://none/");
+    server.use(
+      http.get("https://api.openalex.org/works/*", ({ request }) => {
+        asked = new URL(request.url);
+        return HttpResponse.json({}, { status: 404 });
+      }),
+    );
+    await lookupOpenAlex(
+      { ...reference, doi: "10.1000/a?filter=x#b" },
+      context({ env: { OPENALEX_API_KEY: "test-key" } }),
+    );
+    expect(asked.pathname).toBe("/works/doi:10.1000/a%3Ffilter%3Dx%23b");
+    expect([...asked.searchParams.keys()]).toEqual(["api_key"]);
+  });
+
   it("adds a title search when the id is unknown or belongs to another paper", async () => {
     for (const idReply of [
       () => HttpResponse.json({}, { status: 404 }),

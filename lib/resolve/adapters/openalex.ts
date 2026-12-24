@@ -69,6 +69,11 @@ async function fetchCandidates(url: string, context: ResolveContext): Promise<Pr
     .filter((candidate): candidate is ProviderCandidate => candidate !== null);
 }
 
+/** Encoded so that "?" or "#" in a DOI cannot change the rest of the address. */
+export function openAlexDoiPath(doi: string): string {
+  return `doi:${encodeURIComponent(doi).replace(/%2F/gu, "/")}`;
+}
+
 /**
  * Look a reference up by DOI, then by arXiv id, then by title. arXiv ids use
  * the arXiv DOI (10.48550/arXiv.<id>). When that DOI is unknown or belongs to
@@ -89,11 +94,11 @@ export async function lookupOpenAlex(
   const candidates: ProviderCandidate[] = [];
   try {
     if (reference.doi) {
-      candidates.push(...(await fetchCandidates(`${BASE}/doi:${reference.doi}`, context)));
+      candidates.push(...(await fetchCandidates(`${BASE}/${openAlexDoiPath(reference.doi)}`, context)));
     } else {
       if (reference.arxivId) {
         candidates.push(
-          ...(await fetchCandidates(`${BASE}/doi:${arxivDoi(reference.arxivId)}`, context)),
+          ...(await fetchCandidates(`${BASE}/${openAlexDoiPath(arxivDoi(reference.arxivId))}`, context)),
         );
       }
       const title = reference.title;

@@ -2,12 +2,15 @@ import { RunRequestSchema, type ProcessingEvent, type RunEvent } from "@/lib/mod
 import { runChecks, RUN_TIME_LIMIT_MS } from "@/lib/run";
 import { createLiveDeps } from "@/lib/run/live";
 import { encodeEvent } from "@/lib/run/ndjson";
+import { readTextUpTo } from "@/lib/request-body";
 
 /** Seconds. The run pauses itself before this and the browser asks for the rest. */
 export const maxDuration = 300;
 
 /** A 60,000-character draft with every reference and claim fits well inside this. */
 const MAX_BODY_CHARS = 500_000;
+/** UTF-8 needs at most 3 bytes for each of those characters. */
+const MAX_BODY_BYTES = 3 * MAX_BODY_CHARS;
 
 function errorResponse(status: number, code: string, message: string): Response {
   return Response.json({ error: { code, message } }, { status });
@@ -25,8 +28,8 @@ function logEvent(event: ProcessingEvent): void {
 export async function POST(request: Request): Promise<Response> {
   let body: unknown;
   try {
-    const text = await request.text();
-    if (text.length > MAX_BODY_CHARS) {
+    const text = await readTextUpTo(request, MAX_BODY_BYTES);
+    if (text === null || text.length > MAX_BODY_CHARS) {
       return errorResponse(413, "RUN_TOO_LARGE", "This run is too large. Split the draft and try again.");
     }
     body = JSON.parse(text);

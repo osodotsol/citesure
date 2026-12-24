@@ -2,12 +2,18 @@ import { z } from "zod";
 import { MAX_DRAFT_CHARS } from "@/lib/presentation";
 import { parseDraft } from "@/lib/parse";
 import { createGeminiFallback } from "@/lib/parse/gemini-fallback";
+import { readTextUpTo } from "@/lib/request-body";
 
 /** Seconds. Reading unreadable entries with AI can take far longer than the code parser. */
 export const maxDuration = 60;
 
 /** After this, entries the AI has not read stay unreadable (F07) and Review opens. */
 const AI_BUDGET_MS = 25_000;
+
+/** A full-length draft fits even if JSON escapes every character. */
+const MAX_BODY_BYTES = 400_000;
+
+const TOO_LONG = `Your draft is over ${MAX_DRAFT_CHARS.toLocaleString("en-US")} characters. Shorten it and try again.`;
 
 const ParseRequestSchema = z
   .object({
@@ -31,7 +37,9 @@ export async function POST(request: Request): Promise<Response> {
   const started = performance.now();
   let body: unknown;
   try {
-    body = await request.json();
+    const text = await readTextUpTo(request, MAX_BODY_BYTES);
+    if (text === null) return errorResponse(400, "TEXT_TOO_LONG", TOO_LONG);
+    body = JSON.parse(text);
   } catch {
     return errorResponse(400, "INVALID_REQUEST", "Send JSON with a text field.");
   }
@@ -40,11 +48,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!parsedRequest.success) {
     const issue = parsedRequest.error.issues[0];
     if (issue?.path[0] === "text" && issue.code === "too_big") {
-      return errorResponse(
-        400,
-        "TEXT_TOO_LONG",
-        `Your draft is over ${MAX_DRAFT_CHARS.toLocaleString("en-US")} characters. Shorten it and try again.`,
-      );
+      return errorResponse(400, "TEXT_TOO_LONG", TOO_LONG);
     }
     return errorResponse(400, "INVALID_REQUEST", "Send JSON with a text field.");
   }

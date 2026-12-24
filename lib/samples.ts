@@ -41,7 +41,7 @@ export const RealSampleSchema = z
     ]),
     planted: z.array(PlantedErrorSchema).length(3).optional(),
     /** The public paper the passage is quoted or adapted from. */
-    source: z.object({ title: z.string(), url: z.url() }),
+    source: z.object({ title: z.string(), url: z.url({ protocol: /^https?$/u }) }),
     generatedAt: z.string(),
     commit: z.string().nullable(),
     script: z.string(),
