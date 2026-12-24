@@ -196,6 +196,16 @@ describe("extractFields", () => {
     });
   });
 
+  it.each([
+    [
+      "Edward J. Hu, Yelong Shen, Zeyuan Allen-Zhu, and Weizhu Chen. Lora: Low-rank adaptation. In ICLR, 2022.",
+      ["Edward J. Hu", "Yelong Shen", "Zeyuan Allen-Zhu", "Weizhu Chen"],
+    ],
+    ["Dan Biderman, Jacob Portes, et al. Lora learns less. TMLR, 2024.", ["Dan Biderman", "Jacob Portes"]],
+  ])("separates full names: %s", (raw, authors) => {
+    expect(extractFields(raw).authors).toEqual(authors);
+  });
+
   it("handles Authors et al. Title. Venue. URL (Month Year) entries", () => {
     const fields = extractFields(
       "Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630, 493-500. https://www.nature.com/articles/s41586-024-07487-w (June 2024).",

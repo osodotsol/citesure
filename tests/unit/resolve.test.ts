@@ -13,6 +13,7 @@ import {
 import { resolveReference } from "@/lib/resolve";
 import type { ProviderCandidate, ResolveRequest } from "@/lib/resolve/types";
 import type { Reference } from "@/lib/model";
+import { extractFields } from "@/lib/parse/references";
 
 function ref(overrides: Partial<Reference> & Pick<Reference, "title" | "authors">): Reference {
   return {
@@ -180,6 +181,22 @@ describe("matching", () => {
     const work = candidate({ title: "Another title", authors: ["Jones, A."], year: 2021, venue: "NeurIPS" });
     const score = scoreCandidate(reference, work);
     expect(differsFields(reference, work, score)).toEqual(["title", "authors", "venue"]);
+  });
+});
+
+describe("references written as full names", () => {
+  it("does not flag authors or venue for \"First Last, First Last ... In ICLR\"", () => {
+    const fields = extractFields(
+      "Edward J. Hu, Yelong Shen, Shean Wang, and Weizhu Chen. Lora: Low-rank adaptation of large language models. In ICLR, 2022.",
+    );
+    const work = candidate({
+      title: "LoRA: Low-Rank Adaptation of Large Language Models",
+      authors: ["J. Edward Hu", "Yelong Shen", "Wang, Lu", "Weizhu Chen"],
+      year: 2022,
+      venue: "International Conference on Learning Representations",
+    });
+    const verdict = matchCandidates(ref({ ...fields }), [work]);
+    expect(verdict).toMatchObject({ kind: "matches", differs: [] });
   });
 });
 

@@ -142,7 +142,8 @@ const VENUE_ALIASES: Record<string, string[]> = {
 
 function venueMatches(referenceVenue: string | undefined, candidateVenue: string | undefined): boolean {
   if (!referenceVenue || !candidateVenue) return true;
-  const left = normalizeTitle(referenceVenue);
+  // Reference lists often write "In ICLR".
+  const left = normalizeTitle(referenceVenue).replace(/^in /u, "");
   const right = normalizeTitle(candidateVenue);
   if (!left || !right) return true;
   if (left === right || left.includes(right) || right.includes(left)) return true;

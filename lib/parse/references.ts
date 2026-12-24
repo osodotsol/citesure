@@ -168,7 +168,12 @@ function parseAuthorSegment(segment: string): string[] {
   return cleaned
     .split(/\s+(?:and|&)\s+|;\s*/u)
     .map((part) => part.replace(/[&,;]+$/u, "").trim())
-    .filter(Boolean);
+    .flatMap((part) => {
+      // "Edward Hu, Yelong Shen" is two people; "Hu, Edward" is one.
+      const names = part.split(/,\s*/u);
+      return names.every((name) => /\s/u.test(name)) ? names : [part];
+    })
+    .filter((name) => name && !/^et\s+al\.?$/iu.test(name));
 }
 
 function cleanTitle(value: string): string {
