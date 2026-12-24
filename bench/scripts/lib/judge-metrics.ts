@@ -95,7 +95,7 @@ export function judgeValidity(keyPresent: boolean, requests: number, failed: num
   return { valid: warnings.length === 0, warnings };
 }
 
-/** One split's report; human-checked labels are kept apart from the rest. */
+/** One split's report; labels the author agreed with are kept apart from the rest. */
 export function buildSplitReport(
   results: JudgeCaseResult[],
   review: ReadonlyMap<string, ReviewAnswer>,
@@ -104,15 +104,15 @@ export function buildSplitReport(
   const { requests, failed } = countRequests(results);
   const answered = (answer: ReviewAnswer) =>
     results.filter((result) => review.get(result.id) === answer);
-  const verified = answered("agree");
+  const agreed = answered("agree");
   return {
     ...judgeValidity(keyPresent, requests, failed),
     requests,
     failedRequests: failed,
     all: summarizeJudged(results),
-    humanVerified: summarizeJudged(verified),
-    notHumanVerified: summarizeJudged(results.filter((result) => !verified.includes(result))),
-    humanDisagreed: answered("disagree").map((result) => result.id),
+    authorAgreed: summarizeJudged(agreed),
+    rest: summarizeJudged(results.filter((result) => !agreed.includes(result))),
+    authorDisagreed: answered("disagree").map((result) => result.id),
     results,
   };
 }

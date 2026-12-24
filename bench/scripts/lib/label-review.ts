@@ -22,3 +22,21 @@ export function parseLabelReview(markdown: string): Map<string, ReviewAnswer> {
   }
   return answers;
 }
+
+/** The only place review wording may say what the review is not. */
+export const REVIEW_DISCLAIMER = "Not independent third-party verification.";
+
+/** Review wording for the benchmark output; the counts always come from the ticks. */
+export function reviewStatement(review: ReadonlyMap<string, ReviewAnswer>): string {
+  const answers = [...review.values()];
+  const count = (answer: ReviewAnswer) => answers.filter((item) => item === answer).length;
+  const total = answers.length;
+  const open = count("unreviewed");
+  if (total === 0 || open > 0) {
+    return `Author review incomplete: ${total - open} of ${total} cases ticked.`;
+  }
+  return (
+    `${total} cases reviewed by the author (${count("agree")} agreed, ${count("disagree")} disagreed). ` +
+    `Separately, an AI second review agreed with all ${total}. ${REVIEW_DISCLAIMER}`
+  );
+}

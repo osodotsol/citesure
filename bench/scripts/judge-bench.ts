@@ -14,7 +14,7 @@ import { PROMPT_VERSION } from "../../lib/judge";
 import type { Split } from "./lib/abstracts";
 import { buildSplitReport, shuffleCases } from "./lib/judge-metrics";
 import { runJudgeCases } from "./lib/judge-run";
-import { parseLabelReview } from "./lib/label-review";
+import { parseLabelReview, reviewStatement } from "./lib/label-review";
 import { loadSupportCorpus } from "./lib/support-cases";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -54,7 +54,7 @@ async function main() {
     models: parseModelChain(process.env.GEMINI_MODELS),
     geminiKeyPresent: keyPresent,
     valid: reports.every((report) => report.valid),
-    humanReviewed: [...review.values()].filter((answer) => answer !== "unreviewed").length,
+    labelReview: reviewStatement(review),
     dev,
     test,
   };
@@ -67,17 +67,18 @@ async function main() {
       console.warn(`!!! ${split}: INVALID: ${report.warnings.join("; ")}. Numbers hidden; do not report them.`);
       continue;
     }
-    const { all, humanVerified } = report;
+    const { all, authorAgreed, rest } = report;
     const perLabel = Object.entries(all.correctPerLabel).map(([label, value]) => `${label} ${value}`);
     console.log(`${split}: correct ${all.correct} (${perLabel.join(", ")})`);
     console.log(`  "supported" shown correctly ${all.supportedShownCorrectly}`);
     console.log(`  quotes dropped ${all.quotes.dropped}/${all.quotes.returned}`);
-    console.log(`  human-verified labels only: correct ${humanVerified.correct}`);
-    if (report.humanDisagreed.length > 0) {
-      console.log(`  labels you disagreed with: ${report.humanDisagreed.join(", ")}`);
+    console.log(`  author-agreed labels: correct ${authorAgreed.correct}; the rest: correct ${rest.correct}`);
+    if (report.authorDisagreed.length > 0) {
+      console.log(`  labels the author disagreed with: ${report.authorDisagreed.join(", ")}`);
     }
     console.table(all.confusion);
   }
+  console.log(output.labelReview);
   console.log(`wrote ${path.relative(root, outputPath)}`);
 }
 

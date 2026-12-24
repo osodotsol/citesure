@@ -67,16 +67,16 @@ describe("validity", () => {
 });
 
 describe("buildSplitReport", () => {
-  it("keeps human-verified cases apart and lists disagreements", () => {
+  it("keeps author-agreed cases apart and lists disagreements", () => {
     const report = buildSplitReport(
       [result({ id: "a" }), result({ id: "b", final: "not_confirmed" }), result({ id: "c" })],
       new Map([["a", "agree"], ["b", "disagree"], ["c", "unreviewed"]]),
       true,
     );
-    expect(report.humanVerified.correct).toBe("1/1");
-    expect(report.notHumanVerified.correct).toBe("1/2");
+    expect(report.authorAgreed.correct).toBe("1/1");
+    expect(report.rest.correct).toBe("1/2");
     expect(report.all.correct).toBe("2/3");
-    expect(report.humanDisagreed).toEqual(["b"]);
+    expect(report.authorDisagreed).toEqual(["b"]);
   });
 });
 

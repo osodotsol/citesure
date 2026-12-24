@@ -157,3 +157,9 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
 - **`docs/PLAN.md` unchanged; `lib/model` unchanged.** Status: note.
 - **M3 plan review.** Overall FAIL, with no judge, assembly or label errors. Fixed: `not_found` now needs both OpenAlex and Crossref to have answered in the schema check (`lib/rules/invariants.ts`, used by `CheckSchema`), not just one of them; quotes can no longer start or end inside a hyphenated word, a contraction or a decimal number; README and SECURITY no longer describe controls that are not built. Left for M4: R7's grouped card and note, and R8's shared lookup, which need the run. Left for M5: content hashes in results files. Status: done.
 - **M2 closed.** Its last open item, the support-label corpus, is done, so ROADMAP now shows M3 as current. Status: done.
+
+### 2026-12-24: Label review wording
+
+- **"Author-agreed" replaces "human-verified".** `bench:judge` now reports `authorAgreed`, `rest` and `authorDisagreed`, and builds its review sentence from the ticks in `docs/LABEL-REVIEW.md`. A test rejects review counts that do not match the ticks, and the words "verified" and "independent" outside the fixed disclaimer. `cases.json` is unchanged. Status: done.
+- **Ticks not in the file yet.** Samuel reports 19 agreed and 1 disagreed (sup-dev-03, should be `partially_supported`), but all 20 cases in the sheet are blank. The counts stay out of the README and benchmark output until the ticks are saved. Status: open (Samuel).
+- **First benchmark run came before the ticks.** `judge-bench.json` was generated at 10:39 UTC with 0 cases reviewed, so it has no author-agreed subset. Status: rerun after the ticks are saved (Samuel).

@@ -316,3 +316,30 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 - [ ] Agree
 - [ ] Disagree. Correct label:
+
+## AI second review (Claude, planning chat, 24 Dec 2026)
+
+All 20 labels agreed, as reported by Samuel from the planning chat. The short reasons below were written afterwards by Claude Code from the abstracts. This review ticks no boxes and is not counted in the benchmark's author-agreed results.
+
+| Case | Result | Reason |
+| --- | --- | --- |
+| sup-dev-01 | Agreed | Freezing and trainable matrices stated |
+| sup-dev-03 | Agreed | Gap widens as diversity grows |
+| sup-dev-04 | Agreed | Direct comparison with both techniques |
+| par-dev-01 | Agreed | Parameter cut stated; electricity absent |
+| par-dev-02 | Agreed | GLUE stated; machine translation absent |
+| par-dev-04 | Agreed | Underperformance stated; model-size effect absent |
+| not-dev-03 | Agreed | Memory use is never compared |
+| not-dev-04 | Agreed | No attack protection is claimed |
+| con-dev-01 | Agreed | Abstract: no additional inference latency |
+| con-dev-02 | Agreed | Abstract says LoRA substantially underperforms |
+| sup-test-02 | Agreed | Trained once, integrates with any |
+| sup-test-04 | Agreed | Comparable performance, lower communication costs |
+| sup-test-05 | Agreed | Necessity of curated data stated |
+| par-test-01 | Agreed | Cost stated; answer accuracy absent |
+| par-test-03 | Agreed | Single-GPU serving stated; throughput absent |
+| not-test-01 | Agreed | Clip length is never mentioned |
+| not-test-02 | Agreed | Video owners' permission never mentioned |
+| not-test-04 | Agreed | This error type never mentioned |
+| con-test-01 | Agreed | Abstract: no model-specific tuning required |
+| con-test-03 | Agreed | Abstract says it outperforms them |

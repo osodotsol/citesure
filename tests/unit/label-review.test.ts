@@ -1,7 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseLabelReview } from "@/bench/scripts/lib/label-review";
+import {
+  parseLabelReview,
+  REVIEW_DISCLAIMER,
+  reviewStatement,
+  type ReviewAnswer,
+} from "@/bench/scripts/lib/label-review";
 import { loadSupportCorpus } from "@/bench/scripts/lib/support-cases";
 
 const root = path.resolve(__dirname, "..", "..");
@@ -47,5 +52,50 @@ describe("docs/LABEL-REVIEW.md", () => {
         expect(abstracts.get(item.paperId)?.passage.text).toContain(quote);
       }
     }
+  });
+});
+
+describe("review wording", () => {
+  const answers = (agree: number, disagree: number, open = 0) =>
+    new Map<string, ReviewAnswer>(
+      [
+        ...Array<ReviewAnswer>(agree).fill("agree"),
+        ...Array<ReviewAnswer>(disagree).fill("disagree"),
+        ...Array<ReviewAnswer>(open).fill("unreviewed"),
+      ].map((answer, index) => [String(index), answer]),
+    );
+
+  it("gives the author's counts and the disclaimer once every case is ticked", () => {
+    expect(reviewStatement(answers(19, 1))).toBe(
+      "20 cases reviewed by the author (19 agreed, 1 disagreed). Separately, an AI second review agreed with all 20. Not independent third-party verification.",
+    );
+  });
+
+  it("never claims a finished review while boxes are blank", () => {
+    expect(reviewStatement(answers(0, 0, 20))).toBe("Author review incomplete: 0 of 20 cases ticked.");
+    expect(reviewStatement(answers(18, 1, 1))).toContain("19 of 20");
+    expect(reviewStatement(new Map())).toContain("incomplete");
+  });
+
+  it.each([
+    "README.md",
+    "docs/LABEL-REVIEW.md",
+    "app/(pages)/proof/page.tsx",
+    "app/(pages)/about/page.tsx",
+    "bench/scripts/judge-bench.ts",
+    "bench/scripts/lib/judge-metrics.ts",
+  ])("%s uses counts that match the ticks, and never says verified or independent", (file) => {
+    const statement = reviewStatement(parseLabelReview(sheet));
+    // Quoted abstracts are other people's words, so they are skipped. JSX wraps
+    // sentences over lines, so whitespace is collapsed before matching.
+    const text = fs
+      .readFileSync(path.join(root, file), "utf8")
+      .replace(/^>.*$/gmu, "")
+      .replace(/\s+/gu, " ");
+    const claims = /reviewed by|\d+ (?:dis)?agreed/iu;
+    expect(text.replaceAll(statement, "")).not.toMatch(claims);
+    expect(text.replaceAll(REVIEW_DISCLAIMER, "")).not.toMatch(
+      /(?:human|author|label|review)[^.]{0,80}\b(?:verified|independent)|\b(?:verified|independent)[^.]{0,80}(?:human|author|label|review)/iu,
+    );
   });
 });
