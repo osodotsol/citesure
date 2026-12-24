@@ -3,7 +3,7 @@ import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 /** Mocked live mode: the real page and parser, with a hand-driven /api/runs stream. */
-type MockRun = { body: { checks: { id: string; claimId: string; referenceId: string; chosenCandidateId?: string }[]; aiNoticeAccepted: boolean }; aborted: boolean };
+type MockRun = { body: { checks: { id: string; claimId: string; referenceId: string; chosenCandidateId?: string }[]; references: { id: string; year?: number }[]; aiNoticeAccepted: boolean }; aborted: boolean };
 type MockWindow = Window & {
   mockRuns: (MockRun & { send: (event: unknown) => void; close: () => void })[];
 };
@@ -129,6 +129,7 @@ test("cancel keeps finished cards and resume sends only the rest", async ({ page
   expect((await runs(page))[0].aborted).toBe(true);
 
   await page.getByRole("button", { name: "Resume remaining" }).click();
+  await expect(page.getByText("Checking claims (0/2)")).toBeVisible();
   await answer(page, 1, "chk_2", looksFine);
   expect((await runs(page))[1].body.checks.map((check) => check.id)).toEqual(["chk_2", "chk_3"]);
   await answer(page, 1, "chk_3", looksFine);
@@ -183,4 +184,24 @@ test("retry, recheck and choose match rerun only the checks they affect", async 
     { id: "chk_1", chosenCandidateId: ambiguous.candidates[0].id },
     { id: "chk_2", chosenCandidateId: ambiguous.candidates[0].id },
   ]);
+});
+
+test("editing a reference reruns every check that cites it, with the new details", async ({ page }) => {
+  await startRun(page);
+  for (const id of ["chk_1", "chk_2", "chk_3"]) await answer(page, 0, id, notConfirmed);
+  await send(page, 0, runDone);
+
+  const card = page.getByTestId("check-card-chk_1");
+  await card.getByRole("button", { name: "Edit reference" }).click();
+  await card.getByLabel("Year").fill("2018");
+  await card.getByRole("button", { name: "Save reference" }).click();
+  await answer(page, 1, "chk_1", looksFine);
+  await answer(page, 1, "chk_2", looksFine);
+  await send(page, 1, runDone);
+
+  const { body } = (await runs(page))[1];
+  expect(body.checks.map((check) => check.id)).toEqual(["chk_1", "chk_2"]);
+  expect(body.references).toMatchObject([{ id: "ref_1", year: 2018 }]);
+  await expect(card).toHaveAttribute("data-attention", "looks_fine");
+  await expect(page.getByText("Result changed on recheck.")).toHaveCount(0);
 });

@@ -18,6 +18,8 @@ export type LiveRun = {
   items: RunCheck[];
   /** The latest finished result for each check. */
   checks: Record<string, Check>;
+  /** Checks asked for in the current run; the tracker counts only these. */
+  asked: string[];
   /** Checks asked for in the current run that have not finished, with their stage. */
   pending: Record<string, CheckStage>;
   /** Results a recheck replaced with a different one (F19). */
@@ -51,6 +53,7 @@ export function createLiveRun(parse: ParseResult): LiveRun {
     status: "running",
     items: planChecks(parse),
     checks: {},
+    asked: [],
     pending: {},
     changedFrom: {},
     before: {},
@@ -115,14 +118,19 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
       return {
         ...run,
         status: "running",
+        asked: action.ids,
         pending: Object.fromEntries(action.ids.map((id) => [id, "queued" as const])),
+        // Only a plain recheck can "change" a result. A retried failure had none, and
+        // after an edit or a chosen paper the question itself is different.
         before: {
-          ...run.before,
-          // Only a finished result can "change"; a retried failure had none.
+          ...without(run.before, action.ids),
           ...Object.fromEntries(
-            replaced.filter((check) => check.stage === "done").map((check) => [check.id, check]),
+            replaced
+              .filter((check) => check.stage === "done" && !action.discard)
+              .map((check) => [check.id, check]),
           ),
         },
+        changedFrom: action.discard ? without(run.changedFrom, action.ids) : run.changedFrom,
         // An edited reference makes the old results wrong, so they are not kept.
         checks: action.discard ? without(run.checks, action.ids) : run.checks,
         reconnecting: false,
@@ -202,18 +210,22 @@ export function buildRunRequest(parse: ParseResult, items: RunCheck[]): RunReque
 
 export type LiveProgress = Record<"finding" | "evidence" | "claims", { done: number; total: number }>;
 
-/** Tracker counts: papers for the first two steps, citations for the last. */
+/**
+ * Tracker counts for the current run: papers for the first two steps, citations
+ * for the last. A retry or resume counts only the checks it asked for.
+ */
 export function liveProgress(run: LiveRun): LiveProgress {
   const past = (id: string, stages: CheckStage[]) =>
     id in run.pending ? stages.includes(run.pending[id]) : id in run.checks;
-  const papers = [...new Set(run.items.map((item) => item.referenceId))];
+  const asked = run.items.filter((item) => run.asked.includes(item.id));
+  const papers = [...new Set(asked.map((item) => item.referenceId))];
   const papersPast = (stages: CheckStage[]) =>
     papers.filter((referenceId) =>
-      run.items.some((item) => item.referenceId === referenceId && past(item.id, stages)),
+      asked.some((item) => item.referenceId === referenceId && past(item.id, stages)),
     ).length;
   return {
     finding: { done: papersPast(["evidence", "judging", "verifying"]), total: papers.length },
     evidence: { done: papersPast(["judging", "verifying"]), total: papers.length },
-    claims: { done: run.items.filter((item) => past(item.id, [])).length, total: run.items.length },
+    claims: { done: asked.filter((item) => past(item.id, [])).length, total: asked.length },
   };
 }

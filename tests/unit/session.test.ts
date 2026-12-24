@@ -107,6 +107,33 @@ describe("liveRunReducer", () => {
     expect(play([start(["chk_1"]), done(resultFor(plan[0]))], failure).changedFrom).toEqual({});
   });
 
+  it("does not call a result changed after an edit or a chosen paper", () => {
+    const ambiguous: Partial<Check> = {
+      attention: "review",
+      identity: "ambiguous",
+      support: { label: "cannot_assess", reason: "", quotes: [] },
+    };
+    const first = play([start(), ...plan.map((item) => done(resultFor(item, ambiguous))), finish()]);
+    const chosen = play([start(["chk_1"], true), done(resultFor(plan[0])), finish()], first);
+    expect(chosen.checks.chk_1.identity).toBe("found");
+    expect(chosen.changedFrom).toEqual({});
+    // An older mark goes too.
+    const marked = play([start(["chk_1"]), done(resultFor(plan[0])), finish()], first);
+    expect(marked.changedFrom.chk_1.identity).toBe("ambiguous");
+    expect(liveRunReducer(marked, start(["chk_1"], true)).changedFrom).toEqual({});
+  });
+
+  it("counts only the checks a retry or resume asked for", () => {
+    const first = play([start(), done(resultFor(plan[0])), done(resultFor(plan[1])), done(resultFor(plan[2], failed)), finish()]);
+    const retry = liveRunReducer(first, start(["chk_3"]));
+    expect(liveProgress(retry)).toEqual({
+      finding: { done: 0, total: 1 },
+      evidence: { done: 0, total: 1 },
+      claims: { done: 0, total: 1 },
+    });
+    expect(liveProgress(liveRunReducer(retry, done(resultFor(plan[2])))).claims).toEqual({ done: 1, total: 1 });
+  });
+
   it("keeps the old result when a plain recheck is cancelled, drops it after an edit", () => {
     const first = play([start(), ...plan.map((item) => done(resultFor(item))), finish()]);
     expect(unfinishedIds(play([start(["chk_1"]), finish(true)], first))).toEqual([]);
