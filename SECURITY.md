@@ -8,7 +8,7 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 - Locally they go in `.env.local`, which is never committed (`.gitignore` excludes `.env*`).
 - `.env.example` lists the variable names with empty values and is the only env file in git.
 - Keys are never placed in code, URLs, logs, commits or the client bundle. CI checks the client bundle contains no keys.
-- Gemini keys are sent in a request header, not a query string.
+- Gemini keys are sent in a request header, not a query string. Every Gemini request sets `store: false`, because the API stores requests by default.
 
 ## User data: what is processed, sent and stored
 
