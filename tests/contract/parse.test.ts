@@ -26,6 +26,31 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe("AI reading of unreadable entries", () => {
+  // The code parser finds no title in entry 2.
+  const unreadable = draft.replace(/\[2\] Devlin[^\n]*/u, "[2] ???");
+
+  it("sends nothing to Gemini until the notice is accepted", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "test-key");
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("{}", { status: 500 }));
+    for (const aiNoticeAccepted of [undefined, false]) {
+      expect((await post({ text: unreadable, aiNoticeAccepted })).status).toBe(200);
+    }
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    const response = await post({ text: unreadable, aiNoticeAccepted: true });
+    expect(response.status).toBe(200);
+    expect(fetchSpy).toHaveBeenCalled();
+    // Only the unreadable entry leaves the server, never the draft.
+    for (const [, init] of fetchSpy.mock.calls) {
+      const { input } = JSON.parse(String(init?.body)) as { input: string };
+      expect(JSON.parse(input)).toEqual({ reference: "[2] ???".slice(4) });
+    }
+    expect((await response.json()).references[1].readable).toBe(false);
+    vi.unstubAllEnvs();
+  });
+});
+
 describe("POST /api/parse contract", () => {
   it("returns a schema-valid ParseResult for a valid draft", async () => {
     const response = await post({ text: draft });

@@ -1,10 +1,19 @@
 import { z } from "zod";
 import { MAX_DRAFT_CHARS } from "@/lib/presentation";
 import { parseDraft } from "@/lib/parse";
+import { createGeminiFallback } from "@/lib/parse/gemini-fallback";
+
+/** Seconds. Reading unreadable entries with AI can take far longer than the code parser. */
+export const maxDuration = 60;
+
+/** After this, entries the AI has not read stay unreadable (F07) and Review opens. */
+const AI_BUDGET_MS = 25_000;
 
 const ParseRequestSchema = z
   .object({
     text: z.string().max(MAX_DRAFT_CHARS),
+    /** True only after the user accepted the notice about Gemini's free tier. */
+    aiNoticeAccepted: z.boolean().optional(),
   })
   .strict();
 
@@ -14,6 +23,8 @@ function errorResponse(status: number, code: string, message: string): Response 
 
 /**
  * POST /api/parse — parse a pasted draft into the canonical ParseResult.
+ * Entries the code cannot read go to Gemini only when the user accepted the
+ * notice; without that, nothing leaves this server.
  * Request text is never logged; only error codes and timings may be logged.
  */
 export async function POST(request: Request): Promise<Response> {
@@ -43,9 +54,18 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   try {
-    const result = await parseDraft(parsedRequest.data.text);
+    const result = await parseDraft(
+      parsedRequest.data.text,
+      parsedRequest.data.aiNoticeAccepted
+        ? {
+            aiFallback: createGeminiFallback({
+              signal: AbortSignal.any([request.signal, AbortSignal.timeout(AI_BUDGET_MS)]),
+            }),
+          }
+        : {},
+    );
     const elapsed = performance.now() - started;
-    if (elapsed > 10_000) {
+    if (elapsed > (parsedRequest.data.aiNoticeAccepted ? AI_BUDGET_MS : 10_000)) {
       console.warn("parse_slow", { code: "PARSE_SLOW", ms: Math.round(elapsed) });
     }
     return Response.json(result, { status: 200 });
