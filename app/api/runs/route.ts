@@ -1,0 +1,81 @@
+import { RunRequestSchema, type ProcessingEvent, type RunEvent } from "@/lib/model";
+import { runChecks } from "@/lib/run";
+import { createLiveDeps } from "@/lib/run/live";
+import { encodeEvent } from "@/lib/run/ndjson";
+
+/** Seconds. The Hobby plan's limit; the browser continues a cut-off run (F23). */
+export const maxDuration = 300;
+
+/** A 60,000-character draft with every reference and claim fits well inside this. */
+const MAX_BODY_CHARS = 500_000;
+
+function errorResponse(status: number, code: string, message: string): Response {
+  return Response.json({ error: { code, message } }, { status });
+}
+
+/** Codes, counts and timings only. `ProcessingEvent` has no field for draft text. */
+function logEvent(event: ProcessingEvent): void {
+  console.info(JSON.stringify(event));
+}
+
+/**
+ * POST /api/runs — check citations and stream one JSON event per line.
+ * Closing the connection cancels the run. Nothing from the request is stored.
+ */
+export async function POST(request: Request): Promise<Response> {
+  let body: unknown;
+  try {
+    const text = await request.text();
+    if (text.length > MAX_BODY_CHARS) {
+      return errorResponse(413, "RUN_TOO_LARGE", "This run is too large. Split the draft and try again.");
+    }
+    body = JSON.parse(text);
+  } catch {
+    return errorResponse(400, "INVALID_REQUEST", "Send the references, claims and checks to run.");
+  }
+  if (!(body && typeof body === "object" && "aiNoticeAccepted" in body && body.aiNoticeAccepted === true)) {
+    return errorResponse(400, "NOTICE_REQUIRED", "Accept the notice about Google Gemini first.");
+  }
+  const run = RunRequestSchema.safeParse(body);
+  if (!run.success) {
+    return errorResponse(400, "INVALID_REQUEST", "Send the references, claims and checks to run.");
+  }
+
+  const runId = `run_${crypto.randomUUID()}`;
+  const cancel = new AbortController();
+  const signal = AbortSignal.any([request.signal, cancel.signal]);
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      const emit = (event: RunEvent) => controller.enqueue(encoder.encode(encodeEvent(event)));
+      runChecks(run.data, {
+        runId,
+        signal,
+        emit,
+        deps: createLiveDeps({ runId, signal, log: logEvent }),
+      })
+        .catch(() => {
+          if (signal.aborted) return;
+          console.error(JSON.stringify({ runId, code: "F22" }));
+          emit({
+            type: "run_error",
+            code: "F22",
+            message: "Something broke on our side; results so far are kept.",
+          });
+        })
+        .finally(() => {
+          if (!cancel.signal.aborted) controller.close();
+        });
+    },
+    cancel() {
+      cancel.abort();
+    },
+  });
+  return new Response(stream, {
+    headers: {
+      "content-type": "application/x-ndjson; charset=utf-8",
+      "cache-control": "no-store, no-transform",
+      "x-accel-buffering": "no",
+    },
+  });
+}

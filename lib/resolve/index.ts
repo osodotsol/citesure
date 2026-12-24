@@ -5,9 +5,9 @@ import { lookupArxiv } from "./adapters/arxiv";
 import { lookupCrossref } from "./adapters/crossref";
 import { lookupOpenAlex } from "./adapters/openalex";
 import { lookupS2 } from "./adapters/s2";
-import { matchCandidates, toSourceRecord } from "./matching";
+import { differsFields, matchCandidates, scoreCandidate, toSourceRecord, verdictFor, type MatchVerdict } from "./matching";
 import { Pacer } from "./pacer";
-import type { ProviderLookup, ResolveContext, ResolveRequest } from "./types";
+import type { ProviderCandidate, ProviderLookup, ResolveContext, ResolveRequest } from "./types";
 
 export type ProviderFailureDetail = {
   provider: Provider;
@@ -82,9 +82,32 @@ function providerOutcomes(
     }));
 }
 
+/**
+ * The record the user picked (F08). It is found again in our own lookup, so the
+ * browser can only choose among records the databases returned. Undefined when
+ * it is no longer there, and the normal matching rule applies.
+ */
+function chosenVerdict(
+  reference: ResolveRequest,
+  candidates: ProviderCandidate[],
+  chosenCandidateId: string | undefined,
+): MatchVerdict | undefined {
+  if (!chosenCandidateId) return undefined;
+  const candidate = candidates.find(
+    (item) => toSourceRecord(item, scoreCandidate(reference, item)).id === chosenCandidateId,
+  );
+  if (!candidate) return undefined;
+  const score = scoreCandidate(reference, candidate);
+  const verdict = verdictFor(reference, candidate, score);
+  return verdict.kind === "no_match"
+    ? { kind: "differs", candidate, score, differs: differsFields(reference, candidate, score) }
+    : verdict;
+}
+
 export async function resolveReference(
   reference: ResolveRequest,
   context: ResolveContext = {},
+  chosenCandidateId?: string,
 ): Promise<ResolveResult> {
   const providers = providersFor(context);
   const requiredProviders = providers.filter(isRequiredProvider);
@@ -120,7 +143,9 @@ export async function resolveReference(
   }
 
   const allCandidates = lookups.flatMap((lookup) => lookup.candidates);
-  const verdict = matchCandidates(reference, allCandidates);
+  const verdict =
+    chosenVerdict(reference, allCandidates, chosenCandidateId) ??
+    matchCandidates(reference, allCandidates);
   const failed = lookups.some(
     (lookup) => lookup.status === "failed" && required.has(lookup.provider),
   );

@@ -271,23 +271,32 @@ export function matchCandidates(
     };
   }
 
-  const { title, authorOverlap, yearDelta } = best.score;
+  return verdictFor(reference, best.candidate, best.score);
+}
+
+/** The matching rule for one candidate, also used when the user picks one (F08). */
+export function verdictFor(
+  reference: ResolveRequest,
+  candidate: ProviderCandidate,
+  score: CandidateScore = scoreCandidate(reference, candidate),
+): Exclude<MatchVerdict, { kind: "ambiguous" }> {
+  const { title, authorOverlap, yearDelta } = score;
   const yearOk = yearDelta === null || yearDelta <= MATCH_THRESHOLDS.yearTolerance;
   if (title >= MATCH_THRESHOLDS.foundTitle && authorOverlap === 1 && yearOk) {
-    const differs = differsFields(reference, best.candidate, best.score);
+    const differs = differsFields(reference, candidate, score);
     // Dev evidence: wrong first author must not be reported as a match even
     // when a co-author surname is shared.
     if (differs.includes("authors")) {
-      return { kind: "differs", candidate: best.candidate, score: best.score, differs };
+      return { kind: "differs", candidate, score, differs };
     }
-    return { kind: "matches", candidate: best.candidate, score: best.score, differs: [] };
+    return { kind: "matches", candidate, score, differs: [] };
   }
   if (title >= MATCH_THRESHOLDS.foundTitle) {
     return {
       kind: "differs",
-      candidate: best.candidate,
-      score: best.score,
-      differs: differsFields(reference, best.candidate, best.score),
+      candidate,
+      score,
+      differs: differsFields(reference, candidate, score),
     };
   }
   if (
@@ -297,9 +306,9 @@ export function matchCandidates(
   ) {
     return {
       kind: "differs",
-      candidate: best.candidate,
-      score: best.score,
-      differs: differsFields(reference, best.candidate, best.score),
+      candidate,
+      score,
+      differs: differsFields(reference, candidate, score),
     };
   }
   return { kind: "no_match" };
