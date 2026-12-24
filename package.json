@@ -15,6 +15,7 @@
     "bench:resolve": "npx tsx --env-file=.env.local bench/scripts/resolve-bench.ts",
     "corpus:abstracts": "tsx --env-file=.env.local bench/scripts/fetch-abstracts.ts",
     "bench:judge": "tsx --env-file=.env.local bench/scripts/judge-bench.ts",
+    "bench:run-time": "tsx --env-file=.env.local bench/scripts/run-time.ts",
     "samples:generate": "tsx --env-file=.env.local bench/scripts/generate-samples.ts",
     "bench:parse-check": "tsx bench/scripts/parse-spot-check.ts"
   },
