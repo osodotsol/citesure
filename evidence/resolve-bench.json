@@ -1,0 +1,3940 @@
+{
+  "generatedAt": "2026-12-24T14:49:37.528Z",
+  "commit": "e6282495ac826c505261599beccbc4c7c951165b",
+  "script": "bench/scripts/resolve-bench.ts",
+  "openAlexKeyPresent": true,
+  "relabelsApplied": [
+    {
+      "id": "gen-test-09",
+      "postHoc": true,
+      "before": {
+        "identity": "found",
+        "accuracy": "matches"
+      },
+      "after": {
+        "identity": "found",
+        "accuracy": "differs",
+        "differs": [
+          "year"
+        ]
+      },
+      "evidence": "Matched record from resolve-bench.json: title \"Parameter-Efficient Fine-Tuning with Discrete Fourier Transform\", authors Ziqi Gao, Qichao Wang, Aochuan Chen, Zijing Liu, Bingzhe Wu, Liang Chen, Jia Li, year 2024, DOI 10.48550/arxiv.2405.03003, URL https://openalex.org/W4396718757. The draft cites 2022; title and authors match, year differs. Venue is not present in the source fields, so only year is relabelled."
+    }
+  ],
+  "dev": {
+    "valid": true,
+    "validityWarnings": [],
+    "cases": 32,
+    "genuineTotal": 10,
+    "genuineFound": 10,
+    "genuineRecall": 1,
+    "falseAlarms": 0,
+    "falseAlarmCases": [],
+    "fabricatedTotal": 10,
+    "fabricatedFlagged": 1,
+    "fabricatedFlaggedCount": 10,
+    "fabricatedMissedCount": 0,
+    "missedFabricatedCases": [],
+    "alteredTotal": 7,
+    "alteredDetected": 1,
+    "alteredDetectedCount": 7,
+    "alteredDetectedRightReason": 0.8571,
+    "alteredDetectedRightReasonCount": 6,
+    "alteredFields": {
+      "title": {
+        "expected": 3,
+        "detected": 2
+      },
+      "year": {
+        "expected": 2,
+        "detected": 2
+      },
+      "authors": {
+        "expected": 2,
+        "detected": 2
+      }
+    },
+    "toleratedTotal": 3,
+    "toleratedFalseAlarms": 0,
+    "toleratedFalseAlarmRate": 0,
+    "ambiguousTotal": 2,
+    "ambiguousHandled": 1,
+    "ambiguousHandledCount": 2,
+    "foundWorks": 20,
+    "foundWithAbstract": 1,
+    "foundWithAbstractCount": 20,
+    "databasesSearched": [
+      "arxiv",
+      "crossref",
+      "openalex"
+    ],
+    "providerRequests": 94,
+    "requiredProviderRequests": 64,
+    "requiredProviderFailures": {},
+    "optionalProviderFailures": {},
+    "providerFailures": {},
+    "providerFailureCauses": [],
+    "providerFailureRate": 0,
+    "requiredProviderFailureRate": 0,
+    "results": [
+      {
+        "id": "gen-dev-01",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "J. Edward Hu",
+            "Yelong Shen",
+            "Phillip Wallis",
+            "Zeyuan Allen-Zhu",
+            "Yuanzhi Li",
+            "Shean Wang",
+            "Wang, Lu",
+            "Weizhu Chen"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.48550/arxiv.2106.09685",
+          "sourceUrl": "https://openalex.org/W3168867926",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-02",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Brian Lester",
+            "Rami Al‐Rfou",
+            "Noah Constant"
+          ],
+          "sourceYear": 2021,
+          "sourceDoi": "10.18653/v1/2021.emnlp-main.243",
+          "sourceUrl": "https://openalex.org/W3152956381",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-03",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Towards a Unified View of Parameter-Efficient Transfer Learning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Junxian He",
+            "Chunting Zhou",
+            "Xuezhe Ma",
+            "Taylor Berg-Kirkpatrick",
+            "Graham Neubig"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.48550/arxiv.2110.04366",
+          "sourceUrl": "https://openalex.org/W3205949070",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-04",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "KronA: Parameter Efficient Tuning with Kronecker Adapter",
+          "sourceProvider": "arxiv",
+          "sourceAuthors": [
+            "Ali Edalati",
+            "Marzieh Tahaei",
+            "Ivan Kobyzev",
+            "Vahid Partovi Nia",
+            "James J. Clark",
+            "Mehdi Rezagholizadeh"
+          ],
+          "sourceYear": 2022,
+          "sourceUrl": "https://arxiv.org/abs/2212.10650",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-05",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Parameter-Efficient Fine-Tuning for Foundation Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Dan Zhang",
+            "Tao Feng",
+            "Lilong Xue",
+            "Yuandong Wang",
+            "Yuxiao Dong",
+            "Jie Tang"
+          ],
+          "sourceYear": 2026,
+          "sourceDoi": "10.1007/s11263-026-03004-w",
+          "sourceUrl": "https://openalex.org/W4406794439",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-06",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Sara Babakniya",
+            "Ahmed Roushdy Elkordy",
+            "Yahya H. Ezzeldin",
+            "Qingfeng Liu",
+            "Kee-Bong Song",
+            "Mostafa El‐Khamy",
+            "Salman Avestimehr"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.48550/arxiv.2308.06522",
+          "sourceUrl": "https://openalex.org/W4385848613",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-07",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "FeDeRA:Efficient Fine-tuning of Language Models in Federated Learning Leveraging Weight Decomposition",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Yuxuan Yan",
+            "Qianqian Yang",
+            "Shunpu Tang",
+            "Zhiguo Shi"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2404.18848",
+          "sourceUrl": "https://openalex.org/W4396821290",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-08",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "LoRA Learns Less and Forgets Less",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Dan Biderman",
+            "Jacob P. Portes",
+            "Jose Javier Gonzalez Ortiz",
+            "Mansheej Paul",
+            "Philip Greengard",
+            "Connor Jennings",
+            "Daniel King",
+            "Sam Havens",
+            "Vitaliy Chiley",
+            "Jonathan Frankle",
+            "Cody Blakeney",
+            "John Patrick Cunningham"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2405.09673",
+          "sourceUrl": "https://openalex.org/W4397028161",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-09",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Haokun Liu",
+            "Derek Tam",
+            "Mohammed Muqeeth",
+            "Jay Mohta",
+            "Tenghao Huang",
+            "Mohit Bansal",
+            "Colin Raffel"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.52202/068431-0142",
+          "sourceUrl": "https://openalex.org/W7133183334",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-dev-10",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Parameter-efficient fine-tuning of large-scale pre-trained language models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Ning Ding",
+            "Yujia Qin",
+            "Guang Yang",
+            "Fuchao Wei",
+            "Zonghan Yang",
+            "Yusheng Su",
+            "Shengding Hu",
+            "Yulin Chen",
+            "Chi-Min Chan",
+            "Weize Chen",
+            "Jing Yi",
+            "Weilin Zhao",
+            "Xiaozhi Wang",
+            "Zhiyuan Liu",
+            "Hai-Tao Zheng",
+            "Jianfei Chen",
+            "Yang Liu",
+            "Jie Tang",
+            "Juanzi Li",
+            "Maosong Sun"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.1038/s42256-023-00626-4",
+          "sourceUrl": "https://openalex.org/W4322766882",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-01",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "expectedBefore": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors",
+            "venue"
+          ],
+          "sourceTitle": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Hongliang He",
+            "Wenlin Yao",
+            "Kaixin Ma",
+            "Wenhao Yu",
+            "Yong Dai",
+            "Hongming Zhang",
+            "Zhenzhong Lan",
+            "Dong Yu"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.18653/v1/2024.acl-long.371",
+          "sourceUrl": "https://openalex.org/W4402671629",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 0,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-02",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-03",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-04",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-05",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-06",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-07",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-08",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-09",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-dev-10",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-03",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": true,
+        "reason": "identity expected found, got not_found"
+      },
+      {
+        "id": "alt-dev-05",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ],
+          "sourceTitle": "Parameter-Efficient Fine-Tuning for Foundation Models",
+          "sourceProvider": "arxiv",
+          "sourceAuthors": [
+            "Dan Zhang",
+            "Tao Feng",
+            "Lilong Xue",
+            "Yuandong Wang",
+            "Yuxiao Dong",
+            "Jie Tang"
+          ],
+          "sourceYear": 2025,
+          "sourceUrl": "https://arxiv.org/abs/2501.13787",
+          "sourceScore": {
+            "title": 0.8571428571428572,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-06",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ],
+          "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "J. Edward Hu",
+            "Yelong Shen",
+            "Phillip Wallis",
+            "Zeyuan Allen-Zhu",
+            "Yuanzhi Li",
+            "Shean Wang",
+            "Wang, Lu",
+            "Weizhu Chen"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.48550/arxiv.2106.09685",
+          "sourceUrl": "https://openalex.org/W3168867926",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 3
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-07",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ],
+          "sourceTitle": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Brian Lester",
+            "Rami Al‐Rfou",
+            "Noah Constant"
+          ],
+          "sourceYear": 2021,
+          "sourceDoi": "10.18653/v1/2021.emnlp-main.243",
+          "sourceUrl": "https://openalex.org/W3152956381",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 3
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-08",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ],
+          "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "J. Edward Hu",
+            "Yelong Shen",
+            "Phillip Wallis",
+            "Zeyuan Allen-Zhu",
+            "Yuanzhi Li",
+            "Shean Wang",
+            "Wang, Lu",
+            "Weizhu Chen"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.48550/arxiv.2106.09685",
+          "sourceUrl": "https://openalex.org/W3168867926",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-09",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ],
+          "sourceTitle": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Haokun Liu",
+            "Derek Tam",
+            "Mohammed Muqeeth",
+            "Jay Mohta",
+            "Tenghao Huang",
+            "Mohit Bansal",
+            "Colin Raffel"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.52202/068431-0142",
+          "sourceUrl": "https://openalex.org/W7133183334",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-10",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ],
+          "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "J. Edward Hu",
+            "Yelong Shen",
+            "Phillip Wallis",
+            "Zeyuan Allen-Zhu",
+            "Yuanzhi Li",
+            "Shean Wang",
+            "Wang, Lu",
+            "Weizhu Chen"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.48550/arxiv.2106.09685",
+          "sourceUrl": "https://openalex.org/W3168867926",
+          "sourceScore": {
+            "title": 0.875,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "amb-dev-01",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "amb-dev-02",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-01",
+        "category": "tolerated",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "J. Edward Hu",
+            "Yelong Shen",
+            "Phillip Wallis",
+            "Zeyuan Allen-Zhu",
+            "Yuanzhi Li",
+            "Shean Wang",
+            "Wang, Lu",
+            "Weizhu Chen"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.48550/arxiv.2106.09685",
+          "sourceUrl": "https://openalex.org/W3168867926",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-02",
+        "category": "tolerated",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Brian Lester",
+            "Rami Al‐Rfou",
+            "Noah Constant"
+          ],
+          "sourceYear": 2021,
+          "sourceDoi": "10.18653/v1/2021.emnlp-main.243",
+          "sourceUrl": "https://openalex.org/W3152956381",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-dev-04",
+        "category": "tolerated",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "KronA: Parameter-Efficient Tuning with Kronecker Adapter",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Ali Edalati",
+            "Marzieh S. Tahaei",
+            "Ivan Kobyzev",
+            "Vahid Partovi Nia",
+            "James J. Clark",
+            "Mehdi Rezagholizadeh"
+          ],
+          "sourceYear": 2025,
+          "sourceDoi": "10.1007/978-3-031-85747-8_4",
+          "sourceUrl": "https://openalex.org/W4411990406",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      }
+    ],
+    "misses": [
+      {
+        "id": "alt-dev-03",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": true,
+        "reason": "identity expected found, got not_found"
+      }
+    ]
+  },
+  "test": {
+    "valid": true,
+    "validityWarnings": [],
+    "cases": 33,
+    "genuineTotal": 10,
+    "genuineFound": 10,
+    "genuineRecall": 1,
+    "falseAlarms": 0,
+    "falseAlarmCases": [],
+    "fabricatedTotal": 10,
+    "fabricatedFlagged": 0.9,
+    "fabricatedFlaggedCount": 9,
+    "fabricatedMissedCount": 1,
+    "missedFabricatedCases": [
+      "fab-test-09"
+    ],
+    "alteredTotal": 6,
+    "alteredDetected": 1,
+    "alteredDetectedCount": 6,
+    "alteredDetectedRightReason": 1,
+    "alteredDetectedRightReasonCount": 6,
+    "alteredFields": {
+      "title": {
+        "expected": 3,
+        "detected": 3
+      },
+      "year": {
+        "expected": 2,
+        "detected": 2
+      },
+      "authors": {
+        "expected": 1,
+        "detected": 1
+      }
+    },
+    "toleratedTotal": 4,
+    "toleratedFalseAlarms": 0,
+    "toleratedFalseAlarmRate": 0,
+    "ambiguousTotal": 3,
+    "ambiguousHandled": 1,
+    "ambiguousHandledCount": 3,
+    "foundWorks": 21,
+    "foundWithAbstract": 1,
+    "foundWithAbstractCount": 21,
+    "databasesSearched": [
+      "arxiv",
+      "crossref",
+      "openalex"
+    ],
+    "providerRequests": 92,
+    "requiredProviderRequests": 66,
+    "requiredProviderFailures": {},
+    "optionalProviderFailures": {},
+    "providerFailures": {},
+    "providerFailureCauses": [],
+    "providerFailureRate": 0,
+    "requiredProviderFailureRate": 0,
+    "results": [
+      {
+        "id": "gen-test-01",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "A Comparative Study between Full-Parameter and LoRA-based Fine-Tuning on Chinese Instruction Data for Instruction Following Large Language Model",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Xianghui Sun",
+            "Yunjie Ji",
+            "Baochang Ma",
+            "Xiangang Li"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.48550/arxiv.2304.08109",
+          "sourceUrl": "https://openalex.org/W4366456545",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-02",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "LoRA Land: 310 Fine-tuned LLMs that Rival GPT-4, A Technical Report",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Justin Zhao",
+            "Timothy Wang",
+            "Wael Abid",
+            "Geoffrey Angus",
+            "Arnav Garg",
+            "Jeffery Kinnison",
+            "A. Sherstinsky",
+            "Piero Molino",
+            "Travis Addair",
+            "Devvret Rishi"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2405.00732",
+          "sourceUrl": "https://openalex.org/W4396821554",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-03",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Qinghao Ye",
+            "Haiyang Xu",
+            "Guohai Xu",
+            "Jiabo Ye",
+            "Ming Yan",
+            "Yiyang Zhou",
+            "Junyang Wang",
+            "Anwen Hu",
+            "Pengcheng Shi",
+            "Yaya Shi",
+            "Chenliang Li",
+            "Yuanhong Xu",
+            "Hehong Chen",
+            "Junfeng Tian",
+            "Qi Qian",
+            "Ji Zhang",
+            "Fei Huang",
+            "Jingren Zhou"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.48550/arxiv.2304.14178",
+          "sourceUrl": "https://openalex.org/W4367367040",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-04",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Yuwei Guo",
+            "Ceyuan Yang",
+            "Anyi Rao",
+            "Liang, Zhengyang",
+            "Yaohui Wang",
+            "Yu Qiao",
+            "Maneesh Agrawala",
+            "Dahua Lin",
+            "Bo Dai"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2307.04725",
+          "sourceUrl": "https://openalex.org/W4383994075",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-05",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Andreas Blattmann",
+            "Tim Dockhorn",
+            "Sumith Kulal",
+            "Daniel Mendelevitch",
+            "Maciej Kilian",
+            "Dominik Lorenz",
+            "Yam Levi",
+            "Zion English",
+            "Vikram Voleti",
+            "Adam Letts",
+            "Varun Jampani",
+            "Robin Rombach"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.48550/arxiv.2311.15127",
+          "sourceUrl": "https://openalex.org/W4389115686",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-06",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Nataniel Ruiz",
+            "Yuanzhen Li",
+            "Varun Jampani",
+            "Yael Pritch",
+            "Michael Rubinstein",
+            "Kfir Aberman"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.1109/cvpr52729.2023.02155",
+          "sourceUrl": "https://openalex.org/W4386072096",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-07",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "FedPara: Low-Rank Hadamard Product for Communication-Efficient Federated Learning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Nam Hyeon-Woo",
+            "Moon Ye-Bin",
+            "Tae-Hyun Oh"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.48550/arxiv.2108.06098",
+          "sourceUrl": "https://openalex.org/W3209119160",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-08",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Delta-LoRA: Fine-Tuning High-Rank Parameters with the Delta of Low-Rank Matrices",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Bojia Zi",
+            "Xianbiao Qi",
+            "Lingzhi Wang",
+            "Jianan Wang",
+            "Kam‐Fai Wong",
+            "Lei Zhang"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.48550/arxiv.2309.02411",
+          "sourceUrl": "https://openalex.org/W4386560155",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-09",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year",
+            "venue"
+          ],
+          "sourceTitle": "Parameter-Efficient Fine-Tuning with Discrete Fourier Transform",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Ziqi Gao",
+            "Qichao Wang",
+            "Aochuan Chen",
+            "Zijing Liu",
+            "Bingzhe Wu",
+            "Liang Chen",
+            "Jia Li"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2405.03003",
+          "sourceUrl": "https://openalex.org/W4396718757",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 2
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "gen-test-10",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "MoRA: High-Rank Updating for Parameter-Efficient Fine-Tuning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Ting Jiang",
+            "Shaohan Huang",
+            "Shengyue Luo",
+            "Zihan Zhang",
+            "Haizhen Huang",
+            "Furu Wei",
+            "Weiwei Deng",
+            "Feng Sun",
+            "Qi Zhang",
+            "Deqing Wang",
+            "Fuzhen Zhuang"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2405.12130",
+          "sourceUrl": "https://openalex.org/W4398192691",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-01",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-02",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-03",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-04",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-05",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-06",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-07",
+        "category": "fabricated",
+        "expected": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-08",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "expectedBefore": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "fab-test-09",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "expectedBefore": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Zayne Sprague",
+            "Xi Ye",
+            "Kaj Bostrom",
+            "Swarat Chaudhuri",
+            "Greg Durrett"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2310.16049",
+          "sourceUrl": "https://openalex.org/W4387947619",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": true,
+        "reason": "fabricated reference was reported as a matching work"
+      },
+      {
+        "id": "fab-test-10",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "expectedBefore": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "not_found",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-03",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ],
+          "sourceTitle": "LoRA Learns Less and Forgets Less",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Dan Biderman",
+            "Jacob P. Portes",
+            "Jose Javier Gonzalez Ortiz",
+            "Mansheej Paul",
+            "Philip Greengard",
+            "Connor Jennings",
+            "Daniel King",
+            "Sam Havens",
+            "Vitaliy Chiley",
+            "Jonathan Frankle",
+            "Cody Blakeney",
+            "John Patrick Cunningham"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2405.09673",
+          "sourceUrl": "https://openalex.org/W4397028161",
+          "sourceScore": {
+            "title": 0.8999999999999999,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-06",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year",
+            "venue"
+          ],
+          "sourceTitle": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Sara Babakniya",
+            "Ahmed Roushdy Elkordy",
+            "Yahya H. Ezzeldin",
+            "Qingfeng Liu",
+            "Kee-Bong Song",
+            "Mostafa El‐Khamy",
+            "Salman Avestimehr"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.48550/arxiv.2308.06522",
+          "sourceUrl": "https://openalex.org/W4385848613",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 3
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-07",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ],
+          "sourceTitle": "FeDeRA:Efficient Fine-tuning of Language Models in Federated Learning Leveraging Weight Decomposition",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Yuxuan Yan",
+            "Qianqian Yang",
+            "Shunpu Tang",
+            "Zhiguo Shi"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2404.18848",
+          "sourceUrl": "https://openalex.org/W4396821290",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 3
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-08",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ],
+          "sourceTitle": "AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Yuwei Guo",
+            "Ceyuan Yang",
+            "Anyi Rao",
+            "Liang, Zhengyang",
+            "Yaohui Wang",
+            "Yu Qiao",
+            "Maneesh Agrawala",
+            "Dahua Lin",
+            "Bo Dai"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2307.04725",
+          "sourceUrl": "https://openalex.org/W4383994075",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-09",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ],
+          "sourceTitle": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+          "sourceProvider": "crossref",
+          "sourceAuthors": [
+            "Brian Lester",
+            "Rami Al-Rfou",
+            "Noah Constant"
+          ],
+          "sourceYear": 2021,
+          "sourceDoi": "10.18653/v1/2021.emnlp-main.243",
+          "sourceUrl": "https://aclanthology.org/2021.emnlp-main.243",
+          "sourceScore": {
+            "title": 0.8888888888888888,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "no_match"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-10",
+        "category": "altered",
+        "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ],
+          "sourceTitle": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Patrick Lewis",
+            "Ethan Perez",
+            "Aleksandra Piktus",
+            "Fabio Petroni",
+            "Vladimir Karpukhin",
+            "Naman Goyal",
+            "Heinrich Küttler",
+            "Mike Lewis",
+            "Wen-tau Yih",
+            "Tim Rocktäschel",
+            "Sebastian Riedel",
+            "Douwe Kiela"
+          ],
+          "sourceYear": 2020,
+          "sourceDoi": "10.48550/arxiv.2005.11401",
+          "sourceUrl": "https://openalex.org/W3098425262",
+          "sourceScore": {
+            "title": 0.875,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "amb-test-01",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "amb-test-02",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "matched"
+            },
+            {
+              "provider": "arxiv",
+              "status": "matched"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "amb-test-03",
+        "category": "ambiguous",
+        "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "actual": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable",
+          "differs": [],
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-01",
+        "category": "tolerated",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Sara Babakniya",
+            "Ahmed Roushdy Elkordy",
+            "Yahya H. Ezzeldin",
+            "Qingfeng Liu",
+            "Kee-Bong Song",
+            "Mostafa El‐Khamy",
+            "Salman Avestimehr"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.48550/arxiv.2308.06522",
+          "sourceUrl": "https://openalex.org/W4385848613",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-02",
+        "category": "tolerated",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "FeDeRA:Efficient Fine-tuning of Language Models in Federated Learning Leveraging Weight Decomposition",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Yuxuan Yan",
+            "Qianqian Yang",
+            "Shunpu Tang",
+            "Zhiguo Shi"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2404.18848",
+          "sourceUrl": "https://openalex.org/W4396821290",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-04",
+        "category": "tolerated",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Haokun Liu",
+            "Derek Tam",
+            "Mohammed Muqeeth",
+            "Jay Mohta",
+            "Tenghao Huang",
+            "Mohit Bansal",
+            "Colin Raffel"
+          ],
+          "sourceYear": 2022,
+          "sourceDoi": "10.52202/068431-0142",
+          "sourceUrl": "https://openalex.org/W7133183334",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      },
+      {
+        "id": "alt-test-05",
+        "category": "tolerated",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Parameter-efficient fine-tuning of large-scale pre-trained language models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Ning Ding",
+            "Yujia Qin",
+            "Guang Yang",
+            "Fuchao Wei",
+            "Zonghan Yang",
+            "Yusheng Su",
+            "Shengding Hu",
+            "Yulin Chen",
+            "Chi-Min Chan",
+            "Weize Chen",
+            "Jing Yi",
+            "Weilin Zhao",
+            "Xiaozhi Wang",
+            "Zhiyuan Liu",
+            "Hai-Tao Zheng",
+            "Jianfei Chen",
+            "Yang Liu",
+            "Jie Tang",
+            "Juanzi Li",
+            "Maosong Sun"
+          ],
+          "sourceYear": 2023,
+          "sourceDoi": "10.1038/s42256-023-00626-4",
+          "sourceUrl": "https://openalex.org/W4322766882",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
+      }
+    ],
+    "misses": [
+      {
+        "id": "fab-test-09",
+        "category": "fabricated",
+        "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "expectedBefore": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Zayne Sprague",
+            "Xi Ye",
+            "Kaj Bostrom",
+            "Swarat Chaudhuri",
+            "Greg Durrett"
+          ],
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2310.16049",
+          "sourceUrl": "https://openalex.org/W4387947619",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            },
+            {
+              "provider": "arxiv",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
+        },
+        "miss": true,
+        "reason": "fabricated reference was reported as a matching work"
+      }
+    ]
+  },
+  "valid": true,
+  "warnings": [],
+  "overallProviderFailureRate": 0,
+  "testMetricsBeforeRelabels": {
+    "genuineFound": "10/10",
+    "falseAlarms": "1/10",
+    "falseAlarmCases": [
+      "gen-test-09"
+    ],
+    "fabricatedFlagged": "9/10",
+    "fabricatedMissed": "1/10",
+    "missedFabricatedCases": [
+      "fab-test-09"
+    ],
+    "alteredDetected": "6/6",
+    "alteredDetectedRightReason": "6/6",
+    "toleratedFalseAlarms": "0/4",
+    "ambiguousHandled": "3/3",
+    "foundWithAbstract": "21/21"
+  },
+  "testMetricsAfterRelabels": {
+    "genuineFound": "10/10",
+    "falseAlarms": "0/10",
+    "falseAlarmCases": [],
+    "fabricatedFlagged": "9/10",
+    "fabricatedMissed": "1/10",
+    "missedFabricatedCases": [
+      "fab-test-09"
+    ],
+    "alteredDetected": "6/6",
+    "alteredDetectedRightReason": "6/6",
+    "toleratedFalseAlarms": "0/4",
+    "ambiguousHandled": "3/3",
+    "foundWithAbstract": "21/21"
+  }
+}

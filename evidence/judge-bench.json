@@ -1,0 +1,1404 @@
+{
+  "generatedAt": "2026-12-24T13:01:39.710Z",
+  "commit": "5abd48aa9413d2b79a02a39b97ef616afb78692f",
+  "script": "bench/scripts/judge-bench.ts",
+  "promptVersion": "judge-v1",
+  "models": [
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite"
+  ],
+  "geminiKeyPresent": true,
+  "valid": true,
+  "labelReview": "20 cases reviewed by the author (19 agreed, 1 disagreed). Separately, an AI second review agreed with all 20. Not independent third-party verification.",
+  "dev": {
+    "valid": true,
+    "warnings": [],
+    "requests": 5,
+    "failedRequests": 0,
+    "all": {
+      "cases": 17,
+      "correct": "16/17",
+      "correctPerLabel": {
+        "supported": "5/5",
+        "partially_supported": "3/4",
+        "not_confirmed": "5/5",
+        "contradicted": "3/3"
+      },
+      "supportedShownCorrectly": "5/5",
+      "confusion": {
+        "supported": {
+          "supported": 5,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 3,
+          "not_confirmed": 1,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "not_confirmed": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 5,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 3,
+          "couldnt_check": 0
+        }
+      },
+      "downgradedByQuoteChecks": 0,
+      "quotes": {
+        "returned": 11,
+        "dropped": 0,
+        "rate": 0
+      }
+    },
+    "authorAgreed": {
+      "cases": 9,
+      "correct": "8/9",
+      "correctPerLabel": {
+        "supported": "2/2",
+        "partially_supported": "2/3",
+        "not_confirmed": "2/2",
+        "contradicted": "2/2"
+      },
+      "supportedShownCorrectly": "2/2",
+      "confusion": {
+        "supported": {
+          "supported": 2,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 2,
+          "not_confirmed": 1,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "not_confirmed": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 2,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 2,
+          "couldnt_check": 0
+        }
+      },
+      "downgradedByQuoteChecks": 0,
+      "quotes": {
+        "returned": 6,
+        "dropped": 0,
+        "rate": 0
+      }
+    },
+    "rest": {
+      "cases": 8,
+      "correct": "8/8",
+      "correctPerLabel": {
+        "supported": "3/3",
+        "partially_supported": "1/1",
+        "not_confirmed": "3/3",
+        "contradicted": "1/1"
+      },
+      "supportedShownCorrectly": "3/3",
+      "confusion": {
+        "supported": {
+          "supported": 3,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 1,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "not_confirmed": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 3,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 1,
+          "couldnt_check": 0
+        }
+      },
+      "downgradedByQuoteChecks": 0,
+      "quotes": {
+        "returned": 5,
+        "dropped": 0,
+        "rate": 0
+      }
+    },
+    "authorDisagreed": [
+      "sup-dev-03"
+    ],
+    "results": [
+      {
+        "id": "con-dev-02",
+        "paperId": "gen-dev-08",
+        "expected": "contradicted",
+        "modelLabel": "contradicted",
+        "final": "contradicted",
+        "reason": "The passages state that LoRA substantially underperforms full finetuning in standard low-rank settings.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "sup-dev-04",
+        "paperId": "gen-dev-08",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passage explicitly states that LoRA mitigates forgetting more than common regularization techniques such as weight decay and dropout.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-dev-04",
+        "paperId": "gen-dev-07",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passage discusses FeDeRA improving training efficiency and robustness against data heterogeneity, but does not mention preventing training data reconstruction.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "sup-dev-02",
+        "paperId": "gen-dev-02",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passage states that soft prompts are learned through backpropagation and can be tuned to incorporate signals from any number of labeled examples.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "par-dev-03",
+        "paperId": "gen-dev-03",
+        "expected": "partially_supported",
+        "modelLabel": "partially_supported",
+        "final": "partially_supported",
+        "reason": "The passages state the unified framework produced new methods tuning fewer parameters, but do not mention that they are easier for practitioners to implement.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "sup-dev-05",
+        "paperId": "gen-dev-07",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passage confirms FeDeRA initializes its low-rank matrices using singular value decomposition on the pre-trained weight matrices.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-dev-03",
+        "paperId": "gen-dev-04",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passage introduces KronA and discusses Kronecker products, but does not provide any comparison of GPU memory usage during training relative to LoRA.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "sup-dev-01",
+        "paperId": "gen-dev-01",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passage confirms that LoRA freezes pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-dev-05",
+        "paperId": "gen-dev-03",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The provided passage does not discuss prefix tuning or its usage in industry.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "par-dev-02",
+        "paperId": "gen-dev-04",
+        "expected": "partially_supported",
+        "modelLabel": "partially_supported",
+        "final": "partially_supported",
+        "reason": "The passage states Kronecker-based modules outperform state-of-the-art PET methods on GLUE, but does not mention machine translation.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "par-dev-04",
+        "paperId": "gen-dev-08",
+        "expected": "partially_supported",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passage discusses LoRA underperforming full finetuning in standard settings, but does not mention models above 70 billion parameters.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "con-dev-01",
+        "paperId": "gen-dev-01",
+        "expected": "contradicted",
+        "modelLabel": "contradicted",
+        "final": "contradicted",
+        "reason": "The passage explicitly states that, unlike adapters, LoRA has no additional inference latency, contradicting the claim that it slows a model down.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "par-dev-01",
+        "paperId": "gen-dev-01",
+        "expected": "partially_supported",
+        "modelLabel": "partially_supported",
+        "final": "partially_supported",
+        "reason": "The passages state that LoRA reduces trainable parameters by 10,000 times, but they mention reducing GPU memory requirement by 3 times instead of halving electricity.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-dev-02",
+        "paperId": "gen-dev-05",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passages do not mention whether adapters give the highest accuracy on multimodal foundation models.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "con-dev-03",
+        "paperId": "gen-dev-02",
+        "expected": "contradicted",
+        "modelLabel": "contradicted",
+        "final": "contradicted",
+        "reason": "The passage states the opposite: prompt tuning actually becomes more competitive and closes the gap with scale.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "sup-dev-03",
+        "paperId": "gen-dev-06",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passages confirm that as data across users becomes more diverse, the gap between fully fine-tuning and employing PEFT methods widens.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-dev-01",
+        "paperId": "gen-dev-02",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passages do not mention toxicity or whether prompt tuning affects the production of toxic text.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      }
+    ],
+    "models": {
+      "gemini-3.8-flash": {
+        "tries": 20,
+        "failed": 20,
+        "causes": {
+          "rate_limited (429)": 20
+        }
+      },
+      "gemini-3.6-flash": {
+        "tries": 17,
+        "failed": 17,
+        "causes": {
+          "rate_limited (429)": 16,
+          "timeout": 1
+        }
+      },
+      "gemini-3.5-flash-lite": {
+        "tries": 6,
+        "failed": 1,
+        "causes": {
+          "overloaded (503)": 1
+        }
+      }
+    },
+    "attempts": [
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 523,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 567,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 232,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 218,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 272,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 569,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 939,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 636,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 720,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 251,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 210,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 754,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 2450
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 213,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 229,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 199,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 30009,
+        "kind": "timeout"
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 1720
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 333,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 203,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 531,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 234,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 196,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 201,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 198,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 254,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 1359,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 191,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 230,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 2311
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 217,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 200,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 199,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 188,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 213,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": false,
+        "ms": 1822,
+        "kind": "overloaded",
+        "status": 503
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 402,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 204,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 287,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 1722
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 225,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 524,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 1323
+      }
+    ]
+  },
+  "test": {
+    "valid": true,
+    "warnings": [],
+    "requests": 5,
+    "failedRequests": 0,
+    "all": {
+      "cases": 17,
+      "correct": "17/17",
+      "correctPerLabel": {
+        "supported": "5/5",
+        "partially_supported": "4/4",
+        "not_confirmed": "5/5",
+        "contradicted": "3/3"
+      },
+      "supportedShownCorrectly": "5/5",
+      "confusion": {
+        "supported": {
+          "supported": 5,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 4,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "not_confirmed": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 5,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 3,
+          "couldnt_check": 0
+        }
+      },
+      "downgradedByQuoteChecks": 0,
+      "quotes": {
+        "returned": 13,
+        "dropped": 0,
+        "rate": 0
+      }
+    },
+    "authorAgreed": {
+      "cases": 10,
+      "correct": "10/10",
+      "correctPerLabel": {
+        "supported": "3/3",
+        "partially_supported": "2/2",
+        "not_confirmed": "3/3",
+        "contradicted": "2/2"
+      },
+      "supportedShownCorrectly": "3/3",
+      "confusion": {
+        "supported": {
+          "supported": 3,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 2,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "not_confirmed": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 3,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 2,
+          "couldnt_check": 0
+        }
+      },
+      "downgradedByQuoteChecks": 0,
+      "quotes": {
+        "returned": 7,
+        "dropped": 0,
+        "rate": 0
+      }
+    },
+    "rest": {
+      "cases": 7,
+      "correct": "7/7",
+      "correctPerLabel": {
+        "supported": "2/2",
+        "partially_supported": "2/2",
+        "not_confirmed": "2/2",
+        "contradicted": "1/1"
+      },
+      "supportedShownCorrectly": "2/2",
+      "confusion": {
+        "supported": {
+          "supported": 2,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 2,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "not_confirmed": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 2,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 1,
+          "couldnt_check": 0
+        }
+      },
+      "downgradedByQuoteChecks": 0,
+      "quotes": {
+        "returned": 6,
+        "dropped": 0,
+        "rate": 0
+      }
+    },
+    "authorDisagreed": [],
+    "results": [
+      {
+        "id": "sup-test-04",
+        "paperId": "gen-test-07",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passages state that FedPara achieves comparable performance while requiring 3 to 10 times lower communication costs.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-test-04",
+        "paperId": "gen-test-03",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passages do not mention whether mPLUG-Owl describes non-existent objects less often than other models.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "con-test-03",
+        "paperId": "gen-test-05",
+        "expected": "contradicted",
+        "modelLabel": "contradicted",
+        "final": "contradicted",
+        "reason": "The passage states that the finetuned multi-view diffusion model outperforms image-based methods, which directly contradicts the claim.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-test-01",
+        "paperId": "gen-test-04",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passages discuss AnimateDiff generating animations and clips, but do not mention whether it produces longer clips than earlier systems.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "par-test-02",
+        "paperId": "gen-test-03",
+        "expected": "partially_supported",
+        "modelLabel": "partially_supported",
+        "final": "partially_supported",
+        "reason": "The passages state mPLUG-Owl outperforms existing multi-modal models, but do not mention running in real time on mobile phones.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "con-test-01",
+        "paperId": "gen-test-04",
+        "expected": "contradicted",
+        "modelLabel": "contradicted",
+        "final": "contradicted",
+        "reason": "The passages state that AnimateDiff animates personalized T2I models without requiring model-specific tuning, contradicting the claim.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-test-03",
+        "paperId": "gen-test-07",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passages do not mention client device dropouts during training for FedPara.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "par-test-04",
+        "paperId": "gen-test-06",
+        "expected": "partially_supported",
+        "modelLabel": "partially_supported",
+        "final": "partially_supported",
+        "reason": "The passages state DreamBooth can show a subject under new lighting conditions, but do not mention a user study preference.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "con-test-02",
+        "paperId": "gen-test-07",
+        "expected": "contradicted",
+        "modelLabel": "contradicted",
+        "final": "contradicted",
+        "reason": "The passage explicitly states that FedPara is not restricted to low-rank constraints, contradicting the claim.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "sup-test-01",
+        "paperId": "gen-test-02",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passage confirms that 4-bit LoRA fine-tuned models scored 10 points higher than GPT-4 on average.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "sup-test-02",
+        "paperId": "gen-test-04",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passage states that AnimateDiff's motion module can be trained once and seamlessly integrated into any personalized T2Is originating from the same base T2I.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "sup-test-03",
+        "paperId": "gen-test-06",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passage states that given just a few images of a subject, the model synthesizes novel images of the subject in different scenes.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 2,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "sup-test-05",
+        "paperId": "gen-test-05",
+        "expected": "supported",
+        "modelLabel": "supported",
+        "final": "supported",
+        "reason": "The passages explicitly demonstrate the necessity of a well-curated pretraining dataset for generating high-quality videos.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-test-05",
+        "paperId": "gen-test-01",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passages do not mention Chinese exams or comparing LLaMA scores with ChatGPT.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "par-test-01",
+        "paperId": "gen-test-01",
+        "expected": "partially_supported",
+        "modelLabel": "partially_supported",
+        "final": "partially_supported",
+        "reason": "The passages state that LoRA-based tuning reduces training costs, but do not mention accuracy on Chinese answers.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "par-test-03",
+        "paperId": "gen-test-02",
+        "expected": "partially_supported",
+        "modelLabel": "partially_supported",
+        "final": "partially_supported",
+        "reason": "The passages confirm LoRAX serves multiple models on one GPU, but do not mention doubling inference server throughput.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 1,
+          "dropped": 0
+        }
+      },
+      {
+        "id": "not-test-02",
+        "paperId": "gen-test-05",
+        "expected": "not_confirmed",
+        "modelLabel": "not_confirmed",
+        "final": "not_confirmed",
+        "reason": "The passages do not mention whether Stable Video Diffusion was trained only on videos whose owners had given permission.",
+        "model": "gemini-3.5-flash-lite",
+        "quotes": {
+          "returned": 0,
+          "dropped": 0
+        }
+      }
+    ],
+    "models": {
+      "gemini-3.8-flash": {
+        "tries": 20,
+        "failed": 20,
+        "causes": {
+          "rate_limited (429)": 19,
+          "overloaded (503)": 1
+        }
+      },
+      "gemini-3.6-flash": {
+        "tries": 20,
+        "failed": 20,
+        "causes": {
+          "rate_limited (429)": 19,
+          "overloaded (503)": 1
+        }
+      },
+      "gemini-3.5-flash-lite": {
+        "tries": 5,
+        "failed": 0,
+        "causes": {}
+      }
+    },
+    "attempts": [
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 1021,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 2371,
+        "kind": "overloaded",
+        "status": 503
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 226,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 217,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 242,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 203,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 581,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 755,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 211,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 1948,
+        "kind": "overloaded",
+        "status": 503
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 237,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 201,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 220,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 1056,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 192,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 227,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 2006
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 224,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 4416
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 215,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 223,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 214,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 216,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 217,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 201,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 210,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 206,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 218,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 202,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 210,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 203,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 321,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 172,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 207,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 3679
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 802,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 4051
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 239,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 200,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 958,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 190,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 196,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 189,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "ok": false,
+        "ms": 189,
+        "kind": "rate_limited",
+        "status": 429
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 786
+      }
+    ]
+  }
+}

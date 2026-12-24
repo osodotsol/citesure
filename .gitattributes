@@ -1,0 +1,4 @@
+# Hashes in evidence/SHA256SUMS cover exact bytes, so Git must not change line endings.
+evidence/** -text
+# A shell hook with Windows line endings does not run.
+.githooks/* text eol=lf

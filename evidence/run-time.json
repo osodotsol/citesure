@@ -1,0 +1,59 @@
+{
+  "script": "bench/scripts/run-time.ts",
+  "summaryCommit": "c93be7228b10ef4d61638164a3257b9359b21372",
+  "summary": {
+    "validRuns": 3,
+    "medianMs": 115448,
+    "slowestMs": 143682
+  },
+  "runs": [
+    {
+      "generatedAt": "2026-12-24T14:15:16.571Z",
+      "commit": "c93be7228b10ef4d61638164a3257b9359b21372",
+      "citations": 30,
+      "references": 23,
+      "totalMs": 143682,
+      "firstResultMs": 8046,
+      "requests": 1,
+      "finished": 30,
+      "failed": 0,
+      "failureCodes": {},
+      "judgeModels": {
+        "gemini-3.5-flash-lite": 24
+      },
+      "valid": true
+    },
+    {
+      "generatedAt": "2026-12-24T14:17:10.604Z",
+      "commit": "c93be7228b10ef4d61638164a3257b9359b21372",
+      "citations": 30,
+      "references": 23,
+      "totalMs": 110358,
+      "firstResultMs": 7042,
+      "requests": 1,
+      "finished": 30,
+      "failed": 0,
+      "failureCodes": {},
+      "judgeModels": {
+        "gemini-3.5-flash-lite": 24
+      },
+      "valid": true
+    },
+    {
+      "generatedAt": "2026-12-24T14:20:18.477Z",
+      "commit": "c93be7228b10ef4d61638164a3257b9359b21372",
+      "citations": 30,
+      "references": 23,
+      "totalMs": 115448,
+      "firstResultMs": 16881,
+      "requests": 1,
+      "finished": 30,
+      "failed": 0,
+      "failureCodes": {},
+      "judgeModels": {
+        "gemini-3.5-flash-lite": 24
+      },
+      "valid": true
+    }
+  ]
+}
