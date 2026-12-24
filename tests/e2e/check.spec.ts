@@ -109,7 +109,7 @@ test("typed draft is parsed through /api/parse and shown in Review", async ({ pa
   await expect(page.getByRole("heading", { level: 1, name: "Review what we read" })).toBeVisible();
   await expect(page.getByText("Attention is all you need")).toBeVisible();
   await expect(page.getByText("[9] has no matching reference")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Engine not connected yet" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Check 1 citation" })).toBeDisabled();
   await expect(page.getByTestId("sample-fixture-label")).toHaveCount(0);
 });
 
@@ -133,7 +133,7 @@ test("F05 fallback lets the user paste a missing reference list", async ({ page 
 
   await expect(page.getByText("Attention is all you need")).toBeVisible();
   await expect(page.getByText("F05")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Engine not connected yet" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Check 1 citation" })).toBeDisabled();
 });
 
 test("input blocks empty and over-limit drafts in the browser", async ({ page }) => {

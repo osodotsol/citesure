@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Download, Pencil, Trash2 } from "lucide-react";
-import { CheckCard } from "@/components/check-card";
+import { AiNotice } from "@/components/ai-notice";
+import type { CheckActions } from "@/components/check-card";
+import { CheckList } from "@/components/check-list";
 import { ReferenceEditor } from "@/components/reference-editor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -25,6 +27,21 @@ import {
 } from "@/lib/presentation";
 import { buildMarkdownReport } from "@/lib/report";
 import { isSampleId, listSamples, loadSample, type SampleFixture } from "@/lib/samples";
+import {
+  buildRunRequest,
+  chooseCandidate,
+  createLiveRun,
+  finishedChecks,
+  idsForReference,
+  liveProgress,
+  liveRunReducer,
+  planChecks,
+  retryableIds,
+  unfinishedIds,
+  type LiveRun,
+  type LiveRunAction,
+} from "@/lib/session/live-run";
+import { runLiveChecks } from "@/lib/session/run-client";
 import { cn } from "@/lib/utils";
 
 type Step = "input" | "review" | "running" | "results";
@@ -37,6 +54,9 @@ type WorkspaceState = {
   parsing: boolean;
   revealedCount: number;
   cancelled: boolean;
+  /** The real run for a pasted draft; samples replay a file instead. */
+  live: LiveRun | null;
+  noticeAccepted: boolean;
   inputError: string | null;
   inputNotice: string | null;
 };
@@ -50,6 +70,8 @@ function emptyState(): WorkspaceState {
     parsing: false,
     revealedCount: 0,
     cancelled: false,
+    live: null,
+    noticeAccepted: false,
     inputError: null,
     inputNotice: null,
   };
@@ -85,21 +107,6 @@ function SampleBanner({ name }: { name: string }) {
   );
 }
 
-function findClaim(parse: ParseResult, check: Check) {
-  return parse.claims.find((claim) => claim.id === check.claimId);
-}
-
-function findCitation(parse: ParseResult, check: Check) {
-  return parse.citations.find(
-    (citation) =>
-      citation.claimId === check.claimId && citation.referenceIds.includes(check.referenceId),
-  );
-}
-
-function findReference(parse: ParseResult, check: Check) {
-  return parse.references.find((reference) => reference.id === check.referenceId);
-}
-
 const inputClass =
   "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30";
 
@@ -115,6 +122,10 @@ export function CheckWorkspace() {
   const [resultsNotice, setResultsNotice] = useState<string | null>(null);
   const [fallbackList, setFallbackList] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const runRef = useRef<AbortController | null>(null);
+
+  // Leaving the page cancels the run, so no more text is sent.
+  useEffect(() => () => runRef.current?.abort(), []);
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -145,9 +156,79 @@ export function CheckWorkspace() {
 
   const sample = state.sample;
   const parse = state.parse ?? sample?.parse ?? null;
-  const revealed = sample ? sample.checks.slice(0, state.revealedCount) : [];
-  const total = sample?.checks.length ?? 0;
-  const progress = runProgress(revealed, total);
+  const live = state.live;
+  const revealed = sample
+    ? sample.checks.slice(0, state.revealedCount)
+    : live
+      ? finishedChecks(live)
+      : [];
+  const total = sample?.checks.length ?? live?.items.length ?? 0;
+  const progress = live ? liveProgress(live) : runProgress(revealed, total);
+  const liveRunning = live?.status === "running";
+  const unfinished = live ? unfinishedIds(live) : [];
+  const retryable = live ? retryableIds(live) : [];
+  const plannedChecks = sample ? sample.checks.length : parse ? planChecks(parse).length : 0;
+  const stopped = sample ? state.cancelled : live?.status === "cancelled";
+
+  /** Start real checks. `from` and `runParse` are passed in because state updates later. */
+  function launch(
+    from: LiveRun,
+    runParse: ParseResult,
+    ids: string[],
+    options: { discard?: boolean; showRunning?: boolean } = {},
+  ) {
+    if (ids.length === 0) return;
+    runRef.current?.abort();
+    const controller = new AbortController();
+    runRef.current = controller;
+    const started = liveRunReducer(from, { type: "start", ids, discard: options.discard });
+    setResultsNotice(null);
+    setState((previous) => ({
+      ...previous,
+      parse: runParse,
+      live: started,
+      step: options.showRunning ? "running" : previous.step,
+    }));
+    const dispatch = (action: LiveRunAction) => {
+      // A run that was replaced or cleared must not touch the new session.
+      if (runRef.current !== controller) return;
+      setState((previous) =>
+        previous.live
+          ? {
+              ...previous,
+              live: liveRunReducer(previous.live, action),
+              step: action.type === "finish" && previous.step === "running" ? "results" : previous.step,
+            }
+          : previous,
+      );
+    };
+    void runLiveChecks({
+      items: from.items.filter((item) => ids.includes(item.id)),
+      buildRequest: (items) => buildRunRequest(runParse, items),
+      dispatch,
+      signal: controller.signal,
+    });
+  }
+
+  function stopSession() {
+    runRef.current?.abort();
+    runRef.current = null;
+  }
+
+  function actionsFor(check: Check): CheckActions {
+    return {
+      disabled: liveRunning,
+      running: Boolean(live && check.id in live.pending),
+      onRecheck: () => {
+        if (live && parse) launch(live, parse, [check.id]);
+      },
+      onChoose: (candidateId) => {
+        if (!live || !parse) return;
+        const chosen = chooseCandidate(live, check.referenceId, candidateId);
+        launch(chosen, parse, idsForReference(live, check.referenceId), { discard: true });
+      },
+    };
+  }
 
   function resetFilters() {
     setAttentionFilter("all");
@@ -160,6 +241,7 @@ export function CheckWorkspace() {
 
   function loadSampleIntoWorkspace(id: "transformer" | "retrieval") {
     const loaded = loadSample(id);
+    stopSession();
     resetFilters();
     setState({
       ...emptyState(),
@@ -204,7 +286,7 @@ export function CheckWorkspace() {
       const response = await fetch("/api/parse", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, aiNoticeAccepted: state.noticeAccepted }),
       });
       const payload: unknown = await response.json().catch(() => null);
       if (!response.ok) {
@@ -244,6 +326,7 @@ export function CheckWorkspace() {
               ...previous,
               step: "review",
               sample: null,
+              live: null,
               parse: parsed.data,
               parsing: false,
               inputError: null,
@@ -279,6 +362,12 @@ export function CheckWorkspace() {
 
   function startRun() {
     resetFilters();
+    if (!sample) {
+      if (!parse || !state.noticeAccepted) return;
+      const run = createLiveRun(parse);
+      launch(run, parse, run.items.map((item) => item.id), { showRunning: true });
+      return;
+    }
     setState((previous) => ({
       ...previous,
       step: "running",
@@ -288,50 +377,71 @@ export function CheckWorkspace() {
   }
 
   function cancelRun() {
+    if (!sample) {
+      // The run reports back with `finish`, which keeps the finished cards.
+      runRef.current?.abort();
+      return;
+    }
     setState((previous) =>
       previous.step === "running" ? { ...previous, step: "results", cancelled: true } : previous,
     );
   }
 
   function resumeRun() {
+    if (live && parse) {
+      launch(live, parse, unfinished, { showRunning: true });
+      return;
+    }
     setState((previous) => ({ ...previous, step: "running", cancelled: false }));
   }
 
   function clearSession() {
+    stopSession();
     resetFilters();
     setState(emptyState());
   }
 
   function updateReference(referenceId: string, patch: Partial<Reference>) {
-    setState((previous) => {
-      const patchParse = (source: ParseResult): ParseResult => ({
-        ...source,
-        references: source.references.map((reference) =>
-          reference.id === referenceId ? { ...reference, ...patch } : reference,
-        ),
-      });
-      return {
-        ...previous,
-        parse: previous.parse ? patchParse(previous.parse) : previous.parse,
-        sample: previous.sample
-          ? { ...previous.sample, parse: patchParse(previous.sample.parse) }
-          : null,
-      };
+    const patchParse = (source: ParseResult): ParseResult => ({
+      ...source,
+      references: source.references.map((reference) =>
+        reference.id === referenceId ? { ...reference, ...patch } : reference,
+      ),
+      issues: patch.readable
+        ? source.issues.filter((issue) => issue.code !== "F07" || issue.referenceId !== referenceId)
+        : source.issues,
     });
+    if (live && parse) {
+      // An edit replaces any earlier choice, and affects every check of this reference (R8).
+      launch(
+        chooseCandidate(live, referenceId, undefined),
+        patchParse(parse),
+        idsForReference(live, referenceId),
+        { discard: true },
+      );
+      return;
+    }
+    setState((previous) => ({
+      ...previous,
+      parse: previous.parse ? patchParse(previous.parse) : previous.parse,
+      sample: previous.sample
+        ? { ...previous.sample, parse: patchParse(previous.sample.parse) }
+        : null,
+    }));
   }
 
   function exportReport() {
-    if (!sample) return;
+    if (!parse) return;
     try {
-      const markdown = buildMarkdownReport(sample.parse, revealed, {
-        label: sample.label,
+      const markdown = buildMarkdownReport(parse, revealed, {
+        label: sample?.label,
         generatedAt: new Date().toISOString(),
       });
       const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `citesure-${sample.id}-report.md`;
+      link.download = sample ? `citesure-${sample.id}-report.md` : "citesure-report.md";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -366,8 +476,8 @@ export function CheckWorkspace() {
         {state.step === "input" && (
           <div className="max-w-3xl space-y-5">
             <p className="text-muted-foreground">
-              Paste your draft, including the reference list. We read it in your browser first and show
-              what we understood before anything is checked.
+              Paste your draft, including the reference list. We show what we understood before anything
+              is checked.
             </p>
             <Card>
               <CardContent className="space-y-3 pt-5 sm:pt-6">
@@ -435,10 +545,10 @@ export function CheckWorkspace() {
               </div>
             </div>
 
-            <p className="max-w-2xl text-sm text-muted-foreground">
-              When you check a draft, the citing sentences and reference entries are sent to Google’s
-              Gemini API for claim-support assessment. Nothing about your draft is stored by us.
-            </p>
+            <AiNotice
+              accepted={state.noticeAccepted}
+              onChange={(noticeAccepted) => setState((previous) => ({ ...previous, noticeAccepted }))}
+            />
           </div>
         )}
 
@@ -522,9 +632,7 @@ export function CheckWorkspace() {
                           onSave={(patch) => {
                             updateReference(reference.id, patch);
                             setEditingRefId(null);
-                            setReviewNotice(
-                              "Reference updated in this session. Recheck runs when the engine is connected.",
-                            );
+                            setReviewNotice("Reference updated.");
                           }}
                           onCancel={() => setEditingRefId(null)}
                         />
@@ -592,16 +700,22 @@ export function CheckWorkspace() {
               )}
             </section>
 
+            {!sample && (
+              <AiNotice
+                accepted={state.noticeAccepted}
+                onChange={(noticeAccepted) => setState((previous) => ({ ...previous, noticeAccepted }))}
+              />
+            )}
+
             <div className="flex flex-wrap items-center gap-3">
-              {sample ? (
-                <Button type="button" size="lg" onClick={startRun}>
-                  Check {sample.checks.length} citations
-                </Button>
-              ) : (
-                <Button type="button" size="lg" disabled>
-                  Engine not connected yet
-                </Button>
-              )}
+              <Button
+                type="button"
+                size="lg"
+                disabled={plannedChecks === 0 || (!sample && !state.noticeAccepted)}
+                onClick={startRun}
+              >
+                Check {plannedChecks} {plannedChecks === 1 ? "citation" : "citations"}
+              </Button>
               <Button
                 type="button"
                 variant="ghost"
@@ -613,16 +727,15 @@ export function CheckWorkspace() {
                 Back to edit
               </Button>
             </div>
-            {!sample && (
+            {plannedChecks === 0 && (
               <p className="text-sm text-muted-foreground">
-                The check engine is not connected yet. Your parsed references and warnings are ready to
-                review.
+                No citation in the text matches a reference, so there is nothing to check.
               </p>
             )}
           </div>
         )}
 
-        {state.step === "running" && sample && (
+        {state.step === "running" && parse && (sample || live) && (
           <div className="space-y-6">
             <p className="max-w-3xl text-muted-foreground">
               Cards appear as each check finishes. You can cancel and keep the cards that are already
@@ -647,26 +760,29 @@ export function CheckWorkspace() {
               </CardContent>
             </Card>
 
+            {live?.reconnecting && (
+              <p role="status" className="text-sm text-muted-foreground">
+                Reconnecting…
+              </p>
+            )}
+
             {revealed.length === 0 ? (
               <p className="text-sm text-muted-foreground">Waiting for the first card…</p>
             ) : (
               <div className="space-y-5">
-                {revealed.map((check) => (
-                  <CheckCard
-                    key={check.id}
-                    check={check}
-                    claim={findClaim(sample.parse, check)}
-                    citation={findCitation(sample.parse, check)}
-                    reference={findReference(sample.parse, check)}
-                    onEditReference={updateReference}
-                  />
-                ))}
+                <CheckList
+                  parse={parse}
+                  checks={live ? Object.values(live.checks) : revealed}
+                  onEditReference={updateReference}
+                  actionsFor={live ? actionsFor : undefined}
+                  changedFrom={live?.changedFrom}
+                />
               </div>
             )}
           </div>
         )}
 
-        {state.step === "results" && sample && (
+        {state.step === "results" && parse && (sample || live) && (
           <div className="space-y-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <p className="max-w-3xl text-muted-foreground">
@@ -685,13 +801,36 @@ export function CheckWorkspace() {
               </div>
             </div>
 
-            {state.cancelled && revealed.length < total && (
+            {live && liveRunning && (
               <div
                 role="status"
                 className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm"
               >
                 <span>
-                  Stopped: {revealed.length} of {total} checked. Finished cards are kept.
+                  {live.reconnecting
+                    ? "Reconnecting…"
+                    : `Checking ${Object.keys(live.pending).length} again…`}
+                </span>
+                <Button type="button" size="sm" variant="outline" onClick={cancelRun}>
+                  Cancel
+                </Button>
+              </div>
+            )}
+
+            {live?.error && (
+              <p role="alert" className="text-sm text-destructive">
+                {live.error}
+              </p>
+            )}
+
+            {!liveRunning && revealed.length < total && (
+              <div
+                role="status"
+                className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm"
+              >
+                <span>
+                  {stopped ? "Stopped" : "Not finished"}: {revealed.length} of {total} checked. Finished
+                  cards are kept.
                 </span>
                 <Button type="button" size="sm" variant="outline" onClick={resumeRun}>
                   Resume remaining
@@ -699,36 +838,34 @@ export function CheckWorkspace() {
               </div>
             )}
 
-            {sample.run.partial && !state.cancelled && countAttention(revealed, "couldnt_check") > 0 && (
-              <div
-                role="status"
-                className="flex flex-wrap items-center gap-3 rounded-lg border border-couldnt-border bg-card px-4 py-3 text-sm"
-              >
-                <span>
-                  {countAttention(revealed, "couldnt_check")} of {revealed.length} couldn’t be checked.
-                </span>
-                {countRetryable(revealed) > 0 && (
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    onClick={() =>
-                      setResultsNotice(
-                        `Retry will re-run the ${countRetryable(revealed)} ${
-                          countRetryable(revealed) === 1 ? "check" : "checks"
-                        } that can be retried once the engine is connected.`,
-                      )
-                    }
-                  >
-                    Retry those
-                  </Button>
-                )}
-              </div>
-            )}
+            {(sample ? sample.run.partial && !state.cancelled : !liveRunning) &&
+              countAttention(revealed, "couldnt_check") > 0 && (
+                <div
+                  role="status"
+                  className="flex flex-wrap items-center gap-3 rounded-lg border border-couldnt-border bg-card px-4 py-3 text-sm"
+                >
+                  <span>
+                    {countAttention(revealed, "couldnt_check")} of {revealed.length} couldn’t be checked.
+                  </span>
+                  {countRetryable(revealed) > 0 && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        if (live) launch(live, parse, retryable, { showRunning: true });
+                        else setResultsNotice("This is a sample. Paste your own draft to run real checks.");
+                      }}
+                    >
+                      Retry those
+                    </Button>
+                  )}
+                </div>
+              )}
 
-            <p className="text-base">{summarizeChecks(sample.parse, revealed)}</p>
+            <p className="text-base">{summarizeChecks(parse, revealed)}</p>
 
-            {sample.parse.issues
+            {parse.issues
               .filter((issue) => issue.code === "F06")
               .map((issue, index) => (
                 <p key={index} className="text-sm text-muted-foreground">
@@ -796,16 +933,14 @@ export function CheckWorkspace() {
               }
               return (
                 <div className="space-y-5" data-testid="results-list">
-                  {visible.map((check) => (
-                    <CheckCard
-                      key={check.id}
-                      check={check}
-                      claim={findClaim(sample.parse, check)}
-                      citation={findCitation(sample.parse, check)}
-                      reference={findReference(sample.parse, check)}
-                      onEditReference={updateReference}
-                    />
-                  ))}
+                  <CheckList
+                    parse={parse}
+                    checks={visible}
+                    allChecks={revealed}
+                    onEditReference={updateReference}
+                    actionsFor={live ? actionsFor : undefined}
+                    changedFrom={live?.changedFrom}
+                  />
                 </div>
               );
             })()}

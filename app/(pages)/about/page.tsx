@@ -78,12 +78,12 @@ export default function AboutPage() {
           <Card>
             <CardContent className="space-y-2 pt-5 text-sm text-muted-foreground sm:pt-6">
               <p>
-                When you check a draft, the citing sentences and reference entries are sent to Google’s
-                Gemini API for claim-support assessment.
+                When you check a draft, the citing sentences are sent to Google’s Gemini free tier, where
+                Google may use them to improve its products and people may read them. A reference entry is
+                sent there only if our own code can’t read it. We ask before anything is sent.
               </p>
               <p>
                 Reference metadata is looked up through OpenAlex, Crossref, Semantic Scholar and arXiv.
-                Nothing about your draft is stored by us.
               </p>
             </CardContent>
           </Card>
@@ -119,9 +119,6 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <p className="text-sm text-muted-foreground">
-          This build shows sample fixtures only; no draft is sent and no live provider is called.
-        </p>
       </div>
     </main>
   );

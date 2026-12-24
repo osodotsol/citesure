@@ -48,6 +48,7 @@ export function buildMarkdownReport(
     lines.push(row("Found", found.value, found.detail));
     lines.push(row("Details", details.value, details.detail));
     lines.push(row("Supported", support.value, support.detail));
+    if (check.judgeModel) lines.push(row("Judged by", check.judgeModel));
     for (const passage of check.passages) {
       lines.push(
         row(

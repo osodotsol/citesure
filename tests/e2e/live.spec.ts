@@ -1,0 +1,182 @@
+import fs from "node:fs";
+import path from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+
+/** Mocked live mode: the real page and parser, with a hand-driven /api/runs stream. */
+type MockRun = { body: { checks: { id: string; claimId: string; referenceId: string; chosenCandidateId?: string }[]; aiNoticeAccepted: boolean }; aborted: boolean };
+type MockWindow = Window & {
+  mockRuns: (MockRun & { send: (event: unknown) => void; close: () => void })[];
+};
+
+const fixture = (name: string) =>
+  JSON.parse(fs.readFileSync(path.join("tests", "fixtures", "valid", `${name}.json`), "utf8"));
+const looksFine = { ...fixture("check-looks-fine") };
+looksFine.judgeModel = looksFine.support.model;
+const notConfirmed = fixture("check-review-not-confirmed");
+const ambiguous = fixture("check-review-ambiguous");
+const lookupFailed = fixture("check-couldnt-check-lookup-failed");
+
+const DRAFT = [
+  "Transformers replace recurrence with self-attention [1].",
+  "Pre-training improves many language tasks [1, 2].",
+  "",
+  "References",
+  "",
+  "[1] Vaswani, A., Shazeer, N., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.",
+  "[2] Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT. arXiv:1810.04805.",
+].join("\n");
+
+async function openReview(page: Page) {
+  await page.addInitScript(() => {
+    const target = window as unknown as MockWindow;
+    target.mockRuns = [];
+    const realFetch = window.fetch.bind(window);
+    window.fetch = async (input, init) => {
+      if (input !== "/api/runs") return realFetch(input, init);
+      const encoder = new TextEncoder();
+      let controller!: ReadableStreamDefaultController<Uint8Array>;
+      const stream = new ReadableStream<Uint8Array>({ start: (value) => void (controller = value) });
+      const run = {
+        body: JSON.parse(String(init?.body)),
+        aborted: false,
+        send: (event: unknown) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`)),
+        close: () => controller.close(),
+      };
+      init?.signal?.addEventListener("abort", () => {
+        run.aborted = true;
+        controller.error(new DOMException("Aborted", "AbortError"));
+      });
+      target.mockRuns.push(run);
+      return new Response(stream, { status: 200 });
+    };
+  });
+  await page.goto("/check");
+  await page.getByLabel("Paste your draft, including the reference list.").fill(DRAFT);
+  await page.getByRole("button", { name: "Read my references" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Review what we read" })).toBeVisible();
+}
+async function startRun(page: Page) {
+  await openReview(page);
+  await page.getByLabel("I understand, and my draft is not confidential").check();
+  await page.getByRole("button", { name: "Check 3 citations" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Checking citations" })).toBeVisible();
+}
+const runs = (page: Page): Promise<MockRun[]> =>
+  page.evaluate(() => (window as unknown as MockWindow).mockRuns.map(({ body, aborted }) => ({ body, aborted })));
+async function send(page: Page, run: number, event: unknown) {
+  await expect.poll(async () => (await runs(page)).length).toBeGreaterThan(run);
+  await page.evaluate(([index, value]) => (window as unknown as MockWindow).mockRuns[index as number].send(value), [run, event]);
+}
+const close = (page: Page, run: number) =>
+  page.evaluate((index) => (window as unknown as MockWindow).mockRuns[index].close(), run);
+/** Answer check `id` with a fixture's result. */
+async function answer(page: Page, run: number, id: string, check: object) {
+  await expect.poll(async () => (await runs(page)).length).toBeGreaterThan(run);
+  const item = (await runs(page))[run].body.checks.find((candidate) => candidate.id === id)!;
+  await send(page, run, { type: "check_done", check: { ...check, id, claimId: item.claimId, referenceId: item.referenceId } });
+}
+const runDone = {
+  type: "run_done",
+  summary: {
+    total: 3, durationMs: 1, partial: false,
+    byAttention: { needs_attention: 0, couldnt_check: 0, review: 0, looks_fine: 3 },
+    byIdentity: { found: 3, ambiguous: 0, not_found: 0, lookup_failed: 0, not_checked: 0 },
+  },
+};
+
+test("nothing can run until the Gemini notice is accepted", async ({ page }) => {
+  await openReview(page);
+  await expect(page.getByText("where Google may use them to improve")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Check 3 citations" })).toBeDisabled();
+  expect(await runs(page)).toEqual([]);
+  await page.getByLabel("I understand, and my draft is not confidential").check();
+  await expect(page.getByRole("button", { name: "Check 3 citations" })).toBeEnabled();
+});
+
+test("live run streams cards, groups references, names the judge and stores nothing", async ({ page }) => {
+  await startRun(page);
+  await expect(page.getByTestId("sample-fixture-label")).toHaveCount(0);
+  expect((await runs(page))[0].body.aiNoticeAccepted).toBe(true);
+  await send(page, 0, { type: "run_started", runId: "run_1", total: 3 });
+  await expect(page.getByText("Checking claims (0/3)")).toBeVisible();
+  await answer(page, 0, "chk_1", looksFine);
+  await expect(page.getByTestId("check-card-chk_1")).toBeVisible();
+  await expect(page.getByText("Checking claims (1/3)")).toBeVisible();
+
+  await answer(page, 0, "chk_2", notConfirmed);
+  await expect(page.getByText("1 of 2 references checked so far.")).toBeVisible();
+  await answer(page, 0, "chk_3", notConfirmed);
+  await send(page, 0, runDone);
+  await expect(page.getByRole("heading", { level: 1, name: "Results" })).toBeVisible();
+
+  const group = page.getByTestId("claim-group-clm_2");
+  await expect(group.locator('[data-testid^="check-card-"]')).toHaveCount(2);
+  await expect(group.getByText("None of these references backs this sentence")).toBeVisible();
+  const card = page.getByTestId("check-card-chk_1");
+  await card.locator("summary").click();
+  await expect(card.getByText(`Judged by ${looksFine.support.model}`)).toBeVisible();
+
+  const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie);
+  expect(stored).not.toMatch(/Transformers|Vaswani|Pre-training/u);
+});
+
+test("cancel keeps finished cards and resume sends only the rest", async ({ page }) => {
+  await startRun(page);
+  await answer(page, 0, "chk_1", looksFine);
+  await expect(page.getByTestId("check-card-chk_1")).toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByText("Stopped: 1 of 3 checked.")).toBeVisible();
+  expect((await runs(page))[0].aborted).toBe(true);
+
+  await page.getByRole("button", { name: "Resume remaining" }).click();
+  await answer(page, 1, "chk_2", looksFine);
+  expect((await runs(page))[1].body.checks.map((check) => check.id)).toEqual(["chk_2", "chk_3"]);
+  await answer(page, 1, "chk_3", looksFine);
+  await send(page, 1, runDone);
+  await expect(page.getByRole("heading", { level: 1, name: "Results" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Resume remaining" })).toHaveCount(0);
+});
+
+test("a dropped connection continues once with the unfinished checks", async ({ page }) => {
+  await startRun(page);
+  await answer(page, 0, "chk_2", looksFine);
+  await close(page, 0);
+  await answer(page, 1, "chk_1", looksFine);
+  expect((await runs(page))[1].body.checks.map((check) => check.id)).toEqual(["chk_1", "chk_3"]);
+  await close(page, 1);
+  await expect(page.getByText("The connection dropped. Results so far are kept.")).toBeVisible();
+  await expect(page.getByText("Not finished: 2 of 3 checked.")).toBeVisible();
+  expect(await runs(page)).toHaveLength(2);
+});
+
+test("retry, recheck and choose match rerun only the checks they affect", async ({ page }) => {
+  await startRun(page);
+  await answer(page, 0, "chk_1", ambiguous);
+  await answer(page, 0, "chk_2", ambiguous);
+  await answer(page, 0, "chk_3", lookupFailed);
+  await send(page, 0, runDone);
+
+  // Retry one failed check.
+  const failed = page.getByTestId("check-card-chk_3");
+  await failed.getByRole("button", { name: "Retry", exact: true }).click();
+  await answer(page, 1, "chk_3", looksFine);
+  await send(page, 1, runDone);
+  expect((await runs(page))[1].body.checks.map((check) => check.id)).toEqual(["chk_3"]);
+  await expect(failed).toHaveAttribute("data-attention", "looks_fine");
+
+  // Recheck gives another result: the card says so (F19).
+  await failed.getByRole("button", { name: "Recheck" }).click();
+  await answer(page, 2, "chk_3", notConfirmed);
+  await send(page, 2, runDone);
+  await expect(failed.getByText("Result changed on recheck.")).toBeVisible();
+
+  // Choosing a paper applies to both sentences that cite reference 1 (R8).
+  const first = page.getByTestId("check-card-chk_1");
+  await first.getByRole("button", { name: "Choose match" }).click();
+  await first.getByRole("button", { name: "Choose this match" }).first().click();
+  await expect.poll(async () => (await runs(page)).length).toBe(4);
+  expect((await runs(page))[3].body.checks).toMatchObject([
+    { id: "chk_1", chosenCandidateId: ambiguous.candidates[0].id },
+    { id: "chk_2", chosenCandidateId: ambiguous.candidates[0].id },
+  ]);
+});

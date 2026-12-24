@@ -94,12 +94,29 @@ function RecordSummary({ record }: { record: SourceRecord }) {
   );
 }
 
+/** What a card can do in a real run. */
+export type CheckActions = {
+  /** A run is in progress, so nothing new can start. */
+  disabled: boolean;
+  /** This check is part of that run. */
+  running: boolean;
+  onRecheck: () => void;
+  onChoose: (candidateId: string) => void;
+};
+
+const SAMPLE_NOTICE = "This is a sample. Paste your own draft to run real checks.";
+
 type CheckCardProps = {
   check: CheckModel;
   claim?: Claim;
   citation?: Citation;
   reference?: Reference;
   preview?: boolean;
+  /** Inside a card that already shows the sentence (R7). */
+  grouped?: boolean;
+  actions?: CheckActions;
+  /** The earlier result, when a recheck gave a different one (F19). */
+  changedFrom?: CheckModel;
   onEditReference?: (referenceId: string, patch: Partial<Reference>) => void;
 };
 
@@ -114,6 +131,9 @@ export function CheckCard({
   citation,
   reference,
   preview = false,
+  grouped = false,
+  actions,
+  changedFrom,
   onEditReference,
 }: CheckCardProps) {
   const [reviewed, setReviewed] = useState(false);
@@ -131,16 +151,15 @@ export function CheckCard({
 
   function chooseCandidate(record: SourceRecord) {
     setChosenCandidateId(record.id);
-    setNotice(
-      `Chosen match: ${record.title}${record.venue ? ` (${record.venue})` : ""}. Recheck runs when the engine is connected.`,
-    );
+    if (actions) actions.onChoose(record.id);
+    else setNotice(SAMPLE_NOTICE);
   }
 
   function saveReference(patch: Partial<Reference>) {
     if (!reference) return;
     onEditReference?.(reference.id, patch);
     setEditing(false);
-    setNotice("Reference updated in this session. Recheck runs when the engine is connected.");
+    if (!actions) setNotice(SAMPLE_NOTICE);
   }
 
   return (
@@ -159,9 +178,21 @@ export function CheckCard({
           </span>
         </div>
         <p className="text-sm text-foreground/90">{attentionReason(check)}</p>
+        {changedFrom && (
+          <p className="text-sm text-muted-foreground">
+            Result changed on recheck. Before: {formatFound(changedFrom).value} ·{" "}
+            {formatDetails(changedFrom).value} · {formatSupport(changedFrom).value}
+          </p>
+        )}
+        {actions?.running && (
+          <p role="status" className="text-sm text-muted-foreground">
+            Checking again…
+          </p>
+        )}
       </CardHeader>
 
       <CardContent className="space-y-4 pt-4">
+        {!grouped && (
         <div className="rounded-lg border border-border bg-background/60 px-4 py-3">
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             Your sentence
@@ -178,6 +209,7 @@ export function CheckCard({
             )}
           </p>
         </div>
+        )}
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="min-w-0">
@@ -280,6 +312,9 @@ export function CheckCard({
             />
           </summary>
           <div className="space-y-4 border-t border-border px-4 py-4">
+            {check.judgeModel && (
+              <p className="text-xs text-muted-foreground">Judged by {check.judgeModel}</p>
+            )}
             {check.passages.length === 0 ? (
               <p className="text-sm text-muted-foreground">No source text was available to show.</p>
             ) : (
@@ -336,7 +371,8 @@ export function CheckCard({
               {canRetry(check) && (
                 <Button
                   size="sm"
-                  onClick={() => setNotice("Retry will re-run this check once the engine is connected.")}
+                  disabled={actions?.disabled}
+                  onClick={() => (actions ? actions.onRecheck() : setNotice(SAMPLE_NOTICE))}
                 >
                   <RefreshCw aria-hidden="true" />
                   Retry
@@ -345,7 +381,8 @@ export function CheckCard({
               <Button
                 size="sm"
                 variant="outline"
-                onClick={() => setNotice("Recheck will run once the engine is connected.")}
+                disabled={actions?.disabled}
+                onClick={() => (actions ? actions.onRecheck() : setNotice(SAMPLE_NOTICE))}
               >
                 <RotateCcw aria-hidden="true" />
                 Recheck
@@ -353,7 +390,7 @@ export function CheckCard({
               <Button
                 size="sm"
                 variant="outline"
-                disabled={!reference}
+                disabled={!reference || actions?.disabled}
                 aria-expanded={editing}
                 onClick={() => setEditing((value) => !value)}
               >
@@ -417,6 +454,7 @@ export function CheckCard({
                           size="sm"
                           variant={chosen ? "default" : "outline"}
                           aria-pressed={chosen}
+                          disabled={actions?.disabled}
                           onClick={() => chooseCandidate(candidate)}
                         >
                           {chosen ? "Chosen" : "Choose this match"}

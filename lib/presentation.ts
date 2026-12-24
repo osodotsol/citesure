@@ -294,8 +294,11 @@ export function sortChecks(checks: Check[]): Check[] {
 }
 
 export function summarizeChecks(parse: ParseResult, checks: Check[]): string {
+  // Checks that share a reference share its lookup (R8), so papers are counted once.
   const countIdentity = (identity: Identity) =>
-    checks.filter((check) => check.identity === identity).length;
+    new Set(checks.filter((check) => check.identity === identity).map((check) => check.referenceId)).size;
+  const cited = new Set(parse.citations.flatMap((citation) => citation.referenceIds));
+  const uncited = parse.references.filter((reference) => !cited.has(reference.id)).length;
   const found = countIdentity("found");
   const notFound = countIdentity("not_found");
   const ambiguous = countIdentity("ambiguous");
@@ -307,6 +310,7 @@ export function summarizeChecks(parse: ParseResult, checks: Check[]): string {
   } a choice`;
   if (lookupFailed > 0) referencePart += `, ${lookupFailed} couldn’t be looked up`;
   if (notChecked > 0) referencePart += `, ${notChecked} not checked`;
+  if (uncited > 0) referencePart += `, ${uncited} never cited in the text`;
 
   const countAttention = (attention: Attention) =>
     checks.filter((check) => check.attention === attention).length;

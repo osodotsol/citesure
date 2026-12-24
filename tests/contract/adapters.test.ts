@@ -470,7 +470,7 @@ describe("provider retry, backoff and queue infrastructure", () => {
       { crossref: 2 },
     );
     const results = await Promise.all(
-      Array.from({ length: 4 }, () => lookupCrossref(reference, context({ pacer, attempts: 1 }))),
+      Array.from({ length: 4 }, () => lookupCrossref(reference, context({ pacer, attempts: 1, timeoutMs: 5_000 }))),
     );
     expect(results.every((result) => result.status === "matched")).toBe(true);
     expect(maxActive).toBeLessThanOrEqual(2);

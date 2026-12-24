@@ -15,8 +15,8 @@ type ReferenceEditorProps = {
 };
 
 /**
- * Inline editor for one reference. UI only in M1: saving updates browser
- * state; the recheck runs once the engine is connected.
+ * Inline editor for one reference. Saving updates browser state; the workspace
+ * decides whether to recheck.
  */
 export function ReferenceEditor({ reference, idPrefix, onSave, onCancel }: ReferenceEditorProps) {
   const [title, setTitle] = useState(reference.title ?? "");
@@ -47,6 +47,7 @@ export function ReferenceEditor({ reference, idPrefix, onSave, onCancel }: Refer
       year: parsedYear,
       venue: venue.trim() || undefined,
       parsedBy: "user",
+      readable: title.trim() !== "",
     });
   }
 
