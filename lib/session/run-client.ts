@@ -14,7 +14,7 @@ export type RunClientOptions = {
   reconnectDelayMs?: number;
 };
 
-type Ending = { kind: "done" } | { kind: "dropped" } | { kind: "failed"; message: string };
+type Ending = { kind: "done" } | { kind: "paused" } | { kind: "dropped" } | { kind: "failed"; message: string };
 
 const SERVER_ERROR = "Something broke on our side; results so far are kept.";
 
@@ -26,8 +26,9 @@ async function errorMessage(response: Response): Promise<string> {
 
 /**
  * Run these checks and dispatch what happens. If the connection drops, the
- * unfinished checks are sent again once (F23); finished ones never are. Always
- * dispatches `finish`, so no check is left in progress.
+ * unfinished checks are sent again once (F23); finished ones never are. A run
+ * the server paused at its time limit continues at once, as often as needed.
+ * Always dispatches `finish`, so no check is left in progress.
  */
 export async function runLiveChecks(options: RunClientOptions): Promise<void> {
   const { buildRequest, dispatch, signal, fetchImpl = fetch } = options;
@@ -58,6 +59,7 @@ export async function runLiveChecks(options: RunClientOptions): Promise<void> {
         }
         dispatch({ type: "event", event });
         if (event.type === "run_done") return { kind: "done" };
+        if (event.type === "paused") return { kind: "paused" };
         if (event.type === "run_error") return { kind: "failed", message: event.message };
       }
     } catch {

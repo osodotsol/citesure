@@ -20,6 +20,9 @@ import { createJudgeBatcher } from "./batcher";
 
 export const MAX_CONCURRENT_CHECKS = 3;
 
+/** A run stops itself here, 30 s before the route's 300 s limit would cut it off. */
+export const RUN_TIME_LIMIT_MS = 270_000;
+
 /** The pipeline stages, passed in so the run logic can be tested without a network. */
 export type RunDeps = {
   resolve: (reference: Reference, chosenCandidateId?: string) => Promise<ResolveResult>;
@@ -34,6 +37,8 @@ export type RunOptions = {
   deps: RunDeps;
   emit: (event: RunEvent) => void;
   signal?: AbortSignal;
+  /** Stop and emit "paused" after this long. Left out, the run has no limit. */
+  timeLimitMs?: number;
 };
 
 function queuedCheck(item: RunCheck): Check {
@@ -72,6 +77,9 @@ export function summarizeRun(checks: Check[], total: number, durationMs: number)
  * abstract (R8); support is judged for each claim separately (R7). After
  * `signal` fires nothing more is emitted. An unexpected error in one check does
  * not stop the others: the run then ends with run_error instead of run_done.
+ * At `timeLimitMs` the run ends with paused, which lists every check without a
+ * result, including those under way. The caller must then cancel the work its
+ * `deps` still have open.
  */
 export async function runChecks(request: RunRequest, options: RunOptions): Promise<void> {
   const { runId, deps, signal } = options;
@@ -80,9 +88,11 @@ export async function runChecks(request: RunRequest, options: RunOptions): Promi
   const references = new Map(request.references.map((reference) => [reference.id, reference]));
   const finished: Check[] = [];
   let crashed = false;
+  let paused = false;
+  const stopped = () => paused || Boolean(signal?.aborted);
 
   const emit = (event: RunEvent) => {
-    if (!signal?.aborted) options.emit(event);
+    if (!stopped()) options.emit(event);
   };
   const log = (event: Pick<ProcessingEvent, "stage" | "outcome" | "ms" | "checkId" | "code">) =>
     deps.log?.({ at: new Date().toISOString(), runId, ...event });
@@ -117,6 +127,7 @@ export async function runChecks(request: RunRequest, options: RunOptions): Promi
     };
     const move = (to: CheckStage) => {
       signal?.throwIfAborted();
+      if (paused) throw new Error("paused");
       const transition = checkTransition(working, to);
       if (!transition.allowed) throw new Error(transition.code);
       working.stage = to;
@@ -186,17 +197,35 @@ export async function runChecks(request: RunRequest, options: RunOptions): Promi
   emit({ type: "run_started", runId, total: request.checks.length });
   const queue = [...request.checks];
   const worker = async () => {
-    for (let item = queue.shift(); item && !signal?.aborted; item = queue.shift()) {
+    for (let item = queue.shift(); item && !stopped(); item = queue.shift()) {
       try {
         await runCheck(item);
       } catch {
-        if (signal?.aborted) return;
+        if (stopped()) return;
         crashed = true;
         log({ stage: "run", outcome: "fail", checkId: item.id, ms: 0, code: "F22" });
       }
     }
   };
-  await Promise.all(Array.from({ length: MAX_CONCURRENT_CHECKS }, worker));
+  const work = Promise.all(Array.from({ length: MAX_CONCURRENT_CHECKS }, worker));
+  if (options.timeLimitMs === undefined) {
+    await work;
+  } else {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const limit = new Promise<"limit">((resolve) => {
+      timer = setTimeout(() => resolve("limit"), options.timeLimitMs);
+    });
+    const ended = await Promise.race([work, limit]);
+    clearTimeout(timer);
+    const done = new Set(finished.map((check) => check.id));
+    const unfinishedCheckIds = request.checks.map((check) => check.id).filter((id) => !done.has(id));
+    if (ended === "limit" && unfinishedCheckIds.length > 0) {
+      emit({ type: "paused", unfinishedCheckIds });
+      paused = true;
+      log({ stage: "run", outcome: "retry", ms: Date.now() - started, code: "PAUSED" });
+      return;
+    }
+  }
 
   if (crashed) {
     emit({

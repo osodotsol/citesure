@@ -58,6 +58,8 @@ export const RunEventSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("run_started"), runId: IdSchema, total: z.number().int().nonnegative() }),
   z.object({ type: z.literal("check_progress"), checkId: IdSchema, stage: CheckStageSchema }),
   z.object({ type: z.literal("check_done"), check: CheckSchema }),
+  /** The run stopped before the host's time limit; ask for these checks again. */
+  z.object({ type: z.literal("paused"), unfinishedCheckIds: z.array(IdSchema).min(1) }),
   z.object({ type: z.literal("run_done"), summary: RunSummarySchema }),
   z.object({ type: z.literal("run_error"), code: z.string(), message: z.string() }),
 ]);

@@ -1,9 +1,9 @@
 import { RunRequestSchema, type ProcessingEvent, type RunEvent } from "@/lib/model";
-import { runChecks } from "@/lib/run";
+import { runChecks, RUN_TIME_LIMIT_MS } from "@/lib/run";
 import { createLiveDeps } from "@/lib/run/live";
 import { encodeEvent } from "@/lib/run/ndjson";
 
-/** Seconds. The Hobby plan's limit; the browser continues a cut-off run (F23). */
+/** Seconds. The run pauses itself before this and the browser asks for the rest. */
 export const maxDuration = 300;
 
 /** A 60,000-character draft with every reference and claim fits well inside this. */
@@ -44,6 +44,8 @@ export async function POST(request: Request): Promise<Response> {
   const runId = `run_${crypto.randomUUID()}`;
   const cancel = new AbortController();
   const signal = AbortSignal.any([request.signal, cancel.signal]);
+  // Ends requests that a paused run left open.
+  const finished = new AbortController();
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
@@ -52,7 +54,12 @@ export async function POST(request: Request): Promise<Response> {
         runId,
         signal,
         emit,
-        deps: createLiveDeps({ runId, signal, log: logEvent }),
+        timeLimitMs: RUN_TIME_LIMIT_MS,
+        deps: createLiveDeps({
+          runId,
+          signal: AbortSignal.any([signal, finished.signal]),
+          log: logEvent,
+        }),
       })
         .catch(() => {
           if (signal.aborted) return;
@@ -64,6 +71,7 @@ export async function POST(request: Request): Promise<Response> {
           });
         })
         .finally(() => {
+          finished.abort();
           if (!cancel.signal.aborted) controller.close();
         });
     },

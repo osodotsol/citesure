@@ -159,6 +159,14 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
               : without(run.changedFrom, [check.id]),
         };
       }
+      if (event.type === "paused") {
+        // Work under way was dropped; these wait for the run that continues it.
+        const waiting = event.unfinishedCheckIds.filter((id) => id in run.pending);
+        return {
+          ...run,
+          pending: { ...run.pending, ...Object.fromEntries(waiting.map((id) => [id, "queued" as const])) },
+        };
+      }
       return run;
     }
     case "reconnecting":
