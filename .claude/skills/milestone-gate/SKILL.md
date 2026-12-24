@@ -16,6 +16,8 @@ Run each and keep the last lines of output for the report:
 - `npm run typecheck`
 - `npm test`
 - `npm run test:e2e` (if Playwright is set up)
+- `npm run check:repo`
+- `npm run verify` (must end with VERIFY OK)
 
 If any fails, fix it if it is in scope for this milestone; otherwise record it under "What remains incomplete".
 
@@ -27,6 +29,10 @@ Read only the current milestone's section in `internal/PLAN.md` → Milestones a
 
 - Tick finished items in `internal/ROADMAP.md`; leave unfinished ones unticked with a short note. Move the "Current" marker only if the gate passed.
 - Add a dated entry to `docs/DECISIONS.md` for every choice made during the milestone (format in that file). Proposed changes to PLAN.md go there too, marked "Proposed change to PLAN.md".
+
+- Update `evidence/`: copy in any new results file unchanged, update `evidence/README.md` (command, date, commit, model, what it does not show), then run `npm run evidence:sums`, `npm run verify` and `npm run stats`. Numbers in README.md come only from `npm run stats`; edit `README.template.md`, never `README.md`.
+- Before any final benchmark run, `evidence/PROTOCOL-<name>.txt` with the pass rules must already be committed. Check that its commit is older than the run (`git log --format=%cI -- evidence/PROTOCOL-<name>.txt` against `generatedAt`). If it is not, report the run as a working run, not a final one.
+- Check that README, JUDGES.md, AI_USAGE.md and SECURITY.md still describe what is built.
 
 ## 4. Independent review
 
@@ -58,3 +64,5 @@ Produce this report for Samuel to paste back to the planning chat (from PLAN.md 
 10. The next precise task.
 
 Keep it under one screen. Under item 4 paste real command output (pass/fail counts), never a summary of what "should" pass. Include the plan-reviewer and security-reviewer verdicts under item 3.
+
+Under item 2, every report must state: "evidence/ and docs updated: yes/no", with the last line of `npm run verify`, and for each final benchmark run the commit of its PROTOCOL file. If something was not updated, say what.
