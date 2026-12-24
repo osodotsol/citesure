@@ -1,11 +1,11 @@
 ---
 name: failure-states
-description: Use when writing error handling, streaming, cancel, resume, retry or session/check state logic (app/api/runs, browser session state, lib/rules transitions). Holds session states, check states, invalid transitions, the F01–F23 failure table and the run event stream, copied verbatim from docs/PLAN.md.
+description: Use when writing error handling, streaming, cancel, resume, retry or session/check state logic (app/api/runs, browser session state, lib/rules transitions). Holds session states, check states, invalid transitions, the F01–F23 failure table and the run event stream, copied verbatim from internal/PLAN.md.
 ---
 
 # Failure states
 
-Source: `docs/PLAN.md` → System model; Architecture → API contracts. Copied verbatim (the check-state diagram is the export's text form), with the M0 plan corrections (logged in `docs/DECISIONS.md`).
+Source: `internal/PLAN.md` → System model; Architecture → API contracts. Copied verbatim (the check-state diagram is the export's text form), with the M0 plan corrections (logged in `docs/DECISIONS.md`).
 Every check must end in a terminal state (done, couldnt_check, cancelled). Each F-row needs a test by M5.
 Retry is shown only when `error.retryable` is true (`canRetry` in `lib/rules/attention.ts`); cannot_assess with no error (F10) shows no Retry.
 

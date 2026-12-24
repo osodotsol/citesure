@@ -1,11 +1,11 @@
 ---
 name: testing
-description: Use when writing tests, fixtures, recorded replies or benchmarks (tests/, bench/, samples/fixtures). Holds test suites, the controlled corpus categories, separately reported metrics, anti-hardcoding rules and the functional/non-functional requirements with acceptance criteria, copied verbatim from docs/PLAN.md.
+description: Use when writing tests, fixtures, recorded replies or benchmarks (tests/, bench/, samples/fixtures). Holds test suites, the controlled corpus categories, separately reported metrics, anti-hardcoding rules and the functional/non-functional requirements with acceptance criteria, copied verbatim from internal/PLAN.md.
 ---
 
 # Testing
 
-Source: `docs/PLAN.md` → Test strategy; Requirements. Copied verbatim.
+Source: `internal/PLAN.md` → Test strategy; Requirements. Copied verbatim.
 Label corpus cases before the engine runs on them. Never tune code to a specific corpus item.
 
 ## Test strategy

@@ -16,8 +16,8 @@ Next.js (App Router), TypeScript, Tailwind, shadcn/ui, zod, Vitest, MSW, Playwri
 
 ## Where things are
 
-- `docs/PLAN.md`: the spec (copy of the canonical Claude Doc). Read only the headings a task needs, never the whole file.
-- `docs/ROADMAP.md`: milestone checklists; current milestone marked.
+- `internal/PLAN.md`: the spec (copy of the canonical Claude Doc). Read only the headings a task needs, never the whole file.
+- `internal/ROADMAP.md`: milestone checklists; current milestone marked.
 - `docs/DECISIONS.md`: dated decision log.
 - `lib/model/`: canonical types and zod schemas: the only definitions of data shapes.
 - Folder layout: PLAN.md → Architecture → Folder layout.
@@ -45,7 +45,7 @@ Subagents (`.claude/agents/`): `plan-reviewer`, `security-reviewer` (read-only).
 7. Logs hold error codes, counts and timings only; never draft text, claims or passages.
 8. Commit after each task with a clear message (run lint, typecheck, test first).
 9. Never deploy, push, create accounts, or add a paid service or a dependency over 1 MB: prepare, then ask Samuel.
-10. Don't edit `docs/PLAN.md`. Propose changes as a DECISIONS.md entry and tell Samuel.
+10. Don't edit `internal/PLAN.md`. Propose changes as a DECISIONS.md entry and tell Samuel.
 11. Never claim CiteSure is the only tool that checks claim support (GPTZero and scite also do).
 
 ## Commands

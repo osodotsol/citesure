@@ -1,6 +1,6 @@
 ---
 name: milestone-gate
-description: Close a CiteSure milestone (M0–M6): run every check, tick docs/ROADMAP.md, log decisions, run the plan-reviewer (and from M4 the security-reviewer) subagent, then write the 10-point check-in report for Samuel.
+description: Close a CiteSure milestone (M0–M6): run every check, tick internal/ROADMAP.md, log decisions, run the plan-reviewer (and from M4 the security-reviewer) subagent, then write the 10-point check-in report for Samuel.
 disable-model-invocation: true
 ---
 
@@ -21,11 +21,11 @@ If any fails, fix it if it is in scope for this milestone; otherwise record it u
 
 ## 2. Compare against the gate
 
-Read only the current milestone's section in `docs/PLAN.md` → Milestones and schedule (the `### Mn:` heading and the gate row in the schedule table). For each checklist item decide: done (with evidence), partly done, not done.
+Read only the current milestone's section in `internal/PLAN.md` → Milestones and schedule (the `### Mn:` heading and the gate row in the schedule table). For each checklist item decide: done (with evidence), partly done, not done.
 
 ## 3. Update the docs
 
-- Tick finished items in `docs/ROADMAP.md`; leave unfinished ones unticked with a short note. Move the "Current" marker only if the gate passed.
+- Tick finished items in `internal/ROADMAP.md`; leave unfinished ones unticked with a short note. Move the "Current" marker only if the gate passed.
 - Add a dated entry to `docs/DECISIONS.md` for every choice made during the milestone (format in that file). Proposed changes to PLAN.md go there too, marked "Proposed change to PLAN.md".
 
 ## 4. Independent review

@@ -1,11 +1,11 @@
 ---
 name: verification-rules
-description: Use when writing or testing resolver, judge, grounding or rules code (lib/resolve matching, lib/judge, lib/ground, lib/rules). Holds the three results, evidence scope, support wording, rules R1–R9, attention table, matching rule, judge contract and quote verification steps, copied verbatim from docs/PLAN.md.
+description: Use when writing or testing resolver, judge, grounding or rules code (lib/resolve matching, lib/judge, lib/ground, lib/rules). Holds the three results, evidence scope, support wording, rules R1–R9, attention table, matching rule, judge contract and quote verification steps, copied verbatim from internal/PLAN.md.
 ---
 
 # Verification rules
 
-Source: `docs/PLAN.md` → Verification model; AI design and Responsible AI → Judge contract, Quote verification. Copied verbatim, with the M0 plan corrections (logged in `docs/DECISIONS.md`). If PLAN.md changes, update this file.
+Source: `internal/PLAN.md` → Verification model; AI design and Responsible AI → Judge contract, Quote verification. Copied verbatim, with the M0 plan corrections (logged in `docs/DECISIONS.md`). If PLAN.md changes, update this file.
 Types for every field named here live in `lib/model/`. Every rule and every attention row needs a table-driven test.
 
 ## Verification model: three results, never merged

@@ -1,6 +1,6 @@
 # Security
 
-CiteSure checks citations in unpublished drafts, so privacy is part of the product. This file says how keys and user data are handled. Source: `docs/PLAN.md` → Privacy and security.
+CiteSure checks citations in unpublished drafts, so privacy is part of the product. This file says how keys and user data are handled. Source: `internal/PLAN.md` → Privacy and security.
 
 ## API keys
 

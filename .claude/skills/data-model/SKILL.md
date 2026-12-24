@@ -1,11 +1,11 @@
 ---
 name: data-model
-description: Use when touching any data shape, zod schema, fixture or sample (lib/model, samples/, bench/ output, API request/response bodies). Holds the entity table, id prefixes, validation rules (zod refinements) and field provenance from docs/PLAN.md; the full types live in lib/model.
+description: Use when touching any data shape, zod schema, fixture or sample (lib/model, samples/, bench/ output, API request/response bodies). Holds the entity table, id prefixes, validation rules (zod refinements) and field provenance from internal/PLAN.md; the full types live in lib/model.
 ---
 
 # Data model
 
-Source: `docs/PLAN.md` → Canonical data model, with the M0 plan corrections (logged in `docs/DECISIONS.md`). The types and zod schemas live in `lib/model/` (the only definitions of data shapes).
+Source: `internal/PLAN.md` → Canonical data model, with the M0 plan corrections (logged in `docs/DECISIONS.md`). The types and zod schemas live in `lib/model/` (the only definitions of data shapes).
 
 - Export inferred TypeScript types from the zod schemas so there is one source.
 - Changing `lib/model` requires a dated entry in `docs/DECISIONS.md`.

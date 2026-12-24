@@ -5,7 +5,7 @@ description: Use when writing provider adapters (lib/resolve, lib/evidence, lib/
 
 # Providers
 
-Source: `docs/PLAN.md` → Architecture (External integrations, API contracts, Environment variables); How it works; Verification model → Rules; System model → Failure states (F13–F16); Screens → About. Copied verbatim.
+Source: `internal/PLAN.md` → Architecture (External integrations, API contracts, Environment variables); How it works; Verification model → Rules; System model → Failure states (F13–F16); Screens → About. Copied verbatim.
 
 Adapter checklist: one adapter per provider in `lib/resolve/`; pace each provider separately; never let a provider error become `not_found` (R9); record real replies for MSW contract tests covering success, 404, 429, 503, timeout, malformed.
 

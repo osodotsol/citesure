@@ -1,11 +1,11 @@
 ---
 name: ui-system
-description: Use when building or changing UI (pages, workspace states, result cards, evidence panel, status chips, design tokens). Holds the visual direction, status language, screen specs for landing, workspace, proof and about, card anatomy and accessibility requirements, copied verbatim from docs/PLAN.md.
+description: Use when building or changing UI (pages, workspace states, result cards, evidence panel, status chips, design tokens). Holds the visual direction, status language, screen specs for landing, workspace, proof and about, card anatomy and accessibility requirements, copied verbatim from internal/PLAN.md.
 ---
 
 # UI system
 
-Source: `docs/PLAN.md` → Screens; User journey → Information architecture; Requirements → Non-functional; AI design → Responsible AI commitments. Copied verbatim, with the M0 plan corrections (logged in `docs/DECISIONS.md`).
+Source: `internal/PLAN.md` → Screens; User journey → Information architecture; Requirements → Non-functional; AI design → Responsible AI commitments. Copied verbatim, with the M0 plan corrections (logged in `docs/DECISIONS.md`).
 Never show a number unless it is read from `bench/results/` or computed at run time. Render all external text as text, never HTML.
 
 ### Information architecture

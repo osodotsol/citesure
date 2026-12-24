@@ -1,6 +1,6 @@
 # Roadmap
 
-Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tick items as they finish; move **Current** when a gate passes (via `/milestone-gate`). All times WAT.
+Milestone checklists copied from `internal/PLAN.md` → Milestones and schedule. Tick items as they finish; move **Current** when a gate passes (via `/milestone-gate`). All times WAT.
 
 **Current: M3**
 
@@ -26,7 +26,7 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 - [ ] Samuel tries GPTZero’s citation check on one sample for 15 minutes; notes what it shows.
 - [ ] Repo (public, MIT): Next.js, TypeScript, Tailwind, shadcn/ui; `.env*` ignored. (Local scaffold done; still to do: make it public, add MIT LICENSE, first push — needs Samuel.)
 - [x] `lib/model`: types and zod schemas exactly as the Canonical data model; rule tables as data. (Includes M0 plan corrections; rules in `lib/rules/` as functions + tables.)
-- [x] `CLAUDE.md`, `docs/PLAN.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`. (Kept through the M0 scaffold; CLAUDE.md commands filled in.)
+- [x] `CLAUDE.md`, `internal/PLAN.md`, `internal/ROADMAP.md`, `docs/DECISIONS.md`. (Kept through the M0 scaffold; CLAUDE.md commands filled in.)
 - [x] CI: lint, typecheck, Vitest, Playwright running one test each. (`.github/workflows/ci.yml`, local only; first run happens after a push, which needs Samuel's approval.)
 - [x] Spike (30 min): Semantic Scholar snippet search restricted to 5 known papers; record hit rate, speed, 429s. Decides whether snippets are in scope. (Recorded in `bench/results/spike-s2-snippets.json`: OUT without a key; re-run with `S2_API_KEY`.)
 - [ ] OpenAlex key; Vercel hello deploy only if approved.
@@ -40,8 +40,8 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 - [x] Landing, workspace (Input, Review, Running with simulated stream, Results), card and evidence panel, Proof placeholder (“benchmarks not yet run”), About.
 - [x] Responsive check at 1440, 1024, 390 px; keyboard path through Results. (Playwright tests + manual screenshots.)
 - [x] Playwright: landing → sample → results. (`tests/e2e/check.spec.ts`.)
-- [x] **Demo storyboard** (scene list against the Demo plan) and list of what confused (`docs/STORYBOARD.md`).
-- [ ] Rough 2-minute screen walkthrough recorded. (Not recorded in M1; rehearsal outline is in `docs/STORYBOARD.md`.)
+- [x] **Demo storyboard** (scene list against the Demo plan) and list of what confused (`internal/STORYBOARD.md`).
+- [ ] Rough 2-minute screen walkthrough recorded. (Not recorded in M1; rehearsal outline is in `internal/STORYBOARD.md`.)
 
 * **Skeptical focus:** does a stranger understand the three results in 10 seconds? Is anything shown that the engine won’t produce?
 
@@ -71,7 +71,7 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 - [x] Browser state for the session; cards update from events. (`lib/session`; memory only.)
 - [x] Regenerate both samples with the real pipeline; replace fixtures in the UI; remove “fixture” labels. (All three generated on 24 Dec and shown in the picker. The demo draft's run caught all 3 planted errors, and the home page uses it.)
 - [x] Time a 30-citation draft; record in DECISIONS.md. (3 valid runs in `bench/results/run-time.json`.)
-- [ ] Preview deploy (approval needed). (`vercel.json` and README steps ready.)
+- [ ] Preview deploy (approval needed). (`vercel.json` and the steps in `docs/DEPLOY.md` are ready.)
 
 * **Skeptical focus:** is the core journey trustworthy without explanation?
 

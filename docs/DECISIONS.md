@@ -2,7 +2,7 @@
 
 Dated decision log. One entry per decision: what, why, status. Newest entries at the bottom.
 D1–D10 come from the decision register in the canonical plan (Claude Doc → Project control tab); statuses below are as of 23 Dec 2026, 13:58 WAT.
-Proposed changes to `docs/PLAN.md` are logged here, marked **Proposed change to PLAN.md**, and Samuel applies them in the Claude Doc.
+Proposed changes to `internal/PLAN.md` (in `docs/` until 24 Dec 2026) are logged here, marked **Proposed change to PLAN.md**, and Samuel applies them in the Claude Doc.
 
 Status values: approved · proposed · open · pending (waiting on evidence) · rejected · superseded.
 
@@ -210,3 +210,13 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
 ### Limits
 
 - one test fabricated reference not flagged: fab-test-09, the paper is real and the title is identical, and the matching rule accepts one shared surname, the right first author and a year within 1, so an invented co-author (Kyle Richardson) and two missing ones went unnoticed
+
+### 2026-12-24: P1 packaging foundations
+
+- **Plan, roadmap and storyboard moved to `internal/`** (Samuel's P1 prompt). Entries above this one keep the old `docs/` paths. `docs/DECISIONS.md` and `docs/LABEL-REVIEW.md` stay public as the honest log. **Proposed change to PLAN.md → Architecture → Folder layout:** list `internal/`, `evidence/` and `scripts/`. Status: done; plan wording proposed.
+- **`evidence/` holds working runs, before pass rules.** Exact copies of `bench/results/*.json` with `SHA256SUMS`. A final benchmark needs `evidence/PROTOCOL-<name>.txt` committed before it runs. Status: done.
+- **Raw Gemini replies were never saved.** `judge-bench.json` keeps each case's model label, reason, result and quote counts, but not the quotes. `npm run verify` therefore grades again from the saved labels and says that the quote checks cannot be repeated. `bench:judge` now saves the model's quotes, so the next run can be checked in full. Status: rerun needed (Samuel, needs a key).
+- **The author's disagreement lowers the dev score.** `sup-dev-03` is counted as correct under its original label. With the label Samuel wrote in the review sheet it is wrong: 15/17 on dev instead of 16/17. The README shows both. Status: done.
+- **README is generated.** `npm run stats` fills `README.template.md`; a test fails when `README.md` differs from what it would write. Deploy steps moved to `docs/DEPLOY.md`, metric definitions to `evidence/README.md`. Status: done.
+- **Heading "What CiteSure does differently"** replaces the requested "what only CiteSure does", because CLAUDE.md rule 11 forbids claiming to be the only tool. Status: done.
+- **`check-repo` scope.** Secrets are searched for everywhere. Hype words are blocked in our own text, not in quoted papers or saved replies. "Verified" and "independent" are blocked in root documents, `evidence/`, `docs/DEPLOY.md`, `app/` and `components/`; code and this log may use "verified quote", a term from the plan. `.env.example` is allowed by name and never opened. Status: done.

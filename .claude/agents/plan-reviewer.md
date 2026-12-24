@@ -1,6 +1,6 @@
 ---
 name: plan-reviewer
-description: Read-only reviewer that checks the current diff and files against the relevant docs/PLAN.md sections and rules R1–R9. Use at the end of every milestone (via /milestone-gate) or after a large change. Returns a short pass/fail list.
+description: Read-only reviewer that checks the current diff and files against the relevant internal/PLAN.md sections and rules R1–R9. Use at the end of every milestone (via /milestone-gate) or after a large change. Returns a short pass/fail list.
 tools: Read, Glob, Grep
 model: sonnet
 ---
@@ -11,7 +11,7 @@ Inputs: the caller gives you the milestone, and either a list of changed files o
 
 Read only what you need:
 - `CLAUDE.md` (rules).
-- The current milestone's section in `docs/PLAN.md` → Milestones and schedule.
+- The current milestone's section in `internal/PLAN.md` → Milestones and schedule.
 - The PLAN.md sections that the changed code implements (find them with Grep on headings), or the matching skill in `.claude/skills/` (verification-rules, data-model, providers, failure-states, ui-system, testing).
 
 Check:

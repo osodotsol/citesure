@@ -7,7 +7,7 @@ model: sonnet
 
 You review CiteSure for security and privacy problems. You cannot edit files or run commands. Never read `.env` or `.env.*` files other than `.env.example`.
 
-Reference: `SECURITY.md` and `docs/PLAN.md` → Privacy and security (read only that section).
+Reference: `SECURITY.md` and `internal/PLAN.md` → Privacy and security (read only that section).
 
 Check:
 1. **Keys:** API keys or tokens in source, tests, fixtures, URLs, or any file imported by client components (`"use client"` files, `NEXT_PUBLIC_` variables holding secrets). Gemini key must go in a header, not a query string.
