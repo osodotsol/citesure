@@ -482,3 +482,16 @@ describe("applyAiFallback and parseDraft", () => {
     }
   });
 });
+
+describe("excerpts with gaps in the numbering", () => {
+  const refs = (lines: string[]) =>
+    splitReferences(["Text [7, 12].", "", "References", "", ...lines].join("\n")).entries.map((entry) => entry.index);
+
+  it("splits [n] lists that skip numbers", () => {
+    expect(refs(["[7] Hu, E. (2022). One.", "[12] Lee, K. (2023). Two.", "[13] Kim, J. (2024). Three."])).toEqual([7, 12, 13]);
+  });
+  it("still joins a wrapped line that starts with a number", () => {
+    expect(refs(["1. Abramson, J. AlphaFold", "3. Nature 630.", "2. Jumper, J. Proteins."])).toEqual([1, 2]);
+    expect(refs(["[7] Hu, E. See also", "[3] in the appendix."])).toEqual([7]);
+  });
+});

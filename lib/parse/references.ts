@@ -61,7 +61,10 @@ function splitNumbered(body: string): SplitReferenceEntry[] {
     const match = NUMBERED_LINE.exec(line);
     if (match) {
       const index = Number.parseInt(match[1] ?? match[2] ?? match[3], 10);
-      const isNewEntry = current === null || expectedIndex === index;
+      // A pasted excerpt can skip numbers. "[12]" is clearly a marker, but "12."
+      // at the start of a wrapped line may be a volume or page, so it must follow on.
+      const skipsAhead = match[1] !== undefined && expectedIndex !== null && index > expectedIndex;
+      const isNewEntry = current === null || expectedIndex === index || skipsAhead;
       if (isNewEntry) {
         flush();
         current = { index, lines: [match[4] ?? ""] };
