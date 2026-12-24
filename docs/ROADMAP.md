@@ -58,10 +58,10 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 
 ### M3: Claim-support assessment (3.5 h)
 
-- [ ] Judge prompt and contract; batch of 4; output repair once; model chain.
-- [ ] Grounding as specified; drop rate logged.
-- [ ] Rules R1–R9 and attention as pure functions with full table tests.
-- [ ] First corpus pass: support accuracy per label, grounding drop rate.
+- [x] Judge prompt and contract; batch of 4; output repair once; model chain. (`lib/judge`, `lib/gemini`; offline tests only, no live call yet.)
+- [x] Grounding as specified; drop rate logged. (`lib/ground`; the drop rate is measured by `bench:judge`.)
+- [x] Rules R1–R9 and attention as pure functions with full table tests. (`assembleCheck` in `lib/rules/assemble.ts`.)
+- [ ] First corpus pass: support accuracy per label, grounding drop rate. (34 labelled cases and `bench:judge` ready; waiting for the label review and a keyed run by Samuel.)
 
 * **Skeptical focus:** where does the judge fail? Is not\_confirmed dominating because evidence is too thin?
 
