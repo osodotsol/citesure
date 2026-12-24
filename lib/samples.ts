@@ -17,6 +17,31 @@ export const SampleFixtureSchema = z.object({
 });
 export type SampleFixture = z.infer<typeof SampleFixtureSchema>;
 
+/** Written by `npm run samples:generate` from the real pipeline, never by hand. */
+export const RealSampleSchema = z
+  .object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    label: z.string().regex(/^Sample \(real run, \d{1,2} [A-Z][a-z]{2} \d{4}\)$/u),
+    /** The public paper the passage is quoted from. */
+    source: z.object({ title: z.string(), url: z.url() }),
+    generatedAt: z.string(),
+    commit: z.string().nullable(),
+    script: z.string(),
+    draft: z.string().min(1),
+    parse: ParseResultSchema,
+    checks: z.array(CheckSchema).min(1),
+    run: z.object({
+      partial: z.boolean(),
+      durationMs: z.number().nonnegative(),
+      /** 1, plus one for each time the failed checks were retried. */
+      passes: z.number().int().positive(),
+      judgeModels: z.array(z.string()),
+    }),
+  })
+  .strict();
+export type RealSample = z.infer<typeof RealSampleSchema>;
+
 export const SAMPLE_IDS = ["transformer", "retrieval"] as const;
 export type SampleId = (typeof SAMPLE_IDS)[number];
 
