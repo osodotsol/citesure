@@ -20,7 +20,8 @@
     "bench:parse-check": "tsx bench/scripts/parse-spot-check.ts",
     "evidence:sums": "node scripts/evidence-sums.mjs",
     "verify": "tsx scripts/verify.ts",
-    "stats": "tsx scripts/stats.ts"
+    "stats": "tsx scripts/stats.ts",
+    "check:repo": "node scripts/check-repo.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
