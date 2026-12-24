@@ -206,3 +206,7 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
 - **Samples predate the matching rule.** `samples/proteins.json` still shows AlphaFold 3 as ambiguous until Samuel generates it again. Status: open (Samuel).
 - **Second M4 reviews.** Security: PASS. Plan: FAIL, on the tracker jumping back when a paused run continues. Fixed: a check's stage only moves forward within a run, and the 60-reference test checks every tracker count. Also fixed: the sample tracker counted citations as papers, and three test gaps. Status: done.
 - **Third plan review: FAIL,** on two older faults. Fixed: "Result changed on recheck" also appeared after an edit or a chosen paper, and the tracker started a retry or resume with counts from the previous run. It now counts only the checks that run asked for. An e2e test for Edit reference was added (FR13). Status: done.
+
+### Limits
+
+- one test fabricated reference not flagged: fab-test-09, the paper is real and the title is identical, and the matching rule accepts one shared surname, the right first author and a year within 1, so an invented co-author (Kyle Richardson) and two missing ones went unnoticed
