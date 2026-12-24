@@ -1,0 +1,9 @@
+Low-Rank Adaptation freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer, greatly reducing the number of trainable parameters for downstream tasks [1]. Prompt tuning learns soft prompts for a frozen language model and becomes more competitive with scale [2]. In federated learning, as the data across users becomes more diverse, the gap between fully fine-tuning the model and employing parameter-efficient methods narrows [3]. Deep learning techniques have also been applied to avatar-based interaction in virtual environments [4]. Additionally, LoRA helps prevent catastrophic forgetting [5], making it well-suited for continual learning.
+
+References
+
+[1] Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., & Chen, W. (2022). LoRA: Low-rank adaptation of large language models. ICLR.
+[2] Lester, B., Al-Rfou, R., & Constant, N. (2018). The power of scale for parameter-efficient prompt tuning. EMNLP.
+[3] Babakniya, S., Elkordy, A. R., Ezzeldin, Y. H., Liu, Q., Song, K.-B., El-Khamy, M., & Avestimehr, S. (2023). SLoRA: Federated parameter efficient fine-tuning of language models. NeurIPS Workshop.
+[4] John Smith and Jane Doe. Deep learning techniques for avatar-based interaction in virtual environments. IEEE Transactions on Neural Networks and Learning Systems, 32(12):5600-5612, 2021. doi: 10.1109/TNNLS.2021.3071234.
+[5] Biderman, D., Portes, J., Gonzalez Ortiz, J. J., Paul, M., Greengard, P., Jennings, C., King, D., Havens, S., Chiley, V., Frankle, J., et al. (2024). LoRA learns less and forgets less. TMLR.

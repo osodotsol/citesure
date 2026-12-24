@@ -1,0 +1,1196 @@
+{
+  "id": "proteins",
+  "name": "Protein structure passage",
+  "label": "Sample (real run, 24 Dec 2026)",
+  "source": {
+    "title": "NeuralPLexer3 (NeurIPS 2025)",
+    "url": "https://papers.neurips.cc/paper_files/paper/2025/file/0010031a1b4910aa67edbda26a705518-Paper-Conference.pdf"
+  },
+  "generatedAt": "2026-12-24T13:42:30.667Z",
+  "commit": "87a0e1104c42b5590d2b2ea7da7cd6d078012d4f",
+  "script": "bench/scripts/generate-samples.ts",
+  "draft": "Breakthroughs in AI-driven structure prediction, notably with AlphaFold2 (AF2) [3], brought the field closer to experimental accuracy. NeuralPLexer (NP) [4] was one of the first AI models to directly address these complex interactions by pioneering the use of AI for protein-ligand structures, with NeuralPLexer2 (NP2) [2] advancing further in prediction accuracy and covering all essential categories of biomolecules including protein complexes, nucleic acids, small molecules, and covalent modifications. AlphaFold3 (AF3) [1] recently set a new standard in interaction modeling. Unphysical hallucinations: AF3 and related methods [1, 5, 6] sometimes generate structures that are not physically plausible, such as ligands with incorrect chiral centers, unrealistic torsion angles, or misfolded chains for disordered regions. There is a need for thorough model evaluation in drug discovery contexts, particularly in predicting ligand-induced protein conformational changes and the recovery of physical interactions such as hydrogen bonds [7, 8].\n\nReferences\n\n1. Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630, 493–500. https://www.nature.com/articles/s41586-024-07487-w (June 2024).\n2. Transforming Computational Drug Discovery with NeuralPLexer2 2024. https://www.iambic.ai/post/np2.\n3. Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. Nature 596, 583–589. https://www.nature.com/articles/s41586-021-03819-2 (Aug. 2021).\n4. Qiao, Z., Nie, W., Vahdat, A., Miller III, T. F. & Anandkumar, A. State-specific protein–ligand complex structure prediction with a multiscale deep generative model. Nature Machine Intelligence 6, 195–208. https://www.nature.com/articles/s42256-024-00792-z (2024).\n5. Krishna, R. et al. Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science 384, eadl2528. https://www.science.org/doi/10.1126/science.adl2528 (2024).\n6. Lu, W. et al. DynamicBind: Predicting ligand-specific protein-ligand complex structure with a deep equivariant generative model. Nature Communications 15, 1071. https://www.nature.com/articles/s41467-024-45461-2 (2024).\n7. Errington, D., Schneider, C., Bouysset, C. & Dreyer, F. Assessing interaction recovery of predicted protein-ligand poses Sept. 2024. https://zenodo.org/doi/10.5281/zenodo.13843798.\n8. Mirdita, M. et al. ColabFold: making protein folding accessible to all. Nature Methods 19, 679–682. https://www.nature.com/articles/s41592-022-01488-1 (June 2022).",
+  "parse": {
+    "references": [
+      {
+        "id": "ref_1",
+        "index": 1,
+        "raw": "Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630, 493–500. https://www.nature.com/articles/s41586-024-07487-w (June 2024).",
+        "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+        "authors": [
+          "Abramson, J."
+        ],
+        "year": 2024,
+        "venue": "Nature 630, 493–500",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_2",
+        "index": 2,
+        "raw": "Transforming Computational Drug Discovery with NeuralPLexer2 2024. https://www.iambic.ai/post/np2.",
+        "title": "Transforming Computational Drug Discovery with NeuralPLexer2",
+        "authors": [],
+        "year": 2024,
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_3",
+        "index": 3,
+        "raw": "Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. Nature 596, 583–589. https://www.nature.com/articles/s41586-021-03819-2 (Aug. 2021).",
+        "title": "Highly accurate protein structure prediction with AlphaFold",
+        "authors": [
+          "Jumper, J."
+        ],
+        "year": 2021,
+        "venue": "Nature 596, 583–589",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_4",
+        "index": 4,
+        "raw": "Qiao, Z., Nie, W., Vahdat, A., Miller III, T. F. & Anandkumar, A. State-specific protein–ligand complex structure prediction with a multiscale deep generative model. Nature Machine Intelligence 6, 195–208. https://www.nature.com/articles/s42256-024-00792-z (2024).",
+        "title": "State-specific protein–ligand complex structure prediction with a multiscale deep generative model",
+        "authors": [
+          "Qiao, Z.",
+          "Nie, W.",
+          "Vahdat, A.",
+          "Miller III, T. F.",
+          "Anandkumar, A."
+        ],
+        "year": 2024,
+        "venue": "Nature Machine Intelligence 6, 195–208",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_5",
+        "index": 5,
+        "raw": "Krishna, R. et al. Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science 384, eadl2528. https://www.science.org/doi/10.1126/science.adl2528 (2024).",
+        "title": "Generalized biomolecular modeling and design with RoseTTAFold All-Atom",
+        "authors": [
+          "Krishna, R."
+        ],
+        "year": 2024,
+        "venue": "Science 384, eadl2528",
+        "doi": "10.1126/science.adl2528",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_6",
+        "index": 6,
+        "raw": "Lu, W. et al. DynamicBind: Predicting ligand-specific protein-ligand complex structure with a deep equivariant generative model. Nature Communications 15, 1071. https://www.nature.com/articles/s41467-024-45461-2 (2024).",
+        "title": "DynamicBind: Predicting ligand-specific protein-ligand complex structure with a deep equivariant generative model",
+        "authors": [
+          "Lu, W."
+        ],
+        "year": 2024,
+        "venue": "Nature Communications 15, 1071",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_7",
+        "index": 7,
+        "raw": "Errington, D., Schneider, C., Bouysset, C. & Dreyer, F. Assessing interaction recovery of predicted protein-ligand poses Sept. 2024. https://zenodo.org/doi/10.5281/zenodo.13843798.",
+        "title": "Assessing interaction recovery of predicted protein-ligand poses",
+        "authors": [
+          "Errington, D.",
+          "Schneider, C.",
+          "Bouysset, C.",
+          "Dreyer, F."
+        ],
+        "year": 2024,
+        "venue": "2024",
+        "doi": "10.5281/zenodo.13843798",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_8",
+        "index": 8,
+        "raw": "Mirdita, M. et al. ColabFold: making protein folding accessible to all. Nature Methods 19, 679–682. https://www.nature.com/articles/s41592-022-01488-1 (June 2022).",
+        "title": "ColabFold: making protein folding accessible to all",
+        "authors": [
+          "Mirdita, M."
+        ],
+        "year": 2022,
+        "venue": "Nature Methods 19, 679–682",
+        "parsedBy": "code",
+        "readable": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "clm_1",
+        "text": "Breakthroughs in AI-driven structure prediction, notably with AlphaFold2 (AF2) [3], brought the field closer to experimental accuracy.",
+        "span": [
+          0,
+          134
+        ],
+        "citationIds": [
+          "cit_1"
+        ]
+      },
+      {
+        "id": "clm_2",
+        "text": "NeuralPLexer (NP) [4] was one of the first AI models to directly address these complex interactions by pioneering the use of AI for protein-ligand structures, with NeuralPLexer2 (NP2) [2] advancing further in prediction accuracy and covering all essential categories of biomolecules including protein complexes, nucleic acids, small molecules, and covalent modifications.",
+        "span": [
+          135,
+          506
+        ],
+        "citationIds": [
+          "cit_2",
+          "cit_3"
+        ]
+      },
+      {
+        "id": "clm_3",
+        "text": "AlphaFold3 (AF3) [1] recently set a new standard in interaction modeling.",
+        "span": [
+          507,
+          580
+        ],
+        "citationIds": [
+          "cit_4"
+        ]
+      },
+      {
+        "id": "clm_4",
+        "text": "Unphysical hallucinations: AF3 and related methods [1, 5, 6] sometimes generate structures that are not physically plausible, such as ligands with incorrect chiral centers, unrealistic torsion angles, or misfolded chains for disordered regions.",
+        "span": [
+          581,
+          825
+        ],
+        "citationIds": [
+          "cit_5"
+        ]
+      },
+      {
+        "id": "clm_5",
+        "text": "There is a need for thorough model evaluation in drug discovery contexts, particularly in predicting ligand-induced protein conformational changes and the recovery of physical interactions such as hydrogen bonds [7, 8].",
+        "span": [
+          826,
+          1045
+        ],
+        "citationIds": [
+          "cit_6"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "id": "cit_1",
+        "marker": "[3]",
+        "claimId": "clm_1",
+        "referenceIds": [
+          "ref_3"
+        ],
+        "span": [
+          79,
+          82
+        ]
+      },
+      {
+        "id": "cit_2",
+        "marker": "[4]",
+        "claimId": "clm_2",
+        "referenceIds": [
+          "ref_4"
+        ],
+        "span": [
+          153,
+          156
+        ]
+      },
+      {
+        "id": "cit_3",
+        "marker": "[2]",
+        "claimId": "clm_2",
+        "referenceIds": [
+          "ref_2"
+        ],
+        "span": [
+          319,
+          322
+        ]
+      },
+      {
+        "id": "cit_4",
+        "marker": "[1]",
+        "claimId": "clm_3",
+        "referenceIds": [
+          "ref_1"
+        ],
+        "span": [
+          524,
+          527
+        ]
+      },
+      {
+        "id": "cit_5",
+        "marker": "[1, 5, 6]",
+        "claimId": "clm_4",
+        "referenceIds": [
+          "ref_1",
+          "ref_5",
+          "ref_6"
+        ],
+        "span": [
+          632,
+          641
+        ]
+      },
+      {
+        "id": "cit_6",
+        "marker": "[7, 8]",
+        "claimId": "clm_5",
+        "referenceIds": [
+          "ref_7",
+          "ref_8"
+        ],
+        "span": [
+          1038,
+          1044
+        ]
+      }
+    ],
+    "issues": [],
+    "stats": {
+      "chars": 2531,
+      "references": 8,
+      "citations": 6,
+      "claims": 5
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_1",
+      "claimId": "clm_1",
+      "referenceId": "ref_3",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_openalex_W3177828909",
+        "provider": "openalex",
+        "providerId": "W3177828909",
+        "url": "https://openalex.org/W3177828909",
+        "title": "Highly accurate protein structure prediction with AlphaFold",
+        "authors": [
+          "John Jumper",
+          "Richard Evans",
+          "Alexander Pritzel",
+          "Tim Green",
+          "Michael Figurnov",
+          "Olaf Ronneberger",
+          "Kathryn Tunyasuvunakool",
+          "Russ Bates",
+          "Augustin Žídek",
+          "Anna Potapenko",
+          "Alex Bridgland",
+          "Clemens Meyer",
+          "Simon Köhl",
+          "Andrew J. Ballard",
+          "Andrew Cowie",
+          "Bernardino Romera‐Paredes",
+          "Stanislav Nikolov",
+          "Rishub Jain",
+          "Jonas Adler",
+          "Trevor Back",
+          "Stig Petersen",
+          "David M. Reiman",
+          "Ellen Clancy",
+          "Michal Zielinski",
+          "Martin Steinegger",
+          "Michalina Pacholska",
+          "Tamas Berghammer",
+          "Sebastian W. Bodenstein",
+          "David Silver",
+          "Oriol Vinyals",
+          "Andrew W. Senior",
+          "Koray Kavukcuoglu",
+          "Pushmeet Kohli",
+          "Demis Hassabis"
+        ],
+        "year": 2021,
+        "venue": "Nature",
+        "doi": "10.1038/s41586-021-03819-2",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_src_openalex_W3177828909_openalex",
+          "sourceId": "src_openalex_W3177828909",
+          "kind": "abstract",
+          "section": "Abstract",
+          "text": "Proteins are essential to life, and understanding their structure can facilitate a mechanistic understanding of their function. Through an enormous experimental effort1-4, the structures of around 100,000 unique proteins have been determined5, but this represents a small fraction of the billions of known protein sequences6,7. Structural coverage is bottlenecked by the months to years of painstaking effort required to determine a single protein structure. Accurate computational approaches are needed to address this gap and to enable large-scale structural bioinformatics. Predicting the three-dimensional structure that a protein will adopt based solely on its amino acid sequence-the structure prediction component of the 'protein folding problem'8-has been an important open research problem for more than 50 years9. Despite recent progress10-14, existing methods fall far short of atomic accuracy, especially when no homologous structure is available. Here we provide the first computational method that can regularly predict protein structures with atomic accuracy even in cases in which no similar structure is known. We validated an entirely redesigned version of our neural network-based model, AlphaFold, in the challenging 14th Critical Assessment of protein Structure Prediction (CASP14)15, demonstrating accuracy competitive with experimental structures in a majority of cases and greatly outperforming other methods. Underpinning the latest version of AlphaFold is a novel machine learning approach that incorporates physical and biological knowledge about protein structure, leveraging multi-sequence alignments, into the design of the deep learning algorithm.",
+          "provider": "openalex",
+          "url": "https://openalex.org/W3177828909",
+          "retrievedAt": "2026-12-24T13:41:59.298Z"
+        }
+      ],
+      "support": {
+        "label": "supported",
+        "reason": "The passage confirms that AlphaFold achieved accuracy competitive with experimental structures, advancing AI-driven structure prediction.",
+        "quotes": [
+          {
+            "passageId": "psg_src_openalex_W3177828909_openalex",
+            "start": 1128,
+            "end": 1433,
+            "text": "We validated an entirely redesigned version of our neural network-based model, AlphaFold, in the challenging 14th Critical Assessment of protein Structure Prediction (CASP14)15, demonstrating accuracy competitive with experimental structures in a majority of cases and greatly outperforming other methods.",
+            "stance": "supports"
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "judge-v1"
+      },
+      "judgeModel": "gemini-3.5-flash-lite",
+      "attention": "looks_fine",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T13:42:02.497Z"
+    },
+    {
+      "id": "chk_2",
+      "claimId": "clm_2",
+      "referenceId": "ref_4",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_openalex_W4391747328",
+        "provider": "openalex",
+        "providerId": "W4391747328",
+        "url": "https://openalex.org/W4391747328",
+        "title": "State-specific protein–ligand complex structure prediction with a multiscale deep generative model",
+        "authors": [
+          "Zhuoran Qiao",
+          "Weili Nie",
+          "Arash Vahdat",
+          "Thomas F. Miller",
+          "Animashree Anandkumar"
+        ],
+        "year": 2024,
+        "venue": "Nature Machine Intelligence",
+        "doi": "10.1038/s42256-024-00792-z",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "metadata_only",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "Found, but no readable text is available.",
+        "quotes": []
+      },
+      "attention": "couldnt_check",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T13:42:10.735Z"
+    },
+    {
+      "id": "chk_3",
+      "claimId": "clm_2",
+      "referenceId": "ref_2",
+      "stage": "done",
+      "identity": "not_found",
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "No readable source text is available.",
+        "quotes": []
+      },
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "no_match"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T13:42:05.994Z"
+    },
+    {
+      "id": "chk_4",
+      "claimId": "clm_3",
+      "referenceId": "ref_1",
+      "stage": "done",
+      "identity": "ambiguous",
+      "candidates": [
+        {
+          "id": "src_openalex_W4396721167",
+          "provider": "openalex",
+          "providerId": "W4396721167",
+          "url": "https://openalex.org/W4396721167",
+          "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+          "authors": [
+            "Josh Abramson",
+            "Jonas Adler",
+            "Jack Dunger",
+            "Richard Evans",
+            "Tim Green",
+            "Alexander Pritzel",
+            "Olaf Ronneberger",
+            "Lindsay Willmore",
+            "Andrew J. Ballard",
+            "Joshua Bambrick",
+            "Sebastian W. Bodenstein",
+            "David A. Evans",
+            "Chia-Chun Hung",
+            "Michael O’Neill",
+            "David M. Reiman",
+            "Kathryn Tunyasuvunakool",
+            "Zachary Wu",
+            "Akvilė Žemgulytė",
+            "Eirini Arvaniti",
+            "Charles Beattie",
+            "Ottavia Bertolli",
+            "Alex Bridgland",
+            "Alexey Cherepanov",
+            "Miles Congreve",
+            "Alexander I. Cowen-Rivers",
+            "Andrew Cowie",
+            "Michael Figurnov",
+            "Fabian B. Fuchs",
+            "Hannah Gladman",
+            "Rishub Jain",
+            "Yousuf A. Khan",
+            "Caroline M. R. Low",
+            "Kuba Perlin",
+            "Anna Potapenko",
+            "Pascal Savy",
+            "Sukhdeep Singh",
+            "Adrian Stecuła",
+            "Ashok Thillaisundaram",
+            "Catherine Tong",
+            "Sergei Yakneen",
+            "Ellen D. Zhong",
+            "Michal Zielinski",
+            "Augustin Žídek",
+            "Victor Bapst",
+            "Pushmeet Kohli",
+            "Max Jaderberg",
+            "Demis Hassabis",
+            "John Jumper"
+          ],
+          "year": 2024,
+          "venue": "Nature",
+          "doi": "10.1038/s41586-024-07487-w",
+          "isOpenAccess": true,
+          "score": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        },
+        {
+          "id": "src_openalex_W7155363579",
+          "provider": "openalex",
+          "providerId": "W7155363579",
+          "url": "https://openalex.org/W7155363579",
+          "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+          "authors": [
+            "Hao Zhang"
+          ],
+          "year": 2026,
+          "doi": "10.55277/researchhub.zto7x62j",
+          "isOpenAccess": false,
+          "score": {
+            "title": 1,
+            "authorOverlap": 0,
+            "yearDelta": 2
+          }
+        },
+        {
+          "id": "src_openalex_W4404755712",
+          "provider": "openalex",
+          "providerId": "W4404755712",
+          "url": "https://openalex.org/W4404755712",
+          "title": "Addendum: Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+          "authors": [
+            "Josh Abramson",
+            "Jonas Adler",
+            "Jack Dunger",
+            "Richard Evans",
+            "Tim Green",
+            "Alexander Pritzel",
+            "Olaf Ronneberger",
+            "Lindsay Willmore",
+            "Andrew J. Ballard",
+            "Joshua Bambrick",
+            "Sebastian W. Bodenstein",
+            "David A. Evans",
+            "Chia-Chun Hung",
+            "Michael O’Neill",
+            "David M. Reiman",
+            "Kathryn Tunyasuvunakool",
+            "Zachary Wu",
+            "Akvilė Žemgulytė",
+            "Eirini Arvaniti",
+            "Charles Beattie",
+            "Ottavia Bertolli",
+            "Alex Bridgland",
+            "Alexey Cherepanov",
+            "Miles Congreve",
+            "Alexander I. Cowen-Rivers",
+            "Andrew Cowie",
+            "Michael Figurnov",
+            "Fabian B. Fuchs",
+            "Hannah Gladman",
+            "Rishub Jain",
+            "Yousuf A. Khan",
+            "Caroline M. R. Low",
+            "Kuba Perlin",
+            "Anna Potapenko",
+            "Pascal Savy",
+            "Sukhdeep Singh",
+            "Adrian Stecuła",
+            "Ashok Thillaisundaram",
+            "Catherine Tong",
+            "Sergei Yakneen",
+            "Ellen D. Zhong",
+            "Michal Zielinski",
+            "Augustin Žídek",
+            "Victor Bapst",
+            "Pushmeet Kohli",
+            "Max Jaderberg",
+            "Demis Hassabis",
+            "John Jumper"
+          ],
+          "year": 2024,
+          "venue": "Nature",
+          "doi": "10.1038/s41586-024-08416-7",
+          "isOpenAccess": true,
+          "score": {
+            "title": 0.9331578947368421,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        }
+      ],
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "No readable source text is available.",
+        "quotes": []
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T13:42:14.356Z"
+    },
+    {
+      "id": "chk_5",
+      "claimId": "clm_4",
+      "referenceId": "ref_1",
+      "stage": "done",
+      "identity": "ambiguous",
+      "candidates": [
+        {
+          "id": "src_openalex_W4396721167",
+          "provider": "openalex",
+          "providerId": "W4396721167",
+          "url": "https://openalex.org/W4396721167",
+          "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+          "authors": [
+            "Josh Abramson",
+            "Jonas Adler",
+            "Jack Dunger",
+            "Richard Evans",
+            "Tim Green",
+            "Alexander Pritzel",
+            "Olaf Ronneberger",
+            "Lindsay Willmore",
+            "Andrew J. Ballard",
+            "Joshua Bambrick",
+            "Sebastian W. Bodenstein",
+            "David A. Evans",
+            "Chia-Chun Hung",
+            "Michael O’Neill",
+            "David M. Reiman",
+            "Kathryn Tunyasuvunakool",
+            "Zachary Wu",
+            "Akvilė Žemgulytė",
+            "Eirini Arvaniti",
+            "Charles Beattie",
+            "Ottavia Bertolli",
+            "Alex Bridgland",
+            "Alexey Cherepanov",
+            "Miles Congreve",
+            "Alexander I. Cowen-Rivers",
+            "Andrew Cowie",
+            "Michael Figurnov",
+            "Fabian B. Fuchs",
+            "Hannah Gladman",
+            "Rishub Jain",
+            "Yousuf A. Khan",
+            "Caroline M. R. Low",
+            "Kuba Perlin",
+            "Anna Potapenko",
+            "Pascal Savy",
+            "Sukhdeep Singh",
+            "Adrian Stecuła",
+            "Ashok Thillaisundaram",
+            "Catherine Tong",
+            "Sergei Yakneen",
+            "Ellen D. Zhong",
+            "Michal Zielinski",
+            "Augustin Žídek",
+            "Victor Bapst",
+            "Pushmeet Kohli",
+            "Max Jaderberg",
+            "Demis Hassabis",
+            "John Jumper"
+          ],
+          "year": 2024,
+          "venue": "Nature",
+          "doi": "10.1038/s41586-024-07487-w",
+          "isOpenAccess": true,
+          "score": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        },
+        {
+          "id": "src_openalex_W7155363579",
+          "provider": "openalex",
+          "providerId": "W7155363579",
+          "url": "https://openalex.org/W7155363579",
+          "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+          "authors": [
+            "Hao Zhang"
+          ],
+          "year": 2026,
+          "doi": "10.55277/researchhub.zto7x62j",
+          "isOpenAccess": false,
+          "score": {
+            "title": 1,
+            "authorOverlap": 0,
+            "yearDelta": 2
+          }
+        },
+        {
+          "id": "src_openalex_W4404755712",
+          "provider": "openalex",
+          "providerId": "W4404755712",
+          "url": "https://openalex.org/W4404755712",
+          "title": "Addendum: Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+          "authors": [
+            "Josh Abramson",
+            "Jonas Adler",
+            "Jack Dunger",
+            "Richard Evans",
+            "Tim Green",
+            "Alexander Pritzel",
+            "Olaf Ronneberger",
+            "Lindsay Willmore",
+            "Andrew J. Ballard",
+            "Joshua Bambrick",
+            "Sebastian W. Bodenstein",
+            "David A. Evans",
+            "Chia-Chun Hung",
+            "Michael O’Neill",
+            "David M. Reiman",
+            "Kathryn Tunyasuvunakool",
+            "Zachary Wu",
+            "Akvilė Žemgulytė",
+            "Eirini Arvaniti",
+            "Charles Beattie",
+            "Ottavia Bertolli",
+            "Alex Bridgland",
+            "Alexey Cherepanov",
+            "Miles Congreve",
+            "Alexander I. Cowen-Rivers",
+            "Andrew Cowie",
+            "Michael Figurnov",
+            "Fabian B. Fuchs",
+            "Hannah Gladman",
+            "Rishub Jain",
+            "Yousuf A. Khan",
+            "Caroline M. R. Low",
+            "Kuba Perlin",
+            "Anna Potapenko",
+            "Pascal Savy",
+            "Sukhdeep Singh",
+            "Adrian Stecuła",
+            "Ashok Thillaisundaram",
+            "Catherine Tong",
+            "Sergei Yakneen",
+            "Ellen D. Zhong",
+            "Michal Zielinski",
+            "Augustin Žídek",
+            "Victor Bapst",
+            "Pushmeet Kohli",
+            "Max Jaderberg",
+            "Demis Hassabis",
+            "John Jumper"
+          ],
+          "year": 2024,
+          "venue": "Nature",
+          "doi": "10.1038/s41586-024-08416-7",
+          "isOpenAccess": true,
+          "score": {
+            "title": 0.9331578947368421,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        }
+      ],
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "No readable source text is available.",
+        "quotes": []
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T13:42:14.357Z"
+    },
+    {
+      "id": "chk_6",
+      "claimId": "clm_4",
+      "referenceId": "ref_5",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_openalex_W4392544734",
+        "provider": "openalex",
+        "providerId": "W4392544734",
+        "url": "https://openalex.org/W4392544734",
+        "title": "Generalized biomolecular modeling and design with RoseTTAFold All-Atom",
+        "authors": [
+          "Rohith Krishna",
+          "Jue Wang",
+          "Woody Ahern",
+          "Pascal Sturmfels",
+          "Preetham Venkatesh",
+          "Indrek Kalvet",
+          "Gyu Rie Lee",
+          "Felix S. Morey-Burrows",
+          "Ivan V. Anishchenko",
+          "Ian R. Humphreys",
+          "Ryan McHugh",
+          "Dionne K. Vafeados",
+          "Xinting Li",
+          "George A. Sutherland",
+          "Andrew Hitchcock",
+          "Christopher Neil Hunter",
+          "Alex Kang",
+          "Evans Brackenbrough",
+          "Asim K. Bera",
+          "Minkyung Baek",
+          "Frank P. DiMaio",
+          "David A. Baker"
+        ],
+        "year": 2024,
+        "venue": "Science",
+        "doi": "10.1126/science.adl2528",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_src_openalex_W4392544734_openalex",
+          "sourceId": "src_openalex_W4392544734",
+          "kind": "abstract",
+          "section": "Abstract",
+          "text": "Deep-learning methods have revolutionized protein structure prediction and design but are presently limited to protein-only systems. We describe RoseTTAFold All-Atom (RFAA), which combines a residue-based representation of amino acids and DNA bases with an atomic representation of all other groups to model assemblies that contain proteins, nucleic acids, small molecules, metals, and covalent modifications, given their sequences and chemical structures. By fine-tuning on denoising tasks, we developed RFdiffusion All-Atom (RFdiffusionAA), which builds protein structures around small molecules. Starting from random distributions of amino acid residues surrounding target small molecules, we designed and experimentally validated, through crystallography and binding measurements, proteins that bind the cardiac disease therapeutic digoxigenin, the enzymatic cofactor heme, and the light-harvesting molecule bilin.",
+          "provider": "openalex",
+          "url": "https://openalex.org/W4392544734",
+          "retrievedAt": "2026-12-24T13:42:18.928Z"
+        }
+      ],
+      "support": {
+        "label": "not_confirmed",
+        "reason": "The passage discusses RoseTTAFold All-Atom and RFdiffusionAA, but does not mention unphysical hallucinations, incorrect chiral centers, or torsion angles.",
+        "quotes": [],
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "judge-v1"
+      },
+      "judgeModel": "gemini-3.5-flash-lite",
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T13:42:21.828Z"
+    },
+    {
+      "id": "chk_7",
+      "claimId": "clm_4",
+      "referenceId": "ref_6",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_openalex_W4391542588",
+        "provider": "openalex",
+        "providerId": "W4391542588",
+        "url": "https://openalex.org/W4391542588",
+        "title": "DynamicBind: predicting ligand-specific protein-ligand complex structure with a deep equivariant generative model",
+        "authors": [
+          "Wei Lu",
+          "Jixian Zhang",
+          "Weifeng Huang",
+          "Ziqiao Zhang",
+          "Xiangyu Jia",
+          "Zhenyu Wang",
+          "Leilei Shi",
+          "Chengtao Li",
+          "Peter Guy Wolynes",
+          "Shuangjia Zheng"
+        ],
+        "year": 2024,
+        "venue": "Nature Communications",
+        "doi": "10.1038/s41467-024-45461-2",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_src_openalex_W4391542588_openalex",
+          "sourceId": "src_openalex_W4391542588",
+          "kind": "abstract",
+          "section": "Abstract",
+          "text": "While significant advances have been made in predicting static protein structures, the inherent dynamics of proteins, modulated by ligands, are crucial for understanding protein function and facilitating drug discovery. Traditional docking methods, frequently used in studying protein-ligand interactions, typically treat proteins as rigid. While molecular dynamics simulations can propose appropriate protein conformations, they're computationally demanding due to rare transitions between biologically relevant equilibrium states. In this study, we present DynamicBind, a deep learning method that employs equivariant geometric diffusion networks to construct a smooth energy landscape, promoting efficient transitions between different equilibrium states. DynamicBind accurately recovers ligand-specific conformations from unbound protein structures without the need for holo-structures or extensive sampling. Remarkably, it demonstrates state-of-the-art performance in docking and virtual screening benchmarks. Our experiments reveal that DynamicBind can accommodate a wide range of large protein conformational changes and identify cryptic pockets in unseen protein targets. As a result, DynamicBind shows potential in accelerating the development of small molecules for previously undruggable targets and expanding the horizons of computational drug discovery.",
+          "provider": "openalex",
+          "url": "https://openalex.org/W4391542588",
+          "retrievedAt": "2026-12-24T13:42:26.467Z"
+        }
+      ],
+      "support": {
+        "label": "not_confirmed",
+        "reason": "The passages discuss DynamicBind and protein-ligand docking but do not mention AF3 or unphysical hallucinations.",
+        "quotes": [],
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "judge-v1"
+      },
+      "judgeModel": "gemini-3.5-flash-lite",
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T13:42:30.667Z"
+    },
+    {
+      "id": "chk_8",
+      "claimId": "clm_5",
+      "referenceId": "ref_7",
+      "stage": "done",
+      "identity": "ambiguous",
+      "candidates": [
+        {
+          "id": "src_openalex_W6949399434",
+          "provider": "openalex",
+          "providerId": "W6949399434",
+          "url": "https://openalex.org/W6949399434",
+          "title": "Assessing interaction recovery of predicted protein-ligand poses",
+          "authors": [
+            "David Errington",
+            "Constantin Schneider",
+            "Cédric Bouysset",
+            "Frédéric A. Dreyer"
+          ],
+          "year": 2024,
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "doi": "10.5281/zenodo.13843798",
+          "isOpenAccess": true,
+          "score": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        },
+        {
+          "id": "src_arxiv_240920227",
+          "provider": "arxiv",
+          "providerId": "2409.20227",
+          "url": "https://arxiv.org/abs/2409.20227",
+          "title": "Assessing interaction recovery of predicted protein-ligand poses",
+          "authors": [
+            "David Errington",
+            "Constantin Schneider",
+            "Cédric Bouysset",
+            "Frédéric A. Dreyer"
+          ],
+          "year": 2024,
+          "venue": "arXiv",
+          "score": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        }
+      ],
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "No readable source text is available.",
+        "quotes": []
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "matched"
+        }
+      ],
+      "updatedAt": "2026-12-24T13:42:22.043Z"
+    },
+    {
+      "id": "chk_9",
+      "claimId": "clm_5",
+      "referenceId": "ref_8",
+      "stage": "done",
+      "identity": "ambiguous",
+      "candidates": [
+        {
+          "id": "src_openalex_W4281790889",
+          "provider": "openalex",
+          "providerId": "W4281790889",
+          "url": "https://openalex.org/W4281790889",
+          "title": "ColabFold: making protein folding accessible to all",
+          "authors": [
+            "Milot Mirdita",
+            "Konstantin Schütze",
+            "Yoshitaka Moriwaki",
+            "Lim Heo",
+            "Sergey Ovchinnikov",
+            "Martin Steinegger"
+          ],
+          "year": 2022,
+          "venue": "Nature Methods",
+          "doi": "10.1038/s41592-022-01488-1",
+          "isOpenAccess": true,
+          "score": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 0
+          }
+        },
+        {
+          "id": "src_crossref_10110120210815456425",
+          "provider": "crossref",
+          "providerId": "10.1101/2021.08.15.456425",
+          "url": "http://biorxiv.org/lookup/doi/10.1101/2021.08.15.456425",
+          "title": "ColabFold - Making protein folding accessible to all",
+          "authors": [
+            "Milot Mirdita",
+            "Konstantin Schütze",
+            "Yoshitaka Moriwaki",
+            "Lim Heo",
+            "Sergey Ovchinnikov",
+            "Martin Steinegger"
+          ],
+          "year": 2021,
+          "doi": "10.1101/2021.08.15.456425",
+          "score": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          }
+        },
+        {
+          "id": "src_crossref_1021203rs3rs-1032816v1",
+          "provider": "crossref",
+          "providerId": "10.21203/rs.3.rs-1032816/v1",
+          "url": "https://www.researchsquare.com/article/rs-1032816/v1",
+          "title": "ColabFold - Making protein folding accessible to all",
+          "authors": [
+            "Milot Mirdita",
+            "Konstantin Schütze",
+            "Yoshitaka Moriwaki",
+            "Lim Heo",
+            "Sergey Ovchinnikov",
+            "Martin Steinegger"
+          ],
+          "year": 2021,
+          "doi": "10.21203/rs.3.rs-1032816/v1",
+          "score": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          }
+        }
+      ],
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "No readable source text is available.",
+        "quotes": []
+      },
+      "attention": "review",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "matched"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T13:42:30.005Z"
+    }
+  ],
+  "run": {
+    "partial": false,
+    "durationMs": 39380,
+    "passes": 1,
+    "judgeModels": [
+      "gemini-3.5-flash-lite"
+    ]
+  }
+}

@@ -3,7 +3,7 @@ import type { Check } from "../../../lib/model";
 import { parseDraft } from "../../../lib/parse";
 import { runChecks, type RunDeps } from "../../../lib/run";
 import { canRetry } from "../../../lib/rules/attention";
-import { RealSampleSchema, type RealSample } from "../../../lib/samples";
+import { PLANTED_LABEL, RealSampleSchema, type PlantedError, type RealSample } from "../../../lib/samples";
 import { buildRunRequest, planChecks } from "../../../lib/session/live-run";
 
 export type SampleDraft = {
@@ -11,6 +11,7 @@ export type SampleDraft = {
   name: string;
   source: { title: string; url: string };
   draft: string;
+  planted?: PlantedError[];
 };
 
 export type SampleRunOptions = {
@@ -85,7 +86,8 @@ export async function runSample(input: SampleDraft, options: SampleRunOptions): 
   return RealSampleSchema.parse({
     id: input.id,
     name: input.name,
-    label: realRunLabel(now),
+    label: input.planted ? PLANTED_LABEL : realRunLabel(now),
+    ...(input.planted ? { planted: input.planted } : {}),
     source: input.source,
     generatedAt: now.toISOString(),
     commit: options.commit,

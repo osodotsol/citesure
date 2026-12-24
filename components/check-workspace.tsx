@@ -26,7 +26,14 @@ import {
   type ResultTypeFilter,
 } from "@/lib/presentation";
 import { buildMarkdownReport } from "@/lib/report";
-import { isSampleId, listSamples, loadSample, type SampleFixture } from "@/lib/samples";
+import {
+  isSampleId,
+  loadSample,
+  pickerLabel,
+  plantedNote,
+  type RealSample,
+  type WorkspaceSample,
+} from "@/lib/samples";
 import {
   buildRunRequest,
   chooseCandidate,
@@ -49,7 +56,7 @@ type Step = "input" | "review" | "running" | "results";
 type WorkspaceState = {
   step: Step;
   draft: string;
-  sample: SampleFixture | null;
+  sample: WorkspaceSample | null;
   parse: ParseResult | null;
   parsing: boolean;
   revealedCount: number;
@@ -77,9 +84,15 @@ function emptyState(): WorkspaceState {
   };
 }
 
-function initialState(sampleParam: string | null, reportParam: string | null): WorkspaceState {
-  if (!isSampleId(sampleParam)) return emptyState();
-  const sample = loadSample(sampleParam);
+function initialState(
+  samples: RealSample[],
+  sampleParam: string | null,
+  reportParam: string | null,
+): WorkspaceState {
+  const sample: WorkspaceSample | undefined =
+    samples.find((item) => item.id === sampleParam) ??
+    (isSampleId(sampleParam) ? loadSample(sampleParam) : undefined);
+  if (!sample) return emptyState();
   const report = reportParam === "1";
   return {
     ...emptyState(),
@@ -95,14 +108,25 @@ function formatCount(value: number): string {
   return value.toLocaleString("en-US");
 }
 
-function SampleBanner({ name }: { name: string }) {
+function SampleBanner({ sample }: { sample: WorkspaceSample }) {
   return (
     <div
       className="flex flex-wrap items-center gap-2 rounded-lg border border-primary/30 bg-accent px-4 py-2 text-sm"
-      data-testid="sample-fixture-label"
+      data-testid="sample-label"
     >
-      <Chip tone="sample">Sample (fixture)</Chip>
-      <span>{name} · sample data, not a live run</span>
+      <Chip tone="sample">{sample.label}</Chip>
+      <span>
+        {sample.name} · {sample.source ? "saved results, not a live run" : "sample data, not a live run"}
+      </span>
+      {sample.planted && <span className="w-full">{plantedNote(sample.planted)}</span>}
+      {sample.source && (
+        <span className="w-full text-muted-foreground">
+          {sample.planted ? "Adapted from the cited abstracts and " : "Quoted from "}
+          <a href={sample.source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+            {sample.source.title}
+          </a>
+        </span>
+      )}
     </div>
   );
 }
@@ -110,10 +134,10 @@ function SampleBanner({ name }: { name: string }) {
 const inputClass =
   "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30";
 
-export function CheckWorkspace() {
+export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
   const searchParams = useSearchParams();
   const [state, setState] = useState<WorkspaceState>(() =>
-    initialState(searchParams.get("sample"), searchParams.get("report")),
+    initialState(samples, searchParams.get("sample"), searchParams.get("report")),
   );
   const [attentionFilter, setAttentionFilter] = useState<Attention | "all">("all");
   const [resultFilter, setResultFilter] = useState<ResultTypeFilter>("all");
@@ -239,8 +263,7 @@ export function CheckWorkspace() {
     setFallbackList("");
   }
 
-  function loadSampleIntoWorkspace(id: "transformer" | "retrieval") {
-    const loaded = loadSample(id);
+  function loadSampleIntoWorkspace(loaded: RealSample) {
     stopSession();
     resetFilters();
     setState({
@@ -471,7 +494,7 @@ export function CheckWorkspace() {
           </h1>
         </div>
 
-        {sample && <SampleBanner name={sample.name} />}
+        {sample && <SampleBanner sample={sample} />}
 
         {state.step === "input" && (
           <div className="max-w-3xl space-y-5">
@@ -530,16 +553,14 @@ export function CheckWorkspace() {
             <div className="space-y-3">
               <p className="text-sm font-medium">Or load a sample</p>
               <div className="flex flex-wrap gap-2">
-                {listSamples().map((item) => (
+                {samples.map((item) => (
                   <Button
                     key={item.id}
                     type="button"
                     variant="outline"
-                    onClick={() => {
-                      if (isSampleId(item.id)) loadSampleIntoWorkspace(item.id);
-                    }}
+                    onClick={() => loadSampleIntoWorkspace(item)}
                   >
-                    Sample (fixture) · {item.name}
+                    {pickerLabel(item)} · {item.name}
                   </Button>
                 ))}
               </div>

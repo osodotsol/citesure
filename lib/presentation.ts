@@ -322,7 +322,21 @@ export function summarizeChecks(parse: ParseResult, checks: Check[]): string {
     needsAttention === 1 ? "needs" : "need"
   } attention, ${review} to review, ${looksFine} ${looksFine === 1 ? "looks" : "look"} fine, ${couldntCheck} couldn’t be checked`;
 
-  return `${referencePart}. ${citationPart}.`;
+  // Without this, a high review count looks like many bad citations. Verdicts
+  // code downgraded (R4) are left out: the abstract may well mention those.
+  const notMentioned = checks.filter(
+    (check) =>
+      check.attention === "review" &&
+      check.support.label === "not_confirmed" &&
+      check.evidenceScope === "abstract_only" &&
+      !check.support.downgradedBy,
+  ).length;
+  const which =
+    notMentioned < review ? `${notMentioned} of the ${review} to review` : review === 1 ? "The one to review" : `All ${review} to review`;
+  const reviewPart =
+    notMentioned > 0 ? ` ${which}: the abstract doesn’t mention this detail; check the full text.` : "";
+
+  return `${referencePart}. ${citationPart}.${reviewPart}`;
 }
 
 export type ResultTypeFilter =

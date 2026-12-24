@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { CheckWorkspace } from "@/components/check-workspace";
+import { readRealSamples } from "@/lib/real-samples";
 
 export default function CheckPage() {
   return (
@@ -10,7 +11,7 @@ export default function CheckPage() {
         </main>
       }
     >
-      <CheckWorkspace />
+      <CheckWorkspace samples={readRealSamples()} />
     </Suspense>
   );
 }

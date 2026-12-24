@@ -1,14 +1,24 @@
 import { expect, test } from "@playwright/test";
 
-test("landing → sample → results", async ({ page }) => {
+test("landing → real sample → results", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Check my citations" }).click();
   await expect(page).toHaveURL(/\/check$/);
   await expect(page.getByRole("heading", { level: 1, name: "Check a draft" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /fixture/u })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Sample (fixture) · Transformer draft" }).click();
+  await page.getByRole("button", { name: /^Sample \(real run, .+\) · Protein structure passage$/u }).click();
+  await expect(page.getByTestId("sample-label")).toContainText("saved results, not a live run");
+  await page.getByRole("button", { name: /^Check \d+ citations$/u }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Results" })).toBeVisible();
+  await expect(page.getByText("the abstract doesn’t mention this detail; check the full text")).toBeVisible();
+  await expect(page.getByTestId("sample-label")).toContainText("Sample (real run,");
+});
+
+test("fixture sample → results", async ({ page }) => {
+  await page.goto("/check?sample=transformer");
   await expect(page.getByRole("heading", { level: 1, name: "Review what we read" })).toBeVisible();
-  await expect(page.getByTestId("sample-fixture-label")).toContainText("Sample (fixture)");
+  await expect(page.getByTestId("sample-label")).toContainText("Sample (fixture)");
   await expect(page.getByRole("button", { name: "Check 10 citations" })).toBeVisible();
 
   await page.getByRole("button", { name: "Check 10 citations" }).click();
@@ -17,11 +27,11 @@ test("landing → sample → results", async ({ page }) => {
     timeout: 15_000,
   });
 
-  await expect(page.getByTestId("sample-fixture-label")).toContainText("Sample (fixture)");
+  await expect(page.getByTestId("sample-label")).toContainText("Sample (fixture)");
   await expect(page.getByTestId("results-list")).toBeVisible();
   await expect(
     page.getByText(
-      "10 references: 7 found, 1 not found, 1 needs a choice, 1 not checked. 10 citations: 3 need attention, 3 to review, 2 look fine, 2 couldn’t be checked.",
+      "10 references: 7 found, 1 not found, 1 needs a choice, 1 not checked. 10 citations: 3 need attention, 3 to review, 2 look fine, 2 couldn’t be checked. 1 of the 3 to review: the abstract doesn’t mention this detail; check the full text.",
     ),
   ).toBeVisible();
   await expect(
@@ -110,7 +120,7 @@ test("typed draft is parsed through /api/parse and shown in Review", async ({ pa
   await expect(page.getByText("Attention is all you need")).toBeVisible();
   await expect(page.getByText("[9] has no matching reference")).toBeVisible();
   await expect(page.getByRole("button", { name: "Check 1 citation" })).toBeDisabled();
-  await expect(page.getByTestId("sample-fixture-label")).toHaveCount(0);
+  await expect(page.getByTestId("sample-label")).toHaveCount(0);
 });
 
 test("F05 fallback lets the user paste a missing reference list", async ({ page }) => {

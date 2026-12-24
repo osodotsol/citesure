@@ -2,12 +2,17 @@ import Link from "next/link";
 import { CheckCard } from "@/components/check-card";
 import { buttonVariants } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
-import { getSample } from "@/lib/samples";
+import { readRealSamples } from "@/lib/real-samples";
+import { getSample, pickerLabel, type WorkspaceSample } from "@/lib/samples";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
-  const sample = getSample("transformer");
-  const heroCheck = sample.checks.find((check) => check.id === "chk_4") ?? sample.checks[0];
+  // The hero is a real result once the demo draft has been run and caught the reversed sentence.
+  const contradicted = (item: WorkspaceSample) =>
+    item.checks.find((check) => check.support.label === "contradicted");
+  const sample: WorkspaceSample =
+    readRealSamples().find((item) => item.planted && contradicted(item)) ?? getSample("transformer");
+  const heroCheck = contradicted(sample) ?? sample.checks[0];
   const claim = sample.parse.claims.find((item) => item.id === heroCheck.claimId);
   const citation = sample.parse.citations.find(
     (item) => item.claimId === heroCheck.claimId && item.referenceIds.includes(heroCheck.referenceId),
@@ -31,7 +36,7 @@ export default function Home() {
                 Check my citations
               </Link>
               <Link
-                href="/check?sample=transformer&report=1"
+                href={`/check?sample=${sample.id}&report=1`}
                 className="rounded-sm text-base text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 See a sample report
@@ -44,7 +49,7 @@ export default function Home() {
 
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Chip tone="sample">Sample (fixture)</Chip>
+              <Chip tone="sample">{pickerLabel(sample)}</Chip>
               <span className="text-xs text-muted-foreground">Card from a sample report</span>
             </div>
             <CheckCard

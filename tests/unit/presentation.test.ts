@@ -177,9 +177,20 @@ describe("sorting, filtering and summary", () => {
 
   it("summarises references and citations from the data", () => {
     expect(summarizeChecks(transformer.parse, transformer.checks)).toBe(
-      "10 references: 7 found, 1 not found, 1 needs a choice, 1 not checked. 10 citations: 3 need attention, 3 to review, 2 look fine, 2 couldn’t be checked.",
+      "10 references: 7 found, 1 not found, 1 needs a choice, 1 not checked. 10 citations: 3 need attention, 3 to review, 2 look fine, 2 couldn’t be checked. 1 of the 3 to review: the abstract doesn’t mention this detail; check the full text.",
     );
     expect(summarizeChecks(retrieval.parse, retrieval.checks)).toContain("10 citations");
+  });
+
+  it("explains a review count only where the abstract was read and is silent", () => {
+    const review = byId(transformer, "chk_6");
+    const line = (checks: Check[]) => summarizeChecks(transformer.parse, checks);
+    const explained = "the abstract doesn’t mention this detail; check the full text.";
+    expect(line([review])).toContain(`The one to review: ${explained}`);
+    expect(line([review, review])).toContain(`All 2 to review: ${explained}`);
+    const unverified: Check = { ...review, support: { ...review.support, downgradedBy: "R4" } };
+    expect(line([unverified])).not.toContain(explained);
+    expect(line([byId(transformer, "chk_10"), byId(transformer, "chk_5")])).not.toContain(explained);
   });
 
   it("filters by attention level and result type", () => {
