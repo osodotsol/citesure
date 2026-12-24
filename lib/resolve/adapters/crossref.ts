@@ -81,6 +81,7 @@ export async function lookupCrossref(
       timeoutMs: context.timeoutMs,
       attempts: context.attempts,
       retryBackoffMs: context.retryBackoffMs,
+      signal: context.signal,
       headers: context.env?.CROSSREF_MAILTO
         ? { "User-Agent": `CiteSure/0.1 (mailto:${context.env.CROSSREF_MAILTO})` }
         : undefined,

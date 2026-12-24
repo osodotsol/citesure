@@ -168,6 +168,8 @@ export const CheckSchema = z
     evidenceScope: EvidenceScopeSchema,
     passages: z.array(EvidencePassageSchema),
     support: SupportSchema,
+    /** The model that answered, as Google reports it. Absent when no AI judged this check. */
+    judgeModel: z.string().optional(),
     // Required only when stage is done or couldnt_check (M0 correction).
     attention: AttentionSchema.optional(),
     // One entry per provider asked (M0 correction; R9).
@@ -182,6 +184,11 @@ export const CheckSchema = z
     // Rules R1–R4 and R9 (single implementation in lib/rules/invariants).
     for (const v of checkInvariants(check)) {
       add(v.code, v.message, violationPath(v));
+    }
+
+    // judgeModel names the model behind the support result, never another one.
+    if (check.judgeModel !== undefined && check.judgeModel !== check.support.model) {
+      add("JUDGE_MODEL_MISMATCH", "judgeModel must equal support.model", ["judgeModel"]);
     }
 
     // accuracy.differs lists the differing fields iff status is "differs".

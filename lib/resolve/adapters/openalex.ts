@@ -57,6 +57,7 @@ async function fetchCandidates(url: string, context: ResolveContext): Promise<Pr
     timeoutMs: context.timeoutMs,
     attempts: context.attempts,
     retryBackoffMs: context.retryBackoffMs,
+    signal: context.signal,
   });
   if (isNoMatch(response)) return [];
   assertOk(response, PROVIDER);

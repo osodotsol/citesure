@@ -1,5 +1,7 @@
 import { z } from "zod";
+import { sleep, withCancel } from "@/lib/abort";
 import type { FetchLike } from "@/lib/resolve/http";
+import { processModelHealth, type ModelHealth } from "./health";
 import { parseModelChain } from "./models";
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
@@ -15,7 +17,9 @@ export type GeminiFailureKind =
   | "rate_limited"
   | "overloaded"
   | "http_error"
-  | "bad_response";
+  | "bad_response"
+  /** Every model was busy moments ago and is being skipped; nothing was sent. */
+  | "all_skipped";
 
 /** One HTTP attempt. Holds codes and timings only, never prompt or reply text. */
 export type GeminiAttempt = {
@@ -32,6 +36,9 @@ export type GeminiContext = {
   timeoutMs?: number;
   busyBackoffMs?: number[];
   onAttempt?: (attempt: GeminiAttempt) => void;
+  /** Cancels waiting and requests; the call then rejects with the abort reason. */
+  signal?: AbortSignal;
+  health?: ModelHealth;
 };
 
 export type GeminiRequest = {
@@ -54,6 +61,8 @@ export class GeminiUnavailableError extends Error {
 
 const InteractionSchema = z.object({
   status: z.literal("completed"),
+  // Google can answer with another model than the one asked for.
+  model: z.string().optional().catch(undefined),
   steps: z.array(
     z.object({
       type: z.string(),
@@ -62,7 +71,7 @@ const InteractionSchema = z.object({
   ),
 });
 
-function replyText(payload: unknown): string | undefined {
+function readReply(payload: unknown): { text: string; model?: string } | undefined {
   const parsed = InteractionSchema.safeParse(payload);
   if (!parsed.success) return undefined;
   const text = parsed.data.steps
@@ -70,14 +79,12 @@ function replyText(payload: unknown): string | undefined {
     .flatMap((step) => step.content ?? [])
     .map((part) => (part.type === "text" ? (part.text ?? "") : ""))
     .join("");
-  return text || undefined;
+  if (!text) return undefined;
+  const model = parsed.data.model?.replace(/^models\//u, "");
+  return { text, ...(model ? { model } : {}) };
 }
 
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-type AttemptResult = { text: string } | { kind: GeminiFailureKind; status?: number };
+type AttemptResult = { text: string; model?: string } | { kind: GeminiFailureKind; status?: number };
 
 async function attemptModel(
   model: string,
@@ -105,7 +112,7 @@ async function attemptModel(
         // The API stores requests by default. We store nothing about a draft.
         store: false,
       }),
-      signal: controller.signal,
+      signal: withCancel(controller.signal, context.signal),
     });
     if (response.status === 429) return { kind: "rate_limited", status: 429 };
     if (!response.ok) {
@@ -114,10 +121,12 @@ async function attemptModel(
         response.status === 503 || /overloaded/iu.test(await response.text().catch(() => ""));
       return { kind: overloaded ? "overloaded" : "http_error", status: response.status };
     }
-    const text = replyText(await response.json().catch(() => undefined));
-    if (text !== undefined) return { text };
+    const reply = readReply(await response.json().catch(() => undefined));
+    if (reply) return reply;
+    context.signal?.throwIfAborted();
     return { kind: controller.signal.aborted ? "timeout" : "bad_response", status: response.status };
   } catch {
+    context.signal?.throwIfAborted();
     return { kind: controller.signal.aborted ? "timeout" : "network" };
   } finally {
     clearTimeout(timer);
@@ -127,7 +136,9 @@ async function attemptModel(
 /**
  * Ask the first model in the chain that answers for a JSON reply. A
  * rate-limited or overloaded model is retried with backoff; any other failure,
- * or running out of retries, moves on to the next model.
+ * or running out of retries, moves on to the next model. A model that was busy
+ * three times in a row is skipped for a minute (see ModelHealth). The returned
+ * model is the one that answered.
  */
 export async function generateJson(
   request: GeminiRequest,
@@ -138,23 +149,28 @@ export async function generateJson(
     GEMINI_MODELS: process.env.GEMINI_MODELS,
   };
   if (!env.GEMINI_API_KEY) throw new GeminiUnavailableError("no_key");
+  const health = context.health ?? processModelHealth;
   const backoff = context.busyBackoffMs ?? BUSY_BACKOFF_MS;
 
-  let lastKind: GeminiFailureKind = "network";
-  for (const model of parseModelChain(env.GEMINI_MODELS)) {
-    for (let attempt = 0; ; attempt += 1) {
+  let lastKind: GeminiFailureKind = "all_skipped";
+  for (const model of health.order(parseModelChain(env.GEMINI_MODELS))) {
+    // Another request may have found this model busy while we were waiting.
+    for (let attempt = 0; !health.isSkipped(model); attempt += 1) {
+      context.signal?.throwIfAborted();
       const started = Date.now();
       const result = await attemptModel(model, env.GEMINI_API_KEY, request, context);
       const ms = Date.now() - started;
       if ("text" in result) {
+        health.recordSuccess(model);
         context.onAttempt?.({ model, ok: true, ms });
-        return { text: result.text, model };
+        return { text: result.text, model: result.model ?? model };
       }
       context.onAttempt?.({ model, ok: false, ms, ...result });
       lastKind = result.kind;
       const busy = result.kind === "rate_limited" || result.kind === "overloaded";
-      if (!busy || attempt >= backoff.length) break;
-      await sleep(backoff[attempt]);
+      health.recordFailure(model, busy);
+      if (!busy || attempt >= backoff.length || health.isSkipped(model)) break;
+      await sleep(backoff[attempt], context.signal);
     }
   }
   throw new GeminiUnavailableError(lastKind);

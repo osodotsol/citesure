@@ -1,3 +1,4 @@
+export { ModelHealth } from "./health";
 export { DEFAULT_GEMINI_MODELS, parseModelChain } from "./models";
 export {
   generateJson,

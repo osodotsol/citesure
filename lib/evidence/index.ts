@@ -12,6 +12,7 @@ export type EvidenceContext = {
   env?: { S2_API_KEY?: string; OPENALEX_API_KEY?: string; CROSSREF_MAILTO?: string };
   timeoutMs?: number;
   attempts?: number;
+  signal?: AbortSignal;
 };
 
 export type EvidenceResult = {
@@ -84,6 +85,7 @@ async function tryOpenAlex(
     pacer: context.pacer,
     timeoutMs: context.timeoutMs,
     attempts: context.attempts,
+    signal: context.signal,
   });
   if (response.status === 404) return undefined;
   assertOk(response, "openalex");
@@ -122,6 +124,7 @@ async function tryS2(
     pacer: context.pacer,
     timeoutMs: context.timeoutMs,
     attempts: context.attempts,
+    signal: context.signal,
     headers: { "x-api-key": context.env.S2_API_KEY },
   });
   if (response.status === 404) return undefined;
@@ -158,6 +161,7 @@ async function tryArxiv(
     pacer: context.pacer,
     timeoutMs: context.timeoutMs,
     attempts: context.attempts,
+    signal: context.signal,
   });
   if (response.status === 404) return undefined;
   assertOk(response, "arxiv");
@@ -196,6 +200,7 @@ async function tryCrossref(
     pacer: context.pacer,
     timeoutMs: context.timeoutMs,
     attempts: context.attempts,
+    signal: context.signal,
     headers: context.env?.CROSSREF_MAILTO
       ? { "User-Agent": `CiteSure/0.1 (mailto:${context.env.CROSSREF_MAILTO})` }
       : undefined,
@@ -234,6 +239,7 @@ export async function getEvidenceForSource(
       const result = await provider(source, context);
       if (result) return { passages: [result], evidenceScope: "abstract_only" };
     } catch (cause) {
+      context.signal?.throwIfAborted();
       error ??= { code: isProviderError(cause) ? cause.code : "F15", retryable: true };
     }
   }

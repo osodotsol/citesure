@@ -82,6 +82,7 @@ export async function lookupArxiv(
       timeoutMs: context.timeoutMs,
       attempts: context.attempts,
       retryBackoffMs: context.retryBackoffMs,
+      signal: context.signal,
     });
     if (isNoMatch(response)) {
       const result: ProviderLookup = { provider: PROVIDER, status: "no_match", candidates: [] };

@@ -80,6 +80,7 @@ export function assembleCheck(input: AssembleInput): AssembledCheck {
     evidenceScope,
     passages,
     support,
+    judgeModel: support.model,
     attention: deriveAttention({
       stage,
       identity,

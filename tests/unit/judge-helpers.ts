@@ -1,4 +1,4 @@
-import type { GeminiContext } from "@/lib/gemini";
+import { ModelHealth, type GeminiContext } from "@/lib/gemini";
 
 export type SentRequest = { model: string; system: string; input: string };
 
@@ -8,6 +8,7 @@ export function fakeGemini(replies: (unknown | number)[]) {
   const context: GeminiContext = {
     env: { GEMINI_API_KEY: "test-key", GEMINI_MODELS: "gemini-a" },
     busyBackoffMs: [],
+    health: new ModelHealth(),
     fetchImpl: async (_url, init) => {
       const body = JSON.parse(String(init?.body));
       sent.push({ model: body.model, system: body.system_instruction, input: body.input });

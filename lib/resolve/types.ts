@@ -45,6 +45,7 @@ export type ResolveContext = {
   timeoutMs?: number;
   attempts?: number;
   retryBackoffMs?: number[];
+  signal?: AbortSignal;
 };
 
 export type ResolveRequest = Pick<

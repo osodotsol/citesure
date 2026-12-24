@@ -1,3 +1,4 @@
+import { sleep, withCancel } from "@/lib/abort";
 import type { Provider } from "@/lib/model";
 import { ProviderError } from "./errors";
 import type { Pacer } from "./pacer";
@@ -12,6 +13,8 @@ export type FetchProviderOptions = {
   pacer?: Pacer;
   headers?: Record<string, string>;
   retryBackoffMs?: number[];
+  /** Cancels the request and any wait before a retry. */
+  signal?: AbortSignal;
 };
 
 export const PROVIDER_TIMEOUT_MS: Record<Provider, number> = {
@@ -30,10 +33,6 @@ export const PROVIDER_ATTEMPTS: Record<Provider, number> = {
 };
 
 const BACKOFF_MS = [2_000, 4_000];
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 function isRetryableStatus(status: number): boolean {
   return status === 429 || status === 503 || status >= 500;
@@ -74,6 +73,7 @@ export async function fetchProvider(
     pacer,
     headers,
     retryBackoffMs = BACKOFF_MS,
+    signal,
   }: FetchProviderOptions,
 ): Promise<Response> {
   let lastError: unknown;
@@ -82,12 +82,13 @@ export async function fetchProvider(
     let delay: number | undefined;
     try {
       const runAttempt = async (): Promise<Response> => {
+        signal?.throwIfAborted();
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
           return await fetchImpl(url, {
             headers,
-            signal: controller.signal,
+            signal: withCancel(controller.signal, signal),
           });
         } finally {
           clearTimeout(timer);
@@ -104,6 +105,7 @@ export async function fetchProvider(
         parseRetryAfter(response.headers.get("retry-after")) ??
         backoffFor(attempt, retryBackoffMs);
     } catch (error) {
+      if (signal?.aborted) throw signal.reason;
       const aborted = error instanceof DOMException && error.name === "AbortError";
       lastError = new ProviderError(
         provider,
@@ -114,7 +116,7 @@ export async function fetchProvider(
       if (attempt === attempts) break;
       delay = backoffFor(attempt, retryBackoffMs);
     }
-    if (delay !== undefined) await sleep(delay);
+    if (delay !== undefined) await sleep(delay, signal);
   }
 
   if (lastError instanceof ProviderError) throw lastError;

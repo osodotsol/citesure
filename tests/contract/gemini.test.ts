@@ -4,6 +4,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import {
   DEFAULT_GEMINI_MODELS,
   generateJson,
+  ModelHealth,
   parseModelChain,
   type GeminiAttempt,
   type GeminiContext,
@@ -29,6 +30,7 @@ function setup(overrides: Partial<GeminiContext> = {}) {
   const context: GeminiContext = {
     env: { GEMINI_API_KEY: "test-key", GEMINI_MODELS: "gemini-a,gemini-b" },
     busyBackoffMs: [1, 1, 1],
+    health: new ModelHealth(),
     onAttempt: (attempt) => attempts.push(attempt),
     ...overrides,
   };
@@ -87,7 +89,7 @@ describe("Gemini client contract", () => {
     ["an overload message", 500, { error: { message: "The model is overloaded." } }, "overloaded"],
   ] as const;
 
-  it.each(busyReplies)("retries %s three times, then moves on", async (_name, status, body, kind) => {
+  it.each(busyReplies)("retries %s until the model has been busy three times, then moves on", async (_name, status, body, kind) => {
     server.use(
       http.post(ENDPOINT, async ({ request: req }) =>
         (await modelOf(req)) === "gemini-a"
@@ -98,7 +100,7 @@ describe("Gemini client contract", () => {
     const { attempts, context } = setup();
     expect((await generateJson(request, context)).model).toBe("gemini-b");
     expect(attempts.map((item) => [item.model, item.kind])).toEqual([
-      ...Array(4).fill(["gemini-a", kind]),
+      ...Array(3).fill(["gemini-a", kind]),
       ["gemini-b", undefined],
     ]);
   });
@@ -125,12 +127,12 @@ describe("Gemini client contract", () => {
       kind: "overloaded",
     });
     expect(attempts.map((item) => item.model)).toEqual([
-      ...Array(4).fill("gemini-a"),
-      ...Array(4).fill("gemini-b"),
+      ...Array(3).fill("gemini-a"),
+      ...Array(3).fill("gemini-b"),
     ]);
   });
 
-  it("waits 2 s, 4 s and 8 s by default", async () => {
+  it("waits 2 s, then 4 s, before the third busy reply makes it move on", async () => {
     // No HTTP layer here: Node's client sets its own 4 s timers.
     const fetchImpl = async (_url: unknown, init?: RequestInit) =>
       (JSON.parse(String(init?.body)) as { model: string }).model === "gemini-a"
@@ -148,7 +150,75 @@ describe("Gemini client contract", () => {
     } finally {
       spy.mockRestore();
     }
-    expect(waits).toEqual([2_000, 4_000, 8_000]);
+    expect(waits).toEqual([2_000, 4_000]);
+  });
+
+  it("skips a model for 60 seconds after three busy replies in a row", async () => {
+    let now = 0;
+    const health = new ModelHealth(() => now);
+    let aIsBusy = true;
+    server.use(
+      http.post(ENDPOINT, async ({ request: req }) =>
+        aIsBusy && (await modelOf(req)) === "gemini-a"
+          ? HttpResponse.json({}, { status: 429 })
+          : HttpResponse.json(completed("{}")),
+      ),
+    );
+    const { attempts, context } = setup({ health });
+    await generateJson(request, context);
+    expect(attempts.map((item) => item.model)).toEqual(["gemini-a", "gemini-a", "gemini-a", "gemini-b"]);
+
+    attempts.length = 0;
+    now = 59_999;
+    await generateJson(request, context);
+    expect(attempts.map((item) => item.model)).toEqual(["gemini-b"]);
+
+    // After the skip the last working model is still asked first, for five minutes.
+    attempts.length = 0;
+    now = 60_000;
+    await generateJson(request, context);
+    expect(attempts.map((item) => item.model)).toEqual(["gemini-b"]);
+
+    attempts.length = 0;
+    aIsBusy = false;
+    now = 5 * 60_000;
+    expect((await generateJson(request, context)).model).toBe("gemini-a");
+  });
+
+  it("sends nothing and fails as F15 while every model is skipped", async () => {
+    server.use(http.post(ENDPOINT, () => HttpResponse.json({}, { status: 503 })));
+    const { attempts, context } = setup();
+    await expect(generateJson(request, context)).rejects.toMatchObject({ kind: "overloaded" });
+    const sent = attempts.length;
+    await expect(generateJson(request, context)).rejects.toMatchObject({
+      code: "F15",
+      kind: "all_skipped",
+    });
+    expect(attempts).toHaveLength(sent);
+  });
+
+  it("reports the model Google says answered, not the one asked for", async () => {
+    server.use(
+      http.post(ENDPOINT, () =>
+        HttpResponse.json({ ...completed("{}"), model: "models/gemini-small" }),
+      ),
+    );
+    expect((await generateJson(request, setup().context)).model).toBe("gemini-small");
+  });
+
+  it("stops waiting and does not try another model when cancelled", async () => {
+    server.use(http.post(ENDPOINT, () => HttpResponse.json({}, { status: 503 })));
+    const cancel = new AbortController();
+    const { attempts, context } = setup({
+      busyBackoffMs: [60_000],
+      signal: cancel.signal,
+      onAttempt: (attempt) => {
+        attempts.push(attempt);
+        cancel.abort();
+      },
+    });
+    await expect(generateJson(request, context)).rejects.toMatchObject({ name: "AbortError" });
+    expect(attempts).toHaveLength(1);
   });
 
   it("fails as F15 after a timeout on every model, without leaking text", async () => {

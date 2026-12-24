@@ -72,6 +72,7 @@ export async function lookupS2(
       timeoutMs: context.timeoutMs,
       attempts: context.attempts,
       retryBackoffMs: context.retryBackoffMs,
+      signal: context.signal,
       headers: context.env?.S2_API_KEY ? { "x-api-key": context.env.S2_API_KEY } : undefined,
     });
     if (isNoMatch(response)) {
