@@ -499,7 +499,6 @@ describe("provider retry, backoff and queue infrastructure", () => {
     const starts: number[] = [];
     server.use(
       http.get("https://export.arxiv.org/*", async () => {
-        starts.push(Date.now());
         active += 1;
         maxActive = Math.max(maxActive, active);
         await delay(5);
@@ -511,8 +510,13 @@ describe("provider retry, backoff and queue infrastructure", () => {
       { openalex: 0, crossref: 0, s2: 0, arxiv: 50 },
       { arxiv: 1 },
     );
+    // Timed when sent: the mock server's own delay varies.
+    const fetchImpl: typeof fetch = (input, init) => {
+      starts.push(Date.now());
+      return fetch(input, init);
+    };
     const results = await Promise.all(
-      Array.from({ length: 3 }, () => lookupArxiv(reference, context({ pacer, attempts: 1 }))),
+      Array.from({ length: 3 }, () => lookupArxiv(reference, context({ pacer, attempts: 1, fetchImpl }))),
     );
     expect(results.every((result) => result.status === "matched")).toBe(true);
     expect(maxActive).toBe(1);
