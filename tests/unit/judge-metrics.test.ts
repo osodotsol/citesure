@@ -147,6 +147,7 @@ describe("runJudgeCases", () => {
       ["con-dev-02", "contradicted", "not_confirmed"],
     ]);
     expect(results[1]).toMatchObject({ downgradedBy: "R4", quotes: { returned: 1, dropped: 1 } });
+    expect(results[1].modelQuotes).toMatchObject([{ sentence: "LoRA is always worse.", stance: "contradicts" }]);
     for (const item of two) {
       expect(sent[0].input).not.toContain(item.id);
       expect(sent[0].input).not.toContain(item.rationale);

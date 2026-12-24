@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { JUDGE_BATCH_SIZE } from "../../../lib/judge";
+import { JUDGE_BATCH_SIZE, type CandidateQuote } from "../../../lib/judge";
 import type { GeminiAttempt } from "../../../lib/gemini";
 import { quoteDropRate, type QuoteStats } from "../../../lib/ground";
 import type { ReviewAnswer } from "./label-review";
@@ -21,6 +21,8 @@ export type JudgeCaseResult = {
   reason?: string;
   errorCode?: string;
   model?: string;
+  /** The model's own quotes before the checks, so `npm run verify` can repeat them. */
+  modelQuotes?: CandidateQuote[];
   quotes: QuoteStats;
 };
 

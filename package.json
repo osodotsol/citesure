@@ -18,7 +18,8 @@
     "bench:run-time": "tsx --env-file=.env.local bench/scripts/run-time.ts",
     "samples:generate": "tsx --env-file=.env.local bench/scripts/generate-samples.ts",
     "bench:parse-check": "tsx bench/scripts/parse-spot-check.ts",
-    "evidence:sums": "node scripts/evidence-sums.mjs"
+    "evidence:sums": "node scripts/evidence-sums.mjs",
+    "verify": "tsx scripts/verify.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

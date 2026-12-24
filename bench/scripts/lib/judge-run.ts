@@ -42,6 +42,7 @@ export async function runJudgeCases(
       ...(support.downgradedBy ? { downgradedBy: support.downgradedBy } : {}),
       reason: outcome.judgment.reason,
       model: outcome.judgment.model,
+      modelQuotes: outcome.judgment.quotes,
       quotes: quoteStats,
     };
   });
