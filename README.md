@@ -1,24 +1,30 @@
+<!-- README.md is generated. Edit README.template.md, then run `npm run stats`. -->
+
 # CiteSure
 
-CiteSure checks a draft's citations: for each citation–reference pair it asks three separate questions — does the cited paper exist, does the reference describe it correctly, and does the paper's own text support the sentence that cites it — and shows the evidence behind every answer. One AI judgment (Gemini Flash) decides claim support; code checks everything around it (including that every quote exists in the source) and derives the attention level by fixed rules. It never judges honesty and never says "fake". Built for SLAY HACKS 2026; spec in [docs/PLAN.md](docs/PLAN.md).
+[![CI](https://github.com/osodotsol/citesure/actions/workflows/ci.yml/badge.svg)](https://github.com/osodotsol/citesure/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-## Status (M4 in progress)
+**CiteSure checks whether each paper you cite exists, whether you described it correctly, and whether its abstract supports your sentence.**
 
-| Feature | Status |
-| --- | --- |
-| Home, Check and About pages | Built; the sample checks shown there are labelled |
-| Canonical data model (`lib/model`) | Built: zod schemas, types, rules and attention level |
-| Paste, parse and review (`/api/parse`) | Built and used by the app; nothing is deployed yet. Entries the code can’t read go to Gemini only after the notice is accepted |
-| Paper lookup and abstracts (OpenAlex, Crossref, Semantic Scholar, arXiv) | Built, benchmarked and connected to the app |
-| Claim-support judge (Gemini) and quote checks | Built and connected to the app; tested with simulated replies |
-| Streamed check run (`/api/runs`): cancel, resume, retry, recheck | Built; run on two real passages and a demo draft (`samples/`), and timed (`bench/results/run-time.json`). A run pauses itself after 270 s and the browser continues it |
-| Evidence panel, results cards and Markdown export | Built; work on samples and live runs |
-| Samples | Saved results of real runs, written by `npm run samples:generate` and never edited by hand. One is a demo draft with three planted errors, also shown on the home page. Hand-made fixtures in `samples/fixtures/` are used by tests and are labelled |
-| Proof page | Placeholder; shows no benchmark numbers |
+On 21 January 2026, [GPTZero published an analysis](https://gptzero.me/news/neurips/) of papers accepted at NeurIPS 2025, a leading AI conference. It found references to work that does not exist, and peer reviewers had not caught them.
 
-Anything not listed as built is not built.
+In plain words: experts can miss a made-up reference. A real paper cited for something it never says is even easier to miss, because the link works and the title is right. CiteSure looks for both before you submit.
 
-## Numbers
+**Live app:** TODO (link) · **Video:** TODO (link) · [For judges](JUDGES.md) · [Evidence](evidence/README.md) · [Decision log](docs/DECISIONS.md) · [How AI was used](AI_USAGE.md) · [Security](SECURITY.md)
+
+> ### Judges: start here (3 minutes)
+>
+> 1. Open the live app: TODO (link).
+> 2. On the Check page, open **Demo draft (planted errors)** and run it. It shows saved results of a real run, with three mistakes we put in on purpose.
+> 3. Open the Proof page. TODO: it does not show the benchmark numbers yet, so use the table below.
+> 4. Run `npm ci`, then `npm run verify`. It needs no keys, recomputes the numbers below from the saved results and ends with `VERIFY OK`.
+>
+> More detail: [JUDGES.md](JUDGES.md)
+
+## Receipts
+
+Each number is a count, recomputed from a file in [evidence/](evidence/README.md). We used the dev cases while building. The test cases were meant to stay unseen, but [some changes came after we saw their results](#limits-and-safety).
 
 <!-- stats:start -->
 
@@ -56,45 +62,91 @@ Runs: resolve-bench.json: 2026-12-24, commit e628249; judge-bench.json: 2026-12-
 
 <!-- stats:end -->
 
-## Deploy to Vercel
+The commands that call paper databases or Gemini need keys. `npm run verify` checks the saved results without any.
 
-Nothing is deployed yet. The free Hobby plan is enough: it allows functions to run for 300 s, which [vercel.json](vercel.json) sets for `/api/runs`.
+## What CiteSure does differently
 
-1. Push this repository to GitHub.
-2. In Vercel, choose **Add New → Project** and import the repository. Keep the detected Next.js settings.
-3. Before the first deploy, add these under **Environment Variables**. Tick **Sensitive**, and never give a name the `NEXT_PUBLIC_` prefix, which would send the value to browsers.
+CiteSure is not the only tool that assesses support. [GPTZero Citation Check](https://gptzero.me/sources) and [scite](https://scite.ai/features) do too. CiteSure goes deeper on one question: does the source say this?
 
-   | Name | Needed | Used for |
-   | --- | --- | --- |
-   | `GEMINI_API_KEY` | Yes | Judging claim support |
-   | `OPENALEX_API_KEY` | Yes | Paper lookup and abstracts |
-   | `CROSSREF_MAILTO` | Recommended | An email address sent to Crossref with each lookup, for its faster pool |
-   | `GEMINI_MODELS` | No | Comma-separated models to use instead of the built-in list |
-   | `S2_API_KEY` | No | Semantic Scholar lookups |
+- **Three separate answers.** Paper found, details match, and claim supported are never merged into one score, because each problem needs a different fix.
+- **The source's own words.** A verdict of supported, partly supported or contradicted needs a sentence that our code found in the abstract. If the AI quotes something that is not there, the quote is dropped.
+- **It says what it could not check.** "The abstract does not mention this" is never shown as "not supported".
+- **For the writer, before submitting.** It describes evidence and never judges honesty.
+- **Results you can check.** The test cases, saved results and misses are in this repository.
 
-4. Deploy, then open `/check`, load a sample, and run one short pasted draft.
-5. In **Logs**, check that lines hold only codes and timings, never draft text.
+## How it works
 
-There is no per-visitor rate limit yet, so anyone with the link can use up your Gemini and OpenAlex allowance. Keep the preview behind **Settings → Deployment Protection** until that is built.
+1. **Parse.** Code splits the reference list and links each citation to its sentence.
+2. **Find.** Code looks up each reference in OpenAlex and Crossref, and in arXiv when those give no clear match. Semantic Scholar is added if you have a key.
+3. **Read.** Code fetches the abstract.
+4. **Judge.** Gemini decides whether the abstract supports the sentence and quotes the sentences it relied on. This is the only verdict AI makes.
+5. **Check the quotes.** Code looks for each quote in the abstract.
+6. **Decide what needs attention.** Fixed rules in code set the level, never the AI.
 
-## Benchmark metric definitions (`run-time`)
+If our code cannot read a reference entry, Gemini may also be asked to split it into title, authors and year.
 
-- `npm run bench:run-time` times one run of 30 citations to 23 references through the real route and services. It leaves out internet time between browser and server.
-- Each call adds one run. The **median** and **slowest** time use only valid runs of the latest commit. A run is invalid when a check is missing or more than 20% of checks failed.
+## Run it yourself
 
-## Benchmark metric definitions (`resolve-bench`)
+You need Node 20 or later.
 
-- **False alarm** — a genuine reference flagged `needs_attention` (`not_found` or `differs`). It does not include `lookup_failed` or `ambiguous`.
-- **Missed fabricated** — a fabricated reference not flagged (`not_found` or `differs`). `lookup_failed` is not flagged under R9.
-- **Altered detected** — an altered reference flagged `needs_attention` for any reason (`not_found` or `differs`). **Altered detected with right reason** is reported separately: `found` + `differs` with every expected differing field listed.
-- Counts are reported as **n/N**, never as percentages.
-- **Per-split validity** — a split is invalid when `OPENALEX_API_KEY` is missing or more than 20% of its **required-provider** requests failed. Invalid split numbers are hidden in console output and must not be reported. Optional-provider failures are reported separately.
-- Required providers under the revised R9 are OpenAlex and Crossref. An arXiv id is looked up in OpenAlex through its arXiv DOI. Semantic Scholar and the arXiv API are optional and never block `not_found`.
-- Altered detection and tolerated-case false alarms are reported separately. No thresholds or matching are tuned on the test split.
+```bash
+npm ci
+npm run dev       # http://localhost:3000
+npm test          # unit and contract tests, no keys or network
+npm run verify    # check the evidence, no keys or network
+```
 
-## Benchmark metric definitions (`judge-bench`)
+The saved samples open without keys. To check your own draft, copy `.env.example` to `.env.local` and fill in `GEMINI_API_KEY` and `OPENALEX_API_KEY`. The other names are explained in [docs/DEPLOY.md](docs/DEPLOY.md), with the steps for Vercel.
 
-- 34 labelled claims (17 dev, 17 test) on 15 public abstracts, committed before the judge was written. Labels were written by an AI assistant. Cases the author ticked Agree in `docs/LABEL-REVIEW.md` are reported separately as **author-agreed**, and disagreements are listed by id. 20 cases reviewed by the author (19 agreed, 1 disagreed). Separately, an AI second review agreed with all 20. Not independent third-party verification.
-- **Correct per label** counts the result shown after the quote checks. A case with no result counts as wrong and appears as `couldnt_check` in the confusion matrix.
-- **Quotes dropped** is the number of sentences the model returned that are not in the abstract, out of all it returned.
-- A **request** is one batch of up to four claims, counted after retries and model fallback. A split is invalid when `GEMINI_API_KEY` is missing or more than 20% of its requests failed. Invalid numbers are hidden in console output and must not be reported.
+Contributors: run `git config core.hooksPath .githooks` once, so each commit is checked for keys and wording.
+
+## Limits and safety
+
+- **The judge reads abstracts only.** Many claims rest on details that only the full paper contains. In our two saved runs on real passages, 2 of 21 checks came back supported. Most of the rest say that the abstract does not mention the claim.
+- **An invented co-author can go unnoticed.** Test case `fab-test-09` cites a real paper with a made-up co-author and two real ones missing. CiteSure did not flag it.
+- **Blogs and websites show as not found.** We search paper databases only, so "not found" does not mean fake.
+- **One model did all the judging.** Only `gemini-3.5-flash-lite` worked for us on the free tier. The two larger models in our list were rate-limited or overloaded, so we have no results for them.
+- **The cases are few and narrow.** They come mostly from machine learning, and an AI assistant wrote the judge's claims and labels.
+- **Changes made after seeing test results influenced the test split.** Read its numbers with that in mind:
+  - Failed lookups on both splits led us to change retries, waiting times and timeouts.
+  - We replaced the altered references. Cases that were one year off became "harmless differences", and new altered cases were added.
+  - The rule for "not found" changed. A failure at arXiv or Semantic Scholar no longer blocks it.
+  - Author matching now accepts names written family name first, after `gen-test-07` was flagged by mistake.
+  - The label of `gen-test-09` changed, because the reference gives the wrong year. The table shows the count before and after.
+  - "Altered references flagged" now counts a flag for any reason. The stricter count is in its own row.
+  - A later matching rule came from a sample run, not from the test split. It drops papers with the same title by unrelated authors, and it cannot affect the ambiguous cases.
+
+  The dated entries are in [docs/DECISIONS.md](docs/DECISIONS.md).
+- **Google may use what you send.** On the free tier, Google may use your citing sentences to improve its products, and people may read them. The app asks before sending anything. Don't paste confidential work.
+- **Not ready for heavy public use.** There is no limit per visitor yet.
+
+CiteSure can be wrong. Read the source before you change a citation.
+
+## Reused and built
+
+| Reused | Built for CiteSure |
+| --- | --- |
+| Next.js, React, Tailwind CSS, shadcn/ui, zod | Parser, paper matching, quote checks, rules, streamed runs and the interface |
+| Paper data from OpenAlex, Crossref and arXiv | Lookup code with pacing, retries and clear failure states |
+| Gemini, used through its API | The judge's instructions, reply checks and model fallback |
+| Fabricated references from GPTZero's published table; real references from a NeurIPS 2025 paper | The labelled test cases, benchmark scripts and `npm run verify` |
+
+## Built during the hackathon
+
+The first commit is from 23 December 2026, and all the code in this repository was written for SLAY HACKS 2026. The [decision log](docs/DECISIONS.md) records what changed and why, including mistakes.
+
+## Engineering decisions
+
+- **AI makes one judgment, and code checks it.** A model can invent a quote, so none is shown unless code finds it in the source.
+- **A failed lookup is not "not found".** If OpenAlex or Crossref does not answer and nothing matched, the card says the check failed and offers a retry.
+- **Quotes must match exactly** once spacing and punctuation are evened out. A near match could hide a changed number or a missing "not".
+- **Long runs pause and continue.** The server stops before the host's time limit, and the browser asks for the remaining checks.
+- **No database and no accounts.** Results stay in the browser's memory until you close the tab.
+
+## Costs
+
+Nothing so far. Every service we use is on its free tier.
+
+## Licence
+
+[MIT](LICENSE)
