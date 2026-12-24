@@ -5,6 +5,7 @@ import {
   countRequests,
   judgeValidity,
   shuffleCases,
+  summarizeAttempts,
   summarizeJudged,
   type JudgeCaseResult,
 } from "@/bench/scripts/lib/judge-metrics";
@@ -77,6 +78,23 @@ describe("buildSplitReport", () => {
     expect(report.rest.correct).toBe("1/2");
     expect(report.all.correct).toBe("2/3");
     expect(report.authorDisagreed).toEqual(["b"]);
+  });
+});
+
+describe("summarizeAttempts", () => {
+  it("counts each failure cause per model", () => {
+    const failed = { model: "gemini-a", ok: false, ms: 1 };
+    expect(
+      summarizeAttempts([
+        { ...failed, kind: "overloaded", status: 503 },
+        { ...failed, kind: "overloaded", status: 503 },
+        { ...failed, kind: "timeout" },
+        { model: "gemini-b", ok: true, ms: 1 },
+      ]),
+    ).toEqual({
+      "gemini-a": { tries: 3, failed: 3, causes: { "overloaded (503)": 2, timeout: 1 } },
+      "gemini-b": { tries: 1, failed: 0, causes: {} },
+    });
   });
 });
 

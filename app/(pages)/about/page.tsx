@@ -1,3 +1,4 @@
+import { LabelReviewNote } from "@/components/label-review-note";
 import { Card, CardContent } from "@/components/ui/card";
 
 const PIPELINE = [
@@ -105,6 +106,8 @@ export default function AboutPage() {
             </li>
           </ul>
         </section>
+
+        <LabelReviewNote />
 
         <section aria-labelledby="sources-heading" className="space-y-3">
           <h2 id="sources-heading" className="text-xl font-semibold">

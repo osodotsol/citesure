@@ -7,7 +7,7 @@ export function fakeGemini(replies: (unknown | number)[]) {
   const sent: SentRequest[] = [];
   const context: GeminiContext = {
     env: { GEMINI_API_KEY: "test-key", GEMINI_MODELS: "gemini-a" },
-    rateLimitBackoffMs: [],
+    busyBackoffMs: [],
     fetchImpl: async (_url, init) => {
       const body = JSON.parse(String(init?.body));
       sent.push({ model: body.model, system: body.system_instruction, input: body.input });

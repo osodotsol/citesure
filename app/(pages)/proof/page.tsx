@@ -1,3 +1,4 @@
+import { LabelReviewNote } from "@/components/label-review-note";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function ProofPage() {
@@ -31,6 +32,8 @@ export default function ProofPage() {
             <li>Known limits.</li>
           </ul>
         </section>
+
+        <LabelReviewNote />
 
         <p className="max-w-2xl text-sm text-muted-foreground">
           Checks abstracts and open-access snippets, not paywalled full text. Never judges honesty.

@@ -161,5 +161,11 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
 ### 2026-12-24: Label review wording
 
 - **"Author-agreed" replaces "human-verified".** `bench:judge` now reports `authorAgreed`, `rest` and `authorDisagreed`, and builds its review sentence from the ticks in `docs/LABEL-REVIEW.md`. A test rejects review counts that do not match the ticks, and the words "verified" and "independent" outside the fixed disclaimer. `cases.json` is unchanged. Status: done.
-- **Ticks not in the file yet.** Samuel reports 19 agreed and 1 disagreed (sup-dev-03, should be `partially_supported`), but all 20 cases in the sheet are blank. The counts stay out of the README and benchmark output until the ticks are saved. Status: open (Samuel).
+- **Ticks not in the file yet.** Samuel reports 19 agreed and 1 disagreed (sup-dev-03, should be `partially_supported`), but all 20 cases in the sheet are blank. The counts stay out of the README and benchmark output until the ticks are saved. Status: closed; see "Review ticks and Gemini retries" below.
 - **First benchmark run came before the ticks.** `judge-bench.json` was generated at 10:39 UTC with 0 cases reviewed, so it has no author-agreed subset. Status: rerun after the ticks are saved (Samuel).
+
+### 2026-12-24: Review ticks and Gemini retries
+
+- **Review ticks entered.** Claude Code entered Samuel's 20 answers in `docs/LABEL-REVIEW.md` from his written instruction (19 agreed; sup-dev-03 disagreed, `partially_supported`). His own ticked file was not in the repository. `cases.json` is unchanged. Proof and About count the ticks when the page is built. Status: done.
+- **Gemini retries (replaces "Rate limits" in the M3 build notes).** A 429, a 503 or an overload message is retried on the same model after 2 s, 4 s and 8 s, then the next model is tried; other failures move on at once. F15 is returned only after the whole chain fails. **Proposed change to PLAN.md F14:** for Gemini, back off 2 s, 4 s, then 8 s, and include 503. Status: done; plan wording proposed.
+- **Failure causes in results.** Each split in `judge-bench.json` gets `models`: tries, failures and causes per model. It appears from the next run. Status: done.

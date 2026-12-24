@@ -1,6 +1,6 @@
 import { http, HttpResponse, delay } from "msw";
 import { setupServer } from "msw/node";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_GEMINI_MODELS,
   generateJson,
@@ -28,7 +28,7 @@ function setup(overrides: Partial<GeminiContext> = {}) {
   const attempts: GeminiAttempt[] = [];
   const context: GeminiContext = {
     env: { GEMINI_API_KEY: "test-key", GEMINI_MODELS: "gemini-a,gemini-b" },
-    rateLimitBackoffMs: [1, 1],
+    busyBackoffMs: [1, 1, 1],
     onAttempt: (attempt) => attempts.push(attempt),
     ...overrides,
   };
@@ -65,7 +65,7 @@ describe("Gemini client contract", () => {
   });
 
   it.each([
-    ["503", () => HttpResponse.json({}, { status: 503 }), "http_error"],
+    ["500", () => HttpResponse.json({}, { status: 500 }), "http_error"],
     ["404", () => HttpResponse.json({}, { status: 404 }), "http_error"],
     ["a malformed body", () => HttpResponse.text("not json"), "bad_response"],
     ["an unfinished reply", () => HttpResponse.json({ status: "incomplete", steps: [] }), "bad_response"],
@@ -81,22 +81,74 @@ describe("Gemini client contract", () => {
     expect(attempts.map((item) => item.kind)).toEqual([kind, undefined]);
   });
 
-  it("retries a 429 on the same model, then moves on", async () => {
+  const busyReplies = [
+    ["429", 429, {}, "rate_limited"],
+    ["503", 503, {}, "overloaded"],
+    ["an overload message", 500, { error: { message: "The model is overloaded." } }, "overloaded"],
+  ] as const;
+
+  it.each(busyReplies)("retries %s three times, then moves on", async (_name, status, body, kind) => {
     server.use(
       http.post(ENDPOINT, async ({ request: req }) =>
         (await modelOf(req)) === "gemini-a"
-          ? HttpResponse.json({}, { status: 429 })
+          ? HttpResponse.json(body, { status })
           : HttpResponse.json(completed("{}")),
       ),
     );
     const { attempts, context } = setup();
-    await generateJson(request, context);
-    expect(attempts.map((item) => item.model)).toEqual([
-      "gemini-a",
-      "gemini-a",
-      "gemini-a",
-      "gemini-b",
+    expect((await generateJson(request, context)).model).toBe("gemini-b");
+    expect(attempts.map((item) => [item.model, item.kind])).toEqual([
+      ...Array(4).fill(["gemini-a", kind]),
+      ["gemini-b", undefined],
     ]);
+  });
+
+  it("stays on the first model when it recovers", async () => {
+    let calls = 0;
+    server.use(
+      http.post(ENDPOINT, () => {
+        calls += 1;
+        return calls < 3
+          ? HttpResponse.json({}, { status: 503 })
+          : HttpResponse.json(completed("{}"));
+      }),
+    );
+    expect((await generateJson(request, setup().context)).model).toBe("gemini-a");
+    expect(calls).toBe(3);
+  });
+
+  it("fails as F15 only after every model is still busy", async () => {
+    server.use(http.post(ENDPOINT, () => HttpResponse.json({}, { status: 503 })));
+    const { attempts, context } = setup();
+    await expect(generateJson(request, context)).rejects.toMatchObject({
+      code: "F15",
+      kind: "overloaded",
+    });
+    expect(attempts.map((item) => item.model)).toEqual([
+      ...Array(4).fill("gemini-a"),
+      ...Array(4).fill("gemini-b"),
+    ]);
+  });
+
+  it("waits 2 s, 4 s and 8 s by default", async () => {
+    // No HTTP layer here: Node's client sets its own 4 s timers.
+    const fetchImpl = async (_url: unknown, init?: RequestInit) =>
+      (JSON.parse(String(init?.body)) as { model: string }).model === "gemini-a"
+        ? new Response("{}", { status: 503 })
+        : Response.json(completed("{}"));
+    const realSetTimeout = globalThis.setTimeout;
+    const waits: number[] = [];
+    const spy = vi.spyOn(globalThis, "setTimeout").mockImplementation(((run: () => void, ms = 0) => {
+      const backoff = [2_000, 4_000, 8_000].includes(ms);
+      if (backoff) waits.push(ms);
+      return realSetTimeout(run, backoff ? 0 : ms);
+    }) as typeof setTimeout);
+    try {
+      await generateJson(request, setup({ busyBackoffMs: undefined, fetchImpl }).context);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(waits).toEqual([2_000, 4_000, 8_000]);
   });
 
   it("fails as F15 after a timeout on every model, without leaking text", async () => {

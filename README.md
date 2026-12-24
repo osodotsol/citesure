@@ -30,7 +30,7 @@ Anything not listed as built is not built.
 
 ## Benchmark metric definitions (`judge-bench`)
 
-- 34 labelled claims (17 dev, 17 test) on 15 public abstracts, committed before the judge was written. Labels were written by an AI assistant. Cases the author ticked Agree in `docs/LABEL-REVIEW.md` are reported separately as **author-agreed**, and disagreements are listed by id.
+- 34 labelled claims (17 dev, 17 test) on 15 public abstracts, committed before the judge was written. Labels were written by an AI assistant. Cases the author ticked Agree in `docs/LABEL-REVIEW.md` are reported separately as **author-agreed**, and disagreements are listed by id. 20 cases reviewed by the author (19 agreed, 1 disagreed). Separately, an AI second review agreed with all 20. Not independent third-party verification.
 - **Correct per label** counts the result shown after the quote checks. A case with no result counts as wrong and appears as `couldnt_check` in the confusion matrix.
 - **Quotes dropped** is the number of sentences the model returned that are not in the abstract, out of all it returned.
 - A **request** is one batch of up to four claims, counted after retries and model fallback. A split is invalid when `GEMINI_API_KEY` is missing or more than 20% of its requests failed. Invalid numbers are hidden in console output and must not be reported.

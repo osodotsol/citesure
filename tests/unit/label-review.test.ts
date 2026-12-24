@@ -56,6 +56,12 @@ describe("docs/LABEL-REVIEW.md", () => {
 });
 
 describe("review wording", () => {
+  it("states the ticked result in the README", () => {
+    expect(fs.readFileSync(path.join(root, "README.md"), "utf8")).toContain(
+      reviewStatement(parseLabelReview(sheet)),
+    );
+  });
+
   const answers = (agree: number, disagree: number, open = 0) =>
     new Map<string, ReviewAnswer>(
       [
@@ -82,6 +88,7 @@ describe("review wording", () => {
     "docs/LABEL-REVIEW.md",
     "app/(pages)/proof/page.tsx",
     "app/(pages)/about/page.tsx",
+    "components/label-review-note.tsx",
     "bench/scripts/judge-bench.ts",
     "bench/scripts/lib/judge-metrics.ts",
   ])("%s uses counts that match the ticks, and never says verified or independent", (file) => {

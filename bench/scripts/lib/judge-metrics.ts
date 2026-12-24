@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { JUDGE_BATCH_SIZE } from "../../../lib/judge";
+import type { GeminiAttempt } from "../../../lib/gemini";
 import { quoteDropRate, type QuoteStats } from "../../../lib/ground";
 import type { ReviewAnswer } from "./label-review";
 import { JUDGED_LABELS, type JudgedLabel, type SupportCase } from "./support-cases";
@@ -93,6 +94,20 @@ export function judgeValidity(keyPresent: boolean, requests: number, failed: num
   if (requests === 0) warnings.push("no requests were made");
   else if (failed / requests > 0.2) warnings.push(`${failed}/${requests} requests failed (limit 20%)`);
   return { valid: warnings.length === 0, warnings };
+}
+
+/** Tries and failure causes for each model, such as `"overloaded (503)": 2`. */
+export function summarizeAttempts(attempts: GeminiAttempt[]) {
+  const models: Record<string, { tries: number; failed: number; causes: Record<string, number> }> = {};
+  for (const { model, ok, kind, status } of attempts) {
+    const entry = (models[model] ??= { tries: 0, failed: 0, causes: {} });
+    entry.tries += 1;
+    if (ok) continue;
+    entry.failed += 1;
+    const cause = status === undefined ? String(kind) : `${kind} (${status})`;
+    entry.causes[cause] = (entry.causes[cause] ?? 0) + 1;
+  }
+  return models;
 }
 
 /** One split's report; labels the author agreed with are kept apart from the rest. */

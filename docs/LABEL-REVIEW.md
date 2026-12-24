@@ -27,7 +27,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `supported`. The abstract says LoRA freezes the pre-trained weights and injects trainable rank decomposition matrices into each layer.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## sup-dev-03
@@ -43,7 +43,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 **Label:** `supported`. The abstract says the gap between full fine-tuning and PEFT widens as data across users becomes more diverse.
 
 - [ ] Agree
-- [ ] Disagree. Correct label:
+- [x] Disagree. Correct label: `partially_supported` — "the abstract supports that the gap widens with greater data diversity, but does not state that PEFT is the method falling behind."
 
 ## sup-dev-04
 
@@ -57,7 +57,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `supported`. The abstract states this comparison directly.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## par-dev-01
@@ -72,7 +72,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `partially_supported`. The 10,000 times reduction is stated. Electricity use is not mentioned.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## par-dev-02
@@ -87,7 +87,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `partially_supported`. The GLUE result is stated. Machine translation is not mentioned.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## par-dev-04
@@ -102,7 +102,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `partially_supported`. The underperformance is stated. The effect of model size is not mentioned.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## not-dev-03
@@ -117,7 +117,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `not_confirmed`. Near miss: the abstract says low-rank methods have limited representation power and compares task results, not memory.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## not-dev-04
@@ -132,7 +132,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `not_confirmed`. Near miss: privacy concerns motivate the work, but the abstract claims no protection against such attacks.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## con-dev-01
@@ -147,7 +147,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `contradicted`. Reverses the statement that LoRA has, unlike adapters, no additional inference latency.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## con-dev-02
@@ -162,7 +162,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `contradicted`. Reverses the statement that LoRA substantially underperforms full finetuning in those settings.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## sup-test-02
@@ -179,7 +179,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `supported`. The abstract says the module is trained once and integrates into any personalized T2I from the same base T2I.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## sup-test-04
@@ -194,7 +194,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `supported`. The abstract states comparable performance with 3 to 10 times lower communication costs.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## sup-test-05
@@ -209,7 +209,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `supported`. The abstract says it demonstrates the necessity of a well-curated pretraining dataset.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## par-test-01
@@ -224,7 +224,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `partially_supported`. The training cost benefit is stated. The abstract does not say which method answers more accurately.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## par-test-03
@@ -239,7 +239,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `partially_supported`. Serving multiple models on a single GPU is stated. No comparison with other servers is given.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## not-test-01
@@ -254,7 +254,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `not_confirmed`. Near miss: the abstract reports smoothness, quality and diversity, not clip length.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## not-test-02
@@ -269,7 +269,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `not_confirmed`. Near miss: the abstract discusses data curation, not permission.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## not-test-04
@@ -284,7 +284,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `not_confirmed`. Near miss: overall performance is reported, but the abstract does not mention this kind of error.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## con-test-01
@@ -299,7 +299,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `contradicted`. Reverses the statement that it works without requiring model-specific tuning.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## con-test-03
@@ -314,7 +314,7 @@ Please finish before running `npm run bench:judge`, so the results can't influen
 
 **Label:** `contradicted`. Reverses the statement that the multi-view model outperforms image-based methods.
 
-- [ ] Agree
+- [x] Agree
 - [ ] Disagree. Correct label:
 
 ## AI second review (Claude, planning chat, 24 Dec 2026)

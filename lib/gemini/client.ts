@@ -5,14 +5,15 @@ import { parseModelChain } from "./models";
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const API_REVISION = "2026-05-20";
 const DEFAULT_TIMEOUT_MS = 30_000;
-/** F14: back off 2 s, then 4 s on HTTP 429, then use the next model. */
-const RATE_LIMIT_BACKOFF_MS = [2_000, 4_000];
+/** Waits between tries on a rate-limited or overloaded model, before the next model. */
+const BUSY_BACKOFF_MS = [2_000, 4_000, 8_000];
 
 export type GeminiFailureKind =
   | "no_key"
   | "timeout"
   | "network"
   | "rate_limited"
+  | "overloaded"
   | "http_error"
   | "bad_response";
 
@@ -29,7 +30,7 @@ export type GeminiContext = {
   fetchImpl?: FetchLike;
   env?: { GEMINI_API_KEY?: string; GEMINI_MODELS?: string };
   timeoutMs?: number;
-  rateLimitBackoffMs?: number[];
+  busyBackoffMs?: number[];
   onAttempt?: (attempt: GeminiAttempt) => void;
 };
 
@@ -107,7 +108,12 @@ async function attemptModel(
       signal: controller.signal,
     });
     if (response.status === 429) return { kind: "rate_limited", status: 429 };
-    if (!response.ok) return { kind: "http_error", status: response.status };
+    if (!response.ok) {
+      // Overload is normally a 503, but the error body can also say so.
+      const overloaded =
+        response.status === 503 || /overloaded/iu.test(await response.text().catch(() => ""));
+      return { kind: overloaded ? "overloaded" : "http_error", status: response.status };
+    }
     const text = replyText(await response.json().catch(() => undefined));
     if (text !== undefined) return { text };
     return { kind: controller.signal.aborted ? "timeout" : "bad_response", status: response.status };
@@ -119,8 +125,9 @@ async function attemptModel(
 }
 
 /**
- * Ask the first model in the chain that answers for a JSON reply. A 429 is
- * retried on the same model with backoff; any other failure moves on.
+ * Ask the first model in the chain that answers for a JSON reply. A
+ * rate-limited or overloaded model is retried with backoff; any other failure,
+ * or running out of retries, moves on to the next model.
  */
 export async function generateJson(
   request: GeminiRequest,
@@ -131,7 +138,7 @@ export async function generateJson(
     GEMINI_MODELS: process.env.GEMINI_MODELS,
   };
   if (!env.GEMINI_API_KEY) throw new GeminiUnavailableError("no_key");
-  const backoff = context.rateLimitBackoffMs ?? RATE_LIMIT_BACKOFF_MS;
+  const backoff = context.busyBackoffMs ?? BUSY_BACKOFF_MS;
 
   let lastKind: GeminiFailureKind = "network";
   for (const model of parseModelChain(env.GEMINI_MODELS)) {
@@ -145,7 +152,8 @@ export async function generateJson(
       }
       context.onAttempt?.({ model, ok: false, ms, ...result });
       lastKind = result.kind;
-      if (result.kind !== "rate_limited" || attempt >= backoff.length) break;
+      const busy = result.kind === "rate_limited" || result.kind === "overloaded";
+      if (!busy || attempt >= backoff.length) break;
       await sleep(backoff[attempt]);
     }
   }

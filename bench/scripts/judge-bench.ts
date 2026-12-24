@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { parseModelChain, type GeminiAttempt } from "../../lib/gemini";
 import { PROMPT_VERSION } from "../../lib/judge";
 import type { Split } from "./lib/abstracts";
-import { buildSplitReport, shuffleCases } from "./lib/judge-metrics";
+import { buildSplitReport, shuffleCases, summarizeAttempts } from "./lib/judge-metrics";
 import { runJudgeCases } from "./lib/judge-run";
 import { parseLabelReview, reviewStatement } from "./lib/label-review";
 import { loadSupportCorpus } from "./lib/support-cases";
@@ -41,7 +41,7 @@ async function main() {
       const results = await runJudgeCases(ordered, abstracts, {
         onAttempt: (attempt) => attempts.push(attempt),
       });
-      return { ...buildSplitReport(results, review, keyPresent), attempts };
+      return { ...buildSplitReport(results, review, keyPresent), models: summarizeAttempts(attempts), attempts };
     }),
   );
   const [dev, test] = reports;
@@ -63,6 +63,9 @@ async function main() {
 
   for (const [index, split] of SPLITS.entries()) {
     const report = reports[index];
+    for (const [model, { tries, failed, causes }] of Object.entries(report.models)) {
+      if (failed > 0) console.log(`${split}: ${model} failed ${failed}/${tries} tries ${JSON.stringify(causes)}`);
+    }
     if (!report.valid) {
       console.warn(`!!! ${split}: INVALID: ${report.warnings.join("; ")}. Numbers hidden; do not report them.`);
       continue;
