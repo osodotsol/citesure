@@ -599,6 +599,20 @@
       }
     ]
   },
+  "postHoc": {
+    "note": "Found in a real sample run, then used to design a matching rule. Dev only, never counted in the benchmark totals.",
+    "dev": [
+      {
+        "id": "post-dev-01",
+        "raw": "Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630, 493–500. https://www.nature.com/articles/s41586-024-07487-w (June 2024).",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "addedAfter": "samples/proteins.json, 24 Dec 2026: ambiguous, because OpenAlex also holds a 2026 record with the same title by an unrelated author (W7155363579)."
+      }
+    ]
+  },
   "relabels": [
     {
       "id": "gen-test-09",

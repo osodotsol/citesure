@@ -13,6 +13,10 @@ cases were added (year off by ≥2 ×4, wrong first author ×3, changed title wo
 | Altered | 7 | 6 | Existing title-word cases plus 10 new altered cases added after M2b |
 | Tolerated by design | 3 | 4 | Old ±1-year cases: expected `matches`/`minor_differences`, must NOT be flagged |
 | Ambiguous | 2 | 3 | Works with a preprint and a published version sharing a title |
+| Post hoc | 1 | 0 | AlphaFold 3 reference that came back ambiguous in a real sample run, then used to design a matching rule |
+
+The post hoc case is covered by a unit test only. `bench:resolve` does not run or count it,
+because a case that shaped a rule cannot measure it.
 
 The manifest is `manifest.json`. Each case records the raw reference as it should be
 given to the resolver and the expected identity/accuracy result. The benchmark script

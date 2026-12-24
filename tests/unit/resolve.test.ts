@@ -1,4 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { toResolveRequest } from "@/bench/scripts/lib/request";
 import { LruCache } from "@/lib/resolve/cache";
 import { fetchProvider, parseRetryAfter } from "@/lib/resolve/http";
 import { Pacer } from "@/lib/resolve/pacer";
@@ -154,6 +157,56 @@ describe("matching", () => {
     const verdict = matchCandidates(reference, [first, second]);
     expect(verdict.kind).toBe("ambiguous");
     if (verdict.kind === "ambiguous") expect(verdict.candidates).toHaveLength(2);
+  });
+
+  describe("same-title records by unrelated authors (post hoc rule)", () => {
+    const { postHoc, ambiguous } = JSON.parse(
+      fs.readFileSync(path.resolve(__dirname, "../../bench/corpus/refs/manifest.json"), "utf8"),
+    );
+    // Titles, authors, years, venues and DOIs as OpenAlex returned them on 24 Dec 2026.
+    const title = "Accurate structure prediction of biomolecular interactions with AlphaFold 3";
+    const nature = candidate({ title, authors: ["Josh Abramson", "Jonas Adler"], year: 2024, venue: "Nature", providerId: "W4396721167", doi: "10.1038/s41586-024-07487-w" });
+    const unrelated = candidate({ title, authors: ["Hao Zhang"], year: 2026, venue: undefined, providerId: "W7155363579", doi: "10.55277/researchhub.zto7x62j" });
+    const addendum = candidate({ title: `Addendum: ${title}`, authors: ["Josh Abramson"], year: 2024, venue: "Nature", providerId: "W4404755712", doi: "10.1/addendum" });
+    const alphaFold = toResolveRequest(postHoc.dev[0].raw);
+
+    it("post-dev-01: finds AlphaFold 3 in Nature, whatever the order", () => {
+      for (const works of [[nature, unrelated, addendum], [addendum, unrelated, nature]]) {
+        const verdict = matchCandidates(alphaFold, works);
+        expect(verdict).toMatchObject({ kind: "matches", candidate: { providerId: "W4396721167" } });
+      }
+    });
+
+    it("stays ambiguous when two records share an author, or none does", () => {
+      const preprint = { ...nature, providerId: "W3", doi: "10.1/preprint", venue: undefined };
+      expect(matchCandidates(alphaFold, [nature, preprint, unrelated]).kind).toBe("ambiguous");
+      const other = { ...unrelated, providerId: "W4", doi: "10.1/other" };
+      expect(matchCandidates(alphaFold, [unrelated, other]).kind).toBe("ambiguous");
+    });
+
+    it("stays ambiguous when the venue is missing from the reference or the record", () => {
+      expect(matchCandidates({ ...alphaFold, venue: undefined }, [nature, unrelated]).kind).toBe("ambiguous");
+      expect(matchCandidates(alphaFold, [{ ...nature, venue: undefined }, unrelated]).kind).toBe("ambiguous");
+    });
+
+    it("cannot change the ambiguous corpus cases: none names a venue", () => {
+      for (const item of [...ambiguous.dev, ...ambiguous.test]) {
+        expect(toResolveRequest(item.raw).venue).toBeUndefined();
+      }
+    });
+
+    it.each(ambiguous.dev as { id: string; raw: string }[])("$id stays ambiguous on its recorded replies", async ({ id, raw }) => {
+      const fetchImpl = async (url: string) => {
+        const provider = ["openalex", "crossref", "arxiv"].find((name) => url.includes(name));
+        const reply = JSON.parse(
+          fs.readFileSync(path.resolve(__dirname, `../replies/${provider}/${id}.json`), "utf8"),
+        ) as { status: number; body: unknown };
+        const body = typeof reply.body === "string" ? reply.body : JSON.stringify(reply.body);
+        return new Response(body, { status: reply.status });
+      };
+      const result = await resolveReference(toResolveRequest(raw), { fetchImpl, attempts: 1, env: {} });
+      expect(result.identity).toBe("ambiguous");
+    });
   });
 
   it("returns no match for weak candidates", () => {

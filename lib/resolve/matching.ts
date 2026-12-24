@@ -218,6 +218,28 @@ export function deduplicateCandidates(candidates: ProviderCandidate[]): Provider
   return unique;
 }
 
+type ScoredCandidate = { candidate: ProviderCandidate; score: CandidateScore };
+
+/**
+ * Of the records close enough to the best title to be ambiguous, drop those that
+ * share no author with the reference, but only when exactly one does share one
+ * and the reference names that record's venue. Without a venue the user chooses.
+ * Expects the best title first. Post hoc rule, see docs/DECISIONS.md.
+ */
+function dropUnrelatedCompetitors(
+  reference: ResolveRequest,
+  scored: ScoredCandidate[],
+): ScoredCandidate[] {
+  const best = scored[0]?.score.title ?? 0;
+  const competes = ({ score }: ScoredCandidate) =>
+    score.title >= MATCH_THRESHOLDS.ambiguousTitle && best - score.title <= MATCH_THRESHOLDS.ambiguousGap;
+  const sharing = scored.filter((item) => competes(item) && item.score.authorOverlap > 0);
+  if (sharing.length !== 1) return scored;
+  const { venue } = sharing[0].candidate;
+  if (!reference.venue || !venue || !venueMatches(reference.venue, venue)) return scored;
+  return scored.filter((item) => !competes(item) || item === sharing[0]);
+}
+
 /**
  * Apply the matching rule from PLAN.md:
  * found+matches, found+differs, ambiguous, or no match.
@@ -229,7 +251,7 @@ export function matchCandidates(
   const candidates = deduplicateCandidates(rawCandidates);
   if (candidates.length === 0) return { kind: "no_match" };
 
-  const scored = candidates
+  const ranked = candidates
     .map((candidate) => ({ candidate, score: scoreCandidate(reference, candidate) }))
     .sort((left, right) => {
       const titleDelta = right.score.title - left.score.title;
@@ -241,6 +263,7 @@ export function matchCandidates(
       return leftYear - rightYear;
     });
 
+  const scored = dropUnrelatedCompetitors(reference, ranked);
   const [best, second] = scored;
   if (!best) return { kind: "no_match" };
 
