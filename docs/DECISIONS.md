@@ -141,3 +141,4 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
 ### 2026-12-24: M3 build notes
 
 - **Support-label corpus committed before any judge code.** `bench/corpus/support/cases.json` has 34 cases (supported 10, partially_supported 8, not_confirmed 10, contradicted 6), split evenly between dev and test, on the 15 fetched abstracts. Claims and labels were written by Claude from the abstract text only. They use the `lib/model` names (`partially_supported`, `abstract_only`). Status: done; human review in `docs/LABEL-REVIEW.md`.
+- **Human label review.** `docs/LABEL-REVIEW.md` lists 20 of the 34 cases (10 dev, 10 test) with tick boxes. `bench:judge` reads the ticks: cases Samuel agreed with are reported as the human-verified subset, separately from the rest, and disagreements are listed. Status: open (Samuel).
