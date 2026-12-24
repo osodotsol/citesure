@@ -204,6 +204,19 @@ const cases: RuleCase[] = [
     code: "R9_NOT_FOUND_WITH_MATCH",
   },
   {
+    name: "R9: not_found with only an optional provider answering",
+    check: makeCheck({
+      identity: "not_found",
+      accuracy: notApplicable,
+      evidenceScope: "none",
+      passages: [],
+      support: cannotAssess,
+      providerOutcomes: [{ provider: "arxiv", status: "no_match" }],
+    }),
+    rule: "R9",
+    code: "R9_NOT_FOUND_NO_REQUIRED_OUTCOME",
+  },
+  {
     name: "R9: lookup_failed with no failed provider outcome",
     check: makeCheck({
       identity: "lookup_failed",

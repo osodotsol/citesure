@@ -92,6 +92,14 @@ export function surnameOf(author: string): string {
 function sharedSurname(referenceAuthors: string[], candidateAuthors: string[]): boolean {
   const referenceSurnames = new Set(referenceAuthors.map(surnameOf).filter(Boolean));
   if (referenceSurnames.size === 0) return false;
+  const firstCandidate = candidateAuthors[0];
+  if (firstCandidate) {
+    const tokens = normalizeTitle(firstCandidate).split(/\s+/u).filter(Boolean);
+    const phrase = tokens.join(" ");
+    for (const surname of referenceSurnames) {
+      if (tokens.includes(surname) || ` ${phrase} `.includes(` ${surname} `)) return true;
+    }
+  }
   return candidateAuthors.some((author) => {
     const surname = surnameOf(author);
     return surname !== "" && referenceSurnames.has(surname);
@@ -157,9 +165,26 @@ export function differsFields(
   const fields: DiffersField[] = [];
   if (score.title < MATCH_THRESHOLDS.foundTitle) fields.push("title");
   const referenceFirstSurname = reference.authors[0] ? surnameOf(reference.authors[0]) : "";
+  const firstCandidate = candidate.authors[0];
+  const firstCandidateTokens = firstCandidate
+    ? normalizeTitle(firstCandidate).split(/\s+/u).filter(Boolean)
+    : [];
+  const firstCandidatePhrase = firstCandidateTokens.join(" ");
   const firstAuthorShared =
     referenceFirstSurname === "" ||
-    candidate.authors.some((author) => surnameOf(author) === referenceFirstSurname);
+    candidate.authors.some((author, index) => {
+      // CJK/Korean names may put the family name first; accept the cited
+      // surname as any token (or hyphenated token sequence) of the matched
+      // first author's name.
+      if (
+        index === 0 &&
+        (firstCandidateTokens.includes(referenceFirstSurname) ||
+          ` ${firstCandidatePhrase} `.includes(` ${referenceFirstSurname} `))
+      ) {
+        return true;
+      }
+      return surnameOf(author) === referenceFirstSurname;
+    });
   if (score.authorOverlap === 0 || !firstAuthorShared) fields.push("authors");
   if (score.yearDelta !== null && score.yearDelta > MATCH_THRESHOLDS.yearTolerance) {
     fields.push("year");

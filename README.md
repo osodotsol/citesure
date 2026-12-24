@@ -25,6 +25,8 @@ Anything not listed as built is not built.
 
 - **False alarm** — a genuine reference flagged `needs_attention` (`not_found` or `differs`). It does not include `lookup_failed` or `ambiguous`.
 - **Missed fabricated** — a fabricated reference not flagged (`not_found` or `differs`). `lookup_failed` is not flagged under R9.
+- **Altered detected** — an altered reference flagged `needs_attention` for any reason (`not_found` or `differs`). **Altered detected with right reason** is reported separately: `found` + `differs` with every expected differing field listed.
 - Counts are reported as **n/N**, never as percentages.
-- **Per-split validity** — a split is invalid when `OPENALEX_API_KEY` is missing or more than 20% of its provider requests failed. Invalid split numbers are hidden in console output and must not be reported.
+- **Per-split validity** — a split is invalid when `OPENALEX_API_KEY` is missing or more than 20% of its **required-provider** requests failed. Invalid split numbers are hidden in console output and must not be reported. Optional-provider failures are reported separately.
+- Required providers under the revised R9 are OpenAlex and Crossref (plus an arXiv id lookup when the reference has an arXiv id). Semantic Scholar and arXiv title search are optional and never block `not_found`.
 - Altered detection and tolerated-case false alarms are reported separately. No thresholds or matching are tuned on the test split.

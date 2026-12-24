@@ -7,7 +7,7 @@ import { lookupArxiv } from "@/lib/resolve/adapters/arxiv";
 import { lookupCrossref } from "@/lib/resolve/adapters/crossref";
 import { lookupOpenAlex } from "@/lib/resolve/adapters/openalex";
 import { lookupS2 } from "@/lib/resolve/adapters/s2";
-import { PROVIDER_TIMEOUT_MS } from "@/lib/resolve/http";
+import { PROVIDER_ATTEMPTS, PROVIDER_TIMEOUT_MS } from "@/lib/resolve/http";
 import { PROVIDER_MAX_CONCURRENT, PROVIDER_PACING_MS, Pacer } from "@/lib/resolve/pacer";
 import type { ResolveContext, ResolveRequest } from "@/lib/resolve/types";
 
@@ -305,7 +305,11 @@ describe("provider retry, backoff and queue infrastructure", () => {
     expect(PROVIDER_MAX_CONCURRENT.crossref).toBeGreaterThanOrEqual(1);
     expect(PROVIDER_MAX_CONCURRENT.crossref).toBeLessThanOrEqual(2);
     expect(PROVIDER_TIMEOUT_MS.crossref).toBe(15_000);
-    expect(PROVIDER_TIMEOUT_MS.arxiv).toBe(20_000);
+    expect(PROVIDER_TIMEOUT_MS.arxiv).toBe(8_000);
+    expect(PROVIDER_ATTEMPTS.openalex).toBe(3);
+    expect(PROVIDER_ATTEMPTS.crossref).toBe(3);
+    expect(PROVIDER_ATTEMPTS.s2).toBe(2);
+    expect(PROVIDER_ATTEMPTS.arxiv).toBe(2);
   });
 
   it("Crossref retries a 429 and honours Retry-After", async () => {

@@ -25,6 +25,7 @@ import {
   runProgress,
   safeHref,
   scopeWord,
+  searchedProviders,
   sortChecks,
   summarizeChecks,
 } from "@/lib/presentation";
@@ -193,6 +194,21 @@ describe("sorting, filtering and summary", () => {
     expect(filterChecks(transformer.checks, "all", "cannot_assess")).toHaveLength(4);
     expect(RESULT_TYPE_OPTIONS.map((option) => option.value)).toContain("details_differ");
     expect(matchesResultType(byId(transformer, "chk_1"), "all")).toBe(true);
+  });
+
+  it("lists only providers that answered in the Searched line", () => {
+    const check = byId(transformer, "chk_1");
+    expect(searchedProviders(check)).toContain("OpenAlex");
+    const failedOptional = {
+      ...check,
+      providerOutcomes: [
+        { provider: "openalex" as const, status: "no_match" as const },
+        { provider: "crossref" as const, status: "no_match" as const },
+        { provider: "arxiv" as const, status: "failed" as const },
+      ],
+    };
+    expect(searchedProviders(failedOptional)).toBe("OpenAlex, Crossref");
+    expect(searchedProviders({ ...check, providerOutcomes: [] })).toBe("none");
   });
 
   it("counts attention levels and retryable failures", () => {

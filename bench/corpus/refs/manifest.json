@@ -160,7 +160,10 @@
         "raw": "Gao, Z., Wang, Q., Chen, A., Liu, Z., Wu, B., Chen, L., & Li, J. (2022). Parameter-efficient fine-tuning with discrete Fourier transform. ICML.",
         "expected": {
           "identity": "found",
-          "accuracy": "matches"
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
         }
       },
       {
@@ -595,5 +598,23 @@
         }
       }
     ]
-  }
+  },
+  "relabels": [
+    {
+      "id": "gen-test-09",
+      "postHoc": true,
+      "before": {
+        "identity": "found",
+        "accuracy": "matches"
+      },
+      "after": {
+        "identity": "found",
+        "accuracy": "differs",
+        "differs": [
+          "year"
+        ]
+      },
+      "evidence": "Matched record from resolve-bench.json: title \"Parameter-Efficient Fine-Tuning with Discrete Fourier Transform\", authors Ziqi Gao, Qichao Wang, Aochuan Chen, Zijing Liu, Bingzhe Wu, Liang Chen, Jia Li, year 2024, DOI 10.48550/arxiv.2405.03003, URL https://openalex.org/W4396718757. The draft cites 2022; title and authors match, year differs. Venue is not present in the source fields, so only year is relabelled."
+    }
+  ]
 }

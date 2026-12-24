@@ -18,10 +18,17 @@ export const PROVIDER_TIMEOUT_MS: Record<Provider, number> = {
   openalex: 8_000,
   crossref: 15_000,
   s2: 8_000,
-  arxiv: 20_000,
+  arxiv: 8_000,
 };
 
-const DEFAULT_ATTEMPTS = 3;
+/** Required providers get 3 attempts; optional providers get at most 1 retry. */
+export const PROVIDER_ATTEMPTS: Record<Provider, number> = {
+  openalex: 3,
+  crossref: 3,
+  s2: 2,
+  arxiv: 2,
+};
+
 const BACKOFF_MS = [2_000, 4_000];
 
 function sleep(ms: number): Promise<void> {
@@ -62,7 +69,7 @@ export async function fetchProvider(
   {
     provider,
     timeoutMs = PROVIDER_TIMEOUT_MS[provider],
-    attempts = DEFAULT_ATTEMPTS,
+    attempts = PROVIDER_ATTEMPTS[provider],
     fetchImpl = fetch,
     pacer,
     headers,

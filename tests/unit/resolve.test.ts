@@ -66,6 +66,22 @@ describe("matching", () => {
     if (verdict.kind === "differs") expect(verdict.differs).toContain("authors");
   });
 
+  it("accepts a cited surname as any token of the matched first author's name", () => {
+    const cases = [
+      { cited: "Nam, H.-W.", matched: "Nam Hyeon-Woo" },
+      { cited: "Kim, J.", matched: "Kim Ji-Hoon" },
+      { cited: "Wang, W.", matched: "Wang Wei" },
+      { cited: "Smith-Jones, A.", matched: "Anna Smith-Jones" },
+    ];
+    for (const item of cases) {
+      const reference = ref({ title: "A title", authors: [item.cited] });
+      const work = candidate({ title: "A title", authors: [item.matched] });
+      const score = scoreCandidate(reference, work);
+      expect(differsFields(reference, work, score)).not.toContain("authors");
+      expect(matchCandidates(reference, [work]).kind).toBe("matches");
+    }
+  });
+
   it("extracts surnames from APA and full names", () => {
     expect(surnameOf("Vaswani, A.")).toBe("vaswani");
     expect(surnameOf("Ashish Vaswani")).toBe("vaswani");
@@ -334,6 +350,70 @@ describe("resolveReference", () => {
     expect(result.identity).toBe("lookup_failed");
     expect(result.error?.retryable).toBe(true);
     expect(result.providerOutcomes).toEqual([{ provider: "openalex", status: "failed" }]);
+  });
+
+  it("allows not_found when an optional provider fails", async () => {
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url.includes("arxiv.org")) return new Response("boom", { status: 503 });
+      return new Response("{}", { status: 404 });
+    });
+    const result = await resolveReference(reference, {
+      providers: ["openalex", "crossref", "arxiv"],
+      fetchImpl,
+      pacer: new Pacer({ openalex: 0, crossref: 0, arxiv: 0 }),
+      attempts: 1,
+    });
+    expect(result.identity).toBe("not_found");
+    expect(result.providerOutcomes).toEqual([
+      { provider: "openalex", status: "no_match" },
+      { provider: "crossref", status: "no_match" },
+    ]);
+    expect(result.providerFailures).toEqual([
+      expect.objectContaining({ provider: "arxiv", required: false, code: "F15" }),
+    ]);
+    expect(result.databasesSearched).toEqual(["openalex", "crossref"]);
+  });
+
+  it("blocks not_found when a required provider fails", async () => {
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url.includes("openalex.org")) return new Response("boom", { status: 503 });
+      return new Response("{}", { status: 404 });
+    });
+    const result = await resolveReference(reference, {
+      providers: ["openalex", "crossref", "arxiv"],
+      fetchImpl,
+      pacer: new Pacer({ openalex: 0, crossref: 0, arxiv: 0 }),
+      attempts: 1,
+    });
+    expect(result.identity).toBe("lookup_failed");
+    expect(result.providerOutcomes).toEqual([
+      { provider: "openalex", status: "failed" },
+      { provider: "crossref", status: "no_match" },
+      { provider: "arxiv", status: "no_match" },
+    ]);
+    expect(result.providerFailures?.[0]).toMatchObject({
+      provider: "openalex",
+      required: true,
+    });
+  });
+
+  it("treats an arXiv id lookup as required", async () => {
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url.includes("arxiv.org")) return new Response("boom", { status: 503 });
+      return new Response("{}", { status: 404 });
+    });
+    const result = await resolveReference(
+      { ...reference, arxivId: "1706.03762" },
+      {
+        providers: ["openalex", "crossref", "arxiv"],
+        fetchImpl,
+        pacer: new Pacer({ openalex: 0, crossref: 0, arxiv: 0 }),
+        attempts: 1,
+      },
+    );
+    expect(result.identity).toBe("lookup_failed");
+    expect(result.requiredProviders).toContain("arxiv");
+    expect(result.providerOutcomes).toContainEqual({ provider: "arxiv", status: "failed" });
   });
 
   it("excludes Semantic Scholar when no key is configured", async () => {

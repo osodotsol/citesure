@@ -28,18 +28,28 @@ type ManifestCase = {
   expected: Expected;
 };
 
+type Relabel = {
+  id: string;
+  postHoc: boolean;
+  before: Expected;
+  after: Expected;
+  evidence: string;
+};
+
 type Manifest = {
   genuine: { dev: ManifestCase[]; test: ManifestCase[] };
   fabricated: { dev: ManifestCase[]; test: ManifestCase[] };
   altered: { dev: ManifestCase[]; test: ManifestCase[] };
   ambiguous: { dev: ManifestCase[]; test: ManifestCase[] };
   tolerated: { dev: ManifestCase[]; test: ManifestCase[] };
+  relabels?: Relabel[];
 };
 
 type CaseResult = {
   id: string;
   category: string;
   expected: Expected;
+  expectedBefore?: Expected;
   actual: {
     identity: string;
     accuracy: string;
@@ -53,10 +63,13 @@ type CaseResult = {
     sourceScore?: { title: number; authorOverlap: number; yearDelta: number | null };
     evidenceScope?: string;
     providerOutcomes: { provider: string; status: string }[];
+    requiredProviders?: string[];
+    databasesSearched?: string[];
     providerFailures: {
       provider: string;
       code: string;
       retryable: boolean;
+      required?: boolean;
       kind?: string;
       status?: number;
       message?: string;
@@ -83,6 +96,8 @@ type SplitMetrics = {
   alteredTotal: number;
   alteredDetected: number | null;
   alteredDetectedCount: number;
+  alteredDetectedRightReason: number | null;
+  alteredDetectedRightReasonCount: number;
   alteredFields: Record<string, { expected: number; detected: number }>;
   toleratedTotal: number;
   toleratedFalseAlarms: number;
@@ -95,9 +110,13 @@ type SplitMetrics = {
   foundWithAbstractCount: number;
   databasesSearched: string[];
   providerRequests: number;
+  requiredProviderRequests: number;
+  requiredProviderFailures: Record<string, number>;
+  optionalProviderFailures: Record<string, number>;
   providerFailures: Record<string, number>;
   providerFailureCauses: { provider: string; code: string; kind?: string; status?: number; count: number }[];
   providerFailureRate: number | null;
+  requiredProviderFailureRate: number | null;
   results: CaseResult[];
   misses: CaseResult[];
 };
@@ -156,6 +175,7 @@ async function runSplit(
   keyPresent: boolean,
 ): Promise<SplitMetrics> {
   const categories = ["genuine", "fabricated", "altered", "ambiguous", "tolerated"] as const;
+  const relabelMap = new Map((manifest.relabels ?? []).map((relabel) => [relabel.id, relabel]));
   const cases = categories.flatMap((category) =>
     manifest[category][split].map((item) => ({ ...item, category })),
   );
@@ -186,6 +206,8 @@ async function runSplit(
         provider: outcome.provider,
         status: outcome.status,
       })),
+      requiredProviders: resolved.requiredProviders ?? [],
+      databasesSearched: resolved.databasesSearched ?? [],
       providerFailures: resolved.providerFailures ?? [],
     };
 
@@ -198,9 +220,23 @@ async function runSplit(
         reason = "fabricated reference was reported as a matching work";
       }
     } else if (item.category === "genuine") {
-      if (actual.identity !== "found" || actual.accuracy !== "matches") {
+      if (item.expected.accuracy === "matches") {
+        if (actual.identity !== "found" || actual.accuracy !== "matches") {
+          miss = true;
+          reason = `genuine reference expected found/matches, got ${actual.identity}/${actual.accuracy}`;
+        }
+      } else if (actual.identity !== item.expected.identity) {
         miss = true;
-        reason = `genuine reference expected found/matches, got ${actual.identity}/${actual.accuracy}`;
+        reason = `genuine reference expected ${item.expected.identity}, got ${actual.identity}`;
+      } else if (actual.accuracy !== item.expected.accuracy) {
+        miss = true;
+        reason = `genuine reference expected ${item.expected.accuracy}, got ${actual.accuracy}`;
+      } else if (
+        item.expected.differs &&
+        item.expected.differs.some((field) => !actual.differs.includes(field))
+      ) {
+        miss = true;
+        reason = `differs fields expected [${item.expected.differs.join(", ")}], got [${actual.differs.join(", ")}]`;
       }
     } else if (item.category === "tolerated") {
       const flagged =
@@ -225,6 +261,7 @@ async function runSplit(
       id: item.id,
       category: item.category,
       expected: item.expected,
+      expectedBefore: relabelMap.get(item.id)?.before ?? item.expected,
       actual,
       miss,
       reason,
@@ -243,7 +280,10 @@ async function runSplit(
   const missedFabricatedResults = fabricated.filter(
     (result) => !isFabricatedFlagged(result.actual),
   );
-  const falseAlarmResults = genuine.filter((result) => isGenuineFalseAlarm(result.actual));
+  const falseAlarmResults = genuine.filter(
+    (result) =>
+      result.expected.accuracy === "matches" && isGenuineFalseAlarm(result.actual),
+  );
   const falseAlarms = falseAlarmResults.length;
 
   const alteredFields: Record<string, { expected: number; detected: number }> = {};
@@ -254,7 +294,10 @@ async function runSplit(
       if (result.actual.differs.includes(field)) alteredFields[field].detected += 1;
     }
   }
-  const alteredDetectedCount = altered.filter(
+  const alteredDetectedCount = altered.filter((result) =>
+    isGenuineFalseAlarm(result.actual),
+  ).length;
+  const alteredDetectedRightReasonCount = altered.filter(
     (result) =>
       result.actual.identity === "found" &&
       result.actual.accuracy === "differs" &&
@@ -273,22 +316,36 @@ async function runSplit(
   ).length;
 
   const providerFailures: Record<string, number> = {};
+  const requiredProviderFailures: Record<string, number> = {};
+  const optionalProviderFailures: Record<string, number> = {};
   const causeCounts = new Map<
     string,
     { provider: string; code: string; kind?: string; status?: number; count: number }
   >();
   let providerRequests = 0;
+  let requiredProviderRequests = 0;
   const databases = new Set<string>();
   for (const result of results) {
+    const requiredSet = new Set(result.actual.requiredProviders ?? ["openalex", "crossref"]);
+    requiredProviderRequests += requiredSet.size;
     for (const outcome of result.actual.providerOutcomes) {
       providerRequests += 1;
       databases.add(outcome.provider);
       if (outcome.status === "failed") {
         providerFailures[outcome.provider] = (providerFailures[outcome.provider] ?? 0) + 1;
+        if (requiredSet.has(outcome.provider)) {
+          requiredProviderFailures[outcome.provider] =
+            (requiredProviderFailures[outcome.provider] ?? 0) + 1;
+        }
       }
     }
     for (const failure of result.actual.providerFailures) {
-      const key = `${failure.provider}|${failure.code}|${failure.kind ?? ""}|${failure.status ?? ""}`;
+      const isRequired = failure.required ?? requiredSet.has(failure.provider);
+      if (!isRequired) {
+        optionalProviderFailures[failure.provider] =
+          (optionalProviderFailures[failure.provider] ?? 0) + 1;
+      }
+      const key = `${failure.provider}|${failure.code}|${failure.kind ?? ""}|${failure.status ?? ""}|${isRequired ? "required" : "optional"}`;
       const existing = causeCounts.get(key);
       if (existing) {
         existing.count += 1;
@@ -304,8 +361,13 @@ async function runSplit(
     }
   }
   const totalFailures = totalProviderFailures(providerFailures);
-  const valid = isSplitValid(keyPresent, providerRequests, providerFailures);
-  const validityWarnings = splitValidityWarnings(keyPresent, providerRequests, providerFailures);
+  const requiredFailures = totalProviderFailures(requiredProviderFailures);
+  const valid = isSplitValid(keyPresent, requiredProviderRequests, requiredProviderFailures);
+  const validityWarnings = splitValidityWarnings(
+    keyPresent,
+    requiredProviderRequests,
+    requiredProviderFailures,
+  );
 
   return {
     valid,
@@ -324,6 +386,8 @@ async function runSplit(
     alteredTotal: altered.length,
     alteredDetected: ratio(alteredDetectedCount, altered.length),
     alteredDetectedCount,
+    alteredDetectedRightReason: ratio(alteredDetectedRightReasonCount, altered.length),
+    alteredDetectedRightReasonCount,
     alteredFields,
     toleratedTotal: tolerated.length,
     toleratedFalseAlarms,
@@ -336,28 +400,71 @@ async function runSplit(
     foundWithAbstractCount: foundWithAbstract,
     databasesSearched: [...databases].sort(),
     providerRequests,
+    requiredProviderRequests,
+    requiredProviderFailures,
+    optionalProviderFailures,
     providerFailures,
     providerFailureCauses: [...causeCounts.values()].sort(
       (a, b) => b.count - a.count || a.provider.localeCompare(b.provider),
     ),
     providerFailureRate: ratio(totalFailures, providerRequests),
+    requiredProviderFailureRate: ratio(requiredFailures, requiredProviderRequests),
     results,
     misses: results.filter((result) => result.miss),
   };
 }
 
-function metricSummary(metrics: SplitMetrics) {
+function summarizeResults(
+  results: CaseResult[],
+  expectedFor: (result: CaseResult) => Expected,
+) {
+  const genuine = results.filter((result) => result.category === "genuine");
+  const fabricated = results.filter((result) => result.category === "fabricated");
+  const altered = results.filter((result) => result.category === "altered");
+  const tolerated = results.filter((result) => result.category === "tolerated");
+  const ambiguous = results.filter((result) => result.category === "ambiguous");
+  const falseAlarmResults = genuine.filter(
+    (result) =>
+      expectedFor(result).accuracy === "matches" && isGenuineFalseAlarm(result.actual),
+  );
+  const flaggedFabricated = fabricated.filter((result) => isFabricatedFlagged(result.actual));
+  const missedFabricated = fabricated.filter((result) => !isFabricatedFlagged(result.actual));
+  const alteredDetected = altered.filter((result) => isGenuineFalseAlarm(result.actual));
+  const alteredRightReason = altered.filter(
+    (result) =>
+      result.actual.identity === "found" &&
+      result.actual.accuracy === "differs" &&
+      (expectedFor(result).differs ?? []).every((field) =>
+        result.actual.differs.includes(field),
+      ),
+  );
+  const toleratedFalseAlarms = tolerated.filter(
+    (result) =>
+      result.actual.identity !== "found" ||
+      !["matches", "minor_differences"].includes(result.actual.accuracy),
+  );
+  const ambiguousHandled = ambiguous.filter(
+    (result) => result.actual.identity === "ambiguous",
+  );
+  const foundWorks = results.filter((result) => result.actual.identity === "found");
+  const foundWithAbstract = foundWorks.filter(
+    (result) => result.actual.evidenceScope === "abstract_only",
+  );
   return {
-    genuineFound: countLabel(metrics.genuineFound, metrics.genuineTotal),
-    falseAlarms: countLabel(metrics.falseAlarms, metrics.genuineTotal),
-    falseAlarmCases: metrics.falseAlarmCases,
-    fabricatedFlagged: countLabel(metrics.fabricatedFlaggedCount, metrics.fabricatedTotal),
-    fabricatedMissed: countLabel(metrics.fabricatedMissedCount, metrics.fabricatedTotal),
-    missedFabricatedCases: metrics.missedFabricatedCases,
-    alteredDetected: countLabel(metrics.alteredDetectedCount, metrics.alteredTotal),
-    toleratedFalseAlarms: countLabel(metrics.toleratedFalseAlarms, metrics.toleratedTotal),
-    ambiguousHandled: countLabel(metrics.ambiguousHandledCount, metrics.ambiguousTotal),
-    foundWithAbstract: countLabel(metrics.foundWithAbstractCount, metrics.foundWorks),
+    genuineFound: countLabel(
+      genuine.filter((result) => result.actual.identity === "found").length,
+      genuine.length,
+    ),
+    falseAlarms: countLabel(falseAlarmResults.length, genuine.length),
+    falseAlarmCases: falseAlarmResults.map((result) => result.id),
+    fabricatedFlagged: countLabel(flaggedFabricated.length, fabricated.length),
+    fabricatedMissed: countLabel(missedFabricated.length, fabricated.length),
+    missedFabricatedCases: missedFabricated.map((result) => result.id),
+    alteredDetected: countLabel(alteredDetected.length, altered.length),
+    alteredDetectedRightReason: countLabel(alteredRightReason.length, altered.length),
+    toleratedFalseAlarms: countLabel(toleratedFalseAlarms.length, tolerated.length),
+    ambiguousHandled: countLabel(ambiguousHandled.length, ambiguous.length),
+    foundWithAbstract: countLabel(foundWithAbstract.length, foundWorks.length),
   };
 }
 
@@ -372,7 +479,13 @@ async function main() {
     commit: getCommit(),
     script: "bench/scripts/resolve-bench.ts",
     openAlexKeyPresent: keyPresent,
-    relabelsApplied: [],
+    relabelsApplied: (manifest.relabels ?? []).map((relabel) => ({
+      id: relabel.id,
+      postHoc: relabel.postHoc,
+      before: relabel.before,
+      after: relabel.after,
+      evidence: relabel.evidence,
+    })),
   };
 
   if (split === "dev" || split === "all") output.dev = await runSplit(manifest, "dev", keyPresent);
@@ -381,9 +494,12 @@ async function main() {
   const metricsList = [output.dev, output.test].filter(
     (value): value is SplitMetrics => value !== undefined,
   );
-  const totalRequests = metricsList.reduce((sum, metrics) => sum + metrics.providerRequests, 0);
+  const totalRequests = metricsList.reduce(
+    (sum, metrics) => sum + metrics.requiredProviderRequests,
+    0,
+  );
   const totalFailures = metricsList.reduce(
-    (sum, metrics) => sum + totalProviderFailures(metrics.providerFailures),
+    (sum, metrics) => sum + totalProviderFailures(metrics.requiredProviderFailures),
     0,
   );
   const overallFailureRate = totalRequests === 0 ? 0 : totalFailures / totalRequests;
@@ -397,9 +513,14 @@ async function main() {
   const dev = output.dev as SplitMetrics | undefined;
   const test = output.test as SplitMetrics | undefined;
   if (test) {
-    const summary = metricSummary(test);
-    output.testMetricsBeforeRelabels = summary;
-    output.testMetricsAfterRelabels = summary;
+    output.testMetricsBeforeRelabels = summarizeResults(
+      test.results,
+      (result) => result.expectedBefore ?? result.expected,
+    );
+    output.testMetricsAfterRelabels = summarizeResults(
+      test.results,
+      (result) => result.expected,
+    );
   }
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
@@ -414,7 +535,7 @@ async function main() {
       continue;
     }
     console.log(
-      `${name}: genuine ${countLabel(metrics.genuineFound, metrics.genuineTotal)}, false alarms ${countLabel(metrics.falseAlarms, metrics.genuineTotal)}, fabricated flagged ${countLabel(metrics.fabricatedFlaggedCount, metrics.fabricatedTotal)} (missed ${countLabel(metrics.fabricatedMissedCount, metrics.fabricatedTotal)}), altered ${countLabel(metrics.alteredDetectedCount, metrics.alteredTotal)}, tolerated false alarms ${countLabel(metrics.toleratedFalseAlarms, metrics.toleratedTotal)}, ambiguous ${countLabel(metrics.ambiguousHandledCount, metrics.ambiguousTotal)}, found with abstract ${countLabel(metrics.foundWithAbstractCount, metrics.foundWorks)}, databases ${metrics.databasesSearched.join(",")}, failures ${JSON.stringify(metrics.providerFailures)}`,
+      `${name}: genuine ${countLabel(metrics.genuineFound, metrics.genuineTotal)}, false alarms ${countLabel(metrics.falseAlarms, metrics.genuineTotal)}, fabricated flagged ${countLabel(metrics.fabricatedFlaggedCount, metrics.fabricatedTotal)} (missed ${countLabel(metrics.fabricatedMissedCount, metrics.fabricatedTotal)}), altered detected ${countLabel(metrics.alteredDetectedCount, metrics.alteredTotal)} (right reason ${countLabel(metrics.alteredDetectedRightReasonCount, metrics.alteredTotal)}), tolerated false alarms ${countLabel(metrics.toleratedFalseAlarms, metrics.toleratedTotal)}, ambiguous ${countLabel(metrics.ambiguousHandledCount, metrics.ambiguousTotal)}, found with abstract ${countLabel(metrics.foundWithAbstractCount, metrics.foundWorks)}, databases ${metrics.databasesSearched.join(",")}, required failures ${JSON.stringify(metrics.requiredProviderFailures)}, optional failures ${JSON.stringify(metrics.optionalProviderFailures)}`,
     );
   }
   if (!output.valid) {

@@ -38,6 +38,7 @@ import {
   passageSegments,
   passageSourceLine,
   safeHref,
+  searchedProviders,
 } from "@/lib/presentation";
 import { canRetry } from "@/lib/rules/attention";
 import { cn } from "@/lib/utils";
@@ -259,6 +260,10 @@ export function CheckCard({
             readByAi={Boolean(check.support.model)}
           />
         </dl>
+
+        <p className="text-sm text-muted-foreground">
+          <span className="font-medium text-foreground">Searched:</span> {searchedProviders(check)}
+        </p>
 
         <details
           open={preview || undefined}

@@ -1,6 +1,10 @@
-import type { Check } from "@/lib/model";
+import type { Check, Provider } from "@/lib/model";
 
 export type RuleId = "R1" | "R2" | "R3" | "R4" | "R9";
+
+/** Required providers under the revised R9; optional providers never block not_found. */
+export const REQUIRED_PROVIDERS: readonly Provider[] = ["openalex", "crossref"];
+export const OPTIONAL_PROVIDERS: readonly Provider[] = ["s2", "arxiv"];
 
 export type Violation = {
   rule: RuleId;
@@ -117,21 +121,21 @@ export function checkInvariants(check: Check): Violation[] {
     }
   }
 
-  // R9: not_found only when every provider answered and none matched;
-  // any failed provider with no match means lookup_failed.
+  // R9 (revised): not_found requires the required providers to have answered
+  // and none to have matched; optional provider failures never block not_found.
   if (identity === "not_found") {
     if (providerOutcomes.length === 0) {
       violations.push({
         rule: "R9",
         code: "R9_NOT_FOUND_NO_OUTCOMES",
-        message: `identity "not_found" requires provider outcomes from every provider, got none`,
+        message: `identity "not_found" requires provider outcomes from required providers, got none`,
       });
     } else {
       if (providerOutcomes.some((o) => o.status === "failed")) {
         violations.push({
           rule: "R9",
           code: "R9_NOT_FOUND_WITH_FAILED",
-          message: `identity "not_found" is invalid when a provider failed; expected "lookup_failed"`,
+          message: `identity "not_found" is invalid when a required provider failed; expected "lookup_failed"`,
         });
       }
       if (providerOutcomes.some((o) => o.status === "matched")) {
@@ -139,6 +143,17 @@ export function checkInvariants(check: Check): Violation[] {
           rule: "R9",
           code: "R9_NOT_FOUND_WITH_MATCH",
           message: `identity "not_found" is invalid when a provider matched`,
+        });
+      }
+      if (
+        !providerOutcomes.some(
+          (o) => REQUIRED_PROVIDERS.includes(o.provider) && o.status === "no_match",
+        )
+      ) {
+        violations.push({
+          rule: "R9",
+          code: "R9_NOT_FOUND_NO_REQUIRED_OUTCOME",
+          message: `identity "not_found" requires at least one required provider (OpenAlex or Crossref) to answer no_match`,
         });
       }
     }

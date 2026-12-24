@@ -21,6 +21,18 @@ export const PROVIDER_NAMES: Record<Provider, string> = {
   arxiv: "arXiv",
 };
 
+/** Databases that answered for this check; optional failed providers are omitted. */
+export function searchedProviders(check: Check): string {
+  const names = [
+    ...new Set(
+      check.providerOutcomes
+        .filter((outcome) => outcome.status !== "failed")
+        .map((outcome) => PROVIDER_NAMES[outcome.provider]),
+    ),
+  ];
+  return names.length > 0 ? names.join(", ") : "none";
+}
+
 export const ATTENTION_ORDER: Record<Attention, number> = {
   needs_attention: 0,
   couldnt_check: 1,
@@ -152,8 +164,7 @@ export function scopeWord(scope: EvidenceScope): string {
   }
 }
 
-export function formatSupport(check: Check): ResultRow {
-  const scope = scopeWord(check.evidenceScope);
+export function formatSupport(check: Check): ResultRow {  const scope = scopeWord(check.evidenceScope);
   switch (check.support.label) {
     case "supported":
       return { value: `Supported by the ${scope}`, detail: check.support.reason };
