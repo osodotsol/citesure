@@ -201,6 +201,18 @@ describe("getEvidenceForSource", () => {
     });
   });
 
+  it("reports a retryable error when a database failed and no text was found (R5)", async () => {
+    const fetchImpl = vi.fn(async (url: string) =>
+      new Response("{}", { status: url.includes("openalex.org") ? 429 : 404 }),
+    );
+    const result = await getEvidenceForSource(source, { ...context(fetchImpl), attempts: 1 });
+    expect(result).toEqual({
+      passages: [],
+      evidenceScope: "metadata_only",
+      error: { code: "F14", retryable: true },
+    });
+  });
+
   it("returns metadata_only when no provider has an abstract", async () => {
     const fetchImpl = vi.fn(async () => new Response("{}", { status: 200 }));
     const result = await getEvidenceForSource(source, context(fetchImpl));

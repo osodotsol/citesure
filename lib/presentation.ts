@@ -184,7 +184,7 @@ export function formatSupport(check: Check): ResultRow {  const scope = scopeWor
       if (check.evidenceScope === "metadata_only" || check.evidenceScope === "none") {
         return { value: "Can’t assess — no source text available", detail: check.support.reason };
       }
-      return { value: "Can’t assess — evidence couldn’t be verified", detail: check.support.reason };
+      return { value: "Can’t assess — the AI check didn’t finish", detail: check.support.reason };
     default:
       return { value: "Can’t assess — no source text available", detail: check.support.reason };
   }

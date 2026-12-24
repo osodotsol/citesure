@@ -36,12 +36,12 @@ Each citation-reference pair gets three separate results plus an evidence scope.
 1. **R1** supported, partially\_supported or contradicted require identity = found, evidence scope = abstract\_only or full\_text\_snippets, and at least one verified quote. Stance (M0 correction): supported and partially\_supported need at least one verified quote with stance `supports`; contradicted needs at least one with stance `contradicts`.
 2. **R2** identity other than found → support = cannot\_assess and accuracy = not\_applicable. For ambiguous, the user picks a candidate, then that pair re-runs.
 3. **R3** evidence scope metadata\_only or none → support = cannot\_assess.
-4. **R4** a quote not found in its passage is dropped; if no verified quote remains, supported, partial or contradicted become cannot\_assess with the reason “evidence couldn’t be verified”.
+4. **R4** a quote not found in its passage is dropped; if no verified quote of the right stance remains, supported, partial or contradicted become not\_confirmed with the reason “evidence couldn’t be verified” (M3 correction; was cannot\_assess).
 5. **R5** a database or AI failure → “couldn’t check”, retryable. Never converted into not\_found or not\_confirmed.
 6. **R6** not\_confirmed on abstract\_only is never worded “not supported”.
 7. **R7** a claim citing several references (\[2, 5\]): each pair is judged separately and grouped on one card; a note appears if none supports it.
 8. **R8** a reference cited by several claims: one identity and accuracy result, shared; support judged per claim.
-9. **R9** identity becomes not\_found only when every provider answered and none matched (`Check.providerOutcomes` all `no_match`); if any provider outcome is `failed` and none matched, it is lookup\_failed.
+9. **R9** identity becomes not\_found only when OpenAlex and Crossref both answered and no provider matched; if either failed and none matched, it is lookup\_failed. Semantic Scholar and arXiv are optional and never block not\_found (M2 and M3 corrections).
 
 ### Attention level (derived, highest wins)
 
