@@ -1,5 +1,7 @@
 import type { EvidencePassage, EvidenceScope, SourceRecord } from "@/lib/model";
 import { fetchProvider, readJson, readText, type FetchLike } from "@/lib/resolve/http";
+import { arxivDoi, arxivIdFromDoi } from "@/lib/resolve/adapters/shared";
+import { MATCH_THRESHOLDS, titleSimilarity } from "@/lib/resolve/matching";
 import { Pacer } from "@/lib/resolve/pacer";
 import { rebuildOpenAlexAbstract, stripJats } from "./text";
 
@@ -38,15 +40,32 @@ function passage(
   };
 }
 
+/**
+ * A title search can return a different paper, so its abstract is only used
+ * when the titles agree. Id and DOI lookups do not need this check.
+ */
+function isSameWork(source: SourceRecord, title: string | undefined): boolean {
+  return title !== undefined && titleSimilarity(source.title, title) >= MATCH_THRESHOLDS.foundTitle;
+}
+
+function arxivIdOf(source: SourceRecord): string | undefined {
+  if (source.provider === "arxiv") return source.providerId;
+  const match = source.url.match(/arxiv\.org\/abs\/([^/?#]+)/i);
+  return match?.[1]?.replace(/v\d+$/u, "") ?? arxivIdFromDoi(source.doi);
+}
+
 async function tryOpenAlex(
   source: SourceRecord,
   context: EvidenceContext,
 ): Promise<EvidencePassage | undefined> {
+  const arxivId = arxivIdOf(source);
   let url: string | undefined;
   if (source.doi) {
     url = `https://api.openalex.org/works/doi:${source.doi}`;
   } else if (source.provider === "openalex" && source.providerId) {
     url = `https://api.openalex.org/works/${source.providerId}`;
+  } else if (arxivId) {
+    url = `https://api.openalex.org/works/doi:${arxivDoi(arxivId)}`;
   } else if (source.title) {
     url = `https://api.openalex.org/works?search=${encodeURIComponent(source.title)}&per-page=1`;
   }
@@ -66,22 +85,21 @@ async function tryOpenAlex(
     });
     if (response.status === 404) return undefined;
     if (!response.ok) return undefined;
-    const payload = (await readJson(response, "openalex")) as {
+    type Work = {
       id?: string;
+      display_name?: string;
       abstract_inverted_index?: Record<string, number[]> | null;
     };
-    const text = rebuildOpenAlexAbstract(payload.abstract_inverted_index);
+    const payload = (await readJson(response, "openalex")) as Work & { results?: Work[] };
+    const searched = Array.isArray(payload.results);
+    const work = searched ? payload.results?.[0] : payload;
+    if (searched && !isSameWork(source, work?.display_name)) return undefined;
+    const text = rebuildOpenAlexAbstract(work?.abstract_inverted_index);
     if (!text) return undefined;
-    return passage(source, "openalex", payload.id ?? source.url, text);
+    return passage(source, "openalex", work?.id ?? source.url, text);
   } catch {
     return undefined;
   }
-}
-
-function arxivIdOf(source: SourceRecord): string | undefined {
-  if (source.provider === "arxiv") return source.providerId;
-  const match = source.url.match(/arxiv\.org\/abs\/([^/?#]+)/i);
-  return match?.[1]?.replace(/v\d+$/u, "");
 }
 
 async function tryS2(
@@ -95,7 +113,7 @@ async function tryS2(
   } else if (arxivIdOf(source)) {
     url = `https://api.semanticscholar.org/graph/v1/paper/arXiv:${encodeURIComponent(arxivIdOf(source) ?? "")}?fields=abstract,url`;
   } else if (source.title) {
-    url = `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(source.title)}&limit=1&fields=abstract,url`;
+    url = `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(source.title)}&limit=1&fields=title,abstract,url`;
   }
   if (!url) return undefined;
 
@@ -113,9 +131,11 @@ async function tryS2(
     const payload = (await readJson(response, "s2")) as {
       abstract?: string;
       url?: string;
-      data?: { abstract?: string; url?: string }[];
+      data?: { title?: string; abstract?: string; url?: string }[];
     };
-    const item = Array.isArray(payload.data) ? payload.data[0] : payload;
+    const searched = Array.isArray(payload.data);
+    const item = searched ? payload.data?.[0] : payload;
+    if (searched && !isSameWork(source, payload.data?.[0]?.title)) return undefined;
     const text = item?.abstract?.trim();
     if (!text) return undefined;
     return passage(source, "s2", item?.url ?? source.url, text);
@@ -148,8 +168,11 @@ async function tryArxiv(
     if (response.status === 404) return undefined;
     if (!response.ok) return undefined;
     const xml = await readText(response, "arxiv");
-    const match = xml.match(/<summary[\s\S]*?>([\s\S]*?)<\/summary>/i);
+    const entry = xml.match(/<entry[\s\S]*?<\/entry>/i)?.[0] ?? "";
+    const match = entry.match(/<summary[\s\S]*?>([\s\S]*?)<\/summary>/i);
     if (!match) return undefined;
+    const entryTitle = entry.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
+    if (!arxivId && !isSameWork(source, entryTitle)) return undefined;
     const text = match[1]
       .replace(/&lt;/gu, "<")
       .replace(/&gt;/gu, ">")
@@ -190,9 +213,11 @@ async function tryCrossref(
     if (response.status === 404) return undefined;
     if (!response.ok) return undefined;
     const payload = (await readJson(response, "crossref")) as {
-      message?: { abstract?: string; URL?: string; items?: { abstract?: string; URL?: string }[] };
+      message?: { abstract?: string; URL?: string; items?: { title?: string[]; abstract?: string; URL?: string }[] };
     };
-    const item = Array.isArray(payload.message?.items) ? payload.message?.items[0] : payload.message;
+    const items = payload.message?.items;
+    const item = Array.isArray(items) ? items[0] : payload.message;
+    if (Array.isArray(items) && !isSameWork(source, items[0]?.title?.[0])) return undefined;
     const raw = item?.abstract;
     if (!raw) return undefined;
     const text = stripJats(raw);

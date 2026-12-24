@@ -148,6 +148,59 @@ describe("getEvidenceForSource", () => {
     expect(result.passages[0]?.text).toBe("A Crossref abstract.");
   });
 
+  it("asks OpenAlex for the arXiv DOI of an arXiv source", async () => {
+    const fetchImpl = vi.fn(async (url: string) => {
+      expect(url).toBe("https://api.openalex.org/works/doi:10.48550/arXiv.1706.03762");
+      return new Response(JSON.stringify({ abstract_inverted_index: { Attention: [0] } }));
+    });
+    const result = await getEvidenceForSource(
+      { ...source, provider: "arxiv", providerId: "1706.03762", url: "https://arxiv.org/abs/1706.03762" },
+      context(fetchImpl),
+    );
+    expect(result.passages[0]?.text).toBe("Attention");
+  });
+
+  describe("title-search fallbacks", () => {
+    const replies = (title: string) => async (url: string) => {
+      if (url.includes("openalex.org/works?")) {
+        return new Response(
+          JSON.stringify({ results: [{ display_name: title, abstract_inverted_index: { OpenAlex: [0] } }] }),
+        );
+      }
+      if (url.includes("semanticscholar.org")) {
+        return new Response(JSON.stringify({ data: [{ title, abstract: "S2" }] }));
+      }
+      if (url.includes("export.arxiv.org")) {
+        return new Response(
+          `<feed><title>Query</title><entry><title>${title}</title><summary>arXiv</summary></entry></feed>`,
+        );
+      }
+      return new Response(JSON.stringify({ message: { items: [{ title: [title], abstract: "Crossref" }] } }));
+    };
+    // No DOI, no arXiv id, not an OpenAlex record: every provider must search by title.
+    const untraceable: SourceRecord = { ...source, provider: "crossref", url: "https://example.org" };
+    const env = { S2_API_KEY: "test-key" };
+
+    it("never uses the abstract of a different paper", async () => {
+      const fetchImpl = vi.fn(replies("Attention is not all you need in vision"));
+      const result = await getEvidenceForSource(untraceable, { ...context(fetchImpl), env });
+      expect(fetchImpl).toHaveBeenCalledTimes(4);
+      expect(result).toEqual({ passages: [], evidenceScope: "metadata_only" });
+    });
+
+    it("uses the abstract when the titles agree", async () => {
+      for (const provider of ["openalex", "s2", "arxiv", "crossref"] as const) {
+        const host = { openalex: "openalex", s2: "semanticscholar", arxiv: "arxiv", crossref: "crossref" }[provider];
+        const reply = replies("Attention Is All You Need");
+        const fetchImpl = vi.fn(async (url: string) =>
+          url.includes(`${host}.org`) ? reply(url) : new Response("{}", { status: 404 }),
+        );
+        const result = await getEvidenceForSource(untraceable, { ...context(fetchImpl), env });
+        expect(result.passages[0]?.provider).toBe(provider);
+      }
+    });
+  });
+
   it("returns metadata_only when no provider has an abstract", async () => {
     const fetchImpl = vi.fn(async () => new Response("{}", { status: 200 }));
     const result = await getEvidenceForSource(source, context(fetchImpl));
