@@ -187,7 +187,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
       ? finishedChecks(live)
       : [];
   const total = sample?.checks.length ?? live?.items.length ?? 0;
-  const progress = live ? liveProgress(live) : runProgress(revealed, total);
+  const progress = live ? liveProgress(live) : runProgress(revealed, sample?.checks ?? []);
   const liveRunning = live?.status === "running";
   const unfinished = live ? unfinishedIds(live) : [];
   const retryable = live ? retryableIds(live) : [];

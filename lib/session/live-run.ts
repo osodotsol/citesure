@@ -106,6 +106,8 @@ function differs(left: Check, right: Check): boolean {
   );
 }
 
+const STAGE_ORDER: CheckStage[] = ["queued", "resolving", "evidence", "judging", "verifying"];
+
 export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
   switch (action.type) {
     case "start": {
@@ -132,10 +134,13 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
       const { event } = action;
       if (event.type === "check_progress") {
         if (!(event.checkId in run.pending)) return run;
+        // A continued run starts unfinished checks again; the tracker must not jump back.
+        const known = run.pending[event.checkId];
+        const stage = STAGE_ORDER.indexOf(event.stage) > STAGE_ORDER.indexOf(known) ? event.stage : known;
         return {
           ...run,
           reconnecting: false,
-          pending: { ...run.pending, [event.checkId]: event.stage },
+          pending: { ...run.pending, [event.checkId]: stage },
         };
       }
       if (event.type === "check_done") {
@@ -164,7 +169,6 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
               : without(run.changedFrom, [check.id]),
         };
       }
-      // Stages stay as they are until the next run reports, so the tracker does not jump back.
       if (event.type === "paused") return { ...run, continuing: true };
       return run;
     }

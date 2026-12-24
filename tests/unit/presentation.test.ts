@@ -236,15 +236,18 @@ describe("sorting, filtering and summary", () => {
   });
 
   it("computes tracker progress from revealed checks", () => {
-    expect(runProgress([], 10)).toEqual({
-      finding: { done: 0, total: 10 },
-      evidence: { done: 0, total: 10 },
-      claims: { done: 0, total: 10 },
+    // Three citations of two papers: papers are counted once.
+    const [one, two] = transformer.checks;
+    const all = [one, two, { ...one, id: "chk_again" }];
+    expect(runProgress([], all)).toEqual({
+      finding: { done: 0, total: 2 },
+      evidence: { done: 0, total: 2 },
+      claims: { done: 0, total: 3 },
     });
-    expect(runProgress(transformer.checks.slice(0, 3), 10)).toEqual({
-      finding: { done: 3, total: 10 },
-      evidence: { done: 2, total: 10 },
-      claims: { done: 2, total: 10 },
+    expect(runProgress(all, all)).toEqual({
+      finding: { done: 2, total: 2 },
+      evidence: { done: 2, total: 2 },
+      claims: { done: 3, total: 3 },
     });
   });
 });

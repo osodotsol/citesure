@@ -129,6 +129,11 @@ describe("liveRunReducer", () => {
     });
     expect(paused.continuing).toBe(true);
     expect(liveProgress(paused)).toEqual(liveProgress(working));
+    // The continuation looks the paper up again.
+    const again = liveRunReducer(paused, { type: "event", event: { type: "check_progress", checkId: "chk_1", stage: "resolving" } });
+    expect(liveProgress(again)).toEqual(liveProgress(working));
+    // A recheck does start from the beginning.
+    expect(liveRunReducer(again, start(["chk_1"])).pending).toEqual({ chk_1: "queued" });
     expect(liveRunReducer(paused, done(resultFor(plan[0]))).continuing).toBe(false);
     expect(liveRunReducer(paused, finish()).continuing).toBe(false);
   });

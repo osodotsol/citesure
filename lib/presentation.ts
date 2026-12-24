@@ -405,21 +405,11 @@ export type RunProgress = {
   claims: { done: number; total: number };
 };
 
-/** Tracker counts computed from the checks revealed so far. */
-export function runProgress(revealed: Check[], total: number): RunProgress {
-  const readable = (check: Check) =>
-    check.evidenceScope === "abstract_only" || check.evidenceScope === "full_text_snippets";
-  return {
-    finding: {
-      done: revealed.filter((check) => check.identity !== "not_checked").length,
-      total,
-    },
-    evidence: { done: revealed.filter(readable).length, total },
-    claims: {
-      done: revealed.filter((check) => check.identity === "found" && readable(check)).length,
-      total,
-    },
-  };
+/** Tracker counts while a sample is replayed: papers for two steps, citations for the last. */
+export function runProgress(revealed: Check[], all: Check[]): RunProgress {
+  const papers = (checks: Check[]) => new Set(checks.map((check) => check.referenceId)).size;
+  const found = { done: papers(revealed), total: papers(all) };
+  return { finding: found, evidence: found, claims: { done: revealed.length, total: all.length } };
 }
 
 export function safeHref(url: string): string | undefined {

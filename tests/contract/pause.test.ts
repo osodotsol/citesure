@@ -7,11 +7,12 @@ import {
   buildRunRequest,
   createLiveRun,
   finishedChecks,
+  liveProgress,
   liveRunReducer,
   type LiveRun,
 } from "@/lib/session/live-run";
 import { runLiveChecks } from "@/lib/session/run-client";
-import { fakeDeps, foundPaper, makeRunRequest } from "../unit/run-helpers";
+import { fakeDeps, foundPaper, makeRunRequest, supportedOutcome } from "../unit/run-helpers";
 
 const live = vi.hoisted(() => ({ deps: undefined as unknown, signals: [] as AbortSignal[] }));
 vi.mock("@/lib/run/live", () => ({
@@ -39,9 +40,13 @@ const parse: ParseResult = {
   stats: { chars: COUNT, references: COUNT, citations: COUNT, claims: COUNT },
 };
 
-/** A paper lookup that takes `ms`, on the fake clock. */
-function slowDeps(ms: number): RunDeps {
+/** Paper lookups and judging that take this long, on the fake clock. */
+function slowDeps(ms: number, judgeMs = 0): RunDeps {
   return fakeDeps({
+    judge: async (items) => {
+      await new Promise((resolve) => setTimeout(resolve, judgeMs));
+      return new Map(items.map((item) => [item.checkId, supportedOutcome(item)]));
+    },
     resolve: async (reference) => {
       await new Promise((resolve) => setTimeout(resolve, ms));
       return foundPaper(reference);
@@ -53,6 +58,7 @@ function slowDeps(ms: number): RunDeps {
 async function runInBrowser() {
   const runs: { sent: string[]; events: Promise<RunEvent[]> }[] = [];
   const actions: string[] = [];
+  const tracker: number[][] = [];
   let state: LiveRun = liveRunReducer(createLiveRun(parse), { type: "start", ids: items.map((item) => item.id) });
   const fetchImpl: typeof fetch = async (_url, init) => {
     const response = await POST(new Request("http://localhost/api/runs", { method: "POST", body: init?.body }));
@@ -73,13 +79,15 @@ async function runInBrowser() {
     dispatch: (action) => {
       actions.push(action.type);
       state = liveRunReducer(state, action);
+      const { finding, evidence, claims: judged } = liveProgress(state);
+      tracker.push([finding.done, evidence.done, judged.done]);
     },
     signal: new AbortController().signal,
     fetchImpl,
   }).then(() => (finished = true));
   for (let second = 0; second < 1_200 && !finished; second += 5) await vi.advanceTimersByTimeAsync(5_000);
   await done;
-  return { state, actions, runs: await Promise.all(runs.map(async (run) => ({ ...run, events: await run.events }))) };
+  return { state, actions, tracker, runs: await Promise.all(runs.map(async (run) => ({ ...run, events: await run.events }))) };
 }
 
 beforeEach(() => {
@@ -95,8 +103,9 @@ afterEach(() => {
 describe("a run that needs longer than the server allows", () => {
   it("pauses at 270 s and the browser finishes all 60 references by itself", async () => {
     expect(RUN_TIME_LIMIT_MS).toBe(270_000);
-    live.deps = slowDeps(20_000);
-    const { state, actions, runs } = await runInBrowser();
+    // At 270 s three checks are with the judge, past "Finding papers".
+    live.deps = slowDeps(20_000, 15_000);
+    const { state, actions, tracker, runs } = await runInBrowser();
 
     expect(runs.length).toBeGreaterThan(1);
     const [first, second] = runs;
@@ -117,6 +126,11 @@ describe("a run that needs longer than the server allows", () => {
     expect(finishedChecks(state)).toHaveLength(COUNT);
     expect(state).toMatchObject({ status: "complete", error: undefined });
     expect(actions).not.toContain("reconnecting");
+    const pausedAt = tracker[first.events.length - 1];
+    expect(pausedAt[0]).toBeGreaterThan(pausedAt[2]);
+    for (let i = 1; i < tracker.length; i += 1) {
+      tracker[i].forEach((count, step) => expect(count).toBeGreaterThanOrEqual(tracker[i - 1][step]));
+    }
     // Requests a paused run left open are cancelled.
     expect(live.signals.every((signal) => signal.aborted)).toBe(true);
   });

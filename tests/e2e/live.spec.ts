@@ -95,7 +95,7 @@ test("nothing can run until the Gemini notice is accepted", async ({ page }) => 
 
 test("live run streams cards, groups references, names the judge and stores nothing", async ({ page }) => {
   await startRun(page);
-  await expect(page.getByTestId("sample-fixture-label")).toHaveCount(0);
+  await expect(page.getByTestId("sample-label")).toHaveCount(0);
   expect((await runs(page))[0].body.aiNoticeAccepted).toBe(true);
   await send(page, 0, { type: "run_started", runId: "run_1", total: 3 });
   await expect(page.getByText("Checking claims (0/3)")).toBeVisible();
@@ -165,7 +165,11 @@ test("retry, recheck and choose match rerun only the checks they affect", async 
   await expect(failed).toHaveAttribute("data-attention", "looks_fine");
 
   // Recheck gives another result: the card says so (F19).
+  // While it runs, no other card can start a choice that would interrupt it.
+  const choose = page.getByTestId("check-card-chk_1").getByRole("button", { name: "Choose match" });
+  await expect(choose).toBeEnabled();
   await failed.getByRole("button", { name: "Recheck" }).click();
+  await expect(choose).toBeDisabled();
   await answer(page, 2, "chk_3", notConfirmed);
   await send(page, 2, runDone);
   await expect(failed.getByText("Result changed on recheck.")).toBeVisible();
