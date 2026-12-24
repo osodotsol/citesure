@@ -397,23 +397,111 @@ describe("resolveReference", () => {
     });
   });
 
-  it("treats an arXiv id lookup as required", async () => {
-    const fetchImpl = vi.fn(async (url: string) => {
-      if (url.includes("arxiv.org")) return new Response("boom", { status: 503 });
-      return new Response("{}", { status: 404 });
+  describe("with an arXiv id", () => {
+    const withId: ResolveRequest = { ...reference, venue: undefined, arxivId: "1706.03762" };
+    const work = (overrides: Record<string, unknown> = {}) => ({
+      id: "https://openalex.org/W1",
+      display_name: "Attention is all you need",
+      authorships: [{ author: { display_name: "Ashish Vaswani" } }],
+      publication_year: 2017,
+      doi: "https://doi.org/10.48550/arxiv.1706.03762",
+      ...overrides,
     });
-    const result = await resolveReference(
-      { ...reference, arxivId: "1706.03762" },
-      {
+    const arxivFeed = `<feed><title>query</title><entry><id>http://arxiv.org/abs/1706.03762v7</id><title>Attention is all you need</title><published>2017-06-12T00:00:00Z</published><author><name>Ashish Vaswani</name></author></entry></feed>`;
+    const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+    const run = (request: ResolveRequest, reply: (url: string) => Response) => {
+      const urls: string[] = [];
+      const fetchImpl = vi.fn(async (url: string) => {
+        urls.push(url);
+        return reply(url);
+      });
+      return resolveReference(request, {
         providers: ["openalex", "crossref", "arxiv"],
         fetchImpl,
         pacer: new Pacer({ openalex: 0, crossref: 0, arxiv: 0 }),
         attempts: 1,
-      },
-    );
-    expect(result.identity).toBe("lookup_failed");
-    expect(result.requiredProviders).toContain("arxiv");
-    expect(result.providerOutcomes).toContainEqual({ provider: "arxiv", status: "failed" });
+      }).then((result) => ({ result, urls }));
+    };
+
+    it("resolves through the OpenAlex arXiv DOI without calling arXiv", async () => {
+      const { result, urls } = await run(withId, (url) =>
+        url.includes("openalex.org") ? json(work()) : json({}, 404),
+      );
+      expect(urls[0]).toBe("https://api.openalex.org/works/doi:10.48550/arXiv.1706.03762");
+      expect(urls.some((url) => url.includes("export.arxiv.org"))).toBe(false);
+      expect(result.identity).toBe("found");
+      expect(result.accuracy.status).toBe("matches");
+      expect(result.source?.provider).toBe("openalex");
+      expect(result.databasesSearched).toEqual(["openalex", "crossref"]);
+    });
+
+    it("falls back to the arXiv API when OpenAlex does not have the preprint", async () => {
+      const { result, urls } = await run(withId, (url) => {
+        if (url.includes("export.arxiv.org")) return new Response(arxivFeed);
+        if (url.includes("openalex.org/works?")) return json({ results: [] });
+        return json({}, 404);
+      });
+      expect(urls.some((url) => url.includes("id_list=1706.03762"))).toBe(true);
+      expect(result.identity).toBe("found");
+      expect(result.source?.provider).toBe("arxiv");
+      expect(result.providerOutcomes).toContainEqual({ provider: "arxiv", status: "matched" });
+    });
+
+    it("asks arXiv when OpenAlex merged the preprint into a later journal version", async () => {
+      const { result } = await run({ ...withId, venue: "arXiv" }, (url) => {
+        if (url.includes("export.arxiv.org")) return new Response(arxivFeed);
+        if (url.includes("openalex.org")) {
+          return json(
+            work({
+              doi: "https://doi.org/10.1/journal",
+              publication_year: 2021,
+              primary_location: { source: { display_name: "Some Journal" } },
+            }),
+          );
+        }
+        return json({}, 404);
+      });
+      expect(result.identity).toBe("found");
+      expect(result.accuracy.status).toBe("matches");
+      expect(result.source?.provider).toBe("arxiv");
+    });
+
+    it("never lets an arXiv failure block not_found", async () => {
+      const { result } = await run(withId, (url) =>
+        url.includes("export.arxiv.org") ? new Response("boom", { status: 503 }) : json({}, 404),
+      );
+      expect(result.identity).toBe("not_found");
+      expect(result.requiredProviders).toEqual(["openalex", "crossref"]);
+      expect(result.providerOutcomes.map((outcome) => outcome.provider)).toEqual([
+        "openalex",
+        "crossref",
+      ]);
+      expect(result.providerFailures).toEqual([
+        expect.objectContaining({ provider: "arxiv", required: false }),
+      ]);
+    });
+
+    it("does not accept another paper that owns the cited id", async () => {
+      const { result } = await run(withId, (url) => {
+        if (url.includes("openalex.org/works/")) {
+          return json(
+            work({ display_name: "Sector rotation by factor model", authorships: [] }),
+          );
+        }
+        if (url.includes("openalex.org")) return json({ results: [] });
+        return url.includes("export.arxiv.org") ? new Response("<feed></feed>") : json({}, 404);
+      });
+      expect(result.identity).toBe("not_found");
+    });
+
+    it("stays lookup_failed when OpenAlex fails and nothing matches (R9)", async () => {
+      const { result } = await run(withId, (url) => {
+        if (url.includes("openalex.org")) return new Response("boom", { status: 503 });
+        return url.includes("export.arxiv.org") ? new Response("<feed></feed>") : json({}, 404);
+      });
+      expect(result.identity).toBe("lookup_failed");
+      expect(result.providerOutcomes).toContainEqual({ provider: "openalex", status: "failed" });
+    });
   });
 
   it("excludes Semantic Scholar when no key is configured", async () => {

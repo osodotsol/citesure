@@ -28,5 +28,5 @@ Anything not listed as built is not built.
 - **Altered detected** — an altered reference flagged `needs_attention` for any reason (`not_found` or `differs`). **Altered detected with right reason** is reported separately: `found` + `differs` with every expected differing field listed.
 - Counts are reported as **n/N**, never as percentages.
 - **Per-split validity** — a split is invalid when `OPENALEX_API_KEY` is missing or more than 20% of its **required-provider** requests failed. Invalid split numbers are hidden in console output and must not be reported. Optional-provider failures are reported separately.
-- Required providers under the revised R9 are OpenAlex and Crossref (plus an arXiv id lookup when the reference has an arXiv id). Semantic Scholar and arXiv title search are optional and never block `not_found`.
+- Required providers under the revised R9 are OpenAlex and Crossref. An arXiv id is looked up in OpenAlex through its arXiv DOI. Semantic Scholar and the arXiv API are optional and never block `not_found`.
 - Altered detection and tolerated-case false alarms are reported separately. No thresholds or matching are tuned on the test split.

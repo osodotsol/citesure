@@ -1,9 +1,9 @@
 import type { Provider } from "@/lib/model";
 import { ProviderError } from "../errors";
 import { fetchProvider, readJson } from "../http";
-import { normalizeTitle } from "../matching";
+import { MATCH_THRESHOLDS, normalizeTitle, titleSimilarity } from "../matching";
 import type { ProviderCandidate, ProviderLookup, ResolveContext, ResolveRequest } from "../types";
-import { assertOk, isNoMatch, withApiKey } from "./shared";
+import { arxivDoi, assertOk, isNoMatch, withApiKey } from "./shared";
 
 const PROVIDER: Provider = "openalex";
 const BASE = "https://api.openalex.org/works";
@@ -43,52 +43,74 @@ function toCandidate(work: OpenAlexWork): ProviderCandidate | null {
 
 function cacheKey(reference: ResolveRequest): string {
   if (reference.doi) return `openalex:doi:${reference.doi.toLowerCase()}`;
-  if (reference.arxivId) return `openalex:arxiv:${reference.arxivId}`;
-  return `openalex:title:${normalizeTitle(reference.title ?? "")}`;
+  const title = normalizeTitle(reference.title ?? "");
+  // The title is part of the key: an id hit for another work adds a title search.
+  if (reference.arxivId) return `openalex:arxiv:${reference.arxivId}:${title}`;
+  return `openalex:title:${title}`;
 }
 
+async function fetchCandidates(url: string, context: ResolveContext): Promise<ProviderCandidate[]> {
+  const response = await fetchProvider(withApiKey(url, context.env?.OPENALEX_API_KEY), {
+    provider: PROVIDER,
+    fetchImpl: context.fetchImpl,
+    pacer: context.pacer,
+    timeoutMs: context.timeoutMs,
+    attempts: context.attempts,
+    retryBackoffMs: context.retryBackoffMs,
+  });
+  if (isNoMatch(response)) return [];
+  assertOk(response, PROVIDER);
+  const payload = (await readJson(response, PROVIDER)) as OpenAlexWork | { results?: OpenAlexWork[] };
+  const results = (payload as { results?: OpenAlexWork[] }).results;
+  const works = Array.isArray(results) ? results : [payload as OpenAlexWork];
+  return works
+    .map(toCandidate)
+    .filter((candidate): candidate is ProviderCandidate => candidate !== null);
+}
+
+/**
+ * Look a reference up by DOI, then by arXiv id, then by title. arXiv ids use
+ * the arXiv DOI (10.48550/arXiv.<id>). When that DOI is unknown or belongs to
+ * a work with another title, the title search runs too, so a mistyped id does
+ * not hide a real paper.
+ */
 export async function lookupOpenAlex(
   reference: ResolveRequest,
   context: ResolveContext = {},
 ): Promise<ProviderLookup> {
+  if (!reference.doi && !reference.arxivId && !reference.title) {
+    return { provider: PROVIDER, status: "no_match", candidates: [] };
+  }
   const key = cacheKey(reference);
   const cached = context.cache?.get(key);
   if (cached) return cached;
 
-  let url: string;
-  if (reference.doi) {
-    url = `${BASE}/doi:${reference.doi}`;
-  } else if (reference.title) {
-    url = `${BASE}?search=${encodeURIComponent(reference.title)}&per-page=5`;
-  } else if (reference.arxivId) {
-    url = `${BASE}?search=${encodeURIComponent(reference.arxivId)}&per-page=5`;
-  } else {
-    return { provider: PROVIDER, status: "no_match", candidates: [] };
-  }
-  url = withApiKey(url, context.env?.OPENALEX_API_KEY);
-
+  const candidates: ProviderCandidate[] = [];
   try {
-    const response = await fetchProvider(url, {
-      provider: PROVIDER,
-      fetchImpl: context.fetchImpl,
-      pacer: context.pacer,
-      timeoutMs: context.timeoutMs,
-      attempts: context.attempts,
-      retryBackoffMs: context.retryBackoffMs,
-    });
-    if (isNoMatch(response)) {
-      const result: ProviderLookup = { provider: PROVIDER, status: "no_match", candidates: [] };
-      context.cache?.set(key, result);
-      return result;
+    if (reference.doi) {
+      candidates.push(...(await fetchCandidates(`${BASE}/doi:${reference.doi}`, context)));
+    } else {
+      if (reference.arxivId) {
+        candidates.push(
+          ...(await fetchCandidates(`${BASE}/doi:${arxivDoi(reference.arxivId)}`, context)),
+        );
+      }
+      const title = reference.title;
+      const idMatched =
+        candidates.length > 0 &&
+        (!title ||
+          candidates.some(
+            (candidate) => titleSimilarity(title, candidate.title) >= MATCH_THRESHOLDS.foundTitle,
+          ));
+      if (title && !idMatched) {
+        candidates.push(
+          ...(await fetchCandidates(
+            `${BASE}?search=${encodeURIComponent(title)}&per-page=5`,
+            context,
+          )),
+        );
+      }
     }
-    assertOk(response, PROVIDER);
-    const payload = (await readJson(response, PROVIDER)) as
-      | OpenAlexWork
-      | { results?: OpenAlexWork[] };
-    const works = Array.isArray((payload as { results?: OpenAlexWork[] }).results)
-      ? (payload as { results: OpenAlexWork[] }).results
-      : [payload as OpenAlexWork];
-    const candidates = works.map(toCandidate).filter((candidate): candidate is ProviderCandidate => candidate !== null);
     const result: ProviderLookup = {
       provider: PROVIDER,
       status: candidates.length > 0 ? "matched" : "no_match",
@@ -97,11 +119,12 @@ export async function lookupOpenAlex(
     context.cache?.set(key, result);
     return result;
   } catch (error) {
+    // Keep any record the id lookup already returned; the lookup still counts as failed.
     if (error instanceof ProviderError) {
       return {
         provider: PROVIDER,
         status: "failed",
-        candidates: [],
+        candidates,
         error: {
           code: error.code,
           retryable: error.retryable,
@@ -114,7 +137,7 @@ export async function lookupOpenAlex(
     return {
       provider: PROVIDER,
       status: "failed",
-      candidates: [],
+      candidates,
       error: { code: "F15", retryable: true },
     };
   }

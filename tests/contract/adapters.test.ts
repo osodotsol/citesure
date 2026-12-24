@@ -126,6 +126,53 @@ describe("OpenAlex adapter contract", () => {
   });
 });
 
+describe("OpenAlex arXiv id lookup", () => {
+  const withId: ResolveRequest = { ...reference, arxivId: "2106.09685" };
+  const title = "LoRA: Low-Rank Adaptation of Large Language Models";
+
+  it("asks for the arXiv DOI and skips the title search when the title agrees", async () => {
+    const urls: string[] = [];
+    server.use(
+      http.get("https://api.openalex.org/*", ({ request }) => {
+        urls.push(decodeURIComponent(request.url));
+        return HttpResponse.json({ id: "https://openalex.org/W1", display_name: title });
+      }),
+    );
+    const result = await lookupOpenAlex(withId, context());
+    expect(result.status).toBe("matched");
+    expect(urls).toEqual(["https://api.openalex.org/works/doi:10.48550/arXiv.2106.09685"]);
+  });
+
+  it("adds a title search when the id is unknown or belongs to another paper", async () => {
+    for (const idReply of [
+      () => HttpResponse.json({}, { status: 404 }),
+      () => HttpResponse.json({ id: "https://openalex.org/W9", display_name: "Sector rotation" }),
+    ]) {
+      const recorded = loadRecorded("openalex", "gen-dev-01");
+      server.use(
+        http.get("https://api.openalex.org/works/*", idReply),
+        http.get("https://api.openalex.org/works", () =>
+          HttpResponse.json(recorded.body as object),
+        ),
+      );
+      const result = await lookupOpenAlex(withId, context());
+      expect(result.status).toBe("matched");
+      expect(result.candidates.some((item) => /^LoRA: Low-Rank/iu.test(item.title))).toBe(true);
+      server.resetHandlers();
+    }
+  });
+
+  it("reports failed, not no_match, when the title search fails after an unknown id", async () => {
+    server.use(
+      http.get("https://api.openalex.org/works/*", () => HttpResponse.json({}, { status: 404 })),
+      http.get("https://api.openalex.org/works", () => HttpResponse.json({}, { status: 429 })),
+    );
+    const result = await lookupOpenAlex(withId, context());
+    expect(result.status).toBe("failed");
+    expect(result.error?.code).toBe("F14");
+  });
+});
+
 describe("Crossref adapter contract", () => {
   it("returns candidates from a recorded success reply", async () => {
     const recorded = loadRecorded("crossref", "gen-dev-02");

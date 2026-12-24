@@ -1,4 +1,5 @@
 import type { Check, Provider, Reference } from "@/lib/model";
+import { REQUIRED_PROVIDERS } from "@/lib/rules/invariants";
 import { LruCache } from "./cache";
 import { lookupArxiv } from "./adapters/arxiv";
 import { lookupCrossref } from "./adapters/crossref";
@@ -36,14 +37,22 @@ function providersFor(context: ResolveContext): Provider[] {
 }
 
 /**
- * Required providers under the revised R9: OpenAlex and Crossref always;
- * arXiv when the reference has an arXiv id (id lookup). Semantic Scholar and
- * arXiv title search are optional and never block not_found.
+ * Required providers under R9: OpenAlex and Crossref. Semantic Scholar and
+ * arXiv (id lookup and title search) are optional and never block not_found.
  */
-export function isRequiredProvider(provider: Provider, reference: ResolveRequest): boolean {
-  if (provider === "openalex" || provider === "crossref") return true;
-  if (provider === "arxiv" && Boolean(reference.arxivId)) return true;
-  return false;
+export function isRequiredProvider(provider: Provider): boolean {
+  return REQUIRED_PROVIDERS.includes(provider);
+}
+
+/**
+ * arXiv ids resolve through OpenAlex first. The arXiv API is then only asked
+ * when the earlier providers gave no clean match, for example when OpenAlex
+ * lacks the preprint or has merged it into a later journal version.
+ */
+function canSkipArxiv(reference: ResolveRequest, lookups: ProviderLookup[]): boolean {
+  if (!reference.arxivId) return false;
+  const candidates = lookups.flatMap((lookup) => lookup.candidates);
+  return matchCandidates(reference, candidates).kind === "matches";
 }
 
 function notApplicableAccuracy() {
@@ -56,14 +65,19 @@ function providerOutcomes(
   required: Set<Provider>,
 ): Check["providerOutcomes"] {
   return lookups
-    .filter((lookup) => lookup.status !== "failed" || required.has(lookup.provider))
+    .filter(
+      (lookup) =>
+        lookup.status !== "failed" ||
+        required.has(lookup.provider) ||
+        selected.has(lookup.provider),
+    )
     .map((lookup) => ({
       provider: lookup.provider,
       status:
-        lookup.status === "failed"
-          ? "failed"
-          : selected.has(lookup.provider)
-            ? "matched"
+        selected.has(lookup.provider)
+          ? "matched"
+          : lookup.status === "failed"
+            ? "failed"
             : "no_match",
     }));
 }
@@ -73,9 +87,7 @@ export async function resolveReference(
   context: ResolveContext = {},
 ): Promise<ResolveResult> {
   const providers = providersFor(context);
-  const requiredProviders = providers.filter((provider) =>
-    isRequiredProvider(provider, reference),
-  );
+  const requiredProviders = providers.filter(isRequiredProvider);
   const required = new Set<Provider>(requiredProviders);
   if (!reference.readable || (!reference.title && !reference.doi && !reference.arxivId)) {
     return {
@@ -102,7 +114,9 @@ export async function resolveReference(
     if (provider === "openalex") lookups.push(await lookupOpenAlex(reference, context));
     if (provider === "crossref") lookups.push(await lookupCrossref(reference, context));
     if (provider === "s2") lookups.push(await lookupS2(reference, context));
-    if (provider === "arxiv") lookups.push(await lookupArxiv(reference, context));
+    if (provider === "arxiv" && !canSkipArxiv(reference, lookups)) {
+      lookups.push(await lookupArxiv(reference, context));
+    }
   }
 
   const allCandidates = lookups.flatMap((lookup) => lookup.candidates);
