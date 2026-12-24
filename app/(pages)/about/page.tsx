@@ -98,7 +98,7 @@ export default function AboutPage() {
             <li>Shows the source’s own words, with where they came from.</li>
             <li>States what wasn’t checked on every card.</li>
             <li>The person decides. No automatic grading, reporting or sharing.</li>
-            <li>Sends the minimum to third parties and stores nothing about your document.</li>
+            <li>Sends the minimum to third parties.</li>
             <li>Publishes its accuracy, including failures, from reproducible benchmarks.</li>
             <li>
               Resists manipulation: instructions injected into a claim or passage cannot create

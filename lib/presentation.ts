@@ -303,7 +303,9 @@ export function summarizeChecks(parse: ParseResult, checks: Check[]): string {
   const notFound = countIdentity("not_found");
   const ambiguous = countIdentity("ambiguous");
   const lookupFailed = countIdentity("lookup_failed");
-  const notChecked = countIdentity("not_checked");
+  // After a cancelled run, cited papers without any result count as not checked.
+  const answered = new Set(checks.map((check) => check.referenceId));
+  const notChecked = countIdentity("not_checked") + [...cited].filter((id) => !answered.has(id)).length;
 
   let referencePart = `${parse.references.length} references: ${found} found, ${notFound} not found, ${ambiguous} ${
     ambiguous === 1 ? "needs" : "need"
@@ -318,7 +320,7 @@ export function summarizeChecks(parse: ParseResult, checks: Check[]): string {
   const review = countAttention("review");
   const looksFine = countAttention("looks_fine");
   const couldntCheck = countAttention("couldnt_check");
-  const citationPart = `${checks.length} citations: ${needsAttention} ${
+  const citationPart = `${checks.length} ${checks.length === 1 ? "citation" : "citations"}: ${needsAttention} ${
     needsAttention === 1 ? "needs" : "need"
   } attention, ${review} to review, ${looksFine} ${looksFine === 1 ? "looks" : "look"} fine, ${couldntCheck} couldn’t be checked`;
 

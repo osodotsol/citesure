@@ -25,6 +25,8 @@ export type LiveRun = {
   /** Results being rechecked, kept to tell whether the new one differs. */
   before: Record<string, Check>;
   reconnecting: boolean;
+  /** The server paused at its time limit and the rest is being asked for again. */
+  continuing: boolean;
   error?: string;
 };
 
@@ -53,6 +55,7 @@ export function createLiveRun(parse: ParseResult): LiveRun {
     changedFrom: {},
     before: {},
     reconnecting: false,
+    continuing: false,
   };
 }
 
@@ -121,6 +124,7 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
         // An edited reference makes the old results wrong, so they are not kept.
         checks: action.discard ? without(run.checks, action.ids) : run.checks,
         reconnecting: false,
+        continuing: false,
         error: undefined,
       };
     }
@@ -150,6 +154,7 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
         return {
           ...run,
           reconnecting: false,
+          continuing: false,
           checks: { ...run.checks, [check.id]: check },
           pending: without(run.pending, [check.id]),
           before: without(run.before, [check.id]),
@@ -159,14 +164,8 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
               : without(run.changedFrom, [check.id]),
         };
       }
-      if (event.type === "paused") {
-        // Work under way was dropped; these wait for the run that continues it.
-        const waiting = event.unfinishedCheckIds.filter((id) => id in run.pending);
-        return {
-          ...run,
-          pending: { ...run.pending, ...Object.fromEntries(waiting.map((id) => [id, "queued" as const])) },
-        };
-      }
+      // Stages stay as they are until the next run reports, so the tracker does not jump back.
+      if (event.type === "paused") return { ...run, continuing: true };
       return run;
     }
     case "reconnecting":
@@ -178,6 +177,7 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
         status: action.cancelled ? "cancelled" : complete ? "complete" : "partial",
         pending: {},
         reconnecting: false,
+        continuing: false,
         error: action.error,
       };
     }

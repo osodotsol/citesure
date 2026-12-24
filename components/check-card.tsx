@@ -401,6 +401,7 @@ export function CheckCard({
                 <Button
                   size="sm"
                   variant="outline"
+                  disabled={actions?.disabled}
                   aria-expanded={choosing}
                   onClick={() => setChoosing((value) => !value)}
                 >

@@ -182,6 +182,13 @@ describe("sorting, filtering and summary", () => {
     expect(summarizeChecks(retrieval.parse, retrieval.checks)).toContain("10 citations");
   });
 
+  it("counts papers a cancelled run never reached as not checked", () => {
+    const line = summarizeChecks(transformer.parse, [byId(transformer, "chk_1")]);
+    const cited = new Set(transformer.parse.citations.flatMap((citation) => citation.referenceIds)).size;
+    expect(line).toContain(`1 found, 0 not found, 0 need a choice, ${cited - 1} not checked`);
+    expect(line).toContain("1 citation: ");
+  });
+
   it("explains a review count only where the abstract was read and is silent", () => {
     const review = byId(transformer, "chk_6");
     const line = (checks: Check[]) => summarizeChecks(transformer.parse, checks);

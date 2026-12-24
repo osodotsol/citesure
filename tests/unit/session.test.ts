@@ -121,6 +121,18 @@ describe("liveRunReducer", () => {
     expect(chooseCandidate(chosen, "ref_1", undefined).items).toEqual(plan);
   });
 
+  it("keeps the tracker still while a paused run continues", () => {
+    const working = play([start(), { type: "event", event: { type: "check_progress", checkId: "chk_1", stage: "judging" } }]);
+    const paused = liveRunReducer(working, {
+      type: "event",
+      event: { type: "paused", unfinishedCheckIds: plan.map((item) => item.id) },
+    });
+    expect(paused.continuing).toBe(true);
+    expect(liveProgress(paused)).toEqual(liveProgress(working));
+    expect(liveRunReducer(paused, done(resultFor(plan[0]))).continuing).toBe(false);
+    expect(liveRunReducer(paused, finish()).continuing).toBe(false);
+  });
+
   it("counts papers once in the tracker (R8)", () => {
     const run = play([
       start(),

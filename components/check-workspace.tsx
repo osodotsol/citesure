@@ -786,6 +786,11 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 Reconnecting…
               </p>
             )}
+            {live?.continuing && !live.reconnecting && (
+              <p role="status" className="text-sm text-muted-foreground">
+                This run is long, so it continues in parts. Finished results are kept.
+              </p>
+            )}
 
             {revealed.length === 0 ? (
               <p className="text-sm text-muted-foreground">Waiting for the first card…</p>
