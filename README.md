@@ -1,22 +1,48 @@
 # CiteSure
 
-CiteSure checks a draft's citations: for each citation–reference pair it asks three separate questions — does the cited paper exist, does the reference describe it correctly, and does the paper's own text support the sentence that cites it — and shows the evidence behind every answer. One AI judgment (Gemini Flash) decides claim support; code checks everything around it (including that every quote exists in the source) and derives the attention level by fixed rules. It never judges honesty, never says "fake", and stores nothing about your draft. Built for SLAY HACKS 2026; spec in [docs/PLAN.md](docs/PLAN.md).
+CiteSure checks a draft's citations: for each citation–reference pair it asks three separate questions — does the cited paper exist, does the reference describe it correctly, and does the paper's own text support the sentence that cites it — and shows the evidence behind every answer. One AI judgment (Gemini Flash) decides claim support; code checks everything around it (including that every quote exists in the source) and derives the attention level by fixed rules. It never judges honesty and never says "fake". Built for SLAY HACKS 2026; spec in [docs/PLAN.md](docs/PLAN.md).
 
 ## Status (M4 in progress)
 
 | Feature | Status |
 | --- | --- |
-| Home, Check and About pages | Built; checks shown there are labelled sample fixtures |
+| Home, Check and About pages | Built; the sample checks shown there are labelled |
 | Canonical data model (`lib/model`) | Built: zod schemas, types, rules and attention level |
 | Paste, parse and review (`/api/parse`) | Built and used by the app; nothing is deployed yet. Entries the code can’t read go to Gemini only after the notice is accepted |
 | Paper lookup and abstracts (OpenAlex, Crossref, Semantic Scholar, arXiv) | Built, benchmarked and connected to the app |
 | Claim-support judge (Gemini) and quote checks | Built and connected to the app; tested with simulated replies |
-| Streamed check run (`/api/runs`): cancel, resume, retry, recheck | Built; tested with simulated services, not yet timed or tried on a real draft |
+| Streamed check run (`/api/runs`): cancel, resume, retry, recheck | Built; run on two real passages (`samples/`), not yet timed. A run pauses itself after 270 s and the browser continues it |
 | Evidence panel, results cards and Markdown export | Built; work on samples and live runs |
-| Samples | Labelled fixtures in `samples/fixtures/`; not yet replaced by real runs. `npm run samples:generate` writes those |
+| Samples | Saved results of real runs, written by `npm run samples:generate` and never edited by hand. A demo draft with three planted errors is ready to run. Hand-made fixtures in `samples/fixtures/` are used by tests, and on the home page until the demo draft has been run; they are labelled |
 | Proof page | Placeholder; shows no benchmark numbers |
 
 Anything not listed as built is not built.
+
+## Deploy to Vercel
+
+Nothing is deployed yet. The free Hobby plan is enough: it allows functions to run for 300 s, which [vercel.json](vercel.json) sets for `/api/runs`.
+
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project** and import the repository. Keep the detected Next.js settings.
+3. Before the first deploy, add these under **Environment Variables**. Tick **Sensitive**, and never give a name the `NEXT_PUBLIC_` prefix, which would send the value to browsers.
+
+   | Name | Needed | Used for |
+   | --- | --- | --- |
+   | `GEMINI_API_KEY` | Yes | Judging claim support |
+   | `OPENALEX_API_KEY` | Yes | Paper lookup and abstracts |
+   | `CROSSREF_MAILTO` | Recommended | An email address sent to Crossref with each lookup, for its faster pool |
+   | `GEMINI_MODELS` | No | Comma-separated models to use instead of the built-in list |
+   | `S2_API_KEY` | No | Semantic Scholar lookups |
+
+4. Deploy, then open `/check`, load a sample, and run one short pasted draft.
+5. In **Logs**, check that lines hold only codes and timings, never draft text.
+
+There is no per-visitor rate limit yet, so anyone with the link can use up your Gemini and OpenAlex allowance. Keep the preview behind **Settings → Deployment Protection** until that is built.
+
+## Benchmark metric definitions (`run-time`)
+
+- `npm run bench:run-time` times one run of 30 citations to 23 references through the real route and services. It leaves out internet time between browser and server.
+- Each call adds one run. The **median** and **slowest** time use only valid runs of the latest commit. A run is invalid when a check is missing or more than 20% of checks failed.
 
 ## Benchmark metric definitions (`resolve-bench`)
 
