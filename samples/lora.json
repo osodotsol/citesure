@@ -6,8 +6,8 @@
     "title": "The Primacy of Magnitude in Low-Rank Adaptation (NeurIPS 2025)",
     "url": "https://papers.neurips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf"
   },
-  "generatedAt": "2026-12-24T13:41:51.106Z",
-  "commit": "87a0e1104c42b5590d2b2ea7da7cd6d078012d4f",
+  "generatedAt": "2026-12-24T14:11:35.307Z",
+  "commit": "c93be7228b10ef4d61638164a3257b9359b21372",
   "script": "bench/scripts/generate-samples.ts",
   "draft": "Among these, Low-Rank Adaptation (LoRA) [7] stands out for its efficiency, flexibility, and stability. By freezing pretrained weights and injecting trainable low-rank matrices, LoRA enables the update of less than 1% of the parameters, significantly reducing memory and compute costs. Its plug-and-play nature achieves easy integration into diverse models, facilitating model sharing and federated learning [12, 13]. Additionally, LoRA helps prevent catastrophic forgetting [14], making it well-suited for continual learning. These advantages have led to its wide adoption in multilingual NLP [15, 16, 17, 18] and multimodal applications [19, 20, 21, 22].\n\nReferences\n\n[7] Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, and Weizhu Chen. Lora: Low-rank adaptation of large language models. In ICLR, 2022.\n[12] Sara Babakniya, Ahmed Roushdy Elkordy, Yahya H Ezzeldin, Qingfeng Liu, Kee-Bong Song, Mostafa El-Khamy, and Salman Avestimehr. Slora: Federated parameter efficient fine-tuning of language models. In NeurIPS Workshop, 2023.\n[13] Yuxuan Yan, Shunpu Tang, Zhiguo Shi, and Qianqian Yang. FeDeRA: Efficient fine-tuning of language models in federated learning leveraging weight decomposition. arXiv preprint arXiv:2404.18848, 2024.\n[14] Dan Biderman, Jacob Portes, Jose Javier Gonzalez Ortiz, Mansheej Paul, Philip Greengard, Connor Jennings, Daniel King, Sam Havens, Vitaliy Chiley, Jonathan Frankle, et al. Lora learns less and forgets less. TMLR, 2024.\n[15] Haokun Liu, Derek Tam, Mohammed Muqeeth, Jay Mohta, Tenghao Huang, Mohit Bansal, and Colin A Raffel. Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning. In NeurIPS, 2022.\n[16] Ning Ding, Yujia Qin, Guang Yang, Fuchao Wei, Zonghan Yang, Yusheng Su, Shengding Hu, Yulin Chen, Chi-Min Chan, Weize Chen, et al. Parameter-efficient fine-tuning of large-scale pre-trained language models. Nature Machine Intelligence, 2023.\n[17] Xianghui Sun, Yunjie Ji, Baochang Ma, and Xiangang Li. A comparative study between full-parameter and lora-based fine-tuning on chinese instruction data for instruction following large language model. arXiv preprint arXiv:2304.08109, 2023.\n[18] Justin Zhao, Timothy Wang, Wael Abid, Geoffrey Angus, Arnav Garg, Jeffery Kinnison, Alex Sherstinsky, Piero Molino, Travis Addair, and Devvret Rishi. Lora land: 310 fine-tuned llms that rival gpt-4, a technical report. arXiv preprint arXiv:2405.00732, 2024.\n[19] Qinghao Ye, Haiyang Xu, Guohai Xu, Jiabo Ye, Ming Yan, Yiyang Zhou, Junyang Wang, Anwen Hu, Pengcheng Shi, Yaya Shi, et al. mplug-owl: Modularization empowers large language models with multimodality. arXiv preprint arXiv:2304.14178, 2023.\n[20] Yuwei Guo, Ceyuan Yang, Anyi Rao, Zhengyang Liang, Yaohui Wang, Yu Qiao, Maneesh Agrawala, Dahua Lin, and Bo Dai. Animatediff: Animate your personalized text-to-image diffusion models without specific tuning. In ICLR, 2024.\n[21] Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi, Zion English, Vikram Voleti, Adam Letts, et al. Stable video diffusion: Scaling latent video diffusion models to large datasets. arXiv preprint arXiv:2311.15127, 2023.\n[22] Nataniel Ruiz, Yuanzhen Li, Varun Jampani, Yael Pritch, Michael Rubinstein, and Kfir Aberman. Dreambooth: Fine tuning text-to-image diffusion models for subject-driven generation. In CVPR, 2023.",
   "parse": {
@@ -18,7 +18,12 @@
         "raw": "Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, and Weizhu Chen. Lora: Low-rank adaptation of large language models. In ICLR, 2022.",
         "title": "Lora: Low-rank adaptation of large language models",
         "authors": [
-          "Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang",
+          "Edward J. Hu",
+          "Yelong Shen",
+          "Phillip Wallis",
+          "Zeyuan Allen-Zhu",
+          "Yuanzhi Li",
+          "Shean Wang",
           "Weizhu Chen"
         ],
         "year": 2022,
@@ -32,7 +37,12 @@
         "raw": "Sara Babakniya, Ahmed Roushdy Elkordy, Yahya H Ezzeldin, Qingfeng Liu, Kee-Bong Song, Mostafa El-Khamy, and Salman Avestimehr. Slora: Federated parameter efficient fine-tuning of language models. In NeurIPS Workshop, 2023.",
         "title": "Slora: Federated parameter efficient fine-tuning of language models",
         "authors": [
-          "Sara Babakniya, Ahmed Roushdy Elkordy, Yahya H Ezzeldin, Qingfeng Liu, Kee-Bong Song, Mostafa El-Khamy",
+          "Sara Babakniya",
+          "Ahmed Roushdy Elkordy",
+          "Yahya H Ezzeldin",
+          "Qingfeng Liu",
+          "Kee-Bong Song",
+          "Mostafa El-Khamy",
           "Salman Avestimehr"
         ],
         "year": 2023,
@@ -46,7 +56,9 @@
         "raw": "Yuxuan Yan, Shunpu Tang, Zhiguo Shi, and Qianqian Yang. FeDeRA: Efficient fine-tuning of language models in federated learning leveraging weight decomposition. arXiv preprint arXiv:2404.18848, 2024.",
         "title": "FeDeRA: Efficient fine-tuning of language models in federated learning leveraging weight decomposition",
         "authors": [
-          "Yuxuan Yan, Shunpu Tang, Zhiguo Shi",
+          "Yuxuan Yan",
+          "Shunpu Tang",
+          "Zhiguo Shi",
           "Qianqian Yang"
         ],
         "year": 2024,
@@ -61,7 +73,16 @@
         "raw": "Dan Biderman, Jacob Portes, Jose Javier Gonzalez Ortiz, Mansheej Paul, Philip Greengard, Connor Jennings, Daniel King, Sam Havens, Vitaliy Chiley, Jonathan Frankle, et al. Lora learns less and forgets less. TMLR, 2024.",
         "title": "Lora learns less and forgets less",
         "authors": [
-          "Dan Biderman, Jacob Portes, Jose Javier Gonzalez Ortiz, Mansheej Paul, Philip Greengard, Connor Jennings, Daniel King, Sam Havens, Vitaliy Chiley, Jonathan Frankle, et al."
+          "Dan Biderman",
+          "Jacob Portes",
+          "Jose Javier Gonzalez Ortiz",
+          "Mansheej Paul",
+          "Philip Greengard",
+          "Connor Jennings",
+          "Daniel King",
+          "Sam Havens",
+          "Vitaliy Chiley",
+          "Jonathan Frankle"
         ],
         "year": 2024,
         "venue": "TMLR",
@@ -74,7 +95,12 @@
         "raw": "Haokun Liu, Derek Tam, Mohammed Muqeeth, Jay Mohta, Tenghao Huang, Mohit Bansal, and Colin A Raffel. Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning. In NeurIPS, 2022.",
         "title": "Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning",
         "authors": [
-          "Haokun Liu, Derek Tam, Mohammed Muqeeth, Jay Mohta, Tenghao Huang, Mohit Bansal",
+          "Haokun Liu",
+          "Derek Tam",
+          "Mohammed Muqeeth",
+          "Jay Mohta",
+          "Tenghao Huang",
+          "Mohit Bansal",
           "Colin A Raffel"
         ],
         "year": 2022,
@@ -88,7 +114,16 @@
         "raw": "Ning Ding, Yujia Qin, Guang Yang, Fuchao Wei, Zonghan Yang, Yusheng Su, Shengding Hu, Yulin Chen, Chi-Min Chan, Weize Chen, et al. Parameter-efficient fine-tuning of large-scale pre-trained language models. Nature Machine Intelligence, 2023.",
         "title": "Parameter-efficient fine-tuning of large-scale pre-trained language models",
         "authors": [
-          "Ning Ding, Yujia Qin, Guang Yang, Fuchao Wei, Zonghan Yang, Yusheng Su, Shengding Hu, Yulin Chen, Chi-Min Chan, Weize Chen, et al."
+          "Ning Ding",
+          "Yujia Qin",
+          "Guang Yang",
+          "Fuchao Wei",
+          "Zonghan Yang",
+          "Yusheng Su",
+          "Shengding Hu",
+          "Yulin Chen",
+          "Chi-Min Chan",
+          "Weize Chen"
         ],
         "year": 2023,
         "venue": "Nature Machine Intelligence",
@@ -101,7 +136,9 @@
         "raw": "Xianghui Sun, Yunjie Ji, Baochang Ma, and Xiangang Li. A comparative study between full-parameter and lora-based fine-tuning on chinese instruction data for instruction following large language model. arXiv preprint arXiv:2304.08109, 2023.",
         "title": "A comparative study between full-parameter and lora-based fine-tuning on chinese instruction data for instruction following large language model",
         "authors": [
-          "Xianghui Sun, Yunjie Ji, Baochang Ma",
+          "Xianghui Sun",
+          "Yunjie Ji",
+          "Baochang Ma",
           "Xiangang Li"
         ],
         "year": 2023,
@@ -116,7 +153,15 @@
         "raw": "Justin Zhao, Timothy Wang, Wael Abid, Geoffrey Angus, Arnav Garg, Jeffery Kinnison, Alex Sherstinsky, Piero Molino, Travis Addair, and Devvret Rishi. Lora land: 310 fine-tuned llms that rival gpt-4, a technical report. arXiv preprint arXiv:2405.00732, 2024.",
         "title": "Lora land: 310 fine-tuned llms that rival gpt-4, a technical report",
         "authors": [
-          "Justin Zhao, Timothy Wang, Wael Abid, Geoffrey Angus, Arnav Garg, Jeffery Kinnison, Alex Sherstinsky, Piero Molino, Travis Addair",
+          "Justin Zhao",
+          "Timothy Wang",
+          "Wael Abid",
+          "Geoffrey Angus",
+          "Arnav Garg",
+          "Jeffery Kinnison",
+          "Alex Sherstinsky",
+          "Piero Molino",
+          "Travis Addair",
           "Devvret Rishi"
         ],
         "year": 2024,
@@ -131,7 +176,16 @@
         "raw": "Qinghao Ye, Haiyang Xu, Guohai Xu, Jiabo Ye, Ming Yan, Yiyang Zhou, Junyang Wang, Anwen Hu, Pengcheng Shi, Yaya Shi, et al. mplug-owl: Modularization empowers large language models with multimodality. arXiv preprint arXiv:2304.14178, 2023.",
         "title": "mplug-owl: Modularization empowers large language models with multimodality",
         "authors": [
-          "Qinghao Ye, Haiyang Xu, Guohai Xu, Jiabo Ye, Ming Yan, Yiyang Zhou, Junyang Wang, Anwen Hu, Pengcheng Shi, Yaya Shi, et al."
+          "Qinghao Ye",
+          "Haiyang Xu",
+          "Guohai Xu",
+          "Jiabo Ye",
+          "Ming Yan",
+          "Yiyang Zhou",
+          "Junyang Wang",
+          "Anwen Hu",
+          "Pengcheng Shi",
+          "Yaya Shi"
         ],
         "year": 2023,
         "venue": "arXiv preprint",
@@ -145,7 +199,14 @@
         "raw": "Yuwei Guo, Ceyuan Yang, Anyi Rao, Zhengyang Liang, Yaohui Wang, Yu Qiao, Maneesh Agrawala, Dahua Lin, and Bo Dai. Animatediff: Animate your personalized text-to-image diffusion models without specific tuning. In ICLR, 2024.",
         "title": "Animatediff: Animate your personalized text-to-image diffusion models without specific tuning",
         "authors": [
-          "Yuwei Guo, Ceyuan Yang, Anyi Rao, Zhengyang Liang, Yaohui Wang, Yu Qiao, Maneesh Agrawala, Dahua Lin",
+          "Yuwei Guo",
+          "Ceyuan Yang",
+          "Anyi Rao",
+          "Zhengyang Liang",
+          "Yaohui Wang",
+          "Yu Qiao",
+          "Maneesh Agrawala",
+          "Dahua Lin",
           "Bo Dai"
         ],
         "year": 2024,
@@ -159,7 +220,16 @@
         "raw": "Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi, Zion English, Vikram Voleti, Adam Letts, et al. Stable video diffusion: Scaling latent video diffusion models to large datasets. arXiv preprint arXiv:2311.15127, 2023.",
         "title": "Stable video diffusion: Scaling latent video diffusion models to large datasets",
         "authors": [
-          "Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi, Zion English, Vikram Voleti, Adam Letts, et al."
+          "Andreas Blattmann",
+          "Tim Dockhorn",
+          "Sumith Kulal",
+          "Daniel Mendelevitch",
+          "Maciej Kilian",
+          "Dominik Lorenz",
+          "Yam Levi",
+          "Zion English",
+          "Vikram Voleti",
+          "Adam Letts"
         ],
         "year": 2023,
         "venue": "arXiv preprint",
@@ -173,7 +243,11 @@
         "raw": "Nataniel Ruiz, Yuanzhen Li, Varun Jampani, Yael Pritch, Michael Rubinstein, and Kfir Aberman. Dreambooth: Fine tuning text-to-image diffusion models for subject-driven generation. In CVPR, 2023.",
         "title": "Dreambooth: Fine tuning text-to-image diffusion models for subject-driven generation",
         "authors": [
-          "Nataniel Ruiz, Yuanzhen Li, Varun Jampani, Yael Pritch, Michael Rubinstein",
+          "Nataniel Ruiz",
+          "Yuanzhen Li",
+          "Varun Jampani",
+          "Yael Pritch",
+          "Michael Rubinstein",
           "Kfir Aberman"
         ],
         "year": 2023,
@@ -340,11 +414,8 @@
         }
       },
       "accuracy": {
-        "status": "differs",
-        "differs": [
-          "authors",
-          "venue"
-        ]
+        "status": "matches",
+        "differs": []
       },
       "evidenceScope": "abstract_only",
       "passages": [
@@ -356,18 +427,18 @@
           "text": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
           "provider": "openalex",
           "url": "https://openalex.org/W3168867926",
-          "retrievedAt": "2026-12-24T13:40:58.580Z"
+          "retrievedAt": "2026-12-24T14:11:00.864Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passages do not mention efficiency, flexibility, and stability as characterizing LoRA.",
+        "reason": "The passages discuss LoRA's efficiency and performance, but do not specifically mention its stability or reference it as [7].",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
       },
       "judgeModel": "gemini-3.5-flash-lite",
-      "attention": "needs_attention",
+      "attention": "review",
       "providerOutcomes": [
         {
           "provider": "openalex",
@@ -382,7 +453,7 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:02.230Z"
+      "updatedAt": "2026-12-24T14:11:03.787Z"
     },
     {
       "id": "chk_2",
@@ -429,12 +500,12 @@
           "text": "Transfer learning via fine-tuning pre-trained transformer models has gained significant success in delivering state-of-the-art results across various NLP tasks. In the absence of centralized data, Federated Learning (FL) can benefit from distributed and private data of the FL edge clients for fine-tuning. However, due to the limited communication, computation, and storage capabilities of edge devices and the huge sizes of popular transformer models, efficient fine-tuning is crucial to make federated training feasible. This work explores the opportunities and challenges associated with applying parameter efficient fine-tuning (PEFT) methods in different FL settings for language tasks. Specifically, our investigation reveals that as the data across users becomes more diverse, the gap between fully fine-tuning the model and employing PEFT methods widens. To bridge this performance gap, we propose a method called SLoRA, which overcomes the key limitations of LoRA in high heterogeneous data scenarios through a novel data-driven initialization technique. Our experimental results demonstrate that SLoRA achieves performance comparable to full fine-tuning, with significant sparse updates with approximately $\\sim 1\\%$ density while reducing training time by up to $90\\%$.",
           "provider": "openalex",
           "url": "https://openalex.org/W4385848613",
-          "retrievedAt": "2026-12-24T13:41:02.858Z"
+          "retrievedAt": "2026-12-24T14:10:54.557Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passages do not mention plug-and-play nature or easy integration into diverse models.",
+        "reason": "The passage discusses federated learning and SLoRA, but does not contain information about plug-and-play integration into diverse models for sharing.",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
@@ -455,7 +526,7 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:05.084Z"
+      "updatedAt": "2026-12-24T14:10:56.798Z"
     },
     {
       "id": "chk_3",
@@ -499,12 +570,12 @@
           "text": "Despite their exceptional performance on various tasks after fine-tuning, pre-trained language models (PLMs) face significant challenges due to growing privacy concerns with data in centralized training methods. We consider federated learning (FL) to fine-tune PLMs in this paper. However, the substantial number of parameters in PLMs poses significant difficulties for client devices with limited communication and computational resources. One promising solution is to exploit parameter-efficient fine-tuning (PEFT) into FL, which trains a much smaller set of parameters than full parameter fine-tuning (FFT). Although remarkably improving training efficiency, PEFT methods may lead to degraded performance especially when data across different clients are non i.i.d, as revealed by experimental results. To overcome this, we propose FeDeRA, which extends and improves a widely used PEFT method, i.e., low-rank adaption (LoRA). FeDeRA follows LoRA by decomposing the weight matrices of the PLMs into low-rank matrices, which allows for more efficient computation and parameter updates during fine-tuning. Different from LoRA which simply initializes these low-rank matrices by random sampling or zeros, the proposed FeDeRA initializes these matrices by the results of performing singular value decomposition (SVD) on the pre-trained weight matrices. Extensive experiments across various tasks and datasets show that FeDeRA outperforms the considered PEFT baselines and is comparable to or even surpasses FFT method within the FL setting in terms of task performance. Moreover, FeDeRA requires only 1% trainable paramentes compared to FFT, significantly reducing training time costs by more than 90% to achieve the same task performance level. The experimental results also highlight the robustness of FeDeRA against data heterogeneity, as it maintains stable task performance even as data heterogeneity increases.",
           "provider": "openalex",
           "url": "https://openalex.org/W4396821290",
-          "retrievedAt": "2026-12-24T13:40:56.642Z"
+          "retrievedAt": "2026-12-24T14:10:53.440Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passages do not mention plug-and-play nature or model sharing.",
+        "reason": "The passage discusses federated learning and PEFT methods like FeDeRA, but does not mention plug-and-play nature or easy integration into diverse models.",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
@@ -521,7 +592,7 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:02.939Z"
+      "updatedAt": "2026-12-24T14:10:56.797Z"
     },
     {
       "id": "chk_4",
@@ -573,12 +644,12 @@
           "text": "Low-Rank Adaptation (LoRA) is a widely-used parameter-efficient finetuning method for large language models. LoRA saves memory by training only low rank perturbations to selected weight matrices. In this work, we compare the performance of LoRA and full finetuning on two target domains, programming and mathematics. We consider both the instruction finetuning (approximately 100K prompt-response pairs) and continued pretraining (20B unstructured tokens) data regimes. Our results show that, in the standard low-rank settings, LoRA substantially underperforms full finetuning. Nevertheless, LoRA better maintains the base model's performance on tasks outside the target domain. We show that LoRA mitigates forgetting more than common regularization techniques such as weight decay and dropout; it also helps maintain more diverse generations. Finally, we show that full finetuning learns perturbations with a rank that is 10-100X greater than typical LoRA configurations, possibly explaining some of the reported gaps. We conclude by proposing best practices for finetuning with LoRA.",
           "provider": "openalex",
           "url": "https://openalex.org/W4397028161",
-          "retrievedAt": "2026-12-24T13:41:09.739Z"
+          "retrievedAt": "2026-12-24T14:11:10.564Z"
         }
       ],
       "support": {
         "label": "supported",
-        "reason": "The passage states that LoRA mitigates forgetting more than common regularization techniques, supporting its use for continual learning.",
+        "reason": "The passage confirms that LoRA mitigates forgetting more than regularization techniques, making it well-suited for such scenarios.",
         "quotes": [
           {
             "passageId": "psg_src_openalex_W4397028161_openalex",
@@ -607,94 +678,64 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:12.935Z"
+      "updatedAt": "2026-12-24T14:11:13.471Z"
     },
     {
       "id": "chk_5",
       "claimId": "clm_4",
       "referenceId": "ref_5",
       "stage": "done",
-      "identity": "ambiguous",
-      "candidates": [
-        {
-          "id": "src_openalex_W7133183334",
-          "provider": "openalex",
-          "providerId": "W7133183334",
-          "url": "https://openalex.org/W7133183334",
-          "title": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
-          "authors": [
-            "Haokun Liu",
-            "Derek Tam",
-            "Mohammed Muqeeth",
-            "Jay Mohta",
-            "Tenghao Huang",
-            "Mohit Bansal",
-            "Colin Raffel"
-          ],
-          "year": 2022,
-          "venue": "neural information processing systems",
-          "doi": "10.52202/068431-0142",
-          "isOpenAccess": true,
-          "score": {
-            "title": 1,
-            "authorOverlap": 1,
-            "yearDelta": 0
-          }
-        },
-        {
-          "id": "src_arxiv_220505638",
-          "provider": "arxiv",
-          "providerId": "2205.05638",
-          "url": "https://arxiv.org/abs/2205.05638",
-          "title": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
-          "authors": [
-            "Haokun Liu",
-            "Derek Tam",
-            "Mohammed Muqeeth",
-            "Jay Mohta",
-            "Tenghao Huang",
-            "Mohit Bansal",
-            "Colin Raffel"
-          ],
-          "year": 2022,
-          "venue": "arXiv",
-          "score": {
-            "title": 1,
-            "authorOverlap": 1,
-            "yearDelta": 0
-          }
-        },
-        {
-          "id": "src_crossref_10114537080353736091",
-          "provider": "crossref",
-          "providerId": "10.1145/3708035.3736091",
-          "url": "https://dl.acm.org/doi/10.1145/3708035.3736091",
-          "title": "Exploring Few-Shot Learning: Fine-Tuning vs. In-Context Learning and Parameter-Efficient Adaptations",
-          "authors": [
-            "Fengchen Liu",
-            "Gary Jung"
-          ],
-          "year": 2025,
-          "venue": "Practice and Experience in Advanced Research Computing 2025: The Power of Collaboration",
-          "doi": "10.1145/3708035.3736091",
-          "score": {
-            "title": 0.5642857142857143,
-            "authorOverlap": 0,
-            "yearDelta": 3
-          }
+      "identity": "found",
+      "source": {
+        "id": "src_openalex_W7133183334",
+        "provider": "openalex",
+        "providerId": "W7133183334",
+        "url": "https://openalex.org/W7133183334",
+        "title": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+        "authors": [
+          "Haokun Liu",
+          "Derek Tam",
+          "Mohammed Muqeeth",
+          "Jay Mohta",
+          "Tenghao Huang",
+          "Mohit Bansal",
+          "Colin Raffel"
+        ],
+        "year": 2022,
+        "venue": "neural information processing systems",
+        "doi": "10.52202/068431-0142",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
         }
-      ],
+      },
       "accuracy": {
-        "status": "not_applicable",
+        "status": "matches",
         "differs": []
       },
-      "evidenceScope": "none",
-      "passages": [],
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_src_openalex_W7133183334_openalex",
+          "sourceId": "src_openalex_W7133183334",
+          "kind": "abstract",
+          "section": "Abstract",
+          "text": "Few-shot in-context learning (ICL) enables pre-trained language models to perform a previously-unseen task without any gradient-based training by feeding a small number of training examples as part of the input. ICL incurs substantial computational, memory, and storage costs because it involves processing all of the training examples every time a prediction is made. Parameter-efficient fine-tuning (PEFT) (e.g. adapter modules, prompt tuning, sparse update methods, etc.) offers an alternative paradigm where a small set of parameters are trained to enable a model to perform the new task. In this paper, we rigorously compare few-shot ICL and PEFT and demonstrate that the latter offers better accuracy as well as dramatically lower computational costs. Along the way, we introduce a new PEFT method called (IA)$^3$ that scales activations by learned vectors, attaining stronger performance while only introducing a relatively tiny amount of new parameters. We also propose a simple recipe based on the T0 model called T-Few that can be applied to new tasks without task-specific tuning or modifications. We validate the effectiveness of T-Few on completely unseen tasks by applying it to the RAFT benchmark, attaining super-human performance for the first time and outperforming the state-of-the-art by 6% absolute. All of the code used in our experiments is publicly available.",
+          "provider": "openalex",
+          "url": "https://openalex.org/W7133183334",
+          "retrievedAt": "2026-12-24T14:11:06.416Z"
+        }
+      ],
       "support": {
-        "label": "cannot_assess",
-        "reason": "No readable source text is available.",
-        "quotes": []
+        "label": "not_confirmed",
+        "reason": "The passages discuss in-context learning and PEFT methods like T-Few, but do not mention multilingual NLP or multimodal applications.",
+        "quotes": [],
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "judge-v1"
       },
+      "judgeModel": "gemini-3.5-flash-lite",
       "attention": "review",
       "providerOutcomes": [
         {
@@ -703,14 +744,14 @@
         },
         {
           "provider": "crossref",
-          "status": "matched"
+          "status": "no_match"
         },
         {
           "provider": "arxiv",
-          "status": "matched"
+          "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:12.907Z"
+      "updatedAt": "2026-12-24T14:11:08.965Z"
     },
     {
       "id": "chk_6",
@@ -770,12 +811,12 @@
           "text": "With the prevalence of pre-trained language models (PLMs) and the pre-training–fine-tuning paradigm, it has been continuously shown that larger models tend to yield better performance. However, as PLMs scale up, fine-tuning and storing all the parameters is prohibitively costly and eventually becomes practically infeasible. This necessitates a new branch of research focusing on the parameter-efficient adaptation of PLMs, which optimizes a small portion of the model parameters while keeping the rest fixed, drastically cutting down computation and storage costs. In general, it demonstrates that large-scale models could be effectively stimulated by the optimization of a few parameters. Despite the various designs, here we discuss and analyse the approaches under a more consistent and accessible term ‘delta-tuning’, where ‘delta’ a mathematical notation often used to denote changes, is borrowed to refer to the portion of parameters that are ‘changed’ during training. We formally describe the problem and propose a unified categorization criterion for existing delta-tuning methods to explore their correlations and differences. We also discuss the theoretical principles underlying the effectiveness of delta-tuning and interpret them from the perspectives of optimization and optimal control. Furthermore, we provide a holistic empirical study on over 100 natural language processing tasks and investigate various aspects of delta-tuning. With comprehensive study and analysis, our research demonstrates the theoretical and practical properties of delta-tuning in the adaptation of PLMs.",
           "provider": "openalex",
           "url": "https://openalex.org/W4322766882",
-          "retrievedAt": "2026-12-24T13:41:17.459Z"
+          "retrievedAt": "2026-12-24T14:11:14.714Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passage discusses delta-tuning and empirical study on NLP tasks, but does not mention adoption in multilingual NLP or multimodal applications.",
+        "reason": "The passages do not mention the adoption of delta-tuning in multilingual NLP or multimodal applications.",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
@@ -796,7 +837,7 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:21.044Z"
+      "updatedAt": "2026-12-24T14:11:16.903Z"
     },
     {
       "id": "chk_7",
@@ -840,12 +881,12 @@
           "text": "Recently, the instruction-tuning of large language models is a crucial area of research in the field of natural language processing. Due to resource and cost limitations, several researchers have employed parameter-efficient tuning techniques, such as LoRA, for instruction tuning, and have obtained encouraging results In comparison to full-parameter fine-tuning, LoRA-based tuning demonstrates salient benefits in terms of training costs. In this study, we undertook experimental comparisons between full-parameter fine-tuning and LoRA-based tuning methods, utilizing LLaMA as the base model. The experimental results show that the selection of the foundational model, training dataset scale, learnable parameter quantity, and model training cost are all important factors. We hope that the experimental conclusions of this paper can provide inspiration for training large language models, especially in the field of Chinese, and help researchers find a better trade-off strategy between training cost and model performance. To facilitate the reproduction of the paper's results, the dataset, model and code will be released.",
           "provider": "openalex",
           "url": "https://openalex.org/W4366456545",
-          "retrievedAt": "2026-12-24T13:41:22.648Z"
+          "retrievedAt": "2026-12-24T14:11:17.414Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passages discuss LoRA-based tuning and LLaMA, but do not mention multilingual NLP or multimodal applications.",
+        "reason": "The passage discusses LoRA instruction tuning and training costs, but does not mention multilingual NLP or multimodal applications.",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
@@ -862,7 +903,7 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:25.185Z"
+      "updatedAt": "2026-12-24T14:11:19.351Z"
     },
     {
       "id": "chk_8",
@@ -912,12 +953,12 @@
           "text": "Low Rank Adaptation (LoRA) has emerged as one of the most widely adopted methods for Parameter Efficient Fine-Tuning (PEFT) of Large Language Models (LLMs). LoRA reduces the number of trainable parameters and memory usage while achieving comparable performance to full fine-tuning. We aim to assess the viability of training and serving LLMs fine-tuned with LoRA in real-world applications. First, we measure the quality of LLMs fine-tuned with quantized low rank adapters across 10 base models and 31 tasks for a total of 310 models. We find that 4-bit LoRA fine-tuned models outperform base models by 34 points and GPT-4 by 10 points on average. Second, we investigate the most effective base models for fine-tuning and assess the correlative and predictive capacities of task complexity heuristics in forecasting the outcomes of fine-tuning. Finally, we evaluate the latency and concurrency capabilities of LoRAX, an open-source Multi-LoRA inference server that facilitates the deployment of multiple LoRA fine-tuned models on a single GPU using shared base model weights and dynamic adapter loading. LoRAX powers LoRA Land, a web application that hosts 25 LoRA fine-tuned Mistral-7B LLMs on a single NVIDIA A100 GPU with 80GB memory. LoRA Land highlights the quality and cost-effectiveness of employing multiple specialized LLMs over a single, general-purpose LLM.",
           "provider": "openalex",
           "url": "https://openalex.org/W4396821554",
-          "retrievedAt": "2026-12-24T13:41:24.869Z"
+          "retrievedAt": "2026-12-24T14:11:16.864Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passages do not mention multilingual NLP or multimodal applications.",
+        "reason": "The passage discusses LoRA and PEFT for LLMs and evaluates LoRAX, but does not mention multilingual NLP or multimodal applications.",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
@@ -934,7 +975,7 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:27.564Z"
+      "updatedAt": "2026-12-24T14:11:19.337Z"
     },
     {
       "id": "chk_9",
@@ -992,12 +1033,12 @@
           "text": "Large language models (LLMs) have demonstrated impressive zero-shot abilities on a variety of open-ended tasks, while recent research has also explored the use of LLMs for multi-modal generation. In this study, we introduce mPLUG-Owl, a novel training paradigm that equips LLMs with multi-modal abilities through modularized learning of foundation LLM, a visual knowledge module, and a visual abstractor module. This approach can support multiple modalities and facilitate diverse unimodal and multimodal abilities through modality collaboration. The training paradigm of mPLUG-Owl involves a two-stage method for aligning image and text, which learns visual knowledge with the assistance of LLM while maintaining and even improving the generation abilities of LLM. In the first stage, the visual knowledge module and abstractor module are trained with a frozen LLM module to align the image and text. In the second stage, language-only and multi-modal supervised datasets are used to jointly fine-tune a low-rank adaption (LoRA) module on LLM and the abstractor module by freezing the visual knowledge module. We carefully build a visually-related instruction evaluation set OwlEval. Experimental results show that our model outperforms existing multi-modal models, demonstrating mPLUG-Owl's impressive instruction and visual understanding ability, multi-turn conversation ability, and knowledge reasoning ability. Besides, we observe some unexpected and exciting abilities such as multi-image correlation and scene text understanding, which makes it possible to leverage it for harder real scenarios, such as vision-only document comprehension. Our code, pre-trained model, instruction-tuned models, and evaluation set are available at https://github.com/X-PLUG/mPLUG-Owl. The online demo is available at https://www.modelscope.cn/studios/damo/mPLUG-Owl.",
           "provider": "openalex",
           "url": "https://openalex.org/W4367367040",
-          "retrievedAt": "2026-12-24T13:41:27.931Z"
+          "retrievedAt": "2026-12-24T14:11:20.538Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passages do not discuss the wide adoption of these advantages in multilingual NLP and multimodal applications.",
+        "reason": "The passages discuss mPLUG-Owl and large language models but do not mention wide adoption in multilingual NLP and multimodal applications with citations 15 to 22.",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
@@ -1014,7 +1055,7 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:30.067Z"
+      "updatedAt": "2026-12-24T14:11:23.944Z"
     },
     {
       "id": "chk_10",
@@ -1063,12 +1104,12 @@
           "text": "With the advance of text-to-image (T2I) diffusion models (e.g., Stable Diffusion) and corresponding personalization techniques such as DreamBooth and LoRA, everyone can manifest their imagination into high-quality images at an affordable cost. However, adding motion dynamics to existing high-quality personalized T2Is and enabling them to generate animations remains an open challenge. In this paper, we present AnimateDiff, a practical framework for animating personalized T2I models without requiring model-specific tuning. At the core of our framework is a plug-and-play motion module that can be trained once and seamlessly integrated into any personalized T2Is originating from the same base T2I. Through our proposed training strategy, the motion module effectively learns transferable motion priors from real-world videos. Once trained, the motion module can be inserted into a personalized T2I model to form a personalized animation generator. We further propose MotionLoRA, a lightweight fine-tuning technique for AnimateDiff that enables a pre-trained motion module to adapt to new motion patterns, such as different shot types, at a low training and data collection cost. We evaluate AnimateDiff and MotionLoRA on several public representative personalized T2I models collected from the community. The results demonstrate that our approaches help these models generate temporally smooth animation clips while preserving the visual quality and motion diversity. Codes and pre-trained weights are available at https://github.com/guoyww/AnimateDiff.",
           "provider": "openalex",
           "url": "https://openalex.org/W4383994075",
-          "retrievedAt": "2026-12-24T13:41:36.404Z"
+          "retrievedAt": "2026-12-24T14:11:30.787Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passage discusses text-to-image diffusion models and AnimateDiff, and does not mention multilingual NLP or multimodal applications.",
+        "reason": "The passages discuss AnimateDiff for text-to-image diffusion models and do not mention multilingual NLP or multimodal applications.",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
@@ -1089,7 +1130,7 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:40.918Z"
+      "updatedAt": "2026-12-24T14:11:33.036Z"
     },
     {
       "id": "chk_11",
@@ -1141,12 +1182,12 @@
           "text": "We present Stable Video Diffusion - a latent video diffusion model for high-resolution, state-of-the-art text-to-video and image-to-video generation. Recently, latent diffusion models trained for 2D image synthesis have been turned into generative video models by inserting temporal layers and finetuning them on small, high-quality video datasets. However, training methods in the literature vary widely, and the field has yet to agree on a unified strategy for curating video data. In this paper, we identify and evaluate three different stages for successful training of video LDMs: text-to-image pretraining, video pretraining, and high-quality video finetuning. Furthermore, we demonstrate the necessity of a well-curated pretraining dataset for generating high-quality videos and present a systematic curation process to train a strong base model, including captioning and filtering strategies. We then explore the impact of finetuning our base model on high-quality data and train a text-to-video model that is competitive with closed-source video generation. We also show that our base model provides a powerful motion representation for downstream tasks such as image-to-video generation and adaptability to camera motion-specific LoRA modules. Finally, we demonstrate that our model provides a strong multi-view 3D-prior and can serve as a base to finetune a multi-view diffusion model that jointly generates multiple views of objects in a feedforward fashion, outperforming image-based methods at a fraction of their compute budget. We release code and model weights at https://github.com/Stability-AI/generative-models .",
           "provider": "openalex",
           "url": "https://openalex.org/W4389115686",
-          "retrievedAt": "2026-12-24T13:41:36.278Z"
+          "retrievedAt": "2026-12-24T14:11:26.716Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passage discusses a video diffusion model and does not mention multilingual NLP or multimodal applications.",
+        "reason": "The passages do not mention adoption in multilingual NLP or multimodal applications as claimed.",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
@@ -1163,7 +1204,7 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:40.918Z"
+      "updatedAt": "2026-12-24T14:11:29.762Z"
     },
     {
       "id": "chk_12",
@@ -1209,12 +1250,12 @@
           "text": "Large text-to-image models achieved a remarkable leap in the evolution of AI, enabling high-quality and diverse synthesis of images from a given text prompt. However, these models lack the ability to mimic the appearance of subjects in a given reference set and synthesize novel renditions of them in different contexts. In this work, we present a new approach for “personalization” of text-to-image diffusion models. Given as input just a few images of a subject, we fine-tune a pretrained text-to-image model such that it learns to bind a unique identifier with that specific subject. Once the subject is embedded in the output domain of the model, the unique identifier can be used to synthesize novel photorealistic images of the subject contextualized in different scenes. By leveraging the semantic prior embedded in the model with a new autogenous class-specific prior preservation loss, our technique enables synthesizing the subject in diverse scenes, poses, views and lighting conditions that do not appear in the reference images. We apply our technique to several previously-unassailable tasks, including subject recontextualization, text-guided view synthesis, and artistic rendering, all while preserving the subject's key features. We also provide a new dataset and evaluation protocol for this new task of subject-driven generation. Project page: https://dreambooth.github.io/",
           "provider": "openalex",
           "url": "https://openalex.org/W4386072096",
-          "retrievedAt": "2026-12-24T13:41:46.569Z"
+          "retrievedAt": "2026-12-24T14:11:33.847Z"
         }
       ],
       "support": {
         "label": "not_confirmed",
-        "reason": "The passage discusses text-to-image models and personalization without mentioning multilingual NLP or multimodal applications.",
+        "reason": "The passage discusses a new approach for personalization of text-to-image diffusion models, but does not mention multilingual NLP or multimodal applications.",
         "quotes": [],
         "model": "gemini-3.5-flash-lite",
         "promptVersion": "judge-v1"
@@ -1235,12 +1276,12 @@
           "status": "no_match"
         }
       ],
-      "updatedAt": "2026-12-24T13:41:51.105Z"
+      "updatedAt": "2026-12-24T14:11:35.271Z"
     }
   ],
   "run": {
     "partial": false,
-    "durationMs": 64074,
+    "durationMs": 51716,
     "passes": 1,
     "judgeModels": [
       "gemini-3.5-flash-lite"

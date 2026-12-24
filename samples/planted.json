@@ -1,0 +1,629 @@
+{
+  "id": "planted",
+  "name": "Model tuning draft",
+  "label": "Demo draft: real pipeline, 3 planted errors",
+  "planted": [
+    {
+      "kind": "wrong_year",
+      "referenceIndex": 2,
+      "corpusId": "alt-dev-07"
+    },
+    {
+      "kind": "reversed_claim",
+      "referenceIndex": 3,
+      "corpusId": "gen-dev-06"
+    },
+    {
+      "kind": "fabricated_reference",
+      "referenceIndex": 4,
+      "corpusId": "fab-dev-02"
+    }
+  ],
+  "source": {
+    "title": "The Primacy of Magnitude in Low-Rank Adaptation (NeurIPS 2025)",
+    "url": "https://papers.neurips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf"
+  },
+  "generatedAt": "2026-12-24T14:12:44.564Z",
+  "commit": "c93be7228b10ef4d61638164a3257b9359b21372",
+  "script": "bench/scripts/generate-samples.ts",
+  "draft": "Low-Rank Adaptation freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer, greatly reducing the number of trainable parameters for downstream tasks [1]. Prompt tuning learns soft prompts for a frozen language model and becomes more competitive with scale [2]. In federated learning, as the data across users becomes more diverse, the gap between fully fine-tuning the model and employing parameter-efficient methods narrows [3]. Deep learning techniques have also been applied to avatar-based interaction in virtual environments [4]. Additionally, LoRA helps prevent catastrophic forgetting [5], making it well-suited for continual learning.\n\nReferences\n\n[1] Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., & Chen, W. (2022). LoRA: Low-rank adaptation of large language models. ICLR.\n[2] Lester, B., Al-Rfou, R., & Constant, N. (2018). The power of scale for parameter-efficient prompt tuning. EMNLP.\n[3] Babakniya, S., Elkordy, A. R., Ezzeldin, Y. H., Liu, Q., Song, K.-B., El-Khamy, M., & Avestimehr, S. (2023). SLoRA: Federated parameter efficient fine-tuning of language models. NeurIPS Workshop.\n[4] John Smith and Jane Doe. Deep learning techniques for avatar-based interaction in virtual environments. IEEE Transactions on Neural Networks and Learning Systems, 32(12):5600-5612, 2021. doi: 10.1109/TNNLS.2021.3071234.\n[5] Biderman, D., Portes, J., Gonzalez Ortiz, J. J., Paul, M., Greengard, P., Jennings, C., King, D., Havens, S., Chiley, V., Frankle, J., et al. (2024). LoRA learns less and forgets less. TMLR.",
+  "parse": {
+    "references": [
+      {
+        "id": "ref_1",
+        "index": 1,
+        "raw": "Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., & Chen, W. (2022). LoRA: Low-rank adaptation of large language models. ICLR.",
+        "title": "LoRA: Low-rank adaptation of large language models",
+        "authors": [
+          "Hu, E. J.",
+          "Shen, Y.",
+          "Wallis, P.",
+          "Allen-Zhu, Z.",
+          "Li, Y.",
+          "Wang, S.",
+          "Chen, W."
+        ],
+        "year": 2022,
+        "venue": "ICLR",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_2",
+        "index": 2,
+        "raw": "Lester, B., Al-Rfou, R., & Constant, N. (2018). The power of scale for parameter-efficient prompt tuning. EMNLP.",
+        "title": "The power of scale for parameter-efficient prompt tuning",
+        "authors": [
+          "Lester, B.",
+          "Al-Rfou, R.",
+          "Constant, N."
+        ],
+        "year": 2018,
+        "venue": "EMNLP",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_3",
+        "index": 3,
+        "raw": "Babakniya, S., Elkordy, A. R., Ezzeldin, Y. H., Liu, Q., Song, K.-B., El-Khamy, M., & Avestimehr, S. (2023). SLoRA: Federated parameter efficient fine-tuning of language models. NeurIPS Workshop.",
+        "title": "SLoRA: Federated parameter efficient fine-tuning of language models",
+        "authors": [
+          "Babakniya, S.",
+          "Elkordy, A. R.",
+          "Ezzeldin, Y. H.",
+          "Liu, Q.",
+          "Song, K.-B.",
+          "El-Khamy, M.",
+          "Avestimehr, S."
+        ],
+        "year": 2023,
+        "venue": "NeurIPS Workshop",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_4",
+        "index": 4,
+        "raw": "John Smith and Jane Doe. Deep learning techniques for avatar-based interaction in virtual environments. IEEE Transactions on Neural Networks and Learning Systems, 32(12):5600-5612, 2021. doi: 10.1109/TNNLS.2021.3071234.",
+        "title": "Deep learning techniques for avatar-based interaction in virtual environments",
+        "authors": [
+          "John Smith",
+          "Jane Doe"
+        ],
+        "year": 2021,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems, 32(12):5600-5612, 2021",
+        "doi": "10.1109/TNNLS.2021.3071234",
+        "parsedBy": "code",
+        "readable": true
+      },
+      {
+        "id": "ref_5",
+        "index": 5,
+        "raw": "Biderman, D., Portes, J., Gonzalez Ortiz, J. J., Paul, M., Greengard, P., Jennings, C., King, D., Havens, S., Chiley, V., Frankle, J., et al. (2024). LoRA learns less and forgets less. TMLR.",
+        "title": "LoRA learns less and forgets less",
+        "authors": [
+          "Biderman, D.",
+          "Portes, J.",
+          "Gonzalez Ortiz, J. J.",
+          "Paul, M.",
+          "Greengard, P.",
+          "Jennings, C.",
+          "King, D.",
+          "Havens, S.",
+          "Chiley, V.",
+          "Frankle, J."
+        ],
+        "year": 2024,
+        "venue": "TMLR",
+        "parsedBy": "code",
+        "readable": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "clm_1",
+        "text": "Low-Rank Adaptation freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer, greatly reducing the number of trainable parameters for downstream tasks [1].",
+        "span": [
+          0,
+          202
+        ],
+        "citationIds": [
+          "cit_1"
+        ]
+      },
+      {
+        "id": "clm_2",
+        "text": "Prompt tuning learns soft prompts for a frozen language model and becomes more competitive with scale [2].",
+        "span": [
+          203,
+          309
+        ],
+        "citationIds": [
+          "cit_2"
+        ]
+      },
+      {
+        "id": "clm_3",
+        "text": "In federated learning, as the data across users becomes more diverse, the gap between fully fine-tuning the model and employing parameter-efficient methods narrows [3].",
+        "span": [
+          310,
+          478
+        ],
+        "citationIds": [
+          "cit_3"
+        ]
+      },
+      {
+        "id": "clm_4",
+        "text": "Deep learning techniques have also been applied to avatar-based interaction in virtual environments [4].",
+        "span": [
+          479,
+          583
+        ],
+        "citationIds": [
+          "cit_4"
+        ]
+      },
+      {
+        "id": "clm_5",
+        "text": "Additionally, LoRA helps prevent catastrophic forgetting [5], making it well-suited for continual learning.",
+        "span": [
+          584,
+          691
+        ],
+        "citationIds": [
+          "cit_5"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "id": "cit_1",
+        "marker": "[1]",
+        "claimId": "clm_1",
+        "referenceIds": [
+          "ref_1"
+        ],
+        "span": [
+          198,
+          201
+        ]
+      },
+      {
+        "id": "cit_2",
+        "marker": "[2]",
+        "claimId": "clm_2",
+        "referenceIds": [
+          "ref_2"
+        ],
+        "span": [
+          305,
+          308
+        ]
+      },
+      {
+        "id": "cit_3",
+        "marker": "[3]",
+        "claimId": "clm_3",
+        "referenceIds": [
+          "ref_3"
+        ],
+        "span": [
+          474,
+          477
+        ]
+      },
+      {
+        "id": "cit_4",
+        "marker": "[4]",
+        "claimId": "clm_4",
+        "referenceIds": [
+          "ref_4"
+        ],
+        "span": [
+          579,
+          582
+        ]
+      },
+      {
+        "id": "cit_5",
+        "marker": "[5]",
+        "claimId": "clm_5",
+        "referenceIds": [
+          "ref_5"
+        ],
+        "span": [
+          641,
+          644
+        ]
+      }
+    ],
+    "issues": [],
+    "stats": {
+      "chars": 1587,
+      "references": 5,
+      "citations": 5,
+      "claims": 5
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_1",
+      "claimId": "clm_1",
+      "referenceId": "ref_1",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_openalex_W3168867926",
+        "provider": "openalex",
+        "providerId": "W3168867926",
+        "url": "https://openalex.org/W3168867926",
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "authors": [
+          "J. Edward Hu",
+          "Yelong Shen",
+          "Phillip Wallis",
+          "Zeyuan Allen-Zhu",
+          "Yuanzhi Li",
+          "Shean Wang",
+          "Wang, Lu",
+          "Weizhu Chen"
+        ],
+        "year": 2022,
+        "venue": "International Conference on Learning Representations",
+        "doi": "10.48550/arxiv.2106.09685",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_src_openalex_W3168867926_openalex",
+          "sourceId": "src_openalex_W3168867926",
+          "kind": "abstract",
+          "section": "Abstract",
+          "text": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
+          "provider": "openalex",
+          "url": "https://openalex.org/W3168867926",
+          "retrievedAt": "2026-12-24T14:12:16.108Z"
+        }
+      ],
+      "support": {
+        "label": "supported",
+        "reason": "The passage confirms that Low-Rank Adaptation freezes pre-trained model weights, injects trainable rank decomposition matrices, and greatly reduces the number of trainable parameters.",
+        "quotes": [
+          {
+            "passageId": "psg_src_openalex_W3168867926_openalex",
+            "start": 412,
+            "end": 669,
+            "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks.",
+            "stance": "supports"
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "judge-v1"
+      },
+      "judgeModel": "gemini-3.5-flash-lite",
+      "attention": "looks_fine",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T14:12:21.363Z"
+    },
+    {
+      "id": "chk_2",
+      "claimId": "clm_2",
+      "referenceId": "ref_2",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_openalex_W3152956381",
+        "provider": "openalex",
+        "providerId": "W3152956381",
+        "url": "https://openalex.org/W3152956381",
+        "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+        "authors": [
+          "Brian Lester",
+          "Rami Al‐Rfou",
+          "Noah Constant"
+        ],
+        "year": 2021,
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "doi": "10.18653/v1/2021.emnlp-main.243",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 3
+        }
+      },
+      "accuracy": {
+        "status": "differs",
+        "differs": [
+          "year"
+        ]
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_src_openalex_W3152956381_openalex",
+          "sourceId": "src_openalex_W3152956381",
+          "kind": "abstract",
+          "section": "Abstract",
+          "text": "In this work, we explore “prompt tuning,” a simple yet effective mechanism for learning “soft prompts” to condition frozen language models to perform specific downstream tasks. Unlike the discrete text prompts used by GPT-3, soft prompts are learned through backpropagation and can be tuned to incorporate signals from any number of labeled examples. Our end-to-end learned approach outperforms GPT-3’s few-shot learning by a large margin. More remarkably, through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale: as models exceed billions of parameters, our method “closes the gap” and matches the strong performance of model tuning (where all model weights are tuned). This finding is especially relevant because large models are costly to share and serve and the ability to reuse one frozen model for multiple downstream tasks can ease this burden. Our method can be seen as a simplification of the recently proposed “prefix tuning” of Li and Liang (2021) and we provide a comparison to this and other similar approaches. Finally, we show that conditioning a frozen model with soft prompts confers benefits in robustness to domain transfer and enables efficient “prompt ensembling.” We release code and model checkpoints to reproduce our experiments.",
+          "provider": "openalex",
+          "url": "https://openalex.org/W3152956381",
+          "retrievedAt": "2026-12-24T14:12:38.967Z"
+        }
+      ],
+      "support": {
+        "label": "supported",
+        "reason": "The passages state that prompt tuning learns soft prompts for a frozen language model and becomes more competitive with scale.",
+        "quotes": [
+          {
+            "passageId": "psg_src_openalex_W3152956381_openalex",
+            "start": 0,
+            "end": 176,
+            "text": "In this work, we explore “prompt tuning,” a simple yet effective mechanism for learning “soft prompts” to condition frozen language models to perform specific downstream tasks.",
+            "stance": "supports"
+          },
+          {
+            "passageId": "psg_src_openalex_W3152956381_openalex",
+            "start": 440,
+            "end": 719,
+            "text": "More remarkably, through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale: as models exceed billions of parameters, our method “closes the gap” and matches the strong performance of model tuning (where all model weights are tuned).",
+            "stance": "supports"
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "judge-v1"
+      },
+      "judgeModel": "gemini-3.5-flash-lite",
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T14:12:41.784Z"
+    },
+    {
+      "id": "chk_3",
+      "claimId": "clm_3",
+      "referenceId": "ref_3",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_openalex_W4385848613",
+        "provider": "openalex",
+        "providerId": "W4385848613",
+        "url": "https://openalex.org/W4385848613",
+        "title": "SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models",
+        "authors": [
+          "Sara Babakniya",
+          "Ahmed Roushdy Elkordy",
+          "Yahya H. Ezzeldin",
+          "Qingfeng Liu",
+          "Kee-Bong Song",
+          "Mostafa El‐Khamy",
+          "Salman Avestimehr"
+        ],
+        "year": 2023,
+        "venue": "arXiv",
+        "doi": "10.48550/arxiv.2308.06522",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_src_openalex_W4385848613_openalex",
+          "sourceId": "src_openalex_W4385848613",
+          "kind": "abstract",
+          "section": "Abstract",
+          "text": "Transfer learning via fine-tuning pre-trained transformer models has gained significant success in delivering state-of-the-art results across various NLP tasks. In the absence of centralized data, Federated Learning (FL) can benefit from distributed and private data of the FL edge clients for fine-tuning. However, due to the limited communication, computation, and storage capabilities of edge devices and the huge sizes of popular transformer models, efficient fine-tuning is crucial to make federated training feasible. This work explores the opportunities and challenges associated with applying parameter efficient fine-tuning (PEFT) methods in different FL settings for language tasks. Specifically, our investigation reveals that as the data across users becomes more diverse, the gap between fully fine-tuning the model and employing PEFT methods widens. To bridge this performance gap, we propose a method called SLoRA, which overcomes the key limitations of LoRA in high heterogeneous data scenarios through a novel data-driven initialization technique. Our experimental results demonstrate that SLoRA achieves performance comparable to full fine-tuning, with significant sparse updates with approximately $\\sim 1\\%$ density while reducing training time by up to $90\\%$.",
+          "provider": "openalex",
+          "url": "https://openalex.org/W4385848613",
+          "retrievedAt": "2026-12-24T14:12:16.097Z"
+        }
+      ],
+      "support": {
+        "label": "contradicted",
+        "reason": "The passage states that as data diversity increases, the gap between full fine-tuning and PEFT widens, which contradicts the claim that it narrows.",
+        "quotes": [
+          {
+            "passageId": "psg_src_openalex_W4385848613_openalex",
+            "start": 693,
+            "end": 863,
+            "text": "Specifically, our investigation reveals that as the data across users becomes more diverse, the gap between fully fine-tuning the model and employing PEFT methods widens.",
+            "stance": "contradicts"
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "judge-v1"
+      },
+      "judgeModel": "gemini-3.5-flash-lite",
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T14:12:20.769Z"
+    },
+    {
+      "id": "chk_4",
+      "claimId": "clm_4",
+      "referenceId": "ref_4",
+      "stage": "done",
+      "identity": "not_found",
+      "accuracy": {
+        "status": "not_applicable",
+        "differs": []
+      },
+      "evidenceScope": "none",
+      "passages": [],
+      "support": {
+        "label": "cannot_assess",
+        "reason": "No readable source text is available.",
+        "quotes": []
+      },
+      "attention": "needs_attention",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "no_match"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T14:12:44.564Z"
+    },
+    {
+      "id": "chk_5",
+      "claimId": "clm_5",
+      "referenceId": "ref_5",
+      "stage": "done",
+      "identity": "found",
+      "source": {
+        "id": "src_openalex_W4397028161",
+        "provider": "openalex",
+        "providerId": "W4397028161",
+        "url": "https://openalex.org/W4397028161",
+        "title": "LoRA Learns Less and Forgets Less",
+        "authors": [
+          "Dan Biderman",
+          "Jacob P. Portes",
+          "Jose Javier Gonzalez Ortiz",
+          "Mansheej Paul",
+          "Philip Greengard",
+          "Connor Jennings",
+          "Daniel King",
+          "Sam Havens",
+          "Vitaliy Chiley",
+          "Jonathan Frankle",
+          "Cody Blakeney",
+          "John Patrick Cunningham"
+        ],
+        "year": 2024,
+        "venue": "Transactions on machine learning research",
+        "doi": "10.48550/arxiv.2405.09673",
+        "isOpenAccess": true,
+        "score": {
+          "title": 1,
+          "authorOverlap": 1,
+          "yearDelta": 0
+        }
+      },
+      "accuracy": {
+        "status": "matches",
+        "differs": []
+      },
+      "evidenceScope": "abstract_only",
+      "passages": [
+        {
+          "id": "psg_src_openalex_W4397028161_openalex",
+          "sourceId": "src_openalex_W4397028161",
+          "kind": "abstract",
+          "section": "Abstract",
+          "text": "Low-Rank Adaptation (LoRA) is a widely-used parameter-efficient finetuning method for large language models. LoRA saves memory by training only low rank perturbations to selected weight matrices. In this work, we compare the performance of LoRA and full finetuning on two target domains, programming and mathematics. We consider both the instruction finetuning (approximately 100K prompt-response pairs) and continued pretraining (20B unstructured tokens) data regimes. Our results show that, in the standard low-rank settings, LoRA substantially underperforms full finetuning. Nevertheless, LoRA better maintains the base model's performance on tasks outside the target domain. We show that LoRA mitigates forgetting more than common regularization techniques such as weight decay and dropout; it also helps maintain more diverse generations. Finally, we show that full finetuning learns perturbations with a rank that is 10-100X greater than typical LoRA configurations, possibly explaining some of the reported gaps. We conclude by proposing best practices for finetuning with LoRA.",
+          "provider": "openalex",
+          "url": "https://openalex.org/W4397028161",
+          "retrievedAt": "2026-12-24T14:12:22.337Z"
+        }
+      ],
+      "support": {
+        "label": "supported",
+        "reason": "The passage states that LoRA mitigates forgetting more than common regularization techniques and helps maintain performance on tasks outside the target domain, supporting its suitability for continual learning.",
+        "quotes": [
+          {
+            "passageId": "psg_src_openalex_W4397028161_openalex",
+            "start": 679,
+            "end": 843,
+            "text": "We show that LoRA mitigates forgetting more than common regularization techniques such as weight decay and dropout; it also helps maintain more diverse generations.",
+            "stance": "supports"
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "judge-v1"
+      },
+      "judgeModel": "gemini-3.5-flash-lite",
+      "attention": "looks_fine",
+      "providerOutcomes": [
+        {
+          "provider": "openalex",
+          "status": "matched"
+        },
+        {
+          "provider": "crossref",
+          "status": "no_match"
+        },
+        {
+          "provider": "arxiv",
+          "status": "no_match"
+        }
+      ],
+      "updatedAt": "2026-12-24T14:12:25.050Z"
+    }
+  ],
+  "run": {
+    "partial": false,
+    "durationMs": 29586,
+    "passes": 1,
+    "judgeModels": [
+      "gemini-3.5-flash-lite"
+    ]
+  }
+}

@@ -69,8 +69,8 @@ Milestone checklists copied from `docs/PLAN.md` → Milestones and schedule. Tic
 
 - [x] `/api/runs` streaming, 3 checks at a time; cancel; resume remaining; retry failed; recheck one. (Tested with simulated services; no live run yet.)
 - [x] Browser state for the session; cards update from events. (`lib/session`; memory only.)
-- [ ] Regenerate both samples with the real pipeline; replace fixtures in the UI; remove “fixture” labels. (Both generated on 24 Dec and used in the picker; LoRA needs a rerun after a parser fix. The demo draft with planted errors is waiting for a keyed run by Samuel.)
-- [ ] Time a 30-citation draft; record in DECISIONS.md. (`npm run bench:run-time` ready; waiting for a keyed run by Samuel.)
+- [x] Regenerate both samples with the real pipeline; replace fixtures in the UI; remove “fixture” labels. (All three generated on 24 Dec and shown in the picker. The demo draft's run caught all 3 planted errors, and the home page uses it.)
+- [x] Time a 30-citation draft; record in DECISIONS.md. (3 valid runs in `bench/results/run-time.json`.)
 - [ ] Preview deploy (approval needed). (`vercel.json` and README steps ready.)
 
 * **Skeptical focus:** is the core journey trustworthy without explanation?

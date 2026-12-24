@@ -11,9 +11,9 @@ CiteSure checks a draft's citations: for each citation–reference pair it asks 
 | Paste, parse and review (`/api/parse`) | Built and used by the app; nothing is deployed yet. Entries the code can’t read go to Gemini only after the notice is accepted |
 | Paper lookup and abstracts (OpenAlex, Crossref, Semantic Scholar, arXiv) | Built, benchmarked and connected to the app |
 | Claim-support judge (Gemini) and quote checks | Built and connected to the app; tested with simulated replies |
-| Streamed check run (`/api/runs`): cancel, resume, retry, recheck | Built; run on two real passages (`samples/`), not yet timed. A run pauses itself after 270 s and the browser continues it |
+| Streamed check run (`/api/runs`): cancel, resume, retry, recheck | Built; run on two real passages and a demo draft (`samples/`), and timed (`bench/results/run-time.json`). A run pauses itself after 270 s and the browser continues it |
 | Evidence panel, results cards and Markdown export | Built; work on samples and live runs |
-| Samples | Saved results of real runs, written by `npm run samples:generate` and never edited by hand. A demo draft with three planted errors is ready to run. Hand-made fixtures in `samples/fixtures/` are used by tests, and on the home page until the demo draft has been run; they are labelled |
+| Samples | Saved results of real runs, written by `npm run samples:generate` and never edited by hand. One is a demo draft with three planted errors, also shown on the home page. Hand-made fixtures in `samples/fixtures/` are used by tests and are labelled |
 | Proof page | Placeholder; shows no benchmark numbers |
 
 Anything not listed as built is not built.
