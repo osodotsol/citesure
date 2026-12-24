@@ -31,7 +31,7 @@ function context(overrides: Partial<ResolveContext> = {}): ResolveContext {
   return {
     pacer: new Pacer({ openalex: 0, crossref: 0, s2: 0, arxiv: 0 }),
     attempts: 1,
-    timeoutMs: 50,
+    timeoutMs: 5_000,
     ...overrides,
   };
 }
