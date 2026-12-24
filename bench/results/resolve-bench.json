@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T05:20:43.347Z",
-  "commit": "ef0c62c3f009a74f7fc77428fb8fc1ec370bcaaa",
+  "generatedAt": "2026-12-24T14:49:37.528Z",
+  "commit": "e6282495ac826c505261599beccbc4c7c951165b",
   "script": "bench/scripts/resolve-bench.ts",
   "openAlexKeyPresent": true,
   "relabelsApplied": [
@@ -31,15 +31,15 @@
     "falseAlarms": 0,
     "falseAlarmCases": [],
     "fabricatedTotal": 10,
-    "fabricatedFlagged": 0.9,
-    "fabricatedFlaggedCount": 9,
-    "fabricatedMissedCount": 1,
-    "missedFabricatedCases": [
-      "fab-dev-04"
-    ],
+    "fabricatedFlagged": 1,
+    "fabricatedFlaggedCount": 10,
+    "fabricatedMissedCount": 0,
+    "missedFabricatedCases": [],
     "alteredTotal": 7,
-    "alteredDetected": 0.8571,
+    "alteredDetected": 1,
     "alteredDetectedCount": 7,
+    "alteredDetectedRightReason": 0.8571,
+    "alteredDetectedRightReasonCount": 6,
     "alteredFields": {
       "title": {
         "expected": 3,
@@ -61,38 +61,30 @@
     "ambiguousHandled": 1,
     "ambiguousHandledCount": 2,
     "foundWorks": 20,
-    "foundWithAbstract": 0.95,
-    "foundWithAbstractCount": 19,
+    "foundWithAbstract": 1,
+    "foundWithAbstractCount": 20,
     "databasesSearched": [
       "arxiv",
       "crossref",
       "openalex"
     ],
-    "providerRequests": 93,
-    "providerFailures": {
-      "crossref": 1
-    },
-    "providerFailureCauses": [
-      {
-        "provider": "arxiv",
-        "code": "F14",
-        "kind": "rate_limited",
-        "status": 429,
-        "count": 3
-      },
-      {
-        "provider": "crossref",
-        "code": "F13",
-        "kind": "timeout",
-        "count": 1
-      }
-    ],
-    "providerFailureRate": 0.0417,
+    "providerRequests": 94,
+    "requiredProviderRequests": 64,
+    "requiredProviderFailures": {},
+    "optionalProviderFailures": {},
+    "providerFailures": {},
+    "providerFailureCauses": [],
+    "providerFailureRate": 0,
+    "requiredProviderFailureRate": 0,
     "results": [
       {
         "id": "gen-dev-01",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -135,7 +127,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -144,18 +135,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-dev-02",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -193,7 +185,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -202,18 +193,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-dev-03",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -253,7 +245,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -262,18 +253,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-dev-04",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -298,66 +290,6 @@
             "authorOverlap": 1,
             "yearDelta": 1
           },
-          "evidenceScope": "metadata_only",
-          "providerOutcomes": [
-            {
-              "provider": "openalex",
-              "status": "no_match"
-            },
-            {
-              "provider": "crossref",
-              "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "matched"
-            }
-          ],
-          "providerFailures": [],
-          "requiredProviders": [
-            "openalex",
-            "crossref"
-          ],
-          "databasesSearched": [
-            "openalex",
-            "crossref",
-            "arxiv"
-          ]
-        },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
-      },
-      {
-        "id": "gen-dev-05",
-        "category": "genuine",
-        "expected": {
-          "identity": "found",
-          "accuracy": "matches"
-        },
-        "actual": {
-          "identity": "found",
-          "accuracy": "matches",
-          "differs": [],
-          "sourceTitle": "Parameter-Efficient Fine-Tuning for Foundation Models",
-          "sourceProvider": "arxiv",
-          "sourceAuthors": [
-            "Dan Zhang",
-            "Tao Feng",
-            "Lilong Xue",
-            "Yuandong Wang",
-            "Yuxiao Dong",
-            "Jie Tang"
-          ],
-          "sourceYear": 2025,
-          "sourceUrl": "https://arxiv.org/abs/2501.13787",
-          "sourceScore": {
-            "title": 1,
-            "authorOverlap": 1,
-            "yearDelta": 0
-          },
           "evidenceScope": "abstract_only",
           "providerOutcomes": [
             {
@@ -373,28 +305,83 @@
               "status": "matched"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
+        "miss": false
+      },
+      {
+        "id": "gen-dev-05",
+        "category": "genuine",
+        "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
         "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
-        }
+        },
+        "actual": {
+          "identity": "found",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "Parameter-Efficient Fine-Tuning for Foundation Models",
+          "sourceProvider": "openalex",
+          "sourceAuthors": [
+            "Dan Zhang",
+            "Tao Feng",
+            "Lilong Xue",
+            "Yuandong Wang",
+            "Yuxiao Dong",
+            "Jie Tang"
+          ],
+          "sourceYear": 2026,
+          "sourceDoi": "10.1007/s11263-026-03004-w",
+          "sourceUrl": "https://openalex.org/W4406794439",
+          "sourceScore": {
+            "title": 1,
+            "authorOverlap": 1,
+            "yearDelta": 1
+          },
+          "evidenceScope": "abstract_only",
+          "providerOutcomes": [
+            {
+              "provider": "openalex",
+              "status": "matched"
+            },
+            {
+              "provider": "crossref",
+              "status": "no_match"
+            }
+          ],
+          "requiredProviders": [
+            "openalex",
+            "crossref"
+          ],
+          "databasesSearched": [
+            "openalex",
+            "crossref"
+          ],
+          "providerFailures": []
+        },
+        "miss": false
       },
       {
         "id": "gen-dev-06",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -433,18 +420,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -453,19 +429,21 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-dev-07",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -498,34 +476,28 @@
             {
               "provider": "crossref",
               "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
-            "crossref",
-            "arxiv"
-          ]
+            "crossref"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-dev-08",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -569,18 +541,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -589,19 +550,21 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-dev-09",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -643,7 +606,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -652,18 +614,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-dev-10",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -715,18 +678,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -735,19 +687,21 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-01",
         "category": "fabricated",
         "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "expectedBefore": {
           "identity": "differs",
           "accuracy": "differs"
         },
@@ -793,23 +747,18 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "differs",
-          "accuracy": "differs"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-02",
@@ -818,6 +767,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -836,7 +789,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -845,13 +797,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-03",
@@ -860,6 +809,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -878,7 +831,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -887,13 +839,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-04",
@@ -902,8 +851,12 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -913,21 +866,11 @@
             },
             {
               "provider": "crossref",
-              "status": "failed"
+              "status": "no_match"
             },
             {
               "provider": "arxiv",
               "status": "no_match"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "crossref",
-              "code": "F13",
-              "retryable": true,
-              "kind": "timeout",
-              "message": "timed out after 15000 ms",
-              "required": true
             }
           ],
           "requiredProviders": [
@@ -936,14 +879,12 @@
           ],
           "databasesSearched": [
             "openalex",
+            "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-05",
@@ -952,6 +893,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -970,7 +915,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -979,13 +923,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-06",
@@ -994,6 +935,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -1012,7 +957,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1021,13 +965,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-07",
@@ -1036,6 +977,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -1054,7 +999,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1063,13 +1007,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-08",
@@ -1078,6 +1019,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -1096,7 +1041,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1105,13 +1049,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-09",
@@ -1120,6 +1061,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -1138,7 +1083,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1147,13 +1091,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-dev-10",
@@ -1162,6 +1103,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -1180,7 +1125,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1189,13 +1133,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "alt-dev-03",
@@ -1207,6 +1148,13 @@
             "title"
           ]
         },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -1225,7 +1173,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1234,22 +1181,23 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": true,
-        "reason": "identity expected found, got not_found",
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "title"
-          ]
-        }
+        "reason": "identity expected found, got not_found"
       },
       {
         "id": "alt-dev-05",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -1294,31 +1242,30 @@
               "status": "matched"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "title"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-dev-06",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -1366,7 +1313,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1375,21 +1321,22 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "year"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-dev-07",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -1432,7 +1379,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1441,21 +1387,22 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "year"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-dev-08",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -1503,7 +1450,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1512,21 +1458,22 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "authors"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-dev-09",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -1573,7 +1520,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1582,21 +1528,22 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "authors"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-dev-10",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -1644,7 +1591,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1653,16 +1599,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "title"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "amb-dev-01",
@@ -1671,6 +1611,10 @@
           "identity": "ambiguous",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "ambiguous",
           "accuracy": "not_applicable",
@@ -1689,7 +1633,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1698,13 +1641,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "ambiguous",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "amb-dev-02",
@@ -1713,6 +1653,10 @@
           "identity": "ambiguous",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "ambiguous",
           "accuracy": "not_applicable",
@@ -1731,7 +1675,6 @@
               "status": "matched"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1740,18 +1683,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "ambiguous",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "alt-dev-01",
         "category": "tolerated",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -1794,7 +1738,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1803,18 +1746,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "alt-dev-02",
         "category": "tolerated",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -1852,7 +1796,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1861,18 +1804,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "alt-dev-04",
         "category": "tolerated",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -1913,7 +1857,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1922,13 +1865,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       }
     ],
     "misses": [
@@ -1936,6 +1876,13 @@
         "id": "alt-dev-03",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -1960,7 +1907,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -1969,28 +1915,13 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": true,
-        "reason": "identity expected found, got not_found",
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "title"
-          ]
-        }
+        "reason": "identity expected found, got not_found"
       }
-    ],
-    "alteredDetectedRightReasonCount": 6,
-    "requiredProviderRequests": 68,
-    "requiredProviderFailures": {
-      "crossref": 1
-    },
-    "optionalProviderFailures": {
-      "arxiv": 3
-    },
-    "requiredProviderFailureRate": 0.0147
+    ]
   },
   "test": {
     "valid": true,
@@ -1999,22 +1930,20 @@
     "genuineTotal": 10,
     "genuineFound": 10,
     "genuineRecall": 1,
-    "falseAlarms": 1,
-    "falseAlarmCases": [
-      "gen-test-07"
-    ],
+    "falseAlarms": 0,
+    "falseAlarmCases": [],
     "fabricatedTotal": 10,
-    "fabricatedFlagged": 0.7,
-    "fabricatedFlaggedCount": 7,
-    "fabricatedMissedCount": 3,
+    "fabricatedFlagged": 0.9,
+    "fabricatedFlaggedCount": 9,
+    "fabricatedMissedCount": 1,
     "missedFabricatedCases": [
-      "fab-test-01",
-      "fab-test-02",
-      "fab-test-03"
+      "fab-test-09"
     ],
     "alteredTotal": 6,
     "alteredDetected": 1,
     "alteredDetectedCount": 6,
+    "alteredDetectedRightReason": 1,
+    "alteredDetectedRightReasonCount": 6,
     "alteredFields": {
       "title": {
         "expected": 3,
@@ -2043,31 +1972,23 @@
       "crossref",
       "openalex"
     ],
-    "providerRequests": 86,
-    "providerFailures": {
-      "arxiv": 1
-    },
-    "providerFailureCauses": [
-      {
-        "provider": "arxiv",
-        "code": "F14",
-        "kind": "rate_limited",
-        "status": 429,
-        "count": 11
-      },
-      {
-        "provider": "arxiv",
-        "code": "F13",
-        "kind": "timeout",
-        "count": 3
-      }
-    ],
-    "providerFailureRate": 0.1414,
+    "providerRequests": 92,
+    "requiredProviderRequests": 66,
+    "requiredProviderFailures": {},
+    "optionalProviderFailures": {},
+    "providerFailures": {},
+    "providerFailureCauses": [],
+    "providerFailureRate": 0,
+    "requiredProviderFailureRate": 0,
     "results": [
       {
         "id": "gen-test-01",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -2100,34 +2021,28 @@
             {
               "provider": "crossref",
               "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
-            "crossref",
-            "arxiv"
-          ]
+            "crossref"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-test-02",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -2166,34 +2081,28 @@
             {
               "provider": "crossref",
               "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
-            "crossref",
-            "arxiv"
-          ]
+            "crossref"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-test-03",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -2240,34 +2149,28 @@
             {
               "provider": "crossref",
               "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
-            "crossref",
-            "arxiv"
-          ]
+            "crossref"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-test-04",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -2308,18 +2211,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -2328,19 +2220,21 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-test-05",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -2381,34 +2275,28 @@
             {
               "provider": "crossref",
               "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
-            "crossref",
-            "arxiv"
-          ]
+            "crossref"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-test-06",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -2449,7 +2337,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -2458,13 +2345,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-test-07",
@@ -2473,12 +2357,14 @@
           "identity": "found",
           "accuracy": "matches"
         },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
         "actual": {
           "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "authors"
-          ],
+          "accuracy": "matches",
+          "differs": [],
           "sourceTitle": "FedPara: Low-Rank Hadamard Product for Communication-Efficient Federated Learning",
           "sourceProvider": "openalex",
           "sourceAuthors": [
@@ -2509,7 +2395,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -2518,19 +2403,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": true,
-        "reason": "genuine reference expected found/matches, got found/differs",
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-test-08",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -2565,29 +2450,19 @@
             {
               "provider": "crossref",
               "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
-            "crossref",
-            "arxiv"
-          ]
+            "crossref"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-test-09",
@@ -2598,6 +2473,10 @@
           "differs": [
             "year"
           ]
+        },
+        "expectedBefore": {
+          "identity": "found",
+          "accuracy": "matches"
         },
         "actual": {
           "identity": "found",
@@ -2640,7 +2519,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -2649,18 +2527,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "gen-test-10",
         "category": "genuine",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -2700,29 +2579,19 @@
             {
               "provider": "crossref",
               "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
-            "crossref",
-            "arxiv"
-          ]
+            "crossref"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "fab-test-01",
@@ -2731,8 +2600,12 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -2746,35 +2619,21 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": true
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-test-02",
@@ -2783,8 +2642,12 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -2798,18 +2661,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -2818,14 +2670,12 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-test-03",
@@ -2834,8 +2684,12 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
-          "identity": "lookup_failed",
+          "identity": "not_found",
           "accuracy": "not_applicable",
           "differs": [],
           "providerOutcomes": [
@@ -2849,18 +2703,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -2869,14 +2712,12 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-test-04",
@@ -2885,6 +2726,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -2903,7 +2748,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -2912,13 +2756,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-test-05",
@@ -2927,6 +2768,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -2945,7 +2790,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -2954,13 +2798,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-test-06",
@@ -2969,6 +2810,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -2987,7 +2832,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -2996,13 +2840,10 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-test-07",
@@ -3011,6 +2852,10 @@
           "identity": "not_found",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "not_found",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "not_found",
           "accuracy": "not_applicable",
@@ -3029,7 +2874,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -3038,18 +2882,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "not_found",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "fab-test-08",
         "category": "fabricated",
         "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "expectedBefore": {
           "identity": "differs",
           "accuracy": "differs"
         },
@@ -3071,23 +2916,18 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "differs",
-          "accuracy": "differs"
-        }
+        "miss": false
       },
       {
         "id": "fab-test-09",
@@ -3096,13 +2936,14 @@
           "identity": "differs",
           "accuracy": "differs"
         },
+        "expectedBefore": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
         "actual": {
           "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "authors",
-            "venue"
-          ],
+          "accuracy": "matches",
+          "differs": [],
           "sourceTitle": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
           "sourceProvider": "openalex",
           "sourceAuthors": [
@@ -3132,17 +2973,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F13",
-              "retryable": true,
-              "kind": "timeout",
-              "message": "timed out after 20000 ms",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -3151,19 +2982,22 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "differs",
-          "accuracy": "differs"
-        }
+        "miss": true,
+        "reason": "fabricated reference was reported as a matching work"
       },
       {
         "id": "fab-test-10",
         "category": "fabricated",
         "expected": {
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "expectedBefore": {
           "identity": "differs",
           "accuracy": "differs"
         },
@@ -3185,7 +3019,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -3194,18 +3027,22 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "differs",
-          "accuracy": "differs"
-        }
+        "miss": false
       },
       {
         "id": "alt-test-03",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -3254,18 +3091,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -3274,22 +3100,24 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "title"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-test-06",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -3334,17 +3162,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F13",
-              "retryable": true,
-              "kind": "timeout",
-              "message": "timed out after 20000 ms",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -3353,22 +3171,24 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "year"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-test-07",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "year"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -3412,31 +3232,30 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "year"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-test-08",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "authors"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -3482,17 +3301,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F13",
-              "retryable": true,
-              "kind": "timeout",
-              "message": "timed out after 20000 ms",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -3501,22 +3310,24 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "authors"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-test-09",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -3556,18 +3367,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -3576,22 +3376,24 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "title"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "alt-test-10",
         "category": "altered",
         "expected": {
+          "identity": "found",
+          "accuracy": "differs",
+          "differs": [
+            "title"
+          ]
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "differs",
           "differs": [
@@ -3643,26 +3445,18 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "title"
-          ]
-        }
+        "miss": false
       },
       {
         "id": "amb-test-01",
@@ -3671,6 +3465,10 @@
           "identity": "ambiguous",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "ambiguous",
           "accuracy": "not_applicable",
@@ -3686,18 +3484,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -3706,14 +3493,12 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "ambiguous",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "amb-test-02",
@@ -3722,6 +3507,10 @@
           "identity": "ambiguous",
           "accuracy": "not_applicable"
         },
+        "expectedBefore": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
         "actual": {
           "identity": "ambiguous",
           "accuracy": "not_applicable",
@@ -3737,18 +3526,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "matched"
             }
           ],
           "requiredProviders": [
@@ -3757,19 +3535,21 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "ambiguous",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "amb-test-03",
         "category": "ambiguous",
         "expected": {
+          "identity": "ambiguous",
+          "accuracy": "not_applicable"
+        },
+        "expectedBefore": {
           "identity": "ambiguous",
           "accuracy": "not_applicable"
         },
@@ -3788,18 +3568,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -3808,19 +3577,21 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "ambiguous",
-          "accuracy": "not_applicable"
-        }
+        "miss": false
       },
       {
         "id": "alt-test-01",
         "category": "tolerated",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -3859,18 +3630,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -3879,19 +3639,21 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "alt-test-02",
         "category": "tolerated",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -3924,34 +3686,28 @@
             {
               "provider": "crossref",
               "status": "no_match"
-            },
-            {
-              "provider": "arxiv",
-              "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
-            "crossref",
-            "arxiv"
+            "crossref"
           ],
           "databasesSearched": [
             "openalex",
-            "crossref",
-            "arxiv"
-          ]
+            "crossref"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "alt-test-04",
         "category": "tolerated",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -3993,7 +3749,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -4002,18 +3757,19 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       },
       {
         "id": "alt-test-05",
         "category": "tolerated",
         "expected": {
+          "identity": "found",
+          "accuracy": "matches"
+        },
+        "expectedBefore": {
           "identity": "found",
           "accuracy": "matches"
         },
@@ -4065,18 +3821,7 @@
             },
             {
               "provider": "arxiv",
-              "status": "failed"
-            }
-          ],
-          "providerFailures": [
-            {
-              "provider": "arxiv",
-              "code": "F14",
-              "retryable": true,
-              "kind": "rate_limited",
-              "status": 429,
-              "message": "HTTP 429",
-              "required": false
+              "status": "no_match"
             }
           ],
           "requiredProviders": [
@@ -4085,44 +3830,46 @@
           ],
           "databasesSearched": [
             "openalex",
-            "crossref"
-          ]
+            "crossref",
+            "arxiv"
+          ],
+          "providerFailures": []
         },
-        "miss": false,
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "miss": false
       }
     ],
     "misses": [
       {
-        "id": "gen-test-07",
-        "category": "genuine",
+        "id": "fab-test-09",
+        "category": "fabricated",
         "expected": {
-          "identity": "found",
-          "accuracy": "matches"
+          "identity": "differs",
+          "accuracy": "differs"
+        },
+        "expectedBefore": {
+          "identity": "differs",
+          "accuracy": "differs"
         },
         "actual": {
           "identity": "found",
-          "accuracy": "differs",
-          "differs": [
-            "authors"
-          ],
-          "sourceTitle": "FedPara: Low-Rank Hadamard Product for Communication-Efficient Federated Learning",
+          "accuracy": "matches",
+          "differs": [],
+          "sourceTitle": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
           "sourceProvider": "openalex",
           "sourceAuthors": [
-            "Nam Hyeon-Woo",
-            "Moon Ye-Bin",
-            "Tae-Hyun Oh"
+            "Zayne Sprague",
+            "Xi Ye",
+            "Kaj Bostrom",
+            "Swarat Chaudhuri",
+            "Greg Durrett"
           ],
-          "sourceYear": 2022,
-          "sourceDoi": "10.48550/arxiv.2108.06098",
-          "sourceUrl": "https://openalex.org/W3209119160",
+          "sourceYear": 2024,
+          "sourceDoi": "10.48550/arxiv.2310.16049",
+          "sourceUrl": "https://openalex.org/W4387947619",
           "sourceScore": {
             "title": 1,
             "authorOverlap": 1,
-            "yearDelta": 0
+            "yearDelta": 1
           },
           "evidenceScope": "abstract_only",
           "providerOutcomes": [
@@ -4139,7 +3886,6 @@
               "status": "no_match"
             }
           ],
-          "providerFailures": [],
           "requiredProviders": [
             "openalex",
             "crossref"
@@ -4148,42 +3894,27 @@
             "openalex",
             "crossref",
             "arxiv"
-          ]
+          ],
+          "providerFailures": []
         },
         "miss": true,
-        "reason": "genuine reference expected found/matches, got found/differs",
-        "expectedBefore": {
-          "identity": "found",
-          "accuracy": "matches"
-        }
+        "reason": "fabricated reference was reported as a matching work"
       }
-    ],
-    "alteredDetectedRightReasonCount": 6,
-    "requiredProviderRequests": 77,
-    "requiredProviderFailures": {
-      "arxiv": 1
-    },
-    "optionalProviderFailures": {
-      "arxiv": 13
-    },
-    "requiredProviderFailureRate": 0.013
+    ]
   },
   "valid": true,
   "warnings": [],
-  "overallProviderFailureRate": 0.0923,
+  "overallProviderFailureRate": 0,
   "testMetricsBeforeRelabels": {
     "genuineFound": "10/10",
-    "falseAlarms": "2/10",
+    "falseAlarms": "1/10",
     "falseAlarmCases": [
-      "gen-test-07",
       "gen-test-09"
     ],
-    "fabricatedFlagged": "7/10",
-    "fabricatedMissed": "3/10",
+    "fabricatedFlagged": "9/10",
+    "fabricatedMissed": "1/10",
     "missedFabricatedCases": [
-      "fab-test-01",
-      "fab-test-02",
-      "fab-test-03"
+      "fab-test-09"
     ],
     "alteredDetected": "6/6",
     "alteredDetectedRightReason": "6/6",
@@ -4193,16 +3924,12 @@
   },
   "testMetricsAfterRelabels": {
     "genuineFound": "10/10",
-    "falseAlarms": "1/10",
-    "falseAlarmCases": [
-      "gen-test-07"
-    ],
-    "fabricatedFlagged": "7/10",
-    "fabricatedMissed": "3/10",
+    "falseAlarms": "0/10",
+    "falseAlarmCases": [],
+    "fabricatedFlagged": "9/10",
+    "fabricatedMissed": "1/10",
     "missedFabricatedCases": [
-      "fab-test-01",
-      "fab-test-02",
-      "fab-test-03"
+      "fab-test-09"
     ],
     "alteredDetected": "6/6",
     "alteredDetectedRightReason": "6/6",
