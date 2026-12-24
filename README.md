@@ -18,6 +18,44 @@ CiteSure checks a draft's citations: for each citation–reference pair it asks 
 
 Anything not listed as built is not built.
 
+## Numbers
+
+<!-- stats:start -->
+
+Working runs, before pass rules were written. Not a final benchmark.
+
+| Claim | Dev | Test | Command | File |
+| --- | --- | --- | --- | --- |
+| Genuine references found | 10/10 | 10/10 | `npm run bench:resolve` | [resolve-bench.json](evidence/resolve-bench.json) |
+| Genuine flagged by mistake | 0/10 | 0/10 | `npm run bench:resolve` | [resolve-bench.json](evidence/resolve-bench.json) |
+| Genuine flagged by mistake, before one label was changed after the test | 0/10 | 1/10 | `npm run bench:resolve` | [resolve-bench.json](evidence/resolve-bench.json) |
+| Fabricated references flagged | 10/10 | 9/10 | `npm run bench:resolve` | [resolve-bench.json](evidence/resolve-bench.json) |
+| Altered references flagged | 7/7 | 6/6 | `npm run bench:resolve` | [resolve-bench.json](evidence/resolve-bench.json) |
+| Altered flagged for the right reason | 6/7 | 6/6 | `npm run bench:resolve` | [resolve-bench.json](evidence/resolve-bench.json) |
+| Harmless differences flagged by mistake | 0/3 | 0/4 | `npm run bench:resolve` | [resolve-bench.json](evidence/resolve-bench.json) |
+| Ambiguous references reported as ambiguous | 2/2 | 3/3 | `npm run bench:resolve` | [resolve-bench.json](evidence/resolve-bench.json) |
+| AI judge gave the labelled answer | 16/17 | 17/17 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
+| The same, using the author’s label where the author disagreed | 15/17 | 17/17 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
+| The same, only labels the author agreed with | 8/9 | 10/10 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
+| “Supported” was right when shown | 5/5 | 5/5 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
+| Model quotes dropped because they are not in the abstract | 0/11 | 0/13 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
+
+These have no dev and test split:
+
+| Claim | Number | Command | File |
+| --- | --- | --- | --- |
+| Reference entries split correctly (small test drafts) | 72/72 | `npm run bench:parse` | [parse-accuracy.json](evidence/parse-accuracy.json) |
+| Citation markers linked correctly (same drafts) | 19/19 | `npm run bench:parse` | [parse-accuracy.json](evidence/parse-accuracy.json) |
+| Timed runs of 30 citations that were valid | 3/3 | `npm run bench:run-time` | [run-time.json](evidence/run-time.json) |
+| Median time of the valid runs | 115.4 s | `npm run bench:run-time` | [run-time.json](evidence/run-time.json) |
+| Slowest valid run | 143.7 s | `npm run bench:run-time` | [run-time.json](evidence/run-time.json) |
+
+Judge labels: 20 cases reviewed by the author (19 agreed, 1 disagreed). Separately, an AI second review agreed with all 20. Not independent third-party verification.
+
+Runs: resolve-bench.json: 2026-12-24, commit e628249; judge-bench.json: 2026-12-24, commit 5abd48a; parse-accuracy.json: 2026-12-23, commit 10e34d9; run-time.json: 2026-12-24, commit c93be72.
+
+<!-- stats:end -->
+
 ## Deploy to Vercel
 
 Nothing is deployed yet. The free Hobby plan is enough: it allows functions to run for 300 s, which [vercel.json](vercel.json) sets for `/api/runs`.

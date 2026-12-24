@@ -1,0 +1,64 @@
+import fs from "node:fs";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { realSampleSupport, renderReadme, renderStats, STATS_END, STATS_START } from "@/scripts/lib/stats";
+import { copyEvidenceRoot, repoRoot } from "./evidence-root";
+
+let copy: ReturnType<typeof copyEvidenceRoot>;
+beforeEach(() => {
+  copy = copyEvidenceRoot();
+});
+afterEach(() => copy.cleanup());
+
+const row = (text: string, claim: string) =>
+  text.split("\n").find((line) => line.startsWith(`| ${claim} |`))?.split("|").map((cell) => cell.trim()) ?? [];
+
+describe("renderStats", () => {
+  it("shows dev and test apart as counts, with command and file", () => {
+    expect(row(renderStats(copy.root), "Fabricated references flagged")).toEqual([
+      "", "Fabricated references flagged", "10/10", "9/10",
+      "`npm run bench:resolve`", "[resolve-bench.json](evidence/resolve-bench.json)", "",
+    ]);
+  });
+
+  it("never writes a percentage", () => {
+    expect(renderStats(copy.root)).not.toMatch(/\d\s*%|per ?cent/iu);
+  });
+
+  it("writes 'not yet run' for a missing file and for valid: false", () => {
+    copy.remove("resolve-bench.json");
+    copy.edit("judge-bench.json", (json) => (json.valid = false));
+    copy.edit("run-time.json", (json) => (json.summary = null));
+    const text = renderStats(copy.root);
+    expect(row(text, "Fabricated references flagged").slice(2, 4)).toEqual(["not yet run", "not yet run"]);
+    expect(row(text, "AI judge gave the labelled answer").slice(2, 4)).toEqual(["not yet run", "not yet run"]);
+    expect(row(text, "Median time of the valid runs")[2]).toBe("not yet run");
+    expect(row(text, "Citation markers linked correctly (same drafts)")[2]).toBe("19/19");
+  });
+
+  it("uses recomputed numbers, not the stored summary, and refuses to guess", () => {
+    copy.edit("judge-bench.json", (json) => (json.dev.all.correct = "17/17"));
+    expect(row(renderStats(copy.root), "AI judge gave the labelled answer")[2]).toBe("16/17");
+    copy.edit("judge-bench.json", (json) => json.dev.results.pop());
+    expect(() => renderStats(copy.root)).toThrow(/cannot be recomputed/u);
+  });
+});
+
+describe("renderReadme", () => {
+  it("replaces only the text between the markers", () => {
+    const text = renderReadme(`before\r\n${STATS_START}\nold 99/99\n${STATS_END}\nafter {{real-sample-support}}\n`, copy.root);
+    expect(text.startsWith(`before\n${STATS_START}\n`)).toBe(true);
+    expect(text).not.toContain("99/99");
+    expect(text.endsWith(`${STATS_END}\nafter ${realSampleSupport(copy.root)}\n`)).toBe(true);
+  });
+
+  it("rejects missing markers and unknown placeholders", () => {
+    expect(() => renderReadme("no markers", copy.root)).toThrow(/markers/u);
+    expect(() => renderReadme(`${STATS_START}${STATS_END}{{typo}}`, copy.root)).toThrow(/typo/u);
+  });
+
+  it("README.md is exactly what npm run stats writes", () => {
+    const read = (name: string) => fs.readFileSync(path.join(repoRoot, name), "utf8").replace(/\r\n/gu, "\n");
+    expect(read("README.md")).toBe(renderReadme(read("README.template.md"), repoRoot));
+  });
+});
