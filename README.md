@@ -11,7 +11,7 @@ CiteSure checks a draft's citations: for each citation–reference pair it asks 
 | Paste and parse (`/api/parse`) | Not built |
 | Streamed check run (`/api/runs`) | Not built |
 | Paper lookup (OpenAlex, Crossref, Semantic Scholar, arXiv) | Not built |
-| Claim-support judge (Gemini) | Not built |
+| Claim-support judge (Gemini) | Built and tested offline; not measured yet, and not connected to the app |
 | Evidence panel and results cards | Not built |
 | Samples | Not built |
 | Markdown export | Not built |
@@ -30,3 +30,10 @@ Anything not listed as built is not built.
 - **Per-split validity** — a split is invalid when `OPENALEX_API_KEY` is missing or more than 20% of its **required-provider** requests failed. Invalid split numbers are hidden in console output and must not be reported. Optional-provider failures are reported separately.
 - Required providers under the revised R9 are OpenAlex and Crossref. An arXiv id is looked up in OpenAlex through its arXiv DOI. Semantic Scholar and the arXiv API are optional and never block `not_found`.
 - Altered detection and tolerated-case false alarms are reported separately. No thresholds or matching are tuned on the test split.
+
+## Benchmark metric definitions (`judge-bench`)
+
+- 34 labelled claims (17 dev, 17 test) on 15 public abstracts, committed before the judge was written. Labels were written by an AI assistant; the ones a person has confirmed in `docs/LABEL-REVIEW.md` are reported separately as **human-verified**.
+- **Correct per label** counts the result shown after the quote checks. A case with no result counts as wrong and appears as `couldnt_check` in the confusion matrix.
+- **Quotes dropped** is the number of sentences the model returned that are not in the abstract, out of all it returned.
+- A **request** is one batch of up to four claims, counted after retries and model fallback. A split is invalid when `GEMINI_API_KEY` is missing or more than 20% of its requests failed. Invalid numbers are hidden in console output and must not be reported.

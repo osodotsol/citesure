@@ -14,6 +14,7 @@
     "bench:parse": "tsx bench/scripts/parse-accuracy.ts",
     "bench:resolve": "npx tsx --env-file=.env.local bench/scripts/resolve-bench.ts",
     "corpus:abstracts": "tsx --env-file=.env.local bench/scripts/fetch-abstracts.ts",
+    "bench:judge": "tsx --env-file=.env.local bench/scripts/judge-bench.ts",
     "bench:parse-check": "tsx bench/scripts/parse-spot-check.ts"
   },
   "dependencies": {
