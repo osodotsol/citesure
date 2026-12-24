@@ -32,6 +32,11 @@ export function buildTimedDraft(proteinDraft: string, claims: Claim[], papers: P
   return `${body.trim()}\n\n${sentences.join(" ")}\n\nReferences\n\n${[list.trim(), ...entries].join("\n")}\n`;
 }
 
+/** A run is worth timing only when every check finished and at most 20% failed. */
+export function isRunValid(run: { citations: number; finished: number; failed: number }): boolean {
+  return run.finished === run.citations && run.failed / run.citations <= MAX_FAILED_SHARE;
+}
+
 export type TimedRun = {
   citations: number;
   references: number;
@@ -91,7 +96,7 @@ export async function timeRun(
     failed: failed.length,
     failureCodes: tally(failed.map((check) => check.error?.code)),
     judgeModels: tally(checks.map((check) => check.judgeModel)),
-    valid: checks.length === items.length && failed.length / items.length <= MAX_FAILED_SHARE,
+    valid: isRunValid({ citations: items.length, finished: checks.length, failed: failed.length }),
   };
 }
 

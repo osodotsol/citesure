@@ -24,7 +24,7 @@ In plain words: experts can miss a made-up reference. A real paper cited for som
 
 ## Receipts
 
-Each number is a count, recomputed from a file in [evidence/](evidence/README.md). We used the dev cases while building. The test cases were meant to stay unseen, but [some changes came after we saw their results](#limits-and-safety).
+The results are counts, such as 9/10, and the times are in seconds. All of them are recomputed from the files in [evidence/](evidence/README.md). We used the dev cases while building. The test cases were meant to stay unseen, but [some changes came after we saw their results](#limits-and-safety).
 
 <!-- stats:start -->
 <!-- stats:end -->
@@ -69,7 +69,7 @@ Contributors: run `git config core.hooksPath .githooks` once, so each commit is 
 
 ## Limits and safety
 
-- **The judge reads abstracts only.** Many claims rest on details that only the full paper contains. In our two saved runs on real passages, {{real-sample-support}} checks came back supported. Most of the rest say that the abstract does not mention the claim.
+- **The judge reads abstracts only.** Many claims rest on details that only the full paper contains. In our two saved runs on real passages (`samples/lora.json` and `samples/proteins.json`), {{real-sample-support}} checks came back supported. Most of the rest say that the abstract does not mention the claim.
 - **An invented co-author can go unnoticed.** Test case `fab-test-09` cites a real paper with a made-up co-author and two real ones missing. CiteSure did not flag it.
 - **Blogs and websites show as not found.** We search paper databases only, so "not found" does not mean fake.
 - **One model did all the judging.** Only `gemini-3.5-flash-lite` worked for us on the free tier. The two larger models in our list were rate-limited or overloaded, so we have no results for them.

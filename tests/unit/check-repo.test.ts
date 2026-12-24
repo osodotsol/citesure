@@ -17,8 +17,11 @@ describe("checkText", () => {
     `gh${"p_"}${"a".repeat(36)}`,
     `-----BEGIN RSA ${"PRIVATE"} KEY-----`,
     `GEMINI_API_KEY${"="}${"q".repeat(24)}`,
+    `https://api.openalex.org/works?api_key${"="}${"q".repeat(22)}`,
+    `x-api-key: ${"q".repeat(40)}`,
+    `https://api.crossref.org/works?mailto${"="}someone@mail.test`,
   ])("finds a secret in any file, and never prints it", (secret) => {
-    for (const file of ["lib/a.ts", "evidence/a.json", "bench/corpus/a.txt"]) {
+    for (const file of ["lib/a.ts", "evidence/a.json", "bench/corpus/a.txt", "public/a.png"]) {
       const [problem] = checkText(file, `ok\nconst x = "${secret}";`);
       expect(problem).toContain(`${file}:2: looks like a secret`);
       expect(problem).not.toContain(secret);

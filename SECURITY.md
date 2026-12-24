@@ -7,7 +7,7 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 - Keys live only in server environment variables: `GEMINI_API_KEY`, `GEMINI_MODELS` (optional), `OPENALEX_API_KEY`, `CROSSREF_MAILTO`, `S2_API_KEY` (optional).
 - Locally they go in `.env.local`, which is never committed (`.gitignore` excludes `.env*`).
 - `.env.example` lists the variable names with empty values and is the only env file in git.
-- Keys are never placed in code, URLs, logs, commits or the client bundle. (An automated check of the client bundle is planned for M5.)
+- Keys are never placed in code, logs, commits, the client bundle or any address a visitor sees. The one key in an address is OpenAlex's: our server sends it as the `api_key` parameter of its HTTPS requests to OpenAlex. (An automated check of the client bundle is planned for M5.)
 - Gemini keys are sent in a request header, not a query string. Every Gemini request sets `store: false`, because the API stores requests by default.
 
 ## User data: what is processed, sent and stored
@@ -15,7 +15,7 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 | Data | Processed where | Sent to | Stored by us |
 | --- | --- | --- | --- |
 | Full draft text | Browser; our server’s memory during `/api/parse` | No third party | No |
-| Reference entries | Server | Paper databases as search queries; Gemini only for unreadable entries | No |
+| Reference entries | Server | Paper databases as search queries; Gemini only for unreadable entries | Not on disk. Titles stay in the server’s memory as lookup keys for the paper cache until it is cleared |
 | Citing sentences (claims) | Server | Gemini (judging); Semantic Scholar as a snippet search query, if snippets are enabled | No |
 | Abstracts and snippets | Server | Gemini | Public paper data in an in-memory cache |
 | Results | Browser | Nobody | Browser memory until the tab closes or Clear session |
@@ -29,7 +29,7 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 
 ## Other controls
 
-- Every request is validated by the zod schemas in `lib/model`; the server enforces the 60,000-character and 60-reference limits. `/api/runs` takes at most 80 checks and 500,000 characters.
+- Every request is validated by the zod schemas in `lib/model`; `/api/parse` enforces the 60,000-character and 60-reference limits. `/api/runs` takes at most 80 checks and 500,000 characters.
 - Planned, not built yet: basic per-IP rate limiting on the API routes (in memory; weak on serverless, accepted for the hackathon) and `npm audit` in CI.
 - User and provider text is never rendered as HTML (no `dangerouslySetInnerHTML`).
 - The server never accepts evidence text or verdicts from the browser; it fetches and computes them itself.

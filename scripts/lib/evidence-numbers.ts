@@ -7,7 +7,7 @@ import {
   type JudgeCaseResult,
 } from "../../bench/scripts/lib/judge-metrics";
 import { parseLabelReview } from "../../bench/scripts/lib/label-review";
-import { summarizeTimes, type TimedRun } from "../../bench/scripts/lib/run-time";
+import { isRunValid, summarizeTimes, type TimedRun } from "../../bench/scripts/lib/run-time";
 import { loadSupportCorpus, type JudgedLabel, type SupportCase } from "../../bench/scripts/lib/support-cases";
 import {
   countLabel,
@@ -305,10 +305,15 @@ const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 
 function timeNumbers(_root: string, json: Json): Computed {
   const all = json.runs as (TimedRun & { generatedAt: string; commit: string })[];
-  const runs = all.filter((run) => run.commit === json.summaryCommit);
+  const problems = all.flatMap((run) =>
+    isRunValid(run) === run.valid ? [] : [`${run.generatedAt}: "valid" does not match the counts of this run`],
+  );
+  const runs = all
+    .filter((run) => run.commit === json.summaryCommit)
+    .map((run) => ({ ...run, valid: isRunValid(run) }));
   const summary = summarizeTimes(runs);
   const stored = json.summary as ReturnType<typeof summarizeTimes>;
-  if (!summary || !stored) return { numbers: [], problems: ["the summary and the runs disagree"], notes: [] };
+  if (!summary || !stored) return { numbers: [], problems: [...problems, "the summary and the runs disagree"], notes: [] };
   return {
     numbers: [
       {
@@ -320,7 +325,7 @@ function timeNumbers(_root: string, json: Json): Computed {
       { claim: TIME_CLAIMS[1], split: null, value: seconds(summary.medianMs), reported: seconds(stored.medianMs) },
       { claim: TIME_CLAIMS[2], split: null, value: seconds(summary.slowestMs), reported: seconds(stored.slowestMs) },
     ],
-    problems: [],
+    problems,
     notes: [],
     run: runLabel(runs[0].generatedAt, json.summaryCommit),
   };

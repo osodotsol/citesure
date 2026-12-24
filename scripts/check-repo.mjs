@@ -19,6 +19,9 @@ const SECRETS = [
   ["private key", /-----BEGIN [A-Z ]*PRIVATE KEY-----/u],
   // The names in SECURITY.md with a real-looking value after them.
   ["key with a value", /\b(?:GEMINI_API_KEY|OPENALEX_API_KEY|S2_API_KEY)\s*[=:]\s*["']?[\w-]{16,}/u],
+  // How the lookup code sends keys: OpenAlex in the address, the others in a header.
+  ["key in a request", /(?:\bapi_key=|\bx-(?:goog-)?api-key["']?\s*[:=]\s*["']?)[\w-]{16,}/iu],
+  ["Crossref contact email", /(?:\bCROSSREF_MAILTO\s*[=:]\s*["']?|[?&]mailto=)[\w.+-]+(?:@|%40)(?!example\.)[\w-]+\./iu],
 ];
 
 const HYPE = /\b(?:seamless(?:ly)?|robust(?:ly|ness)?|revolutionary|guaranteed|game[- ]changing|cutting[- ]edge)\b/iu;
@@ -33,7 +36,6 @@ const NOT_OUR_WORDS =
 const PUBLIC_COPY = /^(?:[^/]+\.md|evidence\/[^/]+\.(?:md|txt)|docs\/DEPLOY\.md|(?:app|components)\/.+\.tsx?)$/u;
 /** Instructions for coding agents, which quote these rules. */
 const AGENT_FILES = /^(?:CLAUDE|AGENTS)\.md$/u;
-const BINARY = /\.(?:ico|png|jpe?g|gif|webp|woff2?|pdf|mp4)$/iu;
 
 /** @param {string} file */
 export const isEnvFile = (file) => /(?:^|\/)\.env(?:\.|$)/u.test(file);
@@ -70,7 +72,7 @@ export function checkFiles(files, read) {
   return files.flatMap((file) => {
     // Only the name of an env file is checked; its content is never opened.
     if (isEnvFile(file)) return file === ".env.example" ? [] : [`${file}: .env files must not be committed`];
-    return BINARY.test(file) ? [] : checkText(file, read(file));
+    return checkText(file, read(file));
   });
 }
 

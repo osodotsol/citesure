@@ -79,6 +79,13 @@ describe("verifyEvidence", () => {
     expect(verify().failures).toContain('dev: "valid" does not match');
   });
 
+  it("fails when a timed run is marked valid although checks are missing", () => {
+    copy.edit("run-time.json", (json) => (json.runs[0].finished = 12));
+    const { failures } = verify();
+    expect(failures).toContain('"valid" does not match the counts of this run');
+    expect(failures).toContain("2/3 (the file says 3/3)");
+  });
+
   it("repeats the quote checks when the model's quotes were saved", () => {
     const save = (sentence: string) =>
       copy.edit("judge-bench.json", (json) => {

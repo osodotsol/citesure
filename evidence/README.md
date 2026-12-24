@@ -24,7 +24,7 @@ Commit is the one recorded in the file. The files do not record whether there we
 - **`run-time.json`**: the time a visitor would wait. It was measured on one computer and leaves out internet time between browser and server.
 - **`parse-accuracy.json`**: accuracy on real papers. The drafts are small and were written for this test, and it stores a count per draft.
 - **`parse-spot-check.json`**: accuracy. It stores what the parser read from three real papers. The first paper lists more references than the limit of 60, so the rest were not read.
-- **`spike-s2-snippets.json`**: whether Semantic Scholar snippets would help. Every request was refused because we had no key.
+- **`spike-s2-snippets.json`**: whether Semantic Scholar snippets would help. Without a key we shared a public request limit, and every request was refused (HTTP 429).
 
 ## Check the files
 
