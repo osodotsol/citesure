@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { POST } from "../../app/api/runs/route";
 import { parseDraft } from "../../lib/parse";
 import { planChecks } from "../../lib/session/live-run";
-import { buildTimedDraft, summarizeTimes, TIMED_CITATIONS, timeRun, type TimedRun } from "./lib/run-time";
+import { summarizeTimes, TIMED_CITATIONS, timeRun, type TimedRun } from "./lib/run-time";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (...parts: string[]) => fs.readFileSync(path.join(root, ...parts), "utf8").replace(/\r\n/gu, "\n");
@@ -34,11 +34,7 @@ async function main() {
   const missing = ["OPENALEX_API_KEY", "GEMINI_API_KEY"].filter((name) => !process.env[name]);
   if (missing.length > 0) throw new Error(`Missing in .env.local: ${missing.join(", ")}`);
 
-  const { cases } = JSON.parse(read("bench", "corpus", "support", "cases.json"));
-  const { genuine } = JSON.parse(read("bench", "corpus", "refs", "manifest.json"));
-  const parse = await parseDraft(
-    buildTimedDraft(read("samples", "drafts", "proteins.txt"), cases, [...genuine.dev, ...genuine.test]),
-  );
+  const parse = await parseDraft(read("samples", "timing-draft-30.txt"));
   const items = planChecks(parse);
   if (items.length !== TIMED_CITATIONS) throw new Error(`expected ${TIMED_CITATIONS} citations, got ${items.length}`);
 
