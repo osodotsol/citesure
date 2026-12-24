@@ -4,9 +4,8 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { resolveReference, createResolveContext } from "../../lib/resolve";
 import { getEvidenceForSource } from "../../lib/evidence";
-import { extractFields } from "../../lib/parse";
 import type { DiffersField } from "../../lib/model";
-import type { ResolveRequest } from "../../lib/resolve/types";
+import { toResolveRequest } from "./lib/request";
 import {
   countLabel,
   isFabricatedFlagged,
@@ -125,37 +124,6 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDir, "..", "..");
 const manifestPath = path.join(root, "bench", "corpus", "refs", "manifest.json");
 const outputPath = path.join(root, "bench", "results", "resolve-bench.json");
-
-function toResolveRequest(raw: string): ResolveRequest {
-  const fields = extractFields(raw);
-  if (fields.readable && fields.title) {
-    return {
-      title: fields.title,
-      authors: fields.authors,
-      year: fields.year,
-      venue: fields.venue,
-      doi: fields.doi,
-      arxivId: fields.arxivId,
-      readable: true,
-    };
-  }
-  const firstPeriod = raw.indexOf(".");
-  const authorsPart = firstPeriod > 0 ? raw.slice(0, firstPeriod).trim() : raw.trim();
-  const yearMatch = raw.match(/\b(19|20)\d{2}\b/u);
-  const afterFirst = firstPeriod >= 0 ? raw.slice(firstPeriod + 1).trim() : raw;
-  const nextPeriod = afterFirst.indexOf(".");
-  const title = nextPeriod > 0 ? afterFirst.slice(0, nextPeriod).trim() : afterFirst.trim();
-  const doi = raw.match(/\b10\.\d{4,9}\/[^\s,;]+/u)?.[0];
-  const arxivId = raw.match(/\barXiv:\s*(\d{4}\.\d{4,5})(?:v\d+)?/iu)?.[1];
-  return {
-    title: title || raw,
-    authors: authorsPart ? authorsPart.split(/,| and /u).map((part) => part.trim()).filter(Boolean) : [],
-    year: yearMatch ? Number.parseInt(yearMatch[0], 10) : undefined,
-    doi,
-    arxivId,
-    readable: true,
-  };
-}
 
 function ratio(numerator: number, denominator: number): number | null {
   return denominator === 0 ? null : Number((numerator / denominator).toFixed(4));
