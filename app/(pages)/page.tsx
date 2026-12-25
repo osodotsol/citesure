@@ -5,15 +5,21 @@ import { buttonVariants } from "@/components/ui/button";
 import { ProofStrip } from "@/components/proof-strip";
 import { Chip } from "@/components/ui/chip";
 import { readRealSamples } from "@/lib/real-samples";
-import { getSample, pickerLabel, type WorkspaceSample } from "@/lib/samples";
+import { getSample, pickerLabel, plantedOutcomes, type WorkspaceSample } from "@/lib/samples";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
   // The hero is a real result once the demo draft has been run and caught the reversed sentence.
   const contradicted = (item: WorkspaceSample) =>
     item.checks.find((check) => check.support.label === "contradicted");
-  const sample: WorkspaceSample =
-    readRealSamples().find((item) => item.planted && contradicted(item)) ?? getSample("transformer");
+  const demo = readRealSamples().find((item) => item.planted && contradicted(item));
+  const sample: WorkspaceSample = demo ?? getSample("transformer");
+  // The link promises only what the saved run did.
+  const planted = demo ? plantedOutcomes(demo) : [];
+  const demoLabel =
+    planted.length > 0 && planted.every(({ caught }) => caught)
+      ? `See it catch ${planted.length} planted errors`
+      : "See a sample report";
   const heroCheck = contradicted(sample) ?? sample.checks[0];
   const claim = sample.parse.claims.find((item) => item.id === heroCheck.claimId);
   const citation = sample.parse.citations.find(
@@ -26,12 +32,15 @@ export default function Home() {
       <section className="mx-auto w-full max-w-6xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 lg:pt-20">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
           <div className="space-y-6">
+            <p className="w-fit rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+              Checks whether your sources say what you claim
+            </p>
             <h1 className="max-w-2xl font-serif text-4xl leading-[1.12] font-semibold tracking-tight sm:text-5xl lg:text-[3.4rem]">
               Your references are real. But do they say what you claim?
             </h1>
-            <p className="max-w-xl text-lg text-muted-foreground">
-              A real paper can still be cited for something it never says. Paste your draft: we find each
-              source, check its details, and show whether its text backs your sentence, with the evidence.
+            <p className="max-w-xl text-base text-muted-foreground" data-testid="subhead">
+              Paste a draft. For each citation, see whether the paper is real, cited correctly, and says what
+              you claim, with the evidence.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href="/check" className={cn(buttonVariants({ size: "lg" }))}>
@@ -41,11 +50,12 @@ export default function Home() {
                 href={`/check?sample=${sample.id}&report=1`}
                 className="rounded-sm text-base text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
-                See a sample report
+                {demoLabel}
               </Link>
             </div>
             <p className="max-w-xl text-sm text-muted-foreground">
-              Checks abstracts and open-access snippets, not paywalled full text. Never judges honesty.
+              We check the abstract or open-access snippets, not paywalled full text. We judge whether the text
+              supports your sentence, not whether you are honest.
             </p>
           </div>
 
