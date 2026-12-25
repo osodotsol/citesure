@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { pasteDraft } from "./helpers";
 
 /** Mocked live mode: the real page and parser, with a hand-driven /api/runs stream. */
 type MockRun = { body: { checks: { id: string; claimId: string; referenceId: string; chosenCandidateId?: string }[]; references: { id: string; year?: number }[]; aiNoticeAccepted: boolean }; aborted: boolean };
@@ -51,7 +52,7 @@ async function openReview(page: Page) {
     };
   });
   await page.goto("/check");
-  await page.getByLabel("Paste your draft, including the reference list.").fill(DRAFT);
+  await pasteDraft(page, DRAFT);
   await page.getByRole("button", { name: "Read my references" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Review what we read" })).toBeVisible();
 }
@@ -217,7 +218,7 @@ test("a refused read shows the paused card and keeps the draft", async ({ page }
   await page.route("**/api/parse", (route) => route.fulfill(refusal));
   await page.goto("/check");
   const box = page.getByLabel("Paste your draft, including the reference list.");
-  await box.fill(DRAFT);
+  await pasteDraft(page, DRAFT);
   await page.getByRole("button", { name: "Read my references" }).click();
   await expect(page.getByTestId("live-paused")).toContainText(PAUSED);
   await expect(box).toHaveValue(DRAFT);
@@ -230,7 +231,7 @@ test("a refused read shows the paused card and keeps the draft", async ({ page }
 test("a refused run shows the paused card and offers the rest again", async ({ page }) => {
   await page.route("**/api/runs", (route) => route.fulfill(refusal));
   await page.goto("/check");
-  await page.getByLabel("Paste your draft, including the reference list.").fill(DRAFT);
+  await pasteDraft(page, DRAFT);
   await page.getByRole("button", { name: "Read my references" }).click();
   await page.getByLabel("I understand, and my draft is not confidential").check();
   await page.getByRole("button", { name: "Check 3 citations" }).click();
@@ -277,4 +278,46 @@ test("a cancelled run downloads a report marked partial", async ({ page }) => {
   const file = await download;
   expect(file.suggestedFilename()).toBe("citesure-partial-report.md");
   expect(fs.readFileSync(await file.path(), "utf8")).toContain("**Limits:** support was judged from abstracts only");
+});
+
+test("the example is loaded and labelled, and runs live only after the box and Check", async ({ page }) => {
+  const example = JSON.parse(fs.readFileSync(path.join("samples", "planted.json"), "utf8"));
+  const bodies: { aiNoticeAccepted: boolean; checks: unknown[] }[] = [];
+  let reads = 0;
+  page.on("request", (request) => void (request.url().endsWith("/api/parse") && (reads += 1)));
+  await page.route("**/api/runs", (route) => void bodies.push(route.request().postDataJSON()));
+  await page.goto("/check");
+  await expect(page.getByTestId("example-label")).toContainText("Example draft: real pipeline, 3 planted errors");
+  await expect(page.getByLabel("Paste your draft, including the reference list.")).toHaveValue(example.draft);
+
+  const check = page.getByRole("button", { name: "Check", exact: true });
+  await expect(check).toBeDisabled();
+  await check.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  expect([reads, bodies.length]).toEqual([0, 0]);
+
+  await page.getByLabel("I understand, and my draft is not confidential").check();
+  await page.waitForTimeout(300);
+  expect([reads, bodies.length]).toEqual([0, 0]);
+  await check.click();
+  await expect(page.getByRole("heading", { level: 1, name: "Checking citations" })).toBeVisible();
+  await expect.poll(() => bodies.length).toBe(1);
+  expect(reads).toBe(1);
+  expect(bodies[0].aiNoticeAccepted).toBe(true);
+  expect(bodies[0].checks).toHaveLength(example.checks.length);
+  // A live run must not carry the label of saved results.
+  await expect(page.getByTestId("sample-label")).toHaveCount(0);
+});
+
+test("clearing the example empties the box for the visitor's own draft", async ({ page }) => {
+  await page.goto("/check");
+  await page.getByRole("button", { name: "Clear and paste your own" }).click();
+  const box = page.getByLabel("Paste your draft, including the reference list.");
+  await expect(box).toHaveValue("");
+  await expect(box).toBeFocused();
+  await expect(page.getByTestId("example-label")).toHaveCount(0);
+  await box.fill(DRAFT);
+  await expect(page.getByRole("button", { name: "Check", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Read my references" })).toBeEnabled();
 });

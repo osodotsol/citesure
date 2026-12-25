@@ -89,6 +89,11 @@ function emptyState(): WorkspaceState {
   };
 }
 
+/** The draft with planted errors, offered as text to run live. */
+function exampleOf(samples: RealSample[]): RealSample | undefined {
+  return samples.find((item) => item.planted);
+}
+
 function initialState(
   samples: RealSample[],
   sampleParam: string | null,
@@ -97,7 +102,8 @@ function initialState(
   const sample: WorkspaceSample | undefined =
     samples.find((item) => item.id === sampleParam) ??
     (isSampleId(sampleParam) ? loadSample(sampleParam) : undefined);
-  if (!sample) return emptyState();
+  // The example waits in the box; nothing is sent until the visitor starts it.
+  if (!sample) return { ...emptyState(), draft: exampleOf(samples)?.draft ?? "" };
   const report = reportParam === "1";
   return {
     ...emptyState(),
@@ -158,9 +164,17 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
   const [fallbackList, setFallbackList] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const runRef = useRef<AbortController | null>(null);
+  const draftRef = useRef<HTMLTextAreaElement>(null);
+  const mountedRef = useRef(true);
 
   // Leaving the page cancels the run, so no more text is sent.
-  useEffect(() => () => runRef.current?.abort(), []);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      runRef.current?.abort();
+    };
+  }, []);
 
   // Each new step starts at its heading. On first load the page keeps its normal tab order.
   const shownStep = useRef(state.step);
@@ -194,6 +208,8 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
   }, [state.step, state.revealedCount, state.sample]);
 
   const sample = state.sample;
+  const example = exampleOf(samples);
+  const isExample = !sample && example !== undefined && state.draft === example.draft;
   const parse = state.parse ?? sample?.parse ?? null;
   const live = state.live;
   const revealed = sample
@@ -304,11 +320,12 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
     });
   }
 
-  async function submitDraft(text: string) {
+  /** Read a draft. `next` is the screen to open; the parsed draft is returned when it worked. */
+  async function submitDraft(text: string, next: "review" | "stay" = "review"): Promise<ParseResult | null> {
     const trimmed = text.trim();
     if (trimmed.length === 0) {
       setState((previous) => ({ ...previous, inputError: "Paste your draft to begin.", inputNotice: null }));
-      return;
+      return null;
     }
     if (text.length > MAX_DRAFT_CHARS) {
       setState((previous) => ({
@@ -316,7 +333,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
         inputError: `Your draft is over ${formatCount(MAX_DRAFT_CHARS)} characters. Shorten it and try again.`,
         inputNotice: null,
       }));
-      return;
+      return null;
     }
 
     setState((previous) => ({ ...previous, parsing: true, inputError: null, inputNotice: null, inputLimited: false }));
@@ -328,7 +345,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
       });
       if (response.status === 429) {
         setState((previous) => ({ ...previous, parsing: false, inputLimited: true }));
-        return;
+        return null;
       }
       const payload: unknown = await response.json().catch(() => null);
       if (!response.ok) {
@@ -347,7 +364,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
             ? { ...previous, parsing: false, inputError: message }
             : { ...previous, parsing: false },
         );
-        return;
+        return null;
       }
       const parsed = ParseResultSchema.safeParse(payload);
       if (!parsed.success) {
@@ -360,13 +377,13 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               }
             : { ...previous, parsing: false },
         );
-        return;
+        return null;
       }
       setState((previous) =>
         previous.draft === text
           ? {
               ...previous,
-              step: "review",
+              step: next === "review" ? "review" : previous.step,
               sample: null,
               live: null,
               parse: parsed.data,
@@ -376,13 +393,30 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
             }
           : { ...previous, parsing: false },
       );
+      return parsed.data;
     } catch {
       setState((previous) => ({
         ...previous,
         parsing: false,
         inputError: "We couldn’t reach the parser. Check your connection and try again.",
       }));
+      return null;
     }
+  }
+
+  /** Read and check the example in one step: a live run, with the same consent as any draft. */
+  async function checkExample() {
+    if (!isExample || !state.noticeAccepted) return;
+    const parsed = await submitDraft(state.draft, "stay");
+    if (!parsed || !mountedRef.current) return;
+    resetFilters();
+    const run = createLiveRun(parsed);
+    launch(run, parsed, run.items.map((item) => item.id), { showRunning: true });
+  }
+
+  function clearExample() {
+    handleDraftChange("");
+    draftRef.current?.focus();
   }
 
   async function handleReadReferences() {
@@ -526,10 +560,16 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
 
         {state.step === "input" && (
           <div className="max-w-3xl space-y-5">
-            <p className="text-muted-foreground">
-              Paste your draft, including the reference list. We show what we understood before anything
-              is checked.
-            </p>
+            {isExample && (
+              <div className="flex flex-wrap items-center gap-3" data-testid="example-label">
+                <Chip tone="sample">
+                  Example draft: real pipeline, {example.planted?.length} planted errors
+                </Chip>
+                <Button type="button" size="sm" variant="outline" disabled={state.parsing} onClick={clearExample}>
+                  Clear and paste your own
+                </Button>
+              </div>
+            )}
             {state.inputLimited && <LivePausedCard />}
             <Card>
               <CardContent className="space-y-3 pt-5 sm:pt-6">
@@ -538,13 +578,15 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 </label>
                 <textarea
                   id="draft"
+                  ref={draftRef}
+                  readOnly={state.parsing}
                   value={state.draft}
                   onChange={(event) => handleDraftChange(event.target.value)}
-                  rows={12}
+                  rows={7}
                   placeholder="Paste your draft here…"
                   aria-invalid={state.inputError ? true : undefined}
                   aria-describedby="draft-count draft-messages"
-                  className="min-h-64 w-full resize-y rounded-lg border border-input bg-background px-4 py-3 text-base leading-relaxed outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+                  className="min-h-44 w-full resize-y rounded-lg border border-input bg-background px-4 py-3 text-base leading-relaxed outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
                 />
                 <div id="draft-count" className="text-right text-xs text-muted-foreground">
                   {formatCount(state.draft.length)} / {formatCount(MAX_DRAFT_CHARS)} characters
@@ -566,21 +608,38 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                     </p>
                   )}
                 </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button
-                    type="button"
-                    size="lg"
-                    disabled={state.parsing}
-                    onClick={() => void handleReadReferences()}
-                  >
-                    {state.parsing ? "Reading…" : "Read my references"}
-                  </Button>
-                </div>
               </CardContent>
             </Card>
 
-            <div className="space-y-3">
-              <p className="text-sm font-medium">Or load a sample</p>
+            <AiNotice
+              accepted={state.noticeAccepted}
+              onChange={(noticeAccepted) => setState((previous) => ({ ...previous, noticeAccepted }))}
+            />
+
+            {isExample ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  type="button"
+                  size="lg"
+                  disabled={state.parsing || !state.noticeAccepted}
+                  focusableWhenDisabled
+                  aria-describedby="check-example-hint"
+                  onClick={() => void checkExample()}
+                >
+                  {state.parsing ? "Reading…" : "Check"}
+                </Button>
+                <p id="check-example-hint" className="text-sm text-muted-foreground">
+                  {state.noticeAccepted ? "Runs the example live." : "Tick the box first. Then this runs the example live."}
+                </p>
+              </div>
+            ) : (
+              <Button type="button" size="lg" disabled={state.parsing} onClick={() => void handleReadReferences()}>
+                {state.parsing ? "Reading…" : "Read my references"}
+              </Button>
+            )}
+
+            <div className="space-y-3 border-t border-border pt-5">
+              <p className="text-sm font-medium">Or open saved results</p>
               <div className="flex flex-wrap gap-2">
                 {samples.map((item) => (
                   <Button
@@ -594,11 +653,6 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 ))}
               </div>
             </div>
-
-            <AiNotice
-              accepted={state.noticeAccepted}
-              onChange={(noticeAccepted) => setState((previous) => ({ ...previous, noticeAccepted }))}
-            />
 
             <section aria-labelledby="privacy-heading" className="space-y-2 text-sm text-muted-foreground">
               <h2 id="privacy-heading" className="text-base font-semibold text-foreground">

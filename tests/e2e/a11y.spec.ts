@@ -1,5 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { pasteDraft } from "./helpers";
 
 /** axe-core comes with eslint-config-next, so this adds no dependency. */
 const AXE = path.join("node_modules", "axe-core", "axe.min.js");
@@ -21,10 +22,12 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
   ["landing", async (page) => void (await page.goto("/"))],
   ["proof", async (page) => void (await page.goto("/proof"))],
   ["about", async (page) => void (await page.goto("/about"))],
+  ["check input with the example", async (page) => void (await page.goto("/check"))],
   [
     "check input with an error",
     async (page) => {
       await page.goto("/check");
+      await page.getByRole("button", { name: "Clear and paste your own" }).click();
       await page.getByRole("button", { name: "Read my references" }).click();
       await expect(page.locator("#draft-messages").getByRole("alert")).toBeVisible();
     },
@@ -33,7 +36,7 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
     "check review with an editor open",
     async (page) => {
       await page.goto("/check");
-      await page.getByLabel("Paste your draft, including the reference list.").fill(DRAFT);
+      await pasteDraft(page, DRAFT);
       await page.getByRole("button", { name: "Read my references" }).click();
       await page.getByRole("button", { name: "Edit reference 1" }).click();
       await page.getByLabel("Year").fill("x");
@@ -46,7 +49,7 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
     async (page) => {
       await page.route("**/api/runs", () => undefined);
       await page.goto("/check");
-      await page.getByLabel("Paste your draft, including the reference list.").fill(DRAFT);
+      await pasteDraft(page, DRAFT);
       await page.getByRole("button", { name: "Read my references" }).click();
       await page.getByLabel("I understand, and my draft is not confidential").check();
       await page.getByRole("button", { name: "Check 1 citation" }).click();
@@ -131,11 +134,20 @@ test("focus returns to Edit reference after saving and cancelling, and an error 
   await expect(edit).toBeFocused();
 });
 
+test("button borders reach 3:1 and a chosen filter has a dark border", async ({ page }) => {
+  await page.goto("/check?sample=transformer&report=1");
+  const borderOf = (name: RegExp) =>
+    page.getByRole("button", { name }).first().evaluate((button) => getComputedStyle(button).borderTopColor);
+  // --input and --foreground; tests/unit/contrast.test.ts checks their contrast.
+  expect(await borderOf(/^Needs attention \(/u)).toBe("rgb(134, 140, 149)");
+  expect(await borderOf(/^All \(/u)).toBe("rgb(21, 23, 26)");
+});
+
 test("reduced motion stops transitions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/check");
   const duration = await page
-    .getByRole("button", { name: "Read my references" })
+    .getByRole("button", { name: "Clear and paste your own" })
     .evaluate((button) => parseFloat(getComputedStyle(button).transitionDuration));
   expect(duration).toBeLessThan(0.001);
 });

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { pasteDraft } from "./helpers";
 
 test("landing → real sample → results", async ({ page }) => {
   await page.goto("/");
@@ -125,7 +126,7 @@ test("typed draft is parsed through /api/parse and shown in Review", async ({ pa
     "",
     "[1] Vaswani, A., Shazeer, N., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems. arXiv:1706.03762.",
   ].join("\n");
-  await page.getByLabel("Paste your draft, including the reference list.").fill(draft);
+  await pasteDraft(page, draft);
   await page.getByRole("button", { name: "Read my references" }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: "Review what we read" })).toBeVisible();
@@ -137,9 +138,7 @@ test("typed draft is parsed through /api/parse and shown in Review", async ({ pa
 
 test("F05 fallback lets the user paste a missing reference list", async ({ page }) => {
   await page.goto("/check");
-  await page
-    .getByLabel("Paste your draft, including the reference list.")
-    .fill("Transformers replace recurrence with self-attention [1].");
+  await pasteDraft(page, "Transformers replace recurrence with self-attention [1].");
   await page.getByRole("button", { name: "Read my references" }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: "Review what we read" })).toBeVisible();
@@ -160,14 +159,13 @@ test("F05 fallback lets the user paste a missing reference list", async ({ page 
 
 test("input blocks empty and over-limit drafts in the browser", async ({ page }) => {
   await page.goto("/check");
+  await page.getByRole("button", { name: "Clear and paste your own" }).click();
   await page.getByRole("button", { name: "Read my references" }).click();
   await expect(page.locator("#draft-messages").getByRole("alert")).toHaveText(
     "Paste your draft to begin.",
   );
 
-  await page
-    .getByLabel("Paste your draft, including the reference list.")
-    .fill("x".repeat(60_001));
+  await page.getByLabel("Paste your draft, including the reference list.").fill("x".repeat(60_001));
   await page.getByRole("button", { name: "Read my references" }).click();
   await expect(page.locator("#draft-messages").getByRole("alert")).toContainText(
     "60,000 characters",
