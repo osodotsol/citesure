@@ -11,6 +11,9 @@ for (const path of ["/proof", "/about"]) {
     ).toBeVisible();
   });
 
+}
+
+for (const path of ["/proof", "/about", "/check"]) {
   test(`${path} states exactly what privacy covers`, async ({ page }) => {
     await page.goto(path);
     await expect(

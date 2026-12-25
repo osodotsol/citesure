@@ -7,6 +7,7 @@ import { AiNotice } from "@/components/ai-notice";
 import type { CheckActions } from "@/components/check-card";
 import { CheckList } from "@/components/check-list";
 import { LivePausedCard } from "@/components/live-paused-card";
+import { PrivacyClaim } from "@/components/privacy-claim";
 import { ReferenceEditor } from "@/components/reference-editor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -588,6 +589,13 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               accepted={state.noticeAccepted}
               onChange={(noticeAccepted) => setState((previous) => ({ ...previous, noticeAccepted }))}
             />
+
+            <section aria-labelledby="privacy-heading" className="space-y-2 text-sm text-muted-foreground">
+              <h2 id="privacy-heading" className="text-base font-semibold text-foreground">
+                Privacy
+              </h2>
+              <PrivacyClaim />
+            </section>
           </div>
         )}
 
