@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { LabelReviewNote } from "@/components/label-review-note";
 import { PrivacyClaim } from "@/components/privacy-claim";
 import { ConfusionTable } from "@/components/confusion-table";
 import { StatsTable } from "@/components/stats-table";
 import { NOT_RUN, readStats, realSampleSupport, WORKING_RUNS } from "@/scripts/lib/stats";
+
+export const metadata: Metadata = { title: "Benchmarks and limits | CiteSure" };
 
 /** No number is written on this page: all of them come from evidence/ or samples/ when it is built. */
 export default function ProofPage() {

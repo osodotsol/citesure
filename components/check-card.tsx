@@ -213,9 +213,9 @@ export function CheckCard({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="min-w-0">
-            <h4 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
               Reference as written
-            </h4>
+            </h3>
             <p className="mt-1 text-sm break-words">{reference?.raw ?? "Reference not found."}</p>
             {reference && (
               <dl className="mt-2 space-y-1 text-sm">
@@ -236,7 +236,7 @@ export function CheckCard({
                         {value}
                       </dd>
                       {isDiff && recordValue && (
-                        <span className="text-xs text-attention">Record: {recordValue}</span>
+                        <dd className="text-xs text-attention">Record: {recordValue}</dd>
                       )}
                     </div>
                   );
@@ -251,13 +251,13 @@ export function CheckCard({
           </div>
 
           <div className="min-w-0">
-            <h4 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
               {check.identity === "found"
                 ? "Record found"
                 : check.identity === "ambiguous"
                   ? "Possible matches"
                   : "Record"}
-            </h4>
+            </h3>
             <div className="mt-1">
               {check.identity === "found" && check.source ? (
                 <RecordSummary record={check.source} />
@@ -359,9 +359,9 @@ export function CheckCard({
         </details>
 
         <div className="rounded-lg border border-dashed border-border px-4 py-3">
-          <h4 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             What we didn’t read
-          </h4>
+          </h3>
           <p className="mt-1 text-sm text-muted-foreground">{notCheckedNote(check)}</p>
         </div>
 
@@ -372,6 +372,7 @@ export function CheckCard({
                 <Button
                   size="sm"
                   disabled={actions?.disabled}
+                  focusableWhenDisabled
                   onClick={() => (actions ? actions.onRecheck() : setNotice(SAMPLE_NOTICE))}
                 >
                   <RefreshCw aria-hidden="true" />
@@ -382,6 +383,7 @@ export function CheckCard({
                 size="sm"
                 variant="outline"
                 disabled={actions?.disabled}
+                  focusableWhenDisabled
                 onClick={() => (actions ? actions.onRecheck() : setNotice(SAMPLE_NOTICE))}
               >
                 <RotateCcw aria-hidden="true" />
@@ -390,7 +392,9 @@ export function CheckCard({
               <Button
                 size="sm"
                 variant="outline"
+                id={`card-${check.id}-edit`}
                 disabled={!reference || actions?.disabled}
+                focusableWhenDisabled
                 aria-expanded={editing}
                 onClick={() => setEditing((value) => !value)}
               >
@@ -402,6 +406,7 @@ export function CheckCard({
                   size="sm"
                   variant="outline"
                   disabled={actions?.disabled}
+                  focusableWhenDisabled
                   aria-expanded={choosing}
                   onClick={() => setChoosing((value) => !value)}
                 >
@@ -456,6 +461,7 @@ export function CheckCard({
                           variant={chosen ? "default" : "outline"}
                           aria-pressed={chosen}
                           disabled={actions?.disabled}
+                  focusableWhenDisabled
                           onClick={() => chooseCandidate(candidate)}
                         >
                           {chosen ? "Chosen" : "Choose this match"}

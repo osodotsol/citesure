@@ -109,6 +109,12 @@ function initialState(
   };
 }
 
+function spokenProgress({ done, total }: { done: number; total: number }): string {
+  const quarter = total === 0 ? 0 : Math.floor((4 * done) / total);
+  if (quarter === 0) return `Checking ${total} citations.`;
+  return `At least ${Math.ceil((quarter * total) / 4)} of ${total} citations checked.`;
+}
+
 function formatCount(value: number): string {
   return value.toLocaleString("en-US");
 }
@@ -156,7 +162,11 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
   // Leaving the page cancels the run, so no more text is sent.
   useEffect(() => () => runRef.current?.abort(), []);
 
+  // Each new step starts at its heading. On first load the page keeps its normal tab order.
+  const shownStep = useRef(state.step);
   useEffect(() => {
+    if (shownStep.current === state.step) return;
+    shownStep.current = state.step;
     headingRef.current?.focus();
   }, [state.step]);
 
@@ -662,6 +672,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                           type="button"
                           size="icon-sm"
                           variant="ghost"
+                          id={`review-${reference.id}-edit`}
                           aria-label={`Edit reference ${reference.index ?? reference.id}`}
                           aria-expanded={editing}
                           onClick={() => {
@@ -791,7 +802,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
             </p>
             <Card>
               <CardContent className="flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
-                <ul className="grid gap-2 text-sm sm:grid-cols-3 sm:gap-6" aria-live="polite">
+                <ul className="grid gap-2 text-sm sm:grid-cols-3 sm:gap-6">
                   <li>
                     Finding papers ({progress.finding.done}/{progress.finding.total})
                   </li>
@@ -808,6 +819,11 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               </CardContent>
             </Card>
 
+            {/* Spoken at each quarter; every single count would talk without a break. */}
+            <p role="status" className="sr-only" data-testid="progress-status">
+              {spokenProgress(progress.claims)}
+            </p>
+
             {live?.reconnecting && (
               <p role="status" className="text-sm text-muted-foreground">
                 Reconnecting…
@@ -823,6 +839,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               <p className="text-sm text-muted-foreground">Waiting for the first card…</p>
             ) : (
               <div className="space-y-5">
+                <h2 className="sr-only">Citations checked so far</h2>
                 <CheckList
                   parse={parse}
                   checks={live ? Object.values(live.checks) : revealed}
@@ -927,11 +944,10 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 </p>
               ))}
 
-            {resultsNotice && (
-              <p role="status" className="text-sm text-muted-foreground">
-                {resultsNotice}
-              </p>
-            )}
+            {/* Always present, so a screen reader notices when its text changes. */}
+            <p role="status" className="text-sm text-muted-foreground empty:hidden">
+              {resultsNotice}
+            </p>
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by attention level">
@@ -976,6 +992,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               </div>
             </div>
 
+            <h2 className="sr-only">Citations checked</h2>
             {(() => {
               const visible = filterChecks(sortChecks(revealed), attentionFilter, resultFilter);
               if (visible.length === 0) {

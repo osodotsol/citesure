@@ -77,7 +77,7 @@
   --accent-foreground: #1e3a7a;
   --destructive: #9b2c2c;
   --border: #d9d4c7;
-  --input: #cbc5b6;
+  --input: #857f70;
   --ring: #1e3a7a;
   --mark: #f3e6b8;
   --mark-foreground: #1b1b19;
@@ -124,7 +124,7 @@
   --accent-foreground: #c7d6fb;
   --destructive: #f08a8a;
   --border: #343a47;
-  --input: #414857;
+  --input: #727c90;
   --ring: #9db7f5;
   --mark: #4a4222;
   --mark-foreground: #f7f3e6;
@@ -171,7 +171,7 @@
     --accent-foreground: #c7d6fb;
     --destructive: #f08a8a;
     --border: #343a47;
-    --input: #414857;
+    --input: #727c90;
     --ring: #9db7f5;
     --mark: #4a4222;
     --mark-foreground: #f7f3e6;
@@ -201,7 +201,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   html {
     @apply font-sans;
@@ -221,5 +221,26 @@
   ::selection {
     background: var(--mark);
     color: var(--mark-foreground);
+  }
+}
+
+/*
+ * One solid focus ring for everything a keyboard can reach. It is outside the
+ * layers so that no component can hide it. Headings that only receive focus from
+ * code (tabindex -1) show none.
+ */
+:focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

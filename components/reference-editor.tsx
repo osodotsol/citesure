@@ -33,11 +33,13 @@ export function ReferenceEditor({ reference, idPrefix, onSave, onCancel }: Refer
       const value = Number(trimmedYear);
       if (!Number.isInteger(value) || value < 1000 || value > 9999) {
         setError("Enter a year as a four-digit number.");
+        document.getElementById(fieldId("year"))?.focus();
         return;
       }
       parsedYear = value;
     }
     setError(null);
+    returnFocus();
     onSave({
       title: title.trim() || undefined,
       authors: authors
@@ -52,6 +54,11 @@ export function ReferenceEditor({ reference, idPrefix, onSave, onCancel }: Refer
   }
 
   const fieldId = (name: string) => `${idPrefix}-${name}`;
+
+  /** The form is about to go, so focus moves back to the button that opened it. */
+  function returnFocus() {
+    document.getElementById(fieldId("edit"))?.focus();
+  }
 
   return (
     <form
@@ -92,6 +99,8 @@ export function ReferenceEditor({ reference, idPrefix, onSave, onCancel }: Refer
             className={inputClass}
             inputMode="numeric"
             value={year}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? fieldId("error") : undefined}
             onChange={(event) => setYear(event.target.value)}
           />
         </div>
@@ -108,7 +117,7 @@ export function ReferenceEditor({ reference, idPrefix, onSave, onCancel }: Refer
         </div>
       </div>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p id={fieldId("error")} role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
@@ -116,7 +125,7 @@ export function ReferenceEditor({ reference, idPrefix, onSave, onCancel }: Refer
         <Button type="submit" size="sm">
           Save reference
         </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
+        <Button type="button" size="sm" variant="ghost" onClick={() => { returnFocus(); onCancel(); }}>
           Cancel
         </Button>
       </div>

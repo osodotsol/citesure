@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { LabelReviewNote } from "@/components/label-review-note";
 import { PrivacyClaim } from "@/components/privacy-claim";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,6 +11,8 @@ const PIPELINE = [
   { name: "Ground", detail: "Code checks that every quote exists in the retrieved source text." },
   { name: "Rules", detail: "Code applies R1–R9 and derives the attention level." },
 ];
+
+export const metadata: Metadata = { title: "How it works | CiteSure" };
 
 export default function AboutPage() {
   return (

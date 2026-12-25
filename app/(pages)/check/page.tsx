@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CheckWorkspace } from "@/components/check-workspace";
 import { readRealSamples } from "@/lib/real-samples";
+
+export const metadata: Metadata = { title: "Check a draft | CiteSure" };
 
 export default function CheckPage() {
   return (

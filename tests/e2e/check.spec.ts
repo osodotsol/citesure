@@ -55,7 +55,9 @@ test("keyboard path through Results", async ({ page }) => {
   await page.goto("/check?sample=transformer&report=1");
   const heading = page.getByRole("heading", { level: 1, name: "Results" });
   await expect(heading).toBeVisible();
-  await expect(heading).toBeFocused();
+  // A page opened directly starts at the top, so the skip link and header come first.
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 
   let reachedEvidence = false;
   for (let index = 0; index < 40; index += 1) {

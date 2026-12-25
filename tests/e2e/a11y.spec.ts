@@ -1,0 +1,148 @@
+import path from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+
+/** axe-core comes with eslint-config-next, so this adds no dependency. */
+const AXE = path.join("node_modules", "axe-core", "axe.min.js");
+type AxeResult = { violations: { id: string; nodes: { target: string[]; failureSummary?: string }[] }[] };
+
+async function problems(page: Page) {
+  await page.addScriptTag({ path: AXE });
+  const { violations } = await page.evaluate(
+    () =>
+      (window as unknown as { axe: { run: (root: Document, options: object) => Promise<AxeResult> } }).axe.run(document, {
+        runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"],
+      }),
+  );
+  return violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => `${node.target.join(" ")} (${node.failureSummary?.split("\n")[1]?.trim()})`).join("; ")}`);
+}
+
+const DRAFT = "A claim [1].\n\nReferences\n\n[1] Vaswani, A. (2017). Attention is all you need. NeurIPS.\n[2] ???";
+const SCREENS: [string, (page: Page) => Promise<void>][] = [
+  ["landing", async (page) => void (await page.goto("/"))],
+  ["proof", async (page) => void (await page.goto("/proof"))],
+  ["about", async (page) => void (await page.goto("/about"))],
+  [
+    "check input with an error",
+    async (page) => {
+      await page.goto("/check");
+      await page.getByRole("button", { name: "Read my references" }).click();
+      await expect(page.locator("#draft-messages").getByRole("alert")).toBeVisible();
+    },
+  ],
+  [
+    "check review with an editor open",
+    async (page) => {
+      await page.goto("/check");
+      await page.getByLabel("Paste your draft, including the reference list.").fill(DRAFT);
+      await page.getByRole("button", { name: "Read my references" }).click();
+      await page.getByRole("button", { name: "Edit reference 1" }).click();
+      await page.getByLabel("Year").fill("x");
+      await page.getByRole("button", { name: "Save reference" }).click();
+      await expect(page.getByText("Enter a year as a four-digit number.")).toBeVisible();
+    },
+  ],
+  [
+    "check running",
+    async (page) => {
+      await page.route("**/api/runs", () => undefined);
+      await page.goto("/check");
+      await page.getByLabel("Paste your draft, including the reference list.").fill(DRAFT);
+      await page.getByRole("button", { name: "Read my references" }).click();
+      await page.getByLabel("I understand, and my draft is not confidential").check();
+      await page.getByRole("button", { name: "Check 1 citation" }).click();
+      await expect(page.getByRole("heading", { level: 1, name: "Checking citations" })).toBeVisible();
+    },
+  ],
+  [
+    "results with every panel open",
+    async (page) => {
+      await page.goto("/check?sample=transformer&report=1");
+      const cards = page.getByTestId("results-list");
+      await cards.locator("details").evaluateAll((all) => all.forEach((item) => void ((item as HTMLDetailsElement).open = true)));
+      await cards.getByRole("button", { name: "Choose match" }).first().click();
+      await cards.getByRole("button", { name: "Edit reference" }).first().click();
+    },
+  ],
+];
+
+for (const colorScheme of ["light", "dark"] as const) {
+  for (const [name, open] of SCREENS) {
+    test(`axe finds nothing on ${name}, ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await open(page);
+      expect(await problems(page)).toEqual([]);
+    });
+  }
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
+  for (const url of ["/", "/check", "/check?sample=transformer&report=1", "/proof"]) {
+    test(`every stop of the Tab key on ${url} is visible, in page order, ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(url);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      const ring = await page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement("i"));
+        probe.style.color = "var(--ring)";
+        const { color } = getComputedStyle(probe);
+        probe.remove();
+        return color;
+      });
+      let stops = 0;
+      for (; stops < 60; stops += 1) {
+        await page.keyboard.press("Tab");
+        const stop = await page.evaluate(() => {
+          const target = window as unknown as { last?: Element };
+          const element = document.activeElement;
+          if (!element || element === document.body || element.closest("nextjs-portal")) return null;
+          const before = target.last;
+          target.last = element;
+          const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(element);
+          return {
+            name: element.outerHTML.slice(0, 120),
+            inOrder: !before || Boolean(before.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING),
+            outline: `${outlineStyle} ${outlineWidth} ${outlineColor}`,
+          };
+        });
+        if (!stop) break;
+        expect(stop, stop.name).toMatchObject({ inOrder: true, outline: `solid 2px ${ring}` });
+      }
+      expect(stops).toBeGreaterThan(5);
+    });
+  }
+}
+
+test("focus returns to Edit reference after saving and cancelling, and an error names its field", async ({ page }) => {
+  await page.goto("/check?sample=transformer&report=1");
+  const edit = page.getByTestId("check-card-chk_1").getByRole("button", { name: "Edit reference" });
+  const card = page.getByTestId("check-card-chk_1");
+  await edit.click();
+  await expect(card.getByLabel("Title")).toBeFocused();
+  await card.getByLabel("Year").fill("x");
+  await card.getByRole("button", { name: "Save reference" }).click();
+  await expect(card.getByLabel("Year")).toBeFocused();
+  await expect(card.getByLabel("Year")).toHaveAccessibleDescription("Enter a year as a four-digit number.");
+  await card.getByRole("button", { name: "Cancel" }).click();
+  await expect(edit).toBeFocused();
+  await edit.click();
+  await card.getByRole("button", { name: "Save reference" }).click();
+  await expect(edit).toBeFocused();
+});
+
+test("reduced motion stops transitions", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/check");
+  const duration = await page
+    .getByRole("button", { name: "Read my references" })
+    .evaluate((button) => parseFloat(getComputedStyle(button).transitionDuration));
+  expect(duration).toBeLessThan(0.001);
+});
+
+test("each page has its own title", async ({ page }) => {
+  const titles: string[] = [];
+  for (const url of ["/", "/check", "/proof", "/about"]) {
+    await page.goto(url);
+    titles.push(await page.title());
+  }
+  expect(new Set(titles).size).toBe(4);
+});

@@ -49,6 +49,7 @@ export default function Home() {
           </div>
 
           <div className="space-y-2">
+            <h2 className="sr-only">Example result</h2>
             <div className="flex flex-wrap items-center gap-2">
               <Chip tone="sample">{pickerLabel(sample)}</Chip>
               <span className="text-xs text-muted-foreground">Card from a sample report</span>
