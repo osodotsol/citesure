@@ -57,31 +57,33 @@ export default function Home() {
         <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">What we check</h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
-            Each citation gets separate results, never merged into a single verdict.
+            Each citation gets three separate answers. We never merge them into one score.
           </p>
           <dl className="mt-10">
             <div className="grid gap-x-12 gap-y-1 border-t border-border py-6 sm:grid-cols-[1fr_1.35fr]">
               <dt className="font-serif text-xl leading-snug font-semibold">{RESULT_QUESTIONS.found}</dt>
               <dd className="text-muted-foreground">
-                Does a matching published work exist in the databases we search? Not found does not mean fake.
+                We search OpenAlex and Crossref for a matching paper, and arXiv when they give no clear match.
+                Not found does not mean fake.
               </dd>
             </div>
             <div className="grid gap-x-12 gap-y-1 border-t border-border py-6 sm:grid-cols-[1fr_1.35fr]">
               <dt className="font-serif text-xl leading-snug font-semibold">{RESULT_QUESTIONS.details}</dt>
               <dd className="text-muted-foreground">
-                Do the title, authors, year and venue describe the record we found?
+                We compare the title, authors, year and venue with the record we found.
               </dd>
             </div>
             <div className="grid gap-x-12 gap-y-1 border-t border-border py-6 sm:grid-cols-[1fr_1.35fr]">
               <dt className="font-serif text-xl leading-snug font-semibold">{RESULT_QUESTIONS.support}</dt>
               <dd className="text-muted-foreground">
-                Does the abstract or open-access snippet back the sentence that cites it?
+                An AI model compares your sentence with the abstract. Our code then checks that every quote it
+                gives is in that abstract.
               </dd>
             </div>
           </dl>
           <p className="border-t border-border pt-6 text-sm text-muted-foreground">
-            We check the abstract or open-access snippets, not paywalled full text. We judge whether the text
-            supports your sentence, not whether you are honest.
+            We read the abstract, not the full paper. We judge whether that text supports your sentence, not
+            whether you are honest.
           </p>
         </div>
       </section>

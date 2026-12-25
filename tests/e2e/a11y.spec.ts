@@ -134,6 +134,20 @@ test("focus returns to Edit reference after saving and cancelling, and an error 
   await expect(edit).toBeFocused();
 });
 
+test("axe finds nothing on landing in the middle and at the end of the animation", async ({ page }) => {
+  await page.goto("/");
+  for (const time of [4_000, 10_000]) {
+    await page.evaluate((ms) => {
+      for (const animation of document.getAnimations()) {
+        if (animation.effect?.getTiming().duration !== 12_400) continue;
+        animation.pause();
+        animation.currentTime = ms;
+      }
+    }, time);
+    expect(await problems(page)).toEqual([]);
+  }
+});
+
 test("button borders reach 3:1 and a chosen filter has a dark border", async ({ page }) => {
   await page.goto("/check?sample=transformer&report=1");
   const borderOf = (name: RegExp) =>
