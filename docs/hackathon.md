@@ -1,5 +1,7 @@
 # SLAY HACKS 2026: criteria and requirements
 
+CiteSure checks the citations in a draft. Built for students and researchers checking a draft before they submit, and useful to anyone who cites papers, like journalists and analysts.
+
 **Where this wording comes from.** On 25 December 2026 we tried to open [the event page](https://slayy-hacks.devpost.com/) and [its rules page](https://slayy-hacks.devpost.com/rules) with an automated tool. Both answered with HTTP 403. The criteria below are the wording and weights the author gave for this pass. They were not copied from the page by this tool, so compare them with the page before you submit.
 
 ## Judging criteria

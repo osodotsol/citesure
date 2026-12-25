@@ -2,6 +2,8 @@
 
 CiteSure asks three questions about each citation in a draft. Is the paper real? Is it cited correctly? Does the source back the claim?
 
+Built for students and researchers checking a draft before they submit, and useful to anyone who cites papers, like journalists and analysts.
+
 - **Live app:** https://citesure-eosin.vercel.app (no account)
 - **Demo video (3:55):** https://youtu.be/mWIi7nonmlo
 - **Proof page:** https://citesure-eosin.vercel.app/proof

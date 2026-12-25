@@ -33,6 +33,8 @@ Your references are real. But do they say what you claim?
 
 A student cites a real paper for a sentence. The reference is perfect: right authors, right title, right year. But the paper says the opposite of the sentence. Reference managers, DOI checkers and plagiarism tools all pass it.
 
+The same happens to researchers, and to anyone who cites papers.
+
 Bad citations already have a public record:
 
 - **22 June 2023.** In [Mata v. Avianca](https://www.courtlistener.com/opinion/9885417/mata-v-avianca-inc/), a federal court in New York signed sanctions of $5,000 after lawyers filed a brief with case citations that an AI tool had made up.
@@ -45,11 +47,13 @@ Those cases are about sources that do not exist. A real source that does not say
 
 ## Who it's for
 
+Built for students and researchers checking a draft before they submit, and useful to anyone who cites papers, like journalists and analysts.
+
 - **Students and researchers** who want to check a draft before they submit it.
-- **Supervisors** who check a student's references. Get the student's agreement first, because the citing sentences go to Google. CiteSure describes evidence. It does not judge the student.
+- **Supervisors** who check a student's references. Get the student's agreement first, because the citing sentences go to Google. CiteSure describes evidence. It does not judge the student. This is a possible future use.
 - **Journals screening submissions.** This is a possible future use. No journal uses CiteSure today.
 
-Accuracy on real student drafts is not measured.
+Accuracy on real student drafts is not measured. Our tests use published academic papers, so accuracy is measured there; it is not measured for other kinds of writing.
 
 ## What CiteSure does
 

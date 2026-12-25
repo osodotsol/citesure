@@ -43,6 +43,7 @@ const html = (text: string) =>
 
 const promise = pick(readme, /^\*\*(Checks whether .+)\*\*$/mu, "the promise");
 const tagline = pick(readme, /^(Your references are real\..+)$/mu, "the tagline");
+const audience = pick(readme, /^(Built for students and researchers .+)$/mu, "the audience line");
 
 const steps = [...judges.matchAll(/^## \d+\. (.+)$/gmu)].slice(0, 4).map(([, title], index) => {
   const body = section(judges, `${index + 1}. ${title}`);
@@ -96,6 +97,7 @@ const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 <h1>${read("app/icon.svg").replace(/<\?xml[^>]*>/u, "")}CiteSure</h1>
 <p class="tagline">${html(tagline)}</p>
 <p>${html(promise)}</p>
+<p>${html(audience)}</p>
 <p class="links"><strong>Live demo:</strong> ${link(LIVE)} (no login) · <strong>Video:</strong> ${link(VIDEO)} · <strong>Code:</strong> ${link(CODE)}</p>
 <h2>${html(`Judges: your path in ${pick(judges, /^# For judges: CiteSure in (.+)$/mu, "the length")}`)}</h2>
 <ol>${steps.join("")}</ol>
