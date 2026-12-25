@@ -76,7 +76,7 @@ describe("three result rows", () => {
       value: "Yes",
       detail: "Record from OpenAlex",
     });
-    expect(formatFound(byId(transformer, "chk_2")).value).toBe("No");
+    expect(formatFound(byId(transformer, "chk_2")).value).toBe("Not found");
     expect(formatFound(byId(transformer, "chk_10")).value).toBe("Two possible matches");
     expect(formatFound(byId(retrieval, "chk_8")).value).toBe("Couldn’t look up");
     expect(formatFound(byId(transformer, "chk_9")).value).toBe("Not checked");
@@ -280,7 +280,11 @@ describe("Markdown report", () => {
     expect(report).toContain("_Sample (fixture)_");
     expect(report).toContain("10 references: 7 found");
     expect(report).toContain("**Sentence:**");
-    expect(report).toContain("**Found:** Yes");
+    expect(report).toContain("- **Is the paper real?** Yes");
+    expect(report).toContain("- **Is the paper real?** Not found");
+    expect(report).toContain("- **Is it cited correctly?** Match");
+    expect(report).toContain("- **Does the source back your claim?** Supported by the abstract");
+    expect(report).not.toMatch(/\*\*(?:Found|Details|Supported):\*\*|\?\*\* No\b(?!t)/u);
     expect(report).toContain("**What we didn’t read:**");
     expect(report).toContain("## Warnings");
     expect(report).toContain("[11] has no matching reference");

@@ -50,6 +50,7 @@ test("fixture sample → results", async ({ page }) => {
   await expect(filter.locator("option")).toContainText([questions[0], questions[1]]);
   await filter.selectOption({ label: "Is the paper real? Not found" });
   await expect(page.getByTestId("results-list").locator('[data-testid^="check-card-"]')).toHaveCount(1);
+  await expect(page.getByTestId("results-list").getByRole("definition").filter({ hasText: /^Not found/u })).toHaveCount(1);
   await filter.selectOption("all");
 
   // Evidence panel expands on a card that has a passage.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LabelReviewNote } from "@/components/label-review-note";
-import { RESULT_QUESTIONS } from "@/components/result-questions";
+import { RESULT_QUESTIONS } from "@/lib/presentation";
 import { PrivacyClaim } from "@/components/privacy-claim";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -53,8 +53,8 @@ export default function AboutPage() {
             <div className="border-t border-border pt-3">
               <dt className="font-medium">{RESULT_QUESTIONS.found}</dt>
               <dd className="text-sm text-muted-foreground">
-                Does a matching published work exist? The answer can be yes, no, two possible matches, a
-                failed lookup, or not checked. A “no” means that no database we searched has it. It does not
+                Does a matching published work exist? The answer can be yes, not found, two possible matches, a
+                failed lookup, or not checked. “Not found” means that no database we searched has it. It does not
                 mean the paper is fake.
               </dd>
             </div>

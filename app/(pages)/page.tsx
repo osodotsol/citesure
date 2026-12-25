@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RESULT_QUESTIONS } from "@/components/result-questions";
+import { RESULT_QUESTIONS } from "@/lib/presentation";
 import { buttonVariants } from "@/components/ui/button";
 import { ProofStrip } from "@/components/proof-strip";
 import { SampleCard } from "@/components/sample-card";

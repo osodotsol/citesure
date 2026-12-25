@@ -1,5 +1,6 @@
 import type { Check, ParseResult } from "@/lib/model";
 import {
+  RESULT_QUESTIONS,
   attentionLabel,
   attentionReason,
   formatDetails,
@@ -49,7 +50,8 @@ export function limitsLine(checks: Check[]): string {
 }
 
 function row(label: string, value: string, detail?: string): string {
-  return `- **${label}:** ${value}${detail ? ` — ${detail}` : ""}`;
+  // The three results are questions, which need no colon.
+  return `- **${label}${label.endsWith("?") ? "" : ":"}** ${value}${detail ? ` — ${detail}` : ""}`;
 }
 
 /** Markdown report built in the browser from the session's checks. */
@@ -79,9 +81,9 @@ export function buildMarkdownReport(
     lines.push(`_${attentionReason(check)}_`, "");
     if (claim) lines.push(`**Sentence:** ${claim.text}`, "");
     if (reference) lines.push(`**Reference:** ${reference.raw}`, "");
-    lines.push(row("Found", found.value, found.detail));
-    lines.push(row("Details", details.value, details.detail));
-    lines.push(row("Supported", support.value, support.detail));
+    lines.push(row(RESULT_QUESTIONS.found, found.value, found.detail));
+    lines.push(row(RESULT_QUESTIONS.details, details.value, details.detail));
+    lines.push(row(RESULT_QUESTIONS.support, support.value, support.detail));
     if (check.judgeModel) lines.push(row("Judged by", check.judgeModel));
     for (const passage of check.passages) {
       lines.push(

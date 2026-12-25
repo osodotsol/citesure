@@ -11,6 +11,13 @@ import type {
   SourceRecord,
 } from "@/lib/model";
 
+/** The names of the three results, used on cards, in filters and in the exported report. */
+export const RESULT_QUESTIONS = {
+  found: "Is the paper real?",
+  details: "Is it cited correctly?",
+  support: "Does the source back your claim?",
+} as const;
+
 /** Product limit from the spec; the browser blocks over this before sending. */
 export const MAX_DRAFT_CHARS = 60_000;
 
@@ -114,7 +121,8 @@ export function formatFound(check: Check): ResultRow {
         detail: check.source ? `Record from ${PROVIDER_NAMES[check.source.provider]}` : undefined,
       };
     case "not_found":
-      return { value: "No", detail: "No database we searched has this paper." };
+      // Not "No": a paper missing from the databases can still exist.
+      return { value: "Not found", detail: "No database we searched has this paper." };
     case "ambiguous": {
       const count = check.candidates?.length ?? 0;
       return {
@@ -354,8 +362,8 @@ export type ResultTypeFilter =
 
 export const RESULT_TYPE_OPTIONS: { value: ResultTypeFilter; label: string }[] = [
   { value: "all", label: "All result types" },
-  { value: "not_found", label: "Found: no" },
-  { value: "details_differ", label: "Details differ" },
+  { value: "not_found", label: `${RESULT_QUESTIONS.found} Not found` },
+  { value: "details_differ", label: `${RESULT_QUESTIONS.details} Details differ` },
   { value: "ambiguous", label: "Two possible matches" },
   { value: "supported", label: "Supported" },
   { value: "partially_supported", label: "Partly supported" },

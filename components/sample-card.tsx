@@ -6,10 +6,9 @@ import {
   ReferenceAsWritten,
   SentenceText,
 } from "@/components/check-card";
-import { RESULT_QUESTIONS } from "@/components/result-questions";
 import { Card } from "@/components/ui/card";
 import type { Check, Citation, Claim, Reference } from "@/lib/model";
-import { attentionReason, formatDetails, formatFound, formatSupport, notCheckedNote } from "@/lib/presentation";
+import { attentionReason, formatDetails, formatFound, formatSupport, notCheckedNote, RESULT_QUESTIONS } from "@/lib/presentation";
 
 const labelClass = "text-xs font-medium tracking-wide text-muted-foreground uppercase";
 

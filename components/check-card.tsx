@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { AttentionChip } from "@/components/attention-chip";
 import { ReferenceEditor } from "@/components/reference-editor";
-import { RESULT_QUESTIONS } from "@/components/result-questions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type {
@@ -25,6 +24,7 @@ import type {
   SourceRecord,
 } from "@/lib/model";
 import {
+  RESULT_QUESTIONS,
   attentionLabel,
   attentionReason,
   fieldLabel,
