@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { PRIVACY_CLAIM } from "../../components/privacy-claim";
 import { pasteDraft } from "./helpers";
 
 /** Mocked live mode: the real page and parser, with a hand-driven /api/runs stream. */
@@ -85,13 +86,44 @@ const runDone = {
   },
 };
 
+const NOTICE =
+  "Your citing sentences are sent to Google’s Gemini (free tier), which may use them to improve its products. Use non-confidential drafts.";
+
 test("nothing can run until the Gemini notice is accepted", async ({ page }) => {
   await openReview(page);
-  await expect(page.getByText("where Google may use them to improve")).toBeVisible();
+  await expect(page.getByText(NOTICE)).toBeVisible();
+  await expect(page.getByLabel("I understand, and my draft is not confidential")).not.toBeChecked();
   await expect(page.getByRole("button", { name: "Check 3 citations" })).toBeDisabled();
   expect(await runs(page)).toEqual([]);
   await page.getByLabel("I understand, and my draft is not confidential").check();
   await expect(page.getByRole("button", { name: "Check 3 citations" })).toBeEnabled();
+  await page.getByLabel("I understand, and my draft is not confidential").uncheck();
+  await expect(page.getByRole("button", { name: "Check 3 citations" })).toBeDisabled();
+});
+
+test("the notice is one line, and Read more opens and closes with the keyboard", async ({ page }) => {
+  await page.goto("/check");
+  await expect(page.getByText(NOTICE)).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const more = page.getByTestId("ai-notice-more");
+  const claim = more.getByText(PRIVACY_CLAIM, { exact: true });
+  await expect(claim).toBeHidden();
+
+  await page.getByRole("button", { name: "Check", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(more.locator("summary")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(claim).toBeVisible();
+  for (const text of [
+    "We send Gemini your citing sentences, and any reference entries our own code cannot read. The rest of your draft is not sent to Gemini.",
+    "Google’s terms say human reviewers may read what is sent to the free tier.",
+    "Reference details are looked up in OpenAlex, Crossref and arXiv.",
+  ]) {
+    await expect(more.getByText(text, { exact: true })).toBeVisible();
+  }
+  await expect(more).not.toContainText("—");
+  await page.keyboard.press("Space");
+  await expect(claim).toBeHidden();
 });
 
 test("live run streams cards, groups references, names the judge and stores nothing", async ({ page }) => {

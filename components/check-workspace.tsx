@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Download, Pencil, Trash2 } from "lucide-react";
-import { AiNotice } from "@/components/ai-notice";
+import { AI_NOTICE_ID, AiNotice } from "@/components/ai-notice";
 import type { CheckActions } from "@/components/check-card";
 import { CheckList } from "@/components/check-list";
 import { LivePausedCard } from "@/components/live-paused-card";
-import { PrivacyClaim } from "@/components/privacy-claim";
 import { ReferenceEditor } from "@/components/reference-editor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -546,6 +545,28 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
           ? "Checking citations"
           : "Results";
 
+  const reviewActions = (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button
+        type="button"
+        size="lg"
+        disabled={plannedChecks === 0 || (!sample && !state.noticeAccepted)}
+        aria-describedby={sample ? undefined : AI_NOTICE_ID}
+        onClick={startRun}
+      >
+        Check {plannedChecks} {plannedChecks === 1 ? "citation" : "citations"}
+      </Button>
+      <Button
+        type="button"
+        variant="ghost"
+        onClick={() => setState((previous) => ({ ...previous, step: "input", inputError: null, inputNotice: null }))}
+      >
+        <ArrowLeft aria-hidden="true" />
+        Back to edit
+      </Button>
+    </div>
+  );
+
   return (
     <main id="main-content" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
       <div className="space-y-6">
@@ -614,28 +635,34 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
             <AiNotice
               accepted={state.noticeAccepted}
               onChange={(noticeAccepted) => setState((previous) => ({ ...previous, noticeAccepted }))}
-            />
-
-            {isExample ? (
-              <div className="flex flex-wrap items-center gap-3">
+            >
+              {isExample ? (
                 <Button
                   type="button"
                   size="lg"
                   disabled={state.parsing || !state.noticeAccepted}
                   focusableWhenDisabled
-                  aria-describedby="check-example-hint"
+                  aria-describedby={`${AI_NOTICE_ID} check-example-hint`}
                   onClick={() => void checkExample()}
                 >
                   {state.parsing ? "Reading…" : "Check"}
                 </Button>
-                <p id="check-example-hint" className="text-sm text-muted-foreground">
-                  {state.noticeAccepted ? "Runs the example live." : "Tick the box first. Then this runs the example live."}
-                </p>
-              </div>
-            ) : (
-              <Button type="button" size="lg" disabled={state.parsing} onClick={() => void handleReadReferences()}>
-                {state.parsing ? "Reading…" : "Read my references"}
-              </Button>
+              ) : (
+                <Button
+                  type="button"
+                  size="lg"
+                  disabled={state.parsing}
+                  aria-describedby={AI_NOTICE_ID}
+                  onClick={() => void handleReadReferences()}
+                >
+                  {state.parsing ? "Reading…" : "Read my references"}
+                </Button>
+              )}
+            </AiNotice>
+            {isExample && (
+              <p id="check-example-hint" className="text-sm text-muted-foreground">
+                {state.noticeAccepted ? "Check runs the example live." : "Tick the box first. Then Check runs the example live."}
+              </p>
             )}
 
             <div className="space-y-3 border-t border-border pt-5">
@@ -653,13 +680,6 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 ))}
               </div>
             </div>
-
-            <section aria-labelledby="privacy-heading" className="space-y-2 text-sm text-muted-foreground">
-              <h2 id="privacy-heading" className="text-base font-semibold text-foreground">
-                Privacy
-              </h2>
-              <PrivacyClaim />
-            </section>
           </div>
         )}
 
@@ -813,33 +833,16 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               )}
             </section>
 
-            {!sample && (
+            {sample ? (
+              reviewActions
+            ) : (
               <AiNotice
                 accepted={state.noticeAccepted}
                 onChange={(noticeAccepted) => setState((previous) => ({ ...previous, noticeAccepted }))}
-              />
+              >
+                {reviewActions}
+              </AiNotice>
             )}
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Button
-                type="button"
-                size="lg"
-                disabled={plannedChecks === 0 || (!sample && !state.noticeAccepted)}
-                onClick={startRun}
-              >
-                Check {plannedChecks} {plannedChecks === 1 ? "citation" : "citations"}
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() =>
-                  setState((previous) => ({ ...previous, step: "input", inputError: null, inputNotice: null }))
-                }
-              >
-                <ArrowLeft aria-hidden="true" />
-                Back to edit
-              </Button>
-            </div>
             {plannedChecks === 0 && (
               <p className="text-sm text-muted-foreground">
                 No citation in the text matches a reference, so there is nothing to check.

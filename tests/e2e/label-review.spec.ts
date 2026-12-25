@@ -16,6 +16,7 @@ for (const path of ["/proof", "/about"]) {
 for (const path of ["/proof", "/about", "/check"]) {
   test(`${path} states exactly what privacy covers`, async ({ page }) => {
     await page.goto(path);
+    if (path === "/check") await page.getByText("Read more", { exact: true }).click();
     await expect(
       page.getByText(
         "CiteSure does not store your draft. It is held in memory while the check runs. Not covered: Google may use citing sentences sent to the Gemini free tier; Vercel keeps standard request logs (URL, status) that do not contain your draft.",

@@ -24,6 +24,14 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
   ["about", async (page) => void (await page.goto("/about"))],
   ["check input with the example", async (page) => void (await page.goto("/check"))],
   [
+    "check input with Read more open",
+    async (page) => {
+      await page.goto("/check");
+      await page.getByText("Read more", { exact: true }).click();
+      await expect(page.getByTestId("privacy-claim")).toBeVisible();
+    },
+  ],
+  [
     "check input with an error",
     async (page) => {
       await page.goto("/check");
