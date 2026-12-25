@@ -15,7 +15,7 @@ CiteSure was built with Claude Code, an AI coding assistant. It wrote most of th
 | Checking that each quote is in the abstract | Code |
 | Deciding what needs attention | Code, by fixed rules |
 
-Code does all the verification. Gemini's verdict is never shown as supported, partly supported or contradicted unless code finds a fitting quote in the abstract. That shows the quote is real, not that Gemini understood it correctly.
+Gemini judges support, and code checks everything around that verdict. It is never shown as supported, partly supported or contradicted unless code finds a fitting quote in the abstract. That shows the quote is real, not that Gemini understood it correctly.
 
 In our saved runs, `gemini-3.5-flash-lite` answered every claim.
 

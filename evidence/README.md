@@ -19,12 +19,12 @@ Commit is the one recorded in the file. The files do not record whether there we
 
 ## What each file does NOT show
 
-- **`resolve-bench.json`**: how CiteSure does on student drafts or outside machine learning. The genuine references come from one NeurIPS 2025 paper and the fabricated ones from one published table. The test split is not untouched: code, scoring and one label changed after its results were seen (listed in the main README under Limits). Database replies also change over time.
-- **`judge-bench.json`**: how the judge does with full papers, since every case uses an abstract. The claims and labels were written by an AI assistant. It is one run, and the model can answer differently next time. The model's quotes were not saved, only how many it gave and how many were dropped, so the quote checks cannot be repeated from this file. An earlier run the same day was replaced and not kept.
-- **`run-time.json`**: the time a visitor would wait. It was measured on one computer and leaves out internet time between browser and server.
-- **`parse-accuracy.json`**: accuracy on real papers. The drafts are small and were written for this test, and it stores a count per draft.
-- **`parse-spot-check.json`**: accuracy. It stores what the parser read from three real papers. The first paper lists more references than the limit of 60, so the rest were not read.
-- **`spike-s2-snippets.json`**: whether Semantic Scholar snippets would help. Without a key we shared a public request limit, and every request was refused (HTTP 429).
+- **`resolve-bench.json`** does not show how CiteSure does on student drafts or outside machine learning. The genuine references come from one NeurIPS 2025 paper and the fabricated ones from one published table. The test split is not untouched: code, scoring and one label changed after its results were seen (listed in the main README under Limits). Database replies also change over time.
+- **`judge-bench.json`** does not show how the judge does with full papers, since every case uses an abstract. The claims and labels were written by an AI assistant. It is one run, and the model can answer differently next time. The model's quotes were not saved, only how many it gave and how many were dropped, so the quote checks cannot be repeated from this file. An earlier run the same day was replaced and not kept.
+- **`run-time.json`** does not show the time a visitor would wait. It was measured on one computer and leaves out internet time between browser and server.
+- **`parse-accuracy.json`** does not show accuracy on real papers. The drafts are small and were written for this test, and it stores a count per draft.
+- **`parse-spot-check.json`** does not show accuracy. For three real papers it stores how many references the parser read and the first ten of them. The first paper lists more references than the limit of 60, so the rest were not read.
+- **`spike-s2-snippets.json`** does not show whether Semantic Scholar snippets would help. Without a key we shared a public request limit, and every request was refused (HTTP 429).
 
 ## Check the files
 
@@ -36,7 +36,7 @@ Commit is the one recorded in the file. The files do not record whether there we
 
 - **Genuine flagged by mistake**: a genuine reference reported as not found, or as having wrong details. A failed lookup or an ambiguous match is not counted here.
 - **Fabricated flagged**: a fabricated reference reported as not found, or as having wrong details. A failed lookup does not count as flagged.
-- **Altered flagged**: a real reference with a planted mistake, flagged for any reason. The file also counts how many were flagged for the right reason.
+- **Altered flagged**: a real reference with a planted mistake, flagged for any reason. **For the right reason** means the paper was found and every planted mistake was named.
 - A split is invalid when `OPENALEX_API_KEY` is missing or more than 20% of the requests to OpenAlex and Crossref failed. Semantic Scholar and the arXiv API are optional and do not count.
 
 **Judging support (`judge-bench`)**

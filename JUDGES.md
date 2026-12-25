@@ -40,4 +40,4 @@ It needs no keys. It checks that the saved result files have not changed, recomp
 
 - The judge reads abstracts, not full papers, so "not mentioned in the abstract" is a common answer.
 - GPTZero Citation Check and scite also assess support. We don't claim to be the only one.
-- The README lists [every known limit](README.md#limits-and-safety), including a fabricated reference we missed.
+- The README lists [the main known limits](README.md#limits-and-safety), including a fabricated reference we missed.
