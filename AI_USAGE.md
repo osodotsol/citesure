@@ -2,7 +2,7 @@
 
 ## Building CiteSure
 
-CiteSure was built with Claude Code, an AI coding assistant. It wrote most of the code, tests and documents, working from Samuel's plan and instructions. Samuel made the product decisions, ran the benchmarks that need keys, and reviewed 20 of the 34 judge labels. Commits written with Claude Code carry a `Co-Authored-By` line, and we keep it.
+CiteSure was built with Claude Code, an AI coding assistant. It wrote most of the code, tests and documents, working from Samuel's plan and instructions. Samuel made the product decisions, ran the benchmarks that need keys, and reviewed 20 of the 34 judge labels. Commits up to 25 December 2026 carry a `Co-Authored-By` line; later ones don't.
 
 This documentation, its screenshots and the scripts behind `npm run verify` and `npm run proof` were made the same way, on 25 December 2026.
 

@@ -52,7 +52,7 @@ Subagents (`.claude/agents/`): `plan-reviewer`, `security-reviewer` (read-only).
 11. Numbers in README.md come only from `npm run stats`. Edit `README.template.md`, never `README.md`.
 12. Commit `evidence/PROTOCOL-<name>.txt` (the pass rules) BEFORE any final benchmark run. Never change the rules after seeing the results.
 13. Every milestone report confirms that `evidence/` and the docs are up to date.
-14. Never remove AI attribution (`Co-Authored-By`) from commits or docs.
+14. Do not add `Co-Authored-By` lines to new commits. Never remove or rewrite existing ones.
 15. Never claim CiteSure is the only tool that checks claim support (GPTZero and scite also do).
 
 ## Commands
