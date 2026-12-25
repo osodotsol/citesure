@@ -82,7 +82,7 @@ const runDone = {
   },
 };
 
-const NOTICE = "Your citing sentences go to Google Gemini (free tier), which may use them. Don’t paste confidential work.";
+const NOTICE = "Because we use Gemini’s free tier, Google may use your citation sentences. Don’t paste confidential work.";
 
 test("nothing can run until the Gemini notice is accepted", async ({ page }) => {
   const reads: string[] = [];
@@ -133,7 +133,7 @@ test("Read more is closed at first, opens and closes with the keyboard, and has 
   await expect(more.locator("summary")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(lines).toHaveText([
-    "We send Gemini only the sentences with citations, and references our code can’t read, not your whole draft.",
+    "Gemini only gets the sentences that have citations, plus any reference our code can’t read, never your whole draft.",
     "Reference titles, DOIs and arXiv numbers are searched in paper databases.",
     "We don’t store your draft. Details on How it works.",
   ]);

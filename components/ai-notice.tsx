@@ -20,7 +20,7 @@ export function AiNotice({
   return (
     <div className="space-y-3 text-sm">
       <p id={AI_NOTICE_ID}>
-        Your citing sentences go to Google Gemini (free tier), which may use them. Don’t paste confidential work.
+        Because we use Gemini’s free tier, Google may use your citation sentences. Don’t paste confidential work.
       </p>
       <details className="group" data-testid="ai-notice-more">
         <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-sm font-medium link-slide link-rest [&::-webkit-details-marker]:hidden">
@@ -28,7 +28,7 @@ export function AiNotice({
           <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
         <div className="mt-2 space-y-1 text-muted-foreground">
-          <p>We send Gemini only the sentences with citations, and references our code can’t read, not your whole draft.</p>
+          <p>Gemini only gets the sentences that have citations, plus any reference our code can’t read, never your whole draft.</p>
           <p>Reference titles, DOIs and arXiv numbers are searched in paper databases.</p>
           <p>
             We don’t store your draft. Details on{" "}
