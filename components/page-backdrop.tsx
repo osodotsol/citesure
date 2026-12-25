@@ -45,10 +45,5 @@ export function PageBackdrop() {
     };
   }, []);
 
-  return (
-    <>
-      <div aria-hidden="true" data-page-backdrop data-testid="dot-grid" className={styles.grid} />
-      <div ref={ref} aria-hidden="true" data-testid="spotlight" className={styles.spotlight} />
-    </>
-  );
+  return <div ref={ref} aria-hidden="true" data-page-backdrop data-testid="spotlight" className={styles.spotlight} />;
 }

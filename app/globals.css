@@ -79,10 +79,9 @@
   --fine-border: #2e8b4e;
   --couldnt: #5c6066;
   --couldnt-border: #80868d;
-  /* Landing page backdrop: resting dots, and the glow and dots near the pointer. */
-  --dot: #dadde1;
-  --glow: #d3f1dd;
-  --glow-dot: #bdebcc;
+  /* Landing page: the glow and dots around the pointer. */
+  --glow: #ecf8f0;
+  --glow-dot: #c4e8d0;
   --radius: 0.5rem;
 }
 

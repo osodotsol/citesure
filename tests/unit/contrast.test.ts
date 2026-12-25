@@ -27,7 +27,7 @@ describe("WCAG 2.2 AA contrast", () => {
     for (const surface of SURFACES) expect(contrast(tokens[name], tokens[surface]), surface).toBeGreaterThanOrEqual(4.5);
   });
   it.each(["foreground", "muted-foreground", "primary", "attention", "fine"])("%s text reaches 4.5:1 on the landing backdrop", (name) => {
-    for (const surface of ["dot", "glow", "glow-dot"]) expect(contrast(tokens[name], tokens[surface]), surface).toBeGreaterThanOrEqual(4.5);
+    for (const surface of ["glow", "glow-dot"]) expect(contrast(tokens[name], tokens[surface]), surface).toBeGreaterThanOrEqual(4.5);
   });
   it.each([
     ["primary-foreground", "primary"],
@@ -56,7 +56,6 @@ describe("one light theme", () => {
       "linear-gradient(currentColor,",
       "linear-gradient(var(--rest),",
       "radial-gradient(circle 180px at var(--spot-x,",
-      "radial-gradient(circle,",
       "radial-gradient(circle,",
     ]);
     expect(tokens.background).toBe("#ffffff");

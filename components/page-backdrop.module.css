@@ -1,31 +1,23 @@
 /*
- * A dot grid behind the whole page, and a green glow that follows the pointer.
- * Both are fixed to the window, so the glow stays under the pointer while the page
- * scrolls. Text sits straight on top, so tests/unit/contrast.test.ts checks every
- * text colour against each of these colours.
+ * The page is plain until the pointer moves: then a light patch of dots and a
+ * mild green glow show around it, in every section. It is fixed to the window, so it
+ * stays under the pointer while the page scrolls. Text sits straight on top, so
+ * tests/unit/contrast.test.ts checks every text colour against both colours.
  */
-.grid,
 .spotlight {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-size: 24px 24px;
-}
-.grid { background-image: radial-gradient(circle, var(--dot) 1.5px, transparent 2px); }
-.spotlight {
   background-color: var(--glow);
-  background-image: radial-gradient(circle, var(--glow-dot) 2px, transparent 2.5px);
+  background-image: radial-gradient(circle, var(--glow-dot) 1.25px, transparent 1.75px);
+  background-size: 24px 24px;
   opacity: 0;
-  transition: opacity 200ms ease;
-  mask-image: radial-gradient(circle 180px at var(--spot-x, 50%) var(--spot-y, 50%), #000 25%, transparent);
+  transition: opacity 300ms ease;
+  mask-image: radial-gradient(circle 180px at var(--spot-x, 50%) var(--spot-y, 50%), #000 20%, transparent);
 }
 .spotlight[data-active="true"] { opacity: 1; }
 
-@media (prefers-reduced-motion: reduce), (hover: none) {
-  .spotlight { display: none; }
-}
-@media print {
-  .grid,
+@media (prefers-reduced-motion: reduce), (hover: none), print {
   .spotlight { display: none; }
 }

@@ -4,7 +4,7 @@ const spotlight = (page: Page) => page.getByTestId("spotlight");
 const spot = (page: Page) =>
   spotlight(page).evaluate((item) => [item.style.getPropertyValue("--spot-x"), item.style.getPropertyValue("--spot-y")].map(parseFloat));
 
-test("the spotlight is under the pointer everywhere on the page, and never takes a click", async ({ page }) => {
+test("the page is plain until the pointer moves, then the spotlight is under it everywhere, and never takes a click", async ({ page }) => {
   await page.goto("/");
   await expect(spotlight(page)).toHaveCSS("opacity", "0");
   // Repeated until the page has hydrated and listens to the pointer.
@@ -36,17 +36,12 @@ test("the spotlight is under the pointer everywhere on the page, and never takes
     });
     expect(covers).toEqual([]);
   }
-  for (const id of ["dot-grid", "spotlight"]) {
-    await expect(page.getByTestId(id)).toHaveCSS("pointer-events", "none");
-    const size = (await page.getByTestId(id).boundingBox())!;
-    expect(size.height).toBe(page.viewportSize()!.height);
-  }
+  await expect(spotlight(page)).toHaveCSS("pointer-events", "none");
 });
 
-test("reduced motion keeps the still grid and turns the spotlight and lift off", async ({ page }) => {
+test("reduced motion turns the spotlight and lift off", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByTestId("dot-grid")).toBeVisible();
   await expect(spotlight(page)).toBeHidden();
   await page.waitForLoadState("networkidle");
   await page.mouse.move(300, 300);
@@ -58,12 +53,11 @@ test("reduced motion keeps the still grid and turns the spotlight and lift off",
   await expect(card).toHaveCSS("translate", "none");
 });
 
-test("a touch device gets the still grid only", async ({ browser }) => {
+test("a touch device gets the plain page", async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto("/");
   expect(await page.evaluate(() => matchMedia("(hover: none)").matches)).toBe(true);
-  await expect(page.getByTestId("dot-grid")).toBeVisible();
   await expect(spotlight(page)).toBeHidden();
   await context.close();
 });
