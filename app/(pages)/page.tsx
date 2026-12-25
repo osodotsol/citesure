@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CheckCard } from "@/components/check-card";
+import { RESULT_QUESTIONS } from "@/components/result-questions";
 import { buttonVariants } from "@/components/ui/button";
 import { ProofStrip } from "@/components/proof-strip";
 import { Chip } from "@/components/ui/chip";
@@ -73,19 +74,19 @@ export default function Home() {
           </p>
           <dl className="mt-8 grid gap-6 sm:grid-cols-3">
             <div className="border-t border-border pt-4">
-              <dt className="font-serif text-xl font-semibold">Paper found?</dt>
+              <dt className="font-serif text-xl font-semibold">{RESULT_QUESTIONS.found}</dt>
               <dd className="mt-1 text-sm text-muted-foreground">
-                Does a matching published work exist in the databases we search?
+                Does a matching published work exist in the databases we search? Not found does not mean fake.
               </dd>
             </div>
             <div className="border-t border-border pt-4">
-              <dt className="font-serif text-xl font-semibold">Details match?</dt>
+              <dt className="font-serif text-xl font-semibold">{RESULT_QUESTIONS.details}</dt>
               <dd className="mt-1 text-sm text-muted-foreground">
                 Do the title, authors, year and venue describe the record we found?
               </dd>
             </div>
             <div className="border-t border-border pt-4">
-              <dt className="font-serif text-xl font-semibold">Supported by the text we could read?</dt>
+              <dt className="font-serif text-xl font-semibold">{RESULT_QUESTIONS.support}</dt>
               <dd className="mt-1 text-sm text-muted-foreground">
                 Does the abstract or open-access snippet back the sentence that cites it?
               </dd>

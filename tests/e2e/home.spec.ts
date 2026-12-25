@@ -13,7 +13,9 @@ test("landing shows the headline, actions and a labelled sample card", async ({ 
   await expect(page.getByRole("link", { name: "Check my citations" })).toBeVisible();
   await expect(page.getByRole("link", { name: "See a sample report" })).toBeVisible();
   await expect(page.getByText(/^(Sample \(|Demo draft \()/u).first()).toBeVisible();
-  await expect(page.getByText("Paper found?").first()).toBeVisible();
+  for (const question of ["Is the paper real?", "Is it cited correctly?", "Does the source back your claim?"]) {
+    await expect(page.getByRole("term").filter({ hasText: question }).first()).toBeVisible();
+  }
   await expect(
     page.getByText("Checks abstracts and open-access snippets, not paywalled full text. Never judges honesty."),
   ).toBeVisible();

@@ -9,6 +9,7 @@ import { CheckList } from "@/components/check-list";
 import { LivePausedCard } from "@/components/live-paused-card";
 import { PrivacyClaim } from "@/components/privacy-claim";
 import { ReferenceEditor } from "@/components/reference-editor";
+import { RESULT_FILTERS } from "@/components/result-questions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
@@ -16,7 +17,6 @@ import { ParseResultSchema, type Attention, type Check, type ParseResult, type R
 import {
   ATTENTION_META,
   MAX_DRAFT_CHARS,
-  RESULT_TYPE_OPTIONS,
   attentionLabel,
   countAttention,
   countRetryable,
@@ -983,7 +983,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                   onChange={(event) => setResultFilter(event.target.value as ResultTypeFilter)}
                   className={cn(inputClass, "w-auto min-w-52")}
                 >
-                  {RESULT_TYPE_OPTIONS.map((option) => (
+                  {RESULT_FILTERS.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}
                     </option>

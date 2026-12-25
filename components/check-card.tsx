@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { AttentionChip } from "@/components/attention-chip";
 import { ReferenceEditor } from "@/components/reference-editor";
+import { RESULT_QUESTIONS } from "@/components/result-questions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type {
@@ -283,10 +284,10 @@ export function CheckCard({
         </div>
 
         <dl className="divide-y divide-border rounded-lg border border-border">
-          <ResultRow label="Found" value={found.value} detail={found.detail} />
-          <ResultRow label="Details" value={details.value} detail={details.detail} />
+          <ResultRow label={RESULT_QUESTIONS.found} value={found.value} detail={found.detail} />
+          <ResultRow label={RESULT_QUESTIONS.details} value={details.value} detail={details.detail} />
           <ResultRow
-            label="Supported"
+            label={RESULT_QUESTIONS.support}
             value={support.value}
             detail={support.detail}
             readByAi={Boolean(check.support.model)}
@@ -492,7 +493,7 @@ function ResultRow({
 }) {
   return (
     <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:gap-4">
-      <dt className="w-24 shrink-0 text-sm font-medium text-foreground">{label}</dt>
+      <dt className="shrink-0 sm:w-40 text-sm font-medium text-foreground">{label}</dt>
       <dd className="min-w-0 space-y-1 text-sm">
         <p className="flex flex-wrap items-center gap-2">
           <span>{value}</span>

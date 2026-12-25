@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LabelReviewNote } from "@/components/label-review-note";
+import { RESULT_QUESTIONS } from "@/components/result-questions";
 import { PrivacyClaim } from "@/components/privacy-claim";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -50,20 +51,21 @@ export default function AboutPage() {
           </h2>
           <dl className="space-y-3">
             <div className="border-t border-border pt-3">
-              <dt className="font-medium">Paper found?</dt>
+              <dt className="font-medium">{RESULT_QUESTIONS.found}</dt>
               <dd className="text-sm text-muted-foreground">
                 Does a matching published work exist? The answer can be yes, no, two possible matches, a
-                failed lookup, or not checked.
+                failed lookup, or not checked. A “no” means that no database we searched has it. It does not
+                mean the paper is fake.
               </dd>
             </div>
             <div className="border-t border-border pt-3">
-              <dt className="font-medium">Details match?</dt>
+              <dt className="font-medium">{RESULT_QUESTIONS.details}</dt>
               <dd className="text-sm text-muted-foreground">
                 Do the title, authors, year and venue in the reference describe the record found?
               </dd>
             </div>
             <div className="border-t border-border pt-3">
-              <dt className="font-medium">Supported?</dt>
+              <dt className="font-medium">{RESULT_QUESTIONS.support}</dt>
               <dd className="text-sm text-muted-foreground">
                 Does the abstract or open-access snippet back the claim? The answer always says what text
                 was available, and what was not checked.

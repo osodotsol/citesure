@@ -43,6 +43,15 @@ test("fixture sample → results", async ({ page }) => {
   await expect(f10.getByText("Found, but no readable text is available.").first()).toBeVisible();
   await expect(f10.getByRole("button", { name: "Retry", exact: true })).toHaveCount(0);
 
+  // The three results carry the same names on the card, in the filter and on About.
+  const questions = ["Is the paper real?", "Is it cited correctly?", "Does the source back your claim?"];
+  await expect(f10.locator("dl").last().getByRole("term")).toHaveText(questions);
+  const filter = page.getByLabel("Result type");
+  await expect(filter.locator("option")).toContainText([questions[0], questions[1]]);
+  await filter.selectOption({ label: "Is the paper real? Not found" });
+  await expect(page.getByTestId("results-list").locator('[data-testid^="check-card-"]')).toHaveCount(1);
+  await filter.selectOption("all");
+
   // Evidence panel expands on a card that has a passage.
   const supported = page.getByTestId("check-card-chk_1");
   await supported.locator("summary").click();
