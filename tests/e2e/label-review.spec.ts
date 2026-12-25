@@ -1,63 +1,71 @@
 import { expect, test } from "@playwright/test";
+import { finalMisses } from "../../components/proof-misses";
 import { readStats } from "../../scripts/lib/stats";
 
-for (const path of ["/proof", "/about"]) {
-  test(`${path} shows the author's label review with its counts`, async ({ page }) => {
-    await page.goto(path);
-    await expect(
-      page.getByText(
-        "20 cases reviewed by the author (19 agreed, 1 disagreed). Separately, an AI second review agreed with all 20. Not independent third-party verification.",
-      ),
-    ).toBeVisible();
-  });
+test("/proof shows the author's label review with its counts", async ({ page }) => {
+  await page.goto("/proof");
+  await expect(
+    page.getByText(
+      "20 cases reviewed by the author (19 agreed, 1 disagreed). Separately, an AI second review agreed with all 20. Not independent third-party verification.",
+    ),
+  ).toBeVisible();
+});
 
-}
+test("/how-it-works states exactly what privacy covers, and /proof links to it", async ({ page }) => {
+  await page.goto("/proof");
+  await page.getByRole("link", { name: "How we handle your draft" }).click();
+  await expect(page).toHaveURL(/\/how-it-works#privacy$/u);
+  await expect(
+    page.getByText(
+      "CiteSure does not store your draft. It is held in memory while the check runs. Not covered: Google may use citing sentences sent to the Gemini free tier; Vercel keeps standard request logs (URL, status) that do not contain your draft.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  for (const line of [
+    "To Google Gemini: sentences with citations, and a reference only if our code can’t read it. Google may use them.",
+    "To paper databases: reference titles, DOIs and arXiv numbers, as search terms.",
+    "We ask first: Check stays off until you agree.",
+  ]) {
+    await expect(page.getByText(line, { exact: true })).toBeVisible();
+  }
+});
 
-for (const path of ["/proof", "/about", "/check"]) {
-  test(`${path} states exactly what privacy covers`, async ({ page }) => {
-    await page.goto(path);
-    if (path === "/check") await page.getByText("Read more", { exact: true }).click();
-    await expect(
-      page.getByText(
-        "CiteSure does not store your draft. It is held in memory while the check runs. Not covered: Google may use citing sentences sent to the Gemini free tier; Vercel keeps standard request logs (URL, status) that do not contain your draft.",
-        { exact: true },
-      ),
-    ).toBeVisible();
-    await expect(page.getByText("Titles from your reference list are sent to paper databases")).toBeVisible();
-  });
-}
-
-test("/proof shows every number that npm run stats gives, its misses and its limits", async ({ page }) => {
+test("/proof shows the final run's misses and tables, and no working run", async ({ page }) => {
   const stats = readStats(process.cwd());
   await page.goto("/proof");
-  if (!stats.finalDone) await expect(page.getByTestId("final-not-run")).toHaveText("Final benchmark: not yet run.");
-  for (const [name, table] of [
-    ...(stats.finalDone ? [["Final runs, dev and test cases", stats.final] as const] : []),
-    ["Working runs, dev and test cases", stats.working],
-    ["Working runs without dev and test cases", stats.whole],
-  ] as const) {
+  const misses = finalMisses(process.cwd());
+  await expect(page.getByTestId("misses").getByRole("listitem")).toHaveCount(misses.length);
+  for (const { id, sentence } of misses) await expect(page.getByRole("listitem").filter({ hasText: id })).toContainText(sentence);
+  const limits = page.getByRole("region", { name: "Limits" }).getByRole("listitem");
+  expect(await limits.count()).toBeLessThanOrEqual(7);
+
+  const all = page.getByTestId("all-numbers");
+  await expect(all.getByRole("table")).toHaveCount(0);
+  await all.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  for (const [name, table] of [["Final run", stats.final], ["Other measurements", stats.whole]] as const) {
     const rows = page.getByRole("region", { name, exact: true }).locator("tbody tr");
     await expect(rows).toHaveCount(table.rows.length);
-    expect(await rows.evaluateAll((all) => all.map((row) => [...row.querySelectorAll("th,td")].slice(0, -1).map((cell) => cell.textContent)))).toEqual(
+    expect(await rows.evaluateAll((items) => items.map((row) => [...row.querySelectorAll("th,td")].map((cell) => cell.textContent)))).toEqual(
       table.rows.map((row) => [row.claim, ...row.values]),
     );
   }
-  for (const { file, tables } of stats.judge) {
-    await expect(page.getByText(`${file}, judged by ${tables[0].models.join(", ")}`)).toBeVisible();
-    for (const { split, labels, correctPerLabel } of tables) {
-      const table = page.getByRole("table", { name: `${file.includes("/runs/") ? "Final" : "Working"} run: ${split} cases, ${labels} labels`, exact: true });
-      const correct = await table.locator("tbody tr td:last-child").first().allTextContents();
-      expect(correct).toEqual([Object.values(correctPerLabel)[0]]);
-    }
+  const { tables } = stats.judge.find(({ file }) => file.startsWith("evidence/runs/"))!;
+  await expect(all.getByRole("table")).toHaveCount(2 + tables.length);
+  for (const { split, labels, correctPerLabel } of tables) {
+    const table = page.getByRole("table", { name: `Final run: ${split} cases, ${labels} labels`, exact: true });
+    expect(await table.locator("tbody tr td:last-child").allTextContents()).toEqual(Object.values(correctPerLabel));
   }
-  for (const { id } of stats.misses) await expect(page.getByText(id).first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "What these numbers do not show" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Known limits" })).toBeVisible();
+  const files = await all.getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(new Set(files).size).toBe(files.length);
+  expect(files.join()).not.toMatch(/evidence\/(?:judge|resolve)-bench/u);
+  await expect(page.getByText(/working run/iu)).toHaveCount(0);
 });
 
 test("/proof fits a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("/proof");
+  await page.getByText("Show all numbers").click();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
@@ -65,6 +73,7 @@ test("/proof fits a phone", async ({ page }) => {
 test("/proof shows the judge tables whole on a desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 900 });
   await page.goto("/proof");
+  await page.getByText("Show all numbers").click();
   const tables = page.getByRole("region", { name: /^Table: / });
   await expect(tables.first()).toBeVisible();
   for (const hidden of await tables.evaluateAll((all) => all.map((box) => box.scrollWidth - box.clientWidth))) {

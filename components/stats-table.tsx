@@ -1,17 +1,16 @@
-import path from "node:path";
+import type { ReactNode } from "react";
 import type { StatsTable as Stats } from "@/scripts/lib/stats";
 
-const REPO = "https://github.com/osodotsol/citesure/blob/main/";
-
-export function StatsTable({ caption, table }: { caption: string; table: Stats }) {
+/** `label` names the scrolling region; `caption` is shown and holds the links to the files. */
+export function StatsTable({ label, caption, table }: { label: string; caption: ReactNode; table: Stats }) {
   return (
     // Focusable, so a keyboard can scroll it on a narrow screen.
-    <div className="overflow-x-auto rounded-xl border border-border bg-card" tabIndex={0} role="region" aria-label={caption}>
-      <table className="w-full min-w-xl text-left text-sm">
-        <caption className="sr-only">{caption}</caption>
+    <div className="overflow-x-auto rounded-lg border border-border bg-card" tabIndex={0} role="region" aria-label={label}>
+      <table className="w-full text-left text-sm">
+        <caption className="px-4 pt-3 pb-1 text-left text-sm text-muted-foreground">{caption}</caption>
         <thead>
           <tr className="border-b border-border">
-            {[...table.head, "File"].map((head) => (
+            {table.head.map((head) => (
               <th key={head} scope="col" className="px-4 py-2 font-medium">
                 {head}
               </th>
@@ -20,7 +19,7 @@ export function StatsTable({ caption, table }: { caption: string; table: Stats }
         </thead>
         <tbody>
           {table.rows.map((row) => (
-            <tr key={`${row.file}-${row.claim}`} className="border-b border-border last:border-0">
+            <tr key={row.claim} className="border-b border-border last:border-0">
               <th scope="row" className="px-4 py-2 font-normal">
                 {row.claim}
               </th>
@@ -29,11 +28,6 @@ export function StatsTable({ caption, table }: { caption: string; table: Stats }
                   {value}
                 </td>
               ))}
-              <td className="px-4 py-2 whitespace-nowrap text-muted-foreground">
-                <a href={`${REPO}${row.file}`} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-                  {path.posix.basename(row.file)}
-                </a>
-              </td>
             </tr>
           ))}
         </tbody>

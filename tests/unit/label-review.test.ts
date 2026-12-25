@@ -87,8 +87,8 @@ describe("review wording", () => {
     "README.md",
     "docs/LABEL-REVIEW.md",
     "app/(pages)/proof/page.tsx",
-    "app/(pages)/about/page.tsx",
-    "components/label-review-note.tsx",
+    "app/(pages)/how-it-works/page.tsx",
+    "components/proof-misses.ts",
     "bench/scripts/judge-bench.ts",
     "bench/scripts/lib/judge-metrics.ts",
   ])("%s uses counts that match the ticks, and never says verified or independent", (file) => {
