@@ -1,5 +1,6 @@
 import { sleep } from "@/lib/abort";
-import { MAX_CHECKS_PER_RUN, type RunCheck, type RunRequest } from "@/lib/model";
+import { CITATIONS_PER_RUN } from "@/lib/limits";
+import type { RunCheck, RunRequest } from "@/lib/model";
 import { readEvents } from "@/lib/run/ndjson";
 import type { LiveRunAction } from "./live-run";
 
@@ -14,7 +15,7 @@ export type RunClientOptions = {
   reconnectDelayMs?: number;
 };
 
-type Ending = { kind: "done" } | { kind: "paused" } | { kind: "dropped" } | { kind: "failed"; message: string };
+type Ending = { kind: "done" } | { kind: "paused" } | { kind: "dropped" } | { kind: "failed"; message: string; limited?: boolean };
 
 const SERVER_ERROR = "Something broke on our side; results so far are kept.";
 
@@ -35,6 +36,7 @@ export async function runLiveChecks(options: RunClientOptions): Promise<void> {
   let remaining = options.items;
   let reconnected = false;
   let error: string | undefined;
+  let limited = false;
 
   async function streamOnce(batch: RunCheck[]): Promise<Ending> {
     let response: Response;
@@ -49,7 +51,7 @@ export async function runLiveChecks(options: RunClientOptions): Promise<void> {
       return { kind: "dropped" };
     }
     if (!response.ok || !response.body) {
-      return { kind: "failed", message: await errorMessage(response) };
+      return { kind: "failed", message: await errorMessage(response), limited: response.status === 429 };
     }
     try {
       for await (const event of readEvents(response.body)) {
@@ -70,10 +72,11 @@ export async function runLiveChecks(options: RunClientOptions): Promise<void> {
 
   while (remaining.length > 0 && !signal.aborted) {
     const before = remaining.length;
-    const ending = await streamOnce(remaining.slice(0, MAX_CHECKS_PER_RUN));
+    const ending = await streamOnce(remaining.slice(0, CITATIONS_PER_RUN));
     if (signal.aborted) break;
     if (ending.kind === "failed") {
       error = ending.message;
+      limited = ending.limited ?? false;
       break;
     }
     if (ending.kind === "dropped") {
@@ -91,5 +94,5 @@ export async function runLiveChecks(options: RunClientOptions): Promise<void> {
       break;
     }
   }
-  dispatch({ type: "finish", cancelled: signal.aborted, error });
+  dispatch({ type: "finish", cancelled: signal.aborted, error, limited });
 }

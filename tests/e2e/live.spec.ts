@@ -205,3 +205,32 @@ test("editing a reference reruns every check that cites it, with the new details
   await expect(card).toHaveAttribute("data-attention", "looks_fine");
   await expect(page.getByText("Result changed on recheck.")).toHaveCount(0);
 });
+
+const PAUSED = "Live checks are paused to protect the free quota. Open the saved sample or try later.";
+const refusal = { status: 429, json: { error: { code: "LIVE_OFF", message: PAUSED } } };
+
+test("a refused read shows the paused card and keeps the draft", async ({ page }) => {
+  await page.route("**/api/parse", (route) => route.fulfill(refusal));
+  await page.goto("/check");
+  const box = page.getByLabel("Paste your draft, including the reference list.");
+  await box.fill(DRAFT);
+  await page.getByRole("button", { name: "Read my references" }).click();
+  await expect(page.getByTestId("live-paused")).toContainText(PAUSED);
+  await expect(box).toHaveValue(DRAFT);
+
+  const opened = page.waitForEvent("popup");
+  await page.getByTestId("live-paused").getByRole("link", { name: "Open the saved sample" }).click();
+  await expect((await opened).getByTestId("sample-label")).toContainText("saved results, not a live run");
+});
+
+test("a refused run shows the paused card and offers the rest again", async ({ page }) => {
+  await page.route("**/api/runs", (route) => route.fulfill(refusal));
+  await page.goto("/check");
+  await page.getByLabel("Paste your draft, including the reference list.").fill(DRAFT);
+  await page.getByRole("button", { name: "Read my references" }).click();
+  await page.getByLabel("I understand, and my draft is not confidential").check();
+  await page.getByRole("button", { name: "Check 3 citations" }).click();
+  await expect(page.getByTestId("live-paused")).toContainText(PAUSED);
+  await expect(page.getByText("Not finished: 0 of 3 checked.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Resume remaining" })).toBeVisible();
+});

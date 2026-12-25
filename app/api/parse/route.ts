@@ -1,7 +1,9 @@
 import { z } from "zod";
+import { errorResponse, jsonResponse, limitResponse } from "@/lib/api-response";
 import { MAX_DRAFT_CHARS } from "@/lib/presentation";
 import { parseDraft } from "@/lib/parse";
 import { createGeminiFallback } from "@/lib/parse/gemini-fallback";
+import { processRateLimiter } from "@/lib/rate-limit";
 import { readTextUpTo } from "@/lib/request-body";
 
 /** Seconds. Reading unreadable entries with AI can take far longer than the code parser. */
@@ -22,10 +24,6 @@ const ParseRequestSchema = z
     aiNoticeAccepted: z.boolean().optional(),
   })
   .strict();
-
-function errorResponse(status: number, code: string, message: string): Response {
-  return Response.json({ error: { code, message } }, { status });
-}
 
 /**
  * POST /api/parse — parse a pasted draft into the canonical ParseResult.
@@ -57,6 +55,9 @@ export async function POST(request: Request): Promise<Response> {
     return errorResponse(400, "F01", "Paste your draft to begin.");
   }
 
+  const allowance = processRateLimiter.takeParse(request.headers);
+  if (!allowance.allowed) return limitResponse(allowance);
+
   try {
     const result = await parseDraft(
       parsedRequest.data.text,
@@ -72,7 +73,7 @@ export async function POST(request: Request): Promise<Response> {
     if (elapsed > (parsedRequest.data.aiNoticeAccepted ? AI_BUDGET_MS : 10_000)) {
       console.warn("parse_slow", { code: "PARSE_SLOW", ms: Math.round(elapsed) });
     }
-    return Response.json(result, { status: 200 });
+    return jsonResponse(result);
   } catch {
     console.error("parse_failed", { code: "PARSE_FAILED", ms: Math.round(performance.now() - started) });
     return errorResponse(500, "PARSE_FAILED", "We couldn’t read this draft. Try again.");

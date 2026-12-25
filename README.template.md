@@ -85,7 +85,7 @@ Contributors: run `git config core.hooksPath .githooks` once, so each commit is 
 
   The dated entries are in [docs/DECISIONS.md](docs/DECISIONS.md).
 - **Google may use what you send.** On the free tier, Google may use your citing sentences to improve its products, and people may read them. The app asks before sending anything. Don't paste confidential work.
-- **Not ready for heavy public use.** There is no limit per visitor yet.
+- **Live checks are limited.** By default a visitor gets 6 runs an hour, a run holds up to 40 citations, and one server instance does 300 runs a day. A longer draft uses several runs, and so do rechecks. Each serverless instance counts separately and forgets its counts when it restarts, so these limits alone cannot protect a public site. It also needs a Vercel Firewall rule, which is not set up yet ([docs/DEPLOY.md](docs/DEPLOY.md)).
 
 CiteSure can be wrong. Read the source before you change a citation.
 

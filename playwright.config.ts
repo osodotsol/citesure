@@ -20,5 +20,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // Every test comes from one address, so the hourly limit would stop the suite.
+    env: { RATE_PARSES_PER_HOUR: "100000" },
   },
 });

@@ -22,10 +22,11 @@ describe("the app keeps no copy of a draft", () => {
   it("writes no files and has no database", () => {
     expect(filesWith(/writeFile|appendFile|createWriteStream|fs\/promises/u)).toEqual([]);
   });
-  it("logs only in the two API routes", () => {
+  it("logs only in the two API routes and their refusal reply", () => {
     expect(filesWith(/console\./u).map((file) => file.replaceAll("\\", "/")).sort()).toEqual([
       "app/api/parse/route.ts",
       "app/api/runs/route.ts",
+      "lib/api-response.ts",
     ]);
   });
   it("never renders text as HTML", () => {

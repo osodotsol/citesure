@@ -6,6 +6,7 @@ import { ArrowLeft, Download, Pencil, Trash2 } from "lucide-react";
 import { AiNotice } from "@/components/ai-notice";
 import type { CheckActions } from "@/components/check-card";
 import { CheckList } from "@/components/check-list";
+import { LivePausedCard } from "@/components/live-paused-card";
 import { ReferenceEditor } from "@/components/reference-editor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -66,6 +67,8 @@ type WorkspaceState = {
   noticeAccepted: boolean;
   inputError: string | null;
   inputNotice: string | null;
+  /** /api/parse answered HTTP 429. */
+  inputLimited: boolean;
 };
 
 function emptyState(): WorkspaceState {
@@ -81,6 +84,7 @@ function emptyState(): WorkspaceState {
     noticeAccepted: false,
     inputError: null,
     inputNotice: null,
+    inputLimited: false,
   };
 }
 
@@ -304,13 +308,17 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
       return;
     }
 
-    setState((previous) => ({ ...previous, parsing: true, inputError: null, inputNotice: null }));
+    setState((previous) => ({ ...previous, parsing: true, inputError: null, inputNotice: null, inputLimited: false }));
     try {
       const response = await fetch("/api/parse", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ text, aiNoticeAccepted: state.noticeAccepted }),
       });
+      if (response.status === 429) {
+        setState((previous) => ({ ...previous, parsing: false, inputLimited: true }));
+        return;
+      }
       const payload: unknown = await response.json().catch(() => null);
       if (!response.ok) {
         const message =
@@ -502,6 +510,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               Paste your draft, including the reference list. We show what we understood before anything
               is checked.
             </p>
+            {state.inputLimited && <LivePausedCard />}
             <Card>
               <CardContent className="space-y-3 pt-5 sm:pt-6">
                 <label htmlFor="draft" className="block text-base font-medium">
@@ -678,6 +687,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                   We couldn’t find a reference list. Paste the list here, or paste the text from the point
                   where the list starts.
                 </p>
+                {state.inputLimited && <LivePausedCard />}
                 <Card>
                   <CardContent className="space-y-3 pt-5 sm:pt-6">
                     <label htmlFor="fallback-list" className="block text-base font-medium">
@@ -843,7 +853,8 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               </div>
             )}
 
-            {live?.error && (
+            {live?.limited && <LivePausedCard />}
+            {live?.error && !live.limited && (
               <p role="alert" className="text-sm text-destructive">
                 {live.error}
               </p>

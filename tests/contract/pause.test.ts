@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/runs/route";
+import { CITATIONS_PER_RUN } from "@/lib/limits";
 import type { ParseResult, RunEvent, RunRequest } from "@/lib/model";
 import { RUN_TIME_LIMIT_MS, type RunDeps } from "@/lib/run";
 import { readEvents } from "@/lib/run/ndjson";
@@ -91,6 +92,8 @@ async function runInBrowser() {
 }
 
 beforeEach(() => {
+  // One paused draft asks for the rest many times on the fake clock.
+  vi.stubEnv("RATE_RUNS_PER_HOUR", "1000");
   live.signals.length = 0;
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
   vi.spyOn(console, "info").mockImplementation(() => undefined);
@@ -98,6 +101,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
 describe("a run that needs longer than the server allows", () => {
@@ -114,10 +118,12 @@ describe("a run that needs longer than the server allows", () => {
     const pause = first.events.at(-1);
     expect(pause).toEqual({
       type: "paused",
-      unfinishedCheckIds: items.map((item) => item.id).filter((id) => !done.includes(id)),
+      unfinishedCheckIds: first.sent.filter((id) => !done.includes(id)),
     });
     // Nothing finished is asked for, or answered, twice.
-    expect(second.sent).toEqual(pause?.type === "paused" ? pause.unfinishedCheckIds : []);
+    const rest = items.map((item) => item.id).filter((id) => !done.includes(id));
+    expect(first.sent).toHaveLength(CITATIONS_PER_RUN);
+    expect(second.sent).toEqual(rest.slice(0, CITATIONS_PER_RUN));
     const answered = runs.flatMap((run) =>
       run.events.flatMap((event) => (event.type === "check_done" ? [event.check.id] : [])),
     );

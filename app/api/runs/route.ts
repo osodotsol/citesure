@@ -1,4 +1,6 @@
+import { errorResponse, limitResponse, NO_STORE } from "@/lib/api-response";
 import { RunRequestSchema, type ProcessingEvent, type RunEvent } from "@/lib/model";
+import { processRateLimiter } from "@/lib/rate-limit";
 import { runChecks, RUN_TIME_LIMIT_MS } from "@/lib/run";
 import { createLiveDeps } from "@/lib/run/live";
 import { encodeEvent } from "@/lib/run/ndjson";
@@ -11,10 +13,6 @@ export const maxDuration = 300;
 const MAX_BODY_CHARS = 500_000;
 /** UTF-8 needs at most 3 bytes for each of those characters. */
 const MAX_BODY_BYTES = 3 * MAX_BODY_CHARS;
-
-function errorResponse(status: number, code: string, message: string): Response {
-  return Response.json({ error: { code, message } }, { status });
-}
 
 /** Codes, counts and timings only. `ProcessingEvent` has no field for draft text. */
 function logEvent(event: ProcessingEvent): void {
@@ -43,6 +41,9 @@ export async function POST(request: Request): Promise<Response> {
   if (!run.success) {
     return errorResponse(400, "INVALID_REQUEST", "Send the references, claims and checks to run.");
   }
+
+  const allowance = processRateLimiter.takeRun(request.headers, run.data.checks.length);
+  if (!allowance.allowed) return limitResponse(allowance);
 
   const runId = `run_${crypto.randomUUID()}`;
   const cancel = new AbortController();
@@ -85,7 +86,7 @@ export async function POST(request: Request): Promise<Response> {
   return new Response(stream, {
     headers: {
       "content-type": "application/x-ndjson; charset=utf-8",
-      "cache-control": "no-store, no-transform",
+      "cache-control": NO_STORE,
       "x-accel-buffering": "no",
     },
   });

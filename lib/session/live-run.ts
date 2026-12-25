@@ -30,13 +30,15 @@ export type LiveRun = {
   /** The server paused at its time limit and the rest is being asked for again. */
   continuing: boolean;
   error?: string;
+  /** The server refused with HTTP 429, so the page offers the saved sample. */
+  limited?: boolean;
 };
 
 export type LiveRunAction =
   | { type: "start"; ids: string[]; discard?: boolean }
   | { type: "event"; event: RunEvent }
   | { type: "reconnecting" }
-  | { type: "finish"; cancelled: boolean; error?: string };
+  | { type: "finish"; cancelled: boolean; error?: string; limited?: boolean };
 
 /** One check for every reference a sentence cites, in reading order. */
 export function planChecks(parse: ParseResult): RunCheck[] {
@@ -136,6 +138,7 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
         reconnecting: false,
         continuing: false,
         error: undefined,
+        limited: false,
       };
     }
     case "event": {
@@ -191,6 +194,7 @@ export function liveRunReducer(run: LiveRun, action: LiveRunAction): LiveRun {
         reconnecting: false,
         continuing: false,
         error: action.error,
+        limited: action.limited ?? false,
       };
     }
   }

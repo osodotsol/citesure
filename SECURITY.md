@@ -30,7 +30,10 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 ## Other controls
 
 - Every request is validated by the zod schemas in `lib/model`; `/api/parse` enforces the 60,000-character and 60-reference limits. `/api/runs` takes at most 80 checks and 500,000 characters.
-- Planned, not built yet: basic per-IP rate limiting on the API routes (in memory; weak on serverless, accepted for the hackathon) and `npm audit` in CI.
+- Both API routes limit requests per visitor, and `/api/runs` also limits citations per run and runs per day (`lib/rate-limit.ts`). A refused request gets HTTP 429. `LIVE_RUNS=off` stops live checks completely.
+- A visitor is a salted hash of their IP address, kept in memory only. The random salt is replaced and the counts are cleared at 00:00 UTC. Neither the address nor the hash is logged or stored by us.
+- Each serverless instance counts separately and starts from zero, so a public site also needs a Vercel Firewall rule. That is not set up yet.
+- Planned, not built yet: `npm audit` in CI.
 - User and provider text is never rendered as HTML (no `dangerouslySetInnerHTML`).
 - The server never accepts evidence text or verdicts from the browser; it fetches and computes them itself.
 - No analytics or third-party scripts on the page.

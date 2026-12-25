@@ -1,3 +1,4 @@
+import { LIVE_PAUSED_MESSAGE } from "@/lib/limits";
 import { describe, expect, it, vi } from "vitest";
 import type { Check, ParseResult, RunCheck, RunEvent, RunRequest } from "@/lib/model";
 import { encodeEvent } from "@/lib/run/ndjson";
@@ -251,6 +252,15 @@ describe("runLiveChecks", () => {
     expect(state.error).toBe("Too large.");
   });
 
+  it("marks a run our own limit refused, keeps results and does not ask again", async () => {
+    const refused = () =>
+      Response.json({ error: { code: "RATE_VISITOR", message: LIVE_PAUSED_MESSAGE } }, { status: 429 });
+    const { state, sent } = await run([refused()]);
+    expect(sent).toHaveLength(1);
+    expect(state).toMatchObject({ status: "partial", error: LIVE_PAUSED_MESSAGE, limited: true });
+    expect(liveRunReducer(state, { type: "start", ids: ["chk_1"] }).limited).toBe(false);
+  });
+
   it("F22: keeps results after run_error", async () => {
     const { state } = await run([
       { events: [result(plan[0]), { type: "run_error", code: "F22", message: "Broke." }] },
@@ -266,13 +276,13 @@ describe("runLiveChecks", () => {
     expect(Object.keys(state.checks)).toEqual(["chk_1"]);
   });
 
-  it("splits more than 80 checks into several runs", async () => {
-    const many = Array.from({ length: 85 }, (_, index) => ({ ...plan[0], id: `chk_${index + 1}` }));
+  it("splits more than 40 citations into several runs", async () => {
+    const many = Array.from({ length: 45 }, (_, index) => ({ ...plan[0], id: `chk_${index + 1}` }));
     const { sent } = await run(
-      [{ events: [...many.slice(0, 80).map(result), summary] }, { events: [...many.slice(80).map(result), summary] }],
+      [{ events: [...many.slice(0, 40).map(result), summary] }, { events: [...many.slice(40).map(result), summary] }],
       many,
     );
-    expect(sent.map((ids) => ids.length)).toEqual([80, 5]);
+    expect(sent.map((ids) => ids.length)).toEqual([40, 5]);
   });
 });
 
