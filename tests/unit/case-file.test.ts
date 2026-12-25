@@ -18,7 +18,7 @@ describe("buildCaseFile", () => {
     expect(textOf(data.quote)).toBe(check.support.quotes[0].text);
     expect(check.passages[0].text).toContain(textOf(data.quote));
     expect(data.sourceTitle).toBe(check.source!.title);
-    expect(data.rows.map((row) => row.answer)).toEqual(["Yes", "Match", "Contradicted by the abstract"]);
+    expect(data.rows.map((row) => row.answer)).toEqual(["Yes", "Yes", "Contradicted"]);
     expect(data.attention).toBe("needs_attention");
   });
 
@@ -49,10 +49,10 @@ describe("the saved words are never typed into the page", () => {
 
 describe("the animation", () => {
   const css = fs.readFileSync(path.join(root, "components", "case-file.module.css"), "utf8");
-  it("moves only transform and opacity, and only when motion is allowed", () => {
+  it("changes only transform, opacity and colours, and only when motion is allowed", () => {
     const frames = css.slice(css.indexOf("@keyframes"));
     const moved = new Set([...frames.matchAll(/([\w-]+):/gu)].map(([, name]) => name));
-    expect([...moved].sort()).toEqual(["opacity", "transform"]);
+    expect([...moved].sort()).toEqual(["background-color", "opacity", "text-decoration-color", "transform"]);
     const rules = css.slice(0, css.indexOf("@keyframes"));
     expect(rules.indexOf("animation-name")).toBeGreaterThan(rules.indexOf("prefers-reduced-motion: no-preference"));
   });

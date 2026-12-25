@@ -1,7 +1,8 @@
 /*
  * The final state is the plain, unanimated one, so it is what shows without
  * motion. One loop is 12.4 s: 8.9 s of steps, 3.1 s of the final state, then a
- * short fade. Only transform and opacity move, so nothing shifts the layout.
+ * short fade. Parts move with transform and opacity, and highlights change colour, so
+ * nothing shifts the layout.
  */
 @media (prefers-reduced-motion: no-preference) {
   .stage,
@@ -40,8 +41,8 @@
   100% { opacity: 0; }
 }
 @keyframes marker {
-  0%, 12% { opacity: 0; }
-  16%, 100% { opacity: 1; }
+  0%, 12% { background-color: transparent; }
+  16%, 100% { background-color: var(--mark); }
 }
 @keyframes line {
   0%, 17% { transform: scaleY(0); }
@@ -52,8 +53,8 @@
   27%, 100% { opacity: 1; transform: none; }
 }
 @keyframes phrase {
-  0%, 33% { opacity: 0; }
-  38%, 100% { opacity: 1; }
+  0%, 33% { background-color: transparent; text-decoration-color: transparent; }
+  38%, 100% { background-color: var(--mark); text-decoration-color: var(--attention-border); }
 }
 @keyframes row1 {
   0%, 44% { opacity: 0; transform: translateY(6px); }

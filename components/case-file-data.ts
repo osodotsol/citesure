@@ -1,3 +1,4 @@
+import { answerTones, type AnswerTone } from "@/components/answer";
 import type { Attention, Check } from "@/lib/model";
 import {
   RESULT_QUESTIONS,
@@ -17,7 +18,7 @@ export type CaseFileData = {
   sourceYear?: number;
   /** One sentence of the abstract; the highlighted part is the clause that contradicts. */
   quote: TextSegment[];
-  rows: { question: string; answer: string }[];
+  rows: { question: string; answer: string; tone: AnswerTone }[];
   attention: Attention;
   reason: string;
 };
@@ -45,17 +46,18 @@ export function buildCaseFile(sample: RealSample): CaseFileData | null {
   const quote = check.support.quotes.find((item) => item.stance === "contradicts");
   const passage = check.passages.find((item) => item.id === quote?.passageId);
   if (!claim || !citation || !quote || !passage) return null;
+  const tones = answerTones(check);
   return {
     sentence: markerSegments(claim.text, citation.marker),
     sourceTitle: check.source.title,
     sourceYear: check.source.year,
     quote: lastClause(passage.text.slice(quote.start, quote.end)),
     rows: [
-      { question: RESULT_QUESTIONS.found, answer: formatFound(check).value },
-      { question: RESULT_QUESTIONS.details, answer: formatDetails(check).value },
-      { question: RESULT_QUESTIONS.support, answer: formatSupport(check).value },
+      { question: RESULT_QUESTIONS.found, answer: formatFound(check).value, tone: tones.found },
+      { question: RESULT_QUESTIONS.details, answer: formatDetails(check).value, tone: tones.details },
+      { question: RESULT_QUESTIONS.support, answer: formatSupport(check).value, tone: tones.support },
     ],
     attention: check.attention,
-    reason: attentionReason(check),
+    reason: attentionReason(check, reference),
   };
 }

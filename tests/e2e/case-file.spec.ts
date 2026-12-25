@@ -41,7 +41,7 @@ test("the steps appear in order, and the final state holds for 3 seconds", async
   for (const text of LAST) expect(await opacityOf(page, text), text).toBe(1);
 });
 
-test("the loop moves only opacity and transform, repeats, and never shifts the layout", async ({ page }) => {
+test("the loop changes only opacity, transform and colours, repeats, and never shifts the layout", async ({ page }) => {
   await page.goto("/");
   const animations = await page.evaluate((loop) =>
     document
@@ -55,7 +55,7 @@ test("the loop moves only opacity and transform, repeats, and never shifts the l
   expect(animations.every(({ repeats }) => repeats)).toBe(true);
   const meta = ["offset", "computedOffset", "easing", "composite"];
   const properties = new Set(animations.flatMap((item) => item.properties).filter((name) => !meta.includes(name)));
-  expect([...properties].sort()).toEqual(["opacity", "transform"]);
+  expect([...properties].sort()).toEqual(["backgroundColor", "opacity", "textDecorationColor", "transform"]);
 
   const layout = () =>
     page.getByTestId("case-file").evaluate((figure) =>
@@ -76,7 +76,7 @@ test("Pause and Play work from the keyboard", async ({ page }) => {
   const states = () =>
     page.evaluate((loop) => [...new Set(document.getAnimations().filter((item) => item.effect?.getTiming().duration === loop).map((item) => item.playState))], LOOP_MS);
   await expect.poll(states).toEqual(["running"]);
-  await page.getByRole("link", { name: "See the proof" }).focus();
+  await page.getByRole("link", { name: "See how we measured" }).focus();
   await page.keyboard.press("Tab");
   const pause = page.getByRole("button", { name: "Pause the animation" });
   await expect(pause).toBeFocused();
@@ -92,26 +92,35 @@ test("reduced motion shows the final state, still and without a Pause button", a
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   expect(await page.evaluate((loop) => document.getAnimations().filter((item) => item.effect?.getTiming().duration === loop).length, LOOP_MS)).toBe(0);
-  for (const text of ["In the draft", ...LAST, "Contradicted by the abstract"]) expect(await opacityOf(page, text), text).toBe(1);
+  for (const text of ["In the draft", ...LAST, "Contradicted"]) expect(await opacityOf(page, text), text).toBe(1);
   await expect(page.getByRole("button", { name: /the animation/u })).toHaveCount(0);
-  await expect(page.getByText("Saved result from the planted demo draft. Not a live run.")).toBeVisible();
+  await expect(page.getByText("Saved result from our demo draft, not a live run.")).toBeVisible();
 });
 
-test("screen readers get the whole result as plain text", async ({ page }) => {
+test("screen readers get the whole result once, with no hidden copy", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("case-file")).toMatchAriaSnapshot(`
+  const figure = page.getByTestId("case-file");
+  await expect(figure).toMatchAriaSnapshot(`
     - figure:
-      - paragraph: /Sentence in the draft. .+ \\[3\\]\\./
-      - paragraph: /Source. .+ \\(\\d{4}\\)/
-      - blockquote: /The abstract says. .+/
-      - list:
-        - listitem: Is the paper real? Yes
-        - listitem: Is it cited correctly? Match
-        - listitem: Does the source back your claim? Contradicted by the abstract
-      - paragraph: "Needs attention: The available text contradicts the claim."
-      - text: Saved result from the planted demo draft. Not a live run.
+      - heading "A real catch from our demo draft" [level=2]
+      - paragraph: In the draft
+      - paragraph: /.+/
+      - paragraph: /In the abstract of .+ \\(\\d{4}\\)/
+      - paragraph: /.+/
+      - paragraph: Is the paper real? Yes
+      - paragraph: Is it cited correctly? Yes
+      - paragraph: Does the source back your claim? Contradicted
+      - text: Needs attention The abstract says the opposite. Saved result from our demo draft, not a live run.
       - button "Pause the animation"
   `);
+  const [text, hidden] = await figure.evaluate((item) => [
+    item.textContent!,
+    [...item.querySelectorAll('[aria-hidden="true"]')].map((part) => part.textContent).join(""),
+  ]);
+  expect(hidden).toBe("");
+  for (const once of ["The abstract says the opposite.", "Contradicted", "[3]", "Is the paper real?"]) {
+    expect(text.split(once), once).toHaveLength(2);
+  }
 });
 
 for (const [width, height] of [[1280, 720], [390, 844]]) {

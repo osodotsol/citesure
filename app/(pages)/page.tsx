@@ -8,6 +8,23 @@ import { readRealSamples } from "@/lib/real-samples";
 import { plantedOutcomes } from "@/lib/samples";
 import { cn } from "@/lib/utils";
 
+const QUESTIONS = [
+  {
+    question: RESULT_QUESTIONS.found,
+    detail:
+      "We search OpenAlex, Crossref and arXiv for a matching paper. Not found does not mean fake.",
+  },
+  {
+    question: RESULT_QUESTIONS.details,
+    detail: "We compare the title, first author and year with the record we found.",
+  },
+  {
+    question: RESULT_QUESTIONS.support,
+    detail:
+      "An AI model compares your sentence with the abstract. Our code then checks that every quote it gives is in that abstract.",
+  },
+];
+
 export default function Home() {
   const demo = readRealSamples().find((item) => item.planted);
   const caseFile = demo ? buildCaseFile(demo) : null;
@@ -19,14 +36,13 @@ export default function Home() {
     <main id="main-content" className="flex-1">
       {/* The first screen holds one idea; everything else starts below it. */}
       <section className="mx-auto w-full max-w-6xl px-4 pt-3 pb-10 sm:px-6 sm:pt-10 lg:flex lg:min-h-[calc(100svh-3.25rem)] lg:items-center lg:py-6">
-        <div className="grid w-full gap-3 sm:gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-14">
-          <div className="space-y-4 sm:space-y-7">
-            <h1 className="font-serif text-[clamp(2.4rem,5.4vw,5.25rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
+        <div className="grid w-full gap-3 sm:gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-14">
+          <div className="space-y-4 sm:space-y-6">
+            <h1 className="font-serif text-[clamp(2.4rem,4.8vw,4.125rem)] leading-none font-extrabold tracking-[-0.035em]">
               Your references are real. But do they say what you claim?
             </h1>
             <p className="max-w-xl text-sm text-muted-foreground sm:text-base" data-testid="subhead">
-              Paste a draft. For each citation, see whether the paper is real, cited correctly, and says what
-              you claim, with the evidence.
+              Paste a draft. CiteSure checks every citation three ways and shows the evidence behind each answer.
             </p>
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <Link href="/check" className={cn(buttonVariants({ size: "lg" }), "rounded-sm max-sm:h-10 max-sm:px-4 max-sm:text-sm")}>
@@ -41,12 +57,17 @@ export default function Home() {
                 </Link>
               )}
             </div>
-            <MeasuredLine />
+            <div className="space-y-2">
+              <MeasuredLine />
+              <p className="max-w-xl text-xs text-muted-foreground">
+                In January 2026, GPTZero reported fabricated citations in papers accepted at NeurIPS 2025.
+                Real-looking references are not enough.
+              </p>
+            </div>
           </div>
 
           {caseFile && (
             <div className="min-w-0">
-              <h2 className="sr-only">One result, step by step</h2>
               <CaseFile data={caseFile} />
             </div>
           )}
@@ -55,39 +76,21 @@ export default function Home() {
 
       <section id="how-it-works" className="scroll-mt-6 border-t border-border bg-background">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">What we check</h2>
-          <p className="mt-2 max-w-2xl text-muted-foreground">
-            Each citation gets three separate answers. We never merge them into one score.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Three questions per citation</h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">Three separate answers, never one blended score.</p>
           <dl className="mt-10">
-            <div className="grid gap-x-12 gap-y-1 border-t border-border py-6 sm:grid-cols-[1fr_1.35fr]">
-              <dt className="font-serif text-xl leading-snug font-semibold">{RESULT_QUESTIONS.found}</dt>
-              <dd className="text-muted-foreground">
-                We search OpenAlex and Crossref for a matching paper, and arXiv when they give no clear match.
-                Not found does not mean fake.
-              </dd>
-            </div>
-            <div className="grid gap-x-12 gap-y-1 border-t border-border py-6 sm:grid-cols-[1fr_1.35fr]">
-              <dt className="font-serif text-xl leading-snug font-semibold">{RESULT_QUESTIONS.details}</dt>
-              <dd className="text-muted-foreground">
-                We compare the title, authors, year and venue with the record we found.
-              </dd>
-            </div>
-            <div className="grid gap-x-12 gap-y-1 border-t border-border py-6 sm:grid-cols-[1fr_1.35fr]">
-              <dt className="font-serif text-xl leading-snug font-semibold">{RESULT_QUESTIONS.support}</dt>
-              <dd className="text-muted-foreground">
-                An AI model compares your sentence with the abstract. Our code then checks that every quote it
-                gives is in that abstract.
-              </dd>
-            </div>
+            {QUESTIONS.map(({ question, detail }) => (
+              <div key={question} className="grid gap-x-12 gap-y-1 border-t border-border py-6 sm:grid-cols-[1fr_1.35fr]">
+                <dt className="font-serif text-xl leading-snug font-semibold">{question}</dt>
+                <dd className="text-muted-foreground">{detail}</dd>
+              </div>
+            ))}
           </dl>
           <p className="border-t border-border pt-6 text-sm text-muted-foreground">
-            We read the abstract, not the full paper. We judge whether that text supports your sentence, not
-            whether you are honest.
+            We read the abstract, not the full paper, so many results say “review” instead of giving a verdict.
           </p>
         </div>
       </section>
-
     </main>
   );
 }
