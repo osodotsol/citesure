@@ -72,7 +72,7 @@ function sourceField(source: SourceRecord, field: DiffersField): string | undefi
   }
 }
 
-function RecordSummary({ record }: { record: SourceRecord }) {
+export function RecordSummary({ record }: { record: SourceRecord }) {
   const href = safeHref(record.url);
   const yearVenue = [record.year, record.venue].filter((value) => value !== undefined && value !== "").join(" · ");
   return (
@@ -95,6 +95,136 @@ function RecordSummary({ record }: { record: SourceRecord }) {
   );
 }
 
+/** The user's sentence with the citation marker highlighted. */
+export function SentenceText({ text, marker }: { text: string; marker: string }) {
+  return (
+    <>
+      {markerSegments(text, marker).map((segment, index) =>
+        segment.highlighted ? (
+          <mark key={index} className="rounded-sm bg-mark px-0.5 text-mark-foreground">
+            {segment.text}
+          </mark>
+        ) : (
+          <span key={index}>{segment.text}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+/** The reference as the user wrote it, field by field, with what the record says where they differ. */
+export function ReferenceAsWritten({
+  reference,
+  source,
+  differs,
+}: {
+  reference?: Reference;
+  source?: SourceRecord;
+  differs: DiffersField[];
+}) {
+  return (
+    <>
+      <p className="mt-1 text-sm break-words">{reference?.raw ?? "Reference not found."}</p>
+      {reference && (
+        <dl className="mt-2 space-y-1 text-sm">
+          {REFERENCE_FIELDS.map((field) => {
+            const isDiff = differs.includes(field);
+            const value = referenceField(reference, field) ?? (isDiff ? "Not listed" : undefined);
+            if (!value) return null;
+            const recordValue = source ? sourceField(source, field) : undefined;
+            return (
+              <div key={field} className="flex flex-wrap gap-x-2">
+                <dt className="text-muted-foreground">{fieldLabel(field)}:</dt>
+                <dd
+                  className={cn(
+                    "min-w-0 break-words",
+                    isDiff && "underline decoration-attention-border decoration-2 underline-offset-4",
+                  )}
+                >
+                  {value}
+                </dd>
+                {isDiff && recordValue && (
+                  <dd className="text-xs text-attention">Record: {recordValue}</dd>
+                )}
+              </div>
+            );
+          })}
+        </dl>
+      )}
+      {reference && !reference.readable && (
+        <p className="mt-2 text-sm text-couldnt">
+          We couldn’t read this reference; edit it to check.
+        </p>
+      )}
+    </>
+  );
+}
+
+/** The source's own words, closed until the reader opens it. */
+export function EvidencePanel({ check }: { check: CheckModel }) {
+  return (
+    <details
+      className="group rounded-lg border border-border bg-background/50"
+    >
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-4 py-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/40 [&::-webkit-details-marker]:hidden">
+        <span className="inline-flex items-center gap-2">
+          <BookOpen className="size-4" aria-hidden="true" />
+          Evidence
+        </span>
+        <ChevronDown
+          className="size-4 text-muted-foreground transition-transform group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="space-y-4 border-t border-border px-4 py-4">
+        {check.judgeModel && (
+          <p className="text-xs text-muted-foreground">Judged by {check.judgeModel}</p>
+        )}
+        {check.passages.length === 0 ? (
+          <p className="text-sm text-muted-foreground">No source text was available to show.</p>
+        ) : (
+          check.passages.map((passage) => {
+            const href = safeHref(passage.url);
+            return (
+              <figure key={passage.id} className="space-y-2">
+                <blockquote className="font-serif text-base leading-7">
+                  {passageSegments(passage, check.support.quotes).map((segment, index) =>
+                    segment.highlighted ? (
+                      <mark
+                        key={index}
+                        className="rounded-sm bg-mark px-0.5 text-mark-foreground"
+                      >
+                        {segment.text}
+                      </mark>
+                    ) : (
+                      <span key={index}>{segment.text}</span>
+                    ),
+                  )}
+                </blockquote>
+                <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                  <span>{passageSourceLine(passage)}</span>
+                  <span>Retrieved {formatRetrievedAt(passage.retrievedAt)}</span>
+                  {href && (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1 rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      Open source
+                      <ExternalLink className="size-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </figcaption>
+              </figure>
+            );
+          })
+        )}
+      </div>
+    </details>
+  );
+}
+
 /** What a card can do in a real run. */
 export type CheckActions = {
   /** A run is in progress, so nothing new can start. */
@@ -112,7 +242,6 @@ type CheckCardProps = {
   claim?: Claim;
   citation?: Citation;
   reference?: Reference;
-  preview?: boolean;
   /** Inside a card that already shows the sentence (R7). */
   grouped?: boolean;
   actions?: CheckActions;
@@ -131,7 +260,6 @@ export function CheckCard({
   claim,
   citation,
   reference,
-  preview = false,
   grouped = false,
   actions,
   changedFrom,
@@ -199,15 +327,7 @@ export function CheckCard({
             Your sentence
           </p>
           <p className="mt-1 font-serif text-lg leading-relaxed">
-            {markerSegments(claimText, marker).map((segment, index) =>
-              segment.highlighted ? (
-                <mark key={index} className="rounded-sm bg-mark px-0.5 text-mark-foreground">
-                  {segment.text}
-                </mark>
-              ) : (
-                <span key={index}>{segment.text}</span>
-              ),
-            )}
+            <SentenceText text={claimText} marker={marker} />
           </p>
         </div>
         )}
@@ -217,38 +337,7 @@ export function CheckCard({
             <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
               Reference as written
             </h3>
-            <p className="mt-1 text-sm break-words">{reference?.raw ?? "Reference not found."}</p>
-            {reference && (
-              <dl className="mt-2 space-y-1 text-sm">
-                {REFERENCE_FIELDS.map((field) => {
-                  const isDiff = differs.includes(field);
-                  const value = referenceField(reference, field) ?? (isDiff ? "Not listed" : undefined);
-                  if (!value) return null;
-                  const recordValue = check.source ? sourceField(check.source, field) : undefined;
-                  return (
-                    <div key={field} className="flex flex-wrap gap-x-2">
-                      <dt className="text-muted-foreground">{fieldLabel(field)}:</dt>
-                      <dd
-                        className={cn(
-                          "min-w-0 break-words",
-                          isDiff && "underline decoration-attention-border decoration-2 underline-offset-4",
-                        )}
-                      >
-                        {value}
-                      </dd>
-                      {isDiff && recordValue && (
-                        <dd className="text-xs text-attention">Record: {recordValue}</dd>
-                      )}
-                    </div>
-                  );
-                })}
-              </dl>
-            )}
-            {reference && !reference.readable && (
-              <p className="mt-2 text-sm text-couldnt">
-                We couldn’t read this reference; edit it to check.
-              </p>
-            )}
+            <ReferenceAsWritten reference={reference} source={check.source} differs={differs} />
           </div>
 
           <div className="min-w-0">
@@ -298,66 +387,7 @@ export function CheckCard({
           <span className="font-medium text-foreground">Searched:</span> {searchedProviders(check)}
         </p>
 
-        <details
-          open={preview || undefined}
-          className="group rounded-lg border border-border bg-background/50"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-4 py-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/40 [&::-webkit-details-marker]:hidden">
-            <span className="inline-flex items-center gap-2">
-              <BookOpen className="size-4" aria-hidden="true" />
-              Evidence
-            </span>
-            <ChevronDown
-              className="size-4 text-muted-foreground transition-transform group-open:rotate-180"
-              aria-hidden="true"
-            />
-          </summary>
-          <div className="space-y-4 border-t border-border px-4 py-4">
-            {check.judgeModel && (
-              <p className="text-xs text-muted-foreground">Judged by {check.judgeModel}</p>
-            )}
-            {check.passages.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No source text was available to show.</p>
-            ) : (
-              check.passages.map((passage) => {
-                const href = safeHref(passage.url);
-                return (
-                  <figure key={passage.id} className="space-y-2">
-                    <blockquote className="font-serif text-base leading-7">
-                      {passageSegments(passage, check.support.quotes).map((segment, index) =>
-                        segment.highlighted ? (
-                          <mark
-                            key={index}
-                            className="rounded-sm bg-mark px-0.5 text-mark-foreground"
-                          >
-                            {segment.text}
-                          </mark>
-                        ) : (
-                          <span key={index}>{segment.text}</span>
-                        ),
-                      )}
-                    </blockquote>
-                    <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                      <span>{passageSourceLine(passage)}</span>
-                      <span>Retrieved {formatRetrievedAt(passage.retrievedAt)}</span>
-                      {href && (
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="inline-flex items-center gap-1 rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                        >
-                          Open source
-                          <ExternalLink className="size-3" aria-hidden="true" />
-                        </a>
-                      )}
-                    </figcaption>
-                  </figure>
-                );
-              })
-            )}
-          </div>
-        </details>
+        <EvidencePanel check={check} />
 
         <div className="rounded-lg border border-dashed border-border px-4 py-3">
           <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -366,121 +396,119 @@ export function CheckCard({
           <p className="mt-1 text-sm text-muted-foreground">{notCheckedNote(check)}</p>
         </div>
 
-        {!preview && (
-          <div className="space-y-3 border-t border-border pt-4">
-            <div className="flex flex-wrap items-center gap-2">
-              {canRetry(check) && (
-                <Button
-                  size="sm"
-                  disabled={actions?.disabled}
-                  focusableWhenDisabled
-                  onClick={() => (actions ? actions.onRecheck() : setNotice(SAMPLE_NOTICE))}
-                >
-                  <RefreshCw aria-hidden="true" />
-                  Retry
-                </Button>
-              )}
+        <div className="space-y-3 border-t border-border pt-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {canRetry(check) && (
+              <Button
+                size="sm"
+                disabled={actions?.disabled}
+                focusableWhenDisabled
+                onClick={() => (actions ? actions.onRecheck() : setNotice(SAMPLE_NOTICE))}
+              >
+                <RefreshCw aria-hidden="true" />
+                Retry
+              </Button>
+            )}
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={actions?.disabled}
+                focusableWhenDisabled
+              onClick={() => (actions ? actions.onRecheck() : setNotice(SAMPLE_NOTICE))}
+            >
+              <RotateCcw aria-hidden="true" />
+              Recheck
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              id={`card-${check.id}-edit`}
+              disabled={!reference || actions?.disabled}
+              focusableWhenDisabled
+              aria-expanded={editing}
+              onClick={() => setEditing((value) => !value)}
+            >
+              <Pencil aria-hidden="true" />
+              Edit reference
+            </Button>
+            {check.identity === "ambiguous" && (
               <Button
                 size="sm"
                 variant="outline"
                 disabled={actions?.disabled}
-                  focusableWhenDisabled
-                onClick={() => (actions ? actions.onRecheck() : setNotice(SAMPLE_NOTICE))}
-              >
-                <RotateCcw aria-hidden="true" />
-                Recheck
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                id={`card-${check.id}-edit`}
-                disabled={!reference || actions?.disabled}
                 focusableWhenDisabled
-                aria-expanded={editing}
-                onClick={() => setEditing((value) => !value)}
+                aria-expanded={choosing}
+                onClick={() => setChoosing((value) => !value)}
               >
-                <Pencil aria-hidden="true" />
-                Edit reference
+                <Search aria-hidden="true" />
+                Choose match
               </Button>
-              {check.identity === "ambiguous" && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={actions?.disabled}
-                  focusableWhenDisabled
-                  aria-expanded={choosing}
-                  onClick={() => setChoosing((value) => !value)}
-                >
-                  <Search aria-hidden="true" />
-                  Choose match
-                </Button>
-              )}
-              <Button
-                size="sm"
-                variant={reviewed ? "secondary" : "ghost"}
-                aria-pressed={reviewed}
-                onClick={() => setReviewed((value) => !value)}
-              >
-                <Check aria-hidden="true" />
-                {reviewed ? "Reviewed" : "Mark reviewed"}
-              </Button>
-            </div>
-
-            {notice && (
-              <p role="status" className="text-sm text-muted-foreground">
-                {notice}
-              </p>
             )}
-
-            {editing && reference && (
-              <ReferenceEditor
-                reference={reference}
-                idPrefix={`card-${check.id}`}
-                onSave={saveReference}
-                onCancel={() => setEditing(false)}
-              />
-            )}
-
-            {choosing && check.identity === "ambiguous" && (
-              <div
-                className="space-y-3 rounded-lg border border-border bg-background/70 p-4"
-                role="group"
-                aria-label="Possible matches"
-              >
-                <p className="text-sm font-medium">Choose the paper you meant</p>
-                <ul className="space-y-3">
-                  {(check.candidates ?? []).map((candidate) => {
-                    const chosen = chosenCandidateId === candidate.id;
-                    return (
-                      <li
-                        key={candidate.id}
-                        className="flex flex-col gap-3 border-t border-border pt-3 first:border-t-0 first:pt-0 sm:flex-row sm:items-start sm:justify-between"
-                      >
-                        <RecordSummary record={candidate} />
-                        <Button
-                          size="sm"
-                          variant={chosen ? "default" : "outline"}
-                          aria-pressed={chosen}
-                          disabled={actions?.disabled}
-                  focusableWhenDisabled
-                          onClick={() => chooseCandidate(candidate)}
-                        >
-                          {chosen ? "Chosen" : "Choose this match"}
-                        </Button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
+            <Button
+              size="sm"
+              variant={reviewed ? "secondary" : "ghost"}
+              aria-pressed={reviewed}
+              onClick={() => setReviewed((value) => !value)}
+            >
+              <Check aria-hidden="true" />
+              {reviewed ? "Reviewed" : "Mark reviewed"}
+            </Button>
           </div>
-        )}
+
+          {notice && (
+            <p role="status" className="text-sm text-muted-foreground">
+              {notice}
+            </p>
+          )}
+
+          {editing && reference && (
+            <ReferenceEditor
+              reference={reference}
+              idPrefix={`card-${check.id}`}
+              onSave={saveReference}
+              onCancel={() => setEditing(false)}
+            />
+          )}
+
+          {choosing && check.identity === "ambiguous" && (
+            <div
+              className="space-y-3 rounded-lg border border-border bg-background/70 p-4"
+              role="group"
+              aria-label="Possible matches"
+            >
+              <p className="text-sm font-medium">Choose the paper you meant</p>
+              <ul className="space-y-3">
+                {(check.candidates ?? []).map((candidate) => {
+                  const chosen = chosenCandidateId === candidate.id;
+                  return (
+                    <li
+                      key={candidate.id}
+                      className="flex flex-col gap-3 border-t border-border pt-3 first:border-t-0 first:pt-0 sm:flex-row sm:items-start sm:justify-between"
+                    >
+                      <RecordSummary record={candidate} />
+                      <Button
+                        size="sm"
+                        variant={chosen ? "default" : "outline"}
+                        aria-pressed={chosen}
+                        disabled={actions?.disabled}
+                focusableWhenDisabled
+                        onClick={() => chooseCandidate(candidate)}
+                      >
+                        {chosen ? "Chosen" : "Choose this match"}
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
       </CardContent>
     </Card>
   );
 }
 
-function ResultRow({
+export function ResultRow({
   label,
   value,
   detail,
