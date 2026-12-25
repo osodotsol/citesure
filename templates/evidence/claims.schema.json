@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "claims": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SUPPORTED",
+              "PARTIAL",
+              "UNMEASURED",
+              "NOT_CLAIMED"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Paths in this repository. A test is written as path#name of the test"
+          },
+          "evidenceClass": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "cached_replay",
+                  "live_observation",
+                  "fixture",
+                  "test"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null when there is no evidence"
+          },
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "description": "Evidence file the number is recomputed from"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name of the row, as in npm run stats"
+                },
+                "split": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "dev",
+                        "test"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file",
+                "name",
+                "split",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "limits": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "claim",
+          "status",
+          "evidence",
+          "evidenceClass",
+          "limits"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "note",
+    "claims"
+  ],
+  "additionalProperties": false
+}
