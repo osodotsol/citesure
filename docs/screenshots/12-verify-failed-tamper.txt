@@ -1,0 +1,10 @@
+Changed one byte in a temporary copy of evidence/runs/2026-12-25-5567bb1/resolve-bench.json: "9" became "8" at byte 50964.
+
+✘ evidence checksums match (14 files)
+✔ judge results re-graded from saved raw replies
+✘ README numbers match evidence
+✔ claims ledger: 21 SUPPORTED, 2 PARTIAL, 5 UNMEASURED, 3 NOT_CLAIMED
+VERIFY FAILED: evidence/runs/2026-12-25-5567bb1/resolve-bench.json has changed
+VERIFY FAILED: evidence/runs/2026-12-25-5567bb1/resolve-bench.json test: Fabricated references flagged: 9/10 (the file says 8/10)
+
+TAMPER CHECK OK: verify refused the changed file, as expected.

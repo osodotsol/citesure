@@ -1,0 +1,536 @@
+{
+  "note": "Every public claim of CiteSure, what backs it and what it leaves out. npm run verify checks that each path and test exists and that each number equals the one recomputed from its evidence file.",
+  "claims": [
+    {
+      "id": "genuine-found",
+      "claim": "CiteSure found 10/10 genuine references in each split of the final run.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/resolve-bench.json"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Genuine references found",
+          "split": "dev",
+          "value": "10/10"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Genuine references found",
+          "split": "test",
+          "value": "10/10"
+        }
+      ],
+      "limits": "Small, hand-built sets, mostly from machine learning. Some code, scoring and one label changed after test results were seen. Paper databases change over time."
+    },
+    {
+      "id": "no-false-alarms-genuine",
+      "claim": "It flagged 0/10 genuine references by mistake in each split of the final run.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/resolve-bench.json"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Genuine flagged by mistake",
+          "split": "dev",
+          "value": "0/10"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Genuine flagged by mistake",
+          "split": "test",
+          "value": "0/10"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Genuine flagged by mistake, before one label was changed after the test",
+          "split": "dev",
+          "value": "0/10"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Genuine flagged by mistake, before one label was changed after the test",
+          "split": "test",
+          "value": "1/10"
+        }
+      ],
+      "limits": "The test count was 1/10 before the label of gen-test-09 was changed, because that reference gives the wrong year. Small, hand-built sets, mostly from machine learning. Some code, scoring and one label changed after test results were seen. Paper databases change over time."
+    },
+    {
+      "id": "fabricated-detection",
+      "claim": "It flagged 10/10 fabricated references in dev and 9/10 in test.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/resolve-bench.json"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Fabricated references flagged",
+          "split": "dev",
+          "value": "10/10"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Fabricated references flagged",
+          "split": "test",
+          "value": "9/10"
+        }
+      ],
+      "limits": "It accepted fab-test-09, a real paper cited with an invented co-author. The cases come from one published table."
+    },
+    {
+      "id": "altered-detection",
+      "claim": "It flagged 7/7 altered references in dev and 6/6 in test.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/resolve-bench.json"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Altered references flagged",
+          "split": "dev",
+          "value": "7/7"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Altered references flagged",
+          "split": "test",
+          "value": "6/6"
+        }
+      ],
+      "limits": "Counts a flag for any reason. The altered cases were added after earlier results were seen."
+    },
+    {
+      "id": "altered-right-reason",
+      "claim": "It named the planted mistake for 6/7 altered references in dev and 6/6 in test.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/resolve-bench.json"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Altered flagged for the right reason",
+          "split": "dev",
+          "value": "6/7"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Altered flagged for the right reason",
+          "split": "test",
+          "value": "6/6"
+        }
+      ],
+      "limits": "It said \"not found\" for alt-dev-03 instead of naming the title."
+    },
+    {
+      "id": "harmless-differences",
+      "claim": "It flagged 0/3 harmless differences in dev and 0/4 in test.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/resolve-bench.json"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Harmless differences flagged by mistake",
+          "split": "dev",
+          "value": "0/3"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Harmless differences flagged by mistake",
+          "split": "test",
+          "value": "0/4"
+        }
+      ],
+      "limits": "These are years that are one off. A year that is wrong by one is therefore never flagged."
+    },
+    {
+      "id": "ambiguous-references",
+      "claim": "It reported 2/2 ambiguous references in dev and 3/3 in test as having several matches.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/resolve-bench.json"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Ambiguous references reported as ambiguous",
+          "split": "dev",
+          "value": "2/2"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/resolve-bench.json",
+          "name": "Ambiguous references reported as ambiguous",
+          "split": "test",
+          "value": "3/3"
+        }
+      ],
+      "limits": "Five hand-picked cases."
+    },
+    {
+      "id": "judge-agreement",
+      "claim": "The AI judge gave the original label in 16/17 dev and 17/17 test cases, and the author-reviewed label in 15/17 and 17/17.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+        "docs/LABEL-REVIEW.md"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "AI judge gave the labelled answer",
+          "split": "dev",
+          "value": "16/17"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "AI judge gave the labelled answer",
+          "split": "test",
+          "value": "17/17"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "The same, using the author’s label where the author disagreed",
+          "split": "dev",
+          "value": "15/17"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "The same, using the author’s label where the author disagreed",
+          "split": "test",
+          "value": "17/17"
+        }
+      ],
+      "limits": "An AI assistant wrote the sentences and labels. One run of one model. The model can answer differently next time."
+    },
+    {
+      "id": "supported-when-shown",
+      "claim": "When it showed \"Supported\", the original label agreed in 5/5 dev and 5/5 test cases, and the author-reviewed label in 4/5 and 5/5.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+        "docs/LABEL-REVIEW.md"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "“Supported” was right when shown",
+          "split": "dev",
+          "value": "5/5"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "“Supported” was right when shown",
+          "split": "test",
+          "value": "5/5"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "“Supported” was right when shown, using the author’s label",
+          "split": "dev",
+          "value": "4/5"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "“Supported” was right when shown, using the author’s label",
+          "split": "test",
+          "value": "5/5"
+        }
+      ],
+      "limits": "Ten cases in all."
+    },
+    {
+      "id": "no-mix-ups",
+      "claim": "It never mixed up supported and contradicted in the final run: 0/8 cases in each split.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/judge-bench.json"
+      ],
+      "evidenceClass": "cached_replay",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "Supported and contradicted mixed up",
+          "split": "dev",
+          "value": "0/8"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "Supported and contradicted mixed up",
+          "split": "test",
+          "value": "0/8"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "Supported and contradicted mixed up, using the author’s label",
+          "split": "dev",
+          "value": "0/7"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "Supported and contradicted mixed up, using the author’s label",
+          "split": "test",
+          "value": "0/8"
+        }
+      ],
+      "limits": "With the author-reviewed labels the counts are 0/7 and 0/8. Few cases, so a mix-up on other text is possible."
+    },
+    {
+      "id": "quotes-checked",
+      "claim": "A verdict of supported, partly supported or contradicted needs a quote that code found in the abstract.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+        "tests/unit/ground.test.ts#keeps a verdict that has a verified quote and drops the others",
+        "tests/unit/assemble.test.ts#R1/R4: an unverified quote removes the verdict and is counted",
+        "tests/unit/judge.test.ts#downgrades an obeyed attack that gives no evidence"
+      ],
+      "evidenceClass": "test",
+      "numbers": [
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "Model quotes dropped because they are not in the abstract",
+          "split": "dev",
+          "value": "0/11"
+        },
+        {
+          "file": "evidence/runs/2026-12-25-5567bb1/judge-bench.json",
+          "name": "Model quotes dropped because they are not in the abstract",
+          "split": "test",
+          "value": "0/13"
+        }
+      ],
+      "limits": "Letter case, spacing and typographic marks are evened out first. A real quote does not prove that the model understood it. In the final run 0/11 and 0/13 quotes had to be dropped."
+    },
+    {
+      "id": "no-text-no-verdict",
+      "claim": "Without readable source text the answer is \"Can't assess\", never \"Supported\".",
+      "status": "SUPPORTED",
+      "evidence": [
+        "tests/unit/assemble.test.ts#R3: metadata only cannot carry a judgment and offers no Retry (F10)",
+        "tests/unit/invariants.test.ts"
+      ],
+      "evidenceClass": "test",
+      "limits": "Tested with simulated services."
+    },
+    {
+      "id": "failure-is-not-not-found",
+      "claim": "A failed lookup in OpenAlex or Crossref can never become \"not found\".",
+      "status": "SUPPORTED",
+      "evidence": [
+        "tests/unit/assemble.test.ts#R9: a failed required database cannot become not_found",
+        "tests/unit/resolve.test.ts#blocks not_found when a required provider fails",
+        "tests/unit/invariants.test.ts#R9: not_found with a failed provider outcome"
+      ],
+      "evidenceClass": "test",
+      "limits": "arXiv is optional: if only arXiv fails, a paper that only arXiv has can be reported as not found."
+    },
+    {
+      "id": "ai-one-step",
+      "claim": "AI decides only whether the abstract backs the sentence. Code decides everything else on the card.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "tests/unit/attention.test.ts",
+        "tests/unit/judge.test.ts#never offers cannot_assess to the model",
+        "tests/unit/parse.test.ts#calls the AI fallback only for unreadable entries and marks them ai",
+        "tests/unit/gemini-fallback.test.ts#drops fields the model invented"
+      ],
+      "evidenceClass": "test",
+      "limits": "If code cannot read a reference entry, Gemini may also split it into fields. Code keeps only text that is in the entry."
+    },
+    {
+      "id": "prompt-injection",
+      "claim": "Instructions hidden in a sentence or an abstract cannot create evidence.",
+      "status": "PARTIAL",
+      "evidence": [
+        "tests/unit/judge.test.ts#downgrades an obeyed attack that cites the claim's own words as evidence",
+        "tests/unit/judge.test.ts#refuses a reply that tries to set other results or judge other checks"
+      ],
+      "evidenceClass": "test",
+      "limits": "Tested with simulated model replies. An attack could still push the model to a wrong verdict that cites a real sentence. How the live model resists attacks is not measured."
+    },
+    {
+      "id": "no-draft-storage",
+      "claim": "CiteSure does not store your draft. It is held in memory while the check runs.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "tests/contract/privacy.test.ts",
+        "tests/unit/privacy.test.ts#uses no browser storage and sets no cookies",
+        "tests/unit/rate-limit.test.ts#holds a salted hash, never the address, and a new salt each day"
+      ],
+      "evidenceClass": "test",
+      "limits": "Not covered: Google may use citing sentences sent to the Gemini free tier; Vercel keeps standard request logs (URL, status) that do not contain your draft. The test uses simulated services and was not repeated on Vercel."
+    },
+    {
+      "id": "corrected-reference",
+      "claim": "When a found paper's record differs from the reference, the card suggests a corrected reference in APA style with a Copy button.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "tests/unit/apa-reference.test.ts#is offered only for a found paper whose reference differs",
+        "tests/e2e/suggested-reference.spec.ts"
+      ],
+      "evidenceClass": "test",
+      "limits": "Built only from the database record, which can be wrong or incomplete. The card asks the user to check it. APA is the only style."
+    },
+    {
+      "id": "author-year-citations",
+      "claim": "It reads numbered citations and author-year citations.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "tests/unit/parse.test.ts#links parenthetical author-year markers",
+        "tests/unit/parse.test.ts#links narrative author-year markers",
+        "tests/unit/parse.test.ts#expands ranges and comma lists"
+      ],
+      "evidenceClass": "test",
+      "limits": "Footnotes and superscript numbers are not read. Accuracy on real student drafts is not measured."
+    },
+    {
+      "id": "pdf-report",
+      "claim": "The results open as a report that can be saved as a PDF from the browser's print window.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "tests/e2e/report.spec.ts#Download PDF opens a report with every card and prints it once"
+      ],
+      "evidenceClass": "test",
+      "limits": "Tested in Chromium. The browser makes the PDF, not CiteSure."
+    },
+    {
+      "id": "numbered-limits",
+      "claim": "A draft may have up to 60,000 characters and 60 references. By default a visitor gets 6 runs an hour, and a run holds up to 40 citations.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "tests/unit/rate-limit.test.ts#allows 6 in an hour for one visitor, then says how long to wait",
+        "tests/unit/rate-limit.test.ts#refuses more than 40 citations without using up a run",
+        "tests/unit/parse.test.ts#caps references at 60 and raises F02",
+        "tests/e2e/check.spec.ts#input blocks empty and over-limit drafts in the browser"
+      ],
+      "evidenceClass": "test",
+      "limits": "Each server instance counts separately and forgets its counts when it restarts, so this does not stop a determined visitor."
+    },
+    {
+      "id": "long-runs-continue",
+      "claim": "A run stops itself after 270 seconds and the browser asks for the remaining citations.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "tests/contract/pause.test.ts#pauses at 270 s and the browser finishes all 60 references by itself"
+      ],
+      "evidenceClass": "test",
+      "limits": "Tested with simulated time and services."
+    },
+    {
+      "id": "run-time-local",
+      "claim": "Three timed runs of 30 citations took a median of 115.4 s on the author's computer.",
+      "status": "PARTIAL",
+      "evidence": [
+        "evidence/run-time.json"
+      ],
+      "evidenceClass": "live_observation",
+      "numbers": [
+        {
+          "file": "evidence/run-time.json",
+          "name": "Median time of the valid runs",
+          "split": null,
+          "value": "115.4 s"
+        },
+        {
+          "file": "evidence/run-time.json",
+          "name": "Slowest valid run",
+          "split": null,
+          "value": "143.7 s"
+        }
+      ],
+      "limits": "Working runs without pass rules, on one computer, without internet time between browser and server. The slowest took 143.7 s."
+    },
+    {
+      "id": "planted-demo",
+      "claim": "In the saved demo run, CiteSure caught all three planted errors.",
+      "status": "SUPPORTED",
+      "evidence": [
+        "samples/planted.json",
+        "tests/unit/stats.test.ts#JUDGES.md and AI_USAGE.md give the computed counts"
+      ],
+      "evidenceClass": "live_observation",
+      "limits": "A saved result of one real run on 24 December 2026. We wrote the draft and planted the errors."
+    },
+    {
+      "id": "live-time-vercel",
+      "claim": "How long a live check takes on the public site.",
+      "status": "UNMEASURED",
+      "evidence": [],
+      "evidenceClass": null,
+      "limits": "Not measured."
+    },
+    {
+      "id": "student-draft-accuracy",
+      "claim": "How accurate CiteSure is on real student drafts.",
+      "status": "UNMEASURED",
+      "evidence": [],
+      "evidenceClass": null,
+      "limits": "Not measured. The test references come from one NeurIPS 2025 paper and one published table."
+    },
+    {
+      "id": "full-text-checking",
+      "claim": "Whether the full paper supports a sentence.",
+      "status": "UNMEASURED",
+      "evidence": [],
+      "evidenceClass": null,
+      "limits": "Not measured and not built. Only abstracts are read."
+    },
+    {
+      "id": "retracted-papers",
+      "claim": "Whether a cited paper was retracted.",
+      "status": "UNMEASURED",
+      "evidence": [],
+      "evidenceClass": null,
+      "limits": "Not measured and not built. A retracted paper can come back as \"Looks fine\"."
+    },
+    {
+      "id": "non-english-sources",
+      "claim": "How CiteSure does with papers or drafts that are not in English.",
+      "status": "UNMEASURED",
+      "evidence": [],
+      "evidenceClass": null,
+      "limits": "Not measured. It is built for drafts in English, and it looks for an English heading above the reference list."
+    },
+    {
+      "id": "only-tool",
+      "claim": "Being the first or only tool that checks whether a source supports a claim.",
+      "status": "NOT_CLAIMED",
+      "evidence": [],
+      "evidenceClass": null,
+      "limits": "GPTZero Citation Check and scite also assess support."
+    },
+    {
+      "id": "not-found-means-fake",
+      "claim": "That a reference which is not found is fake.",
+      "status": "NOT_CLAIMED",
+      "evidence": [],
+      "evidenceClass": null,
+      "limits": "Only paper databases are searched, so books, blogs and websites can be missing."
+    },
+    {
+      "id": "judges-honesty",
+      "claim": "That a writer was dishonest.",
+      "status": "NOT_CLAIMED",
+      "evidence": [],
+      "evidenceClass": null,
+      "limits": "Results describe evidence, never intent."
+    }
+  ]
+}

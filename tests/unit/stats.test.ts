@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { readStats, realSampleSupport, renderReadme, samplesTable, renderStats, STATS_END, STATS_START } from "@/scripts/lib/stats";
+import { generatedOn, readStats, realSampleSupport, renderReadme, resultsTable, sampleOutcome, samplesTable, renderStats, STATS_END, STATS_START } from "@/scripts/lib/stats";
 import { copyEvidenceRoot, repoRoot } from "./evidence-root";
 
 let copy: ReturnType<typeof copyEvidenceRoot>;
@@ -58,6 +58,56 @@ describe("renderStats", () => {
   });
 });
 
+describe("resultsTable", () => {
+  it("shows items and correct answers for dev and test, with the receipt", () => {
+    const text = resultsTable(repoRoot);
+    expect(row(text, "Fabricated references flagged").slice(2, 4)).toEqual(["10 / 10", "**10 / 9**"]);
+    // Rows that count mistakes are turned round, and the earlier count stays visible.
+    expect(row(text, "Genuine references not falsely flagged")[3]).toBe("**10 / 10**");
+    expect(row(text, "Genuine references not falsely flagged")[4]).toContain("Before one label changed after the test: 10/10 and 9/10.");
+    expect(row(text, "“Supported” right when shown")[4]).toContain("With the author’s label: 4/5 and 5/5.");
+    expect(text).toContain("(evidence/runs/2026-12-25-5567bb1/judge-bench.json)");
+  });
+
+  it("says not yet run when there is no final run", () => {
+    expect(row(resultsTable(copy.root), "Ambiguous references").slice(2, 4)).toEqual(["not yet run", "not yet run"]);
+  });
+});
+
+describe("README.md", () => {
+  it("names only tests that exist in the table of tested behaviour", () => {
+    const readme = fs.readFileSync(path.join(repoRoot, "README.md"), "utf8");
+    const rows = [...readme.matchAll(/^\| .+ \| “(.+)” \| \[[^\]]+\]\((tests\/[^)]+)\) \|$/gmu)];
+    expect(rows.length).toBeGreaterThan(7);
+    for (const [, name, file] of rows) expect(fs.readFileSync(path.join(repoRoot, file), "utf8"), name).toContain(name);
+  });
+
+  it("JUDGES.md and AI_USAGE.md give the computed counts", () => {
+    const read = (file: string) => fs.readFileSync(path.join(repoRoot, file), "utf8");
+    const { labels } = readStats(repoRoot);
+    expect(read("JUDGES.md")).toContain(labels);
+    expect(read("AI_USAGE.md")).toContain(labels);
+    const demo = sampleOutcome(repoRoot, "planted");
+    expect(read("JUDGES.md").replaceAll("**", "").replaceAll("'", "’")).toContain(demo);
+    const planted = JSON.parse(read("samples/planted.json")) as { planted: unknown[] };
+    expect(demo).toContain(`${planted.planted.length} Needs attention`);
+    const [attention, , fine] = demo.split(", ");
+    expect(read("README.md")).toContain(`You should see **${attention}** and **${fine}**`);
+  });
+
+  it("links only to files that exist", () => {
+    const files = ["README.md", "JUDGES.md", "REPRODUCE.md", "PRIVACY.md", "THREAT_MODEL.md", "AI_USAGE.md", "evidence/README.md", "docs/README.md", "docs/hackathon.md"];
+    const missing = files.flatMap((file) => {
+      const text = fs.readFileSync(path.join(repoRoot, file), "utf8");
+      return [...text.matchAll(/(?:\]\(|src=")(?!https?:|#|mailto:)([^)#"\s]+)/gu)]
+        .map(([, link]) => path.posix.join(path.posix.dirname(file), link))
+        .filter((link) => !fs.existsSync(path.join(repoRoot, link)))
+        .map((link) => `${file}: ${link}`);
+    });
+    expect(missing).toEqual([]);
+  });
+});
+
 describe("samplesTable", () => {
   it("takes every date, commit and count from the sample file", () => {
     const file = path.join(copy.root, "samples", "lora.json");
@@ -72,19 +122,20 @@ describe("samplesTable", () => {
 
 describe("renderReadme", () => {
   it("replaces only the text between the markers", () => {
-    const text = renderReadme(`before\r\n${STATS_START}\nold 99/99\n${STATS_END}\nafter {{real-sample-support}}\n`, copy.root);
+    const text = renderReadme(`before\r\n${STATS_START}\nold 99/99\n${STATS_END}\nafter {{real-sample-support}}\n`, copy.root, "2026-01-02");
     expect(text.startsWith(`before\n${STATS_START}\n`)).toBe(true);
     expect(text).not.toContain("99/99");
+    expect(generatedOn(text)).toBe("2026-01-02");
     expect(text.endsWith(`${STATS_END}\nafter ${realSampleSupport(copy.root)}\n`)).toBe(true);
   });
 
   it("rejects missing markers and unknown placeholders", () => {
-    expect(() => renderReadme("no markers", copy.root)).toThrow(/markers/u);
-    expect(() => renderReadme(`${STATS_START}${STATS_END}{{typo}}`, copy.root)).toThrow(/typo/u);
+    expect(() => renderReadme("no markers", copy.root, "2026-01-02")).toThrow(/markers/u);
+    expect(() => renderReadme(`${STATS_START}${STATS_END}{{typo}}`, copy.root, "2026-01-02")).toThrow(/typo/u);
   });
 
   it("README.md is exactly what npm run stats writes", () => {
     const read = (name: string) => fs.readFileSync(path.join(repoRoot, name), "utf8").replace(/\r\n/gu, "\n");
-    expect(read("README.md")).toBe(renderReadme(read("README.template.md"), repoRoot));
+    expect(read("README.md")).toBe(renderReadme(read("README.template.md"), repoRoot, generatedOn(read("README.md"))));
   });
 });

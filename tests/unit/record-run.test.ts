@@ -39,7 +39,8 @@ beforeEach(() => {
   git("init", "-q");
   write("lib/code.ts", "1");
   commit("code");
-});
+  // Copying files and starting git can pass the default 10 s while the browser tests run too.
+}, 30_000);
 afterEach(() => copy.cleanup());
 
 const at = (minute: number) => new Date(Date.UTC(2026, 11, 25, 9, minute));
@@ -111,7 +112,7 @@ async function judgeRun(minute: number, wrong: string[] = []) {
 }
 const verify = () => {
   const lines: string[] = [];
-  const ok = verifyEvidence(root, (line) => lines.push(line));
+  const ok = verifyEvidence(root, (line) => lines.push(line), { details: true, published: false });
   return { ok, text: lines.join("\n") };
 };
 /** Change a saved run and its hash, as a careful forger would. */
@@ -132,7 +133,7 @@ describe("a judge run in evidence/runs", () => {
   it("is graded again from the raw replies, repair included, and becomes the final run", async () => {
     const file = await judgeRun(0, ["con-test-01"]);
     const { ok, text } = verify();
-    expect(text).not.toContain("FAIL");
+    expect(text).not.toContain("VERIFY FAILED");
     expect(ok).toBe(true);
     expect(text).toContain(`test: Supported and contradicted mixed up: 1/8`);
     expect(text).toContain(`[${file}]`);

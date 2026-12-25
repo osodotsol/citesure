@@ -1,0 +1,5 @@
+✔ evidence checksums match (14 files)
+✔ judge results re-graded from saved raw replies
+✔ README numbers match evidence
+✔ claims ledger: 21 SUPPORTED, 2 PARTIAL, 5 UNMEASURED, 3 NOT_CLAIMED
+VERIFY OK

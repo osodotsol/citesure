@@ -8,5 +8,5 @@ import { renderReadme } from "./lib/stats";
 
 const root = path.resolve(import.meta.dirname, "..");
 const template = fs.readFileSync(path.join(root, "README.template.md"), "utf8");
-fs.writeFileSync(path.join(root, "README.md"), renderReadme(template, root), "utf8");
+fs.writeFileSync(path.join(root, "README.md"), renderReadme(template, root, new Date().toISOString().slice(0, 10)), "utf8");
 console.log("wrote README.md from README.template.md and evidence/");

@@ -2,6 +2,7 @@
   "name": "citesure",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -20,8 +21,13 @@
     "bench:parse-check": "tsx bench/scripts/parse-spot-check.ts",
     "evidence:sums": "node scripts/evidence-sums.mjs",
     "verify": "tsx scripts/verify.ts",
+    "verify:tamper": "tsx scripts/verify-tamper.ts",
+    "proof": "tsx scripts/proof.ts",
+    "test:count": "node scripts/test-count.mjs",
     "stats": "tsx scripts/stats.ts",
-    "check:repo": "node scripts/check-repo.mjs"
+    "check:repo": "node scripts/check-repo.mjs",
+    "captures": "tsx scripts/captures.ts",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
