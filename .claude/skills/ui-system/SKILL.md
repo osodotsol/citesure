@@ -15,7 +15,7 @@ Never show a number unless it is read from `evidence/` (through `scripts/lib/sta
 | `/` | Landing |
 | `/check` | Workspace with four states on one page: Input → Review → Running → Results |
 | `/proof` | Results of the final run, misses, limits, all numbers |
-| `/how-it-works` | Steps, the three answers, what is sent where, Responsible AI, who built it |
+| `/how-it-works` | Steps, the three answers, what is sent where, Responsible AI |
 | `/about` | Redirects to `/how-it-works` |
 
 There is no `/r/[id]` page: nothing is stored, so there is nothing to share by link.
@@ -77,7 +77,7 @@ Words come from `lib/presentation.ts`, also in the exported report.
 
 **Proof.** Final run only: four result cards, "What it got wrong", "Limits" (seven at most, with the exact label-review disclaimer), "Show all numbers" (closed), "Check it yourself". Never show one version of the judge's labels without the other.
 
-**How it works.** Six numbered steps without boxes, only the fourth tagged AI; the possible answers; what is sent where, with the fixed privacy claim from `components/privacy-claim.tsx`; Responsible AI; who built it.
+**How it works.** Six numbered steps without boxes, only the fourth tagged AI; the possible answers; what is sent where, with the fixed privacy claim from `components/privacy-claim.tsx`; Responsible AI.
 
 <!-- from PLAN.md → Requirements → Non-functional requirements -->
 

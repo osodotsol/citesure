@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { REPO_URL, repoFile } from "@/components/links";
 import { PRIVACY_CLAIM } from "@/components/privacy-claim";
 import { Chip } from "@/components/ui/chip";
 import { RESULT_QUESTIONS } from "@/lib/presentation";
@@ -51,7 +50,6 @@ const COMMITMENTS = [
 ];
 
 const h2Class = "text-2xl font-semibold tracking-tight";
-const linkClass = "rounded-sm text-primary underline underline-offset-4";
 
 export default function HowItWorksPage() {
   return (
@@ -126,24 +124,6 @@ export default function HowItWorksPage() {
               <li key={line}>{line}</li>
             ))}
           </ul>
-        </section>
-
-        <section aria-labelledby="author-heading" className="space-y-4">
-          <h2 id="author-heading" className={h2Class}>
-            Who built it
-          </h2>
-          <p className="text-muted-foreground">
-            Built solo by Samuel, a mechanical engineering student at FUTO, Nigeria, during SLAY HACKS 2026, with
-            Claude Code as the coding assistant.{" "}
-            <a href={repoFile("AI_USAGE.md")} className={linkClass}>
-              AI_USAGE.md
-            </a>{" "}
-            lists what AI tools did. The code is in the{" "}
-            <a href={REPO_URL} className={linkClass}>
-              repository
-            </a>
-            .
-          </p>
         </section>
       </div>
     </main>
