@@ -10,6 +10,9 @@ import { countLabel } from "./validity";
 export type FinalLabel = JudgedLabel | "couldnt_check";
 const FINAL_LABELS: FinalLabel[] = [...JUDGED_LABELS, "couldnt_check"];
 
+/** The only model the judge benchmark uses (evidence/PROTOCOL-judge.txt). */
+export const BENCH_JUDGE_MODEL = "gemini-3.5-flash-lite";
+
 export type JudgeCaseResult = {
   id: string;
   paperId: string;
@@ -90,12 +93,27 @@ export function countRequests(results: JudgeCaseResult[]): { requests: number; f
   return { requests, failed };
 }
 
-export function judgeValidity(keyPresent: boolean, requests: number, failed: number) {
+export function judgeValidity(keyPresent: boolean, requests: number, failed: number, models: (string | undefined)[] = []) {
   const warnings: string[] = [];
   if (!keyPresent) warnings.push("GEMINI_API_KEY is missing");
   if (requests === 0) warnings.push("no requests were made");
   else if (failed / requests > 0.2) warnings.push(`${failed}/${requests} requests failed (limit 20%)`);
+  const others = [...new Set(models)].filter((model) => model !== undefined && model !== BENCH_JUDGE_MODEL);
+  if (others.length > 0) warnings.push(`answered by another model: ${others.join(", ")}`);
   return { valid: warnings.length === 0, warnings };
+}
+
+/** Cases where the judge said the opposite of the label: the worst kind of mistake. */
+export function oppositeErrors(results: JudgeCaseResult[]): JudgeCaseResult[] {
+  return results.filter(
+    ({ expected, final }) =>
+      (expected === "supported" && final === "contradicted") || (expected === "contradicted" && final === "supported"),
+  );
+}
+
+/** The same results graded with the author's label where the author disagreed. */
+export function withAuthorLabels(results: JudgeCaseResult[], corrections: ReadonlyMap<string, JudgedLabel>) {
+  return results.map((result) => ({ ...result, expected: corrections.get(result.id) ?? result.expected }));
 }
 
 /** Tries and failure causes for each model, such as `"overloaded (503)": 2`. */
@@ -117,16 +135,25 @@ export function buildSplitReport(
   results: JudgeCaseResult[],
   review: ReadonlyMap<string, ReviewAnswer>,
   keyPresent: boolean,
+  corrections: ReadonlyMap<string, JudgedLabel> = new Map(),
 ) {
   const { requests, failed } = countRequests(results);
   const answered = (answer: ReviewAnswer) =>
     results.filter((result) => review.get(result.id) === answer);
   const agreed = answered("agree");
+  const corrected = withAuthorLabels(results, corrections);
   return {
-    ...judgeValidity(keyPresent, requests, failed),
+    ...judgeValidity(keyPresent, requests, failed, results.map((result) => result.model)),
     requests,
     failedRequests: failed,
+    /** With the original labels. */
     all: summarizeJudged(results),
+    /** With the author's label where the author disagreed. */
+    authorReviewed: summarizeJudged(corrected),
+    oppositeErrors: {
+      originalLabels: oppositeErrors(results).map(({ id, expected, final }) => ({ id, expected, final })),
+      authorReviewedLabels: oppositeErrors(corrected).map(({ id, expected, final }) => ({ id, expected, final })),
+    },
     authorAgreed: summarizeJudged(agreed),
     rest: summarizeJudged(results.filter((result) => !agreed.includes(result))),
     authorDisagreed: answered("disagree").map((result) => result.id),

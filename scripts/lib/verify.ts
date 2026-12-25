@@ -1,6 +1,6 @@
 import path from "node:path";
 import { sumProblems } from "../evidence-sums.mjs";
-import { readEvidence } from "./evidence-numbers";
+import { readEvidence, readRuns, type EvidenceReport } from "./evidence-numbers";
 
 /** Check the hashes and recompute every headline number. True when all of it holds. */
 export function verifyEvidence(root: string, log: (line: string) => void): boolean {
@@ -15,9 +15,19 @@ export function verifyEvidence(root: string, log: (line: string) => void): boole
   for (const problem of changed) fail(problem);
   if (changed.length === 0) log("ok    every evidence file matches its hash");
 
+  const showNumbers = ({ file, numbers, notes }: EvidenceReport) => {
+    for (const { claim, split, value, reported } of numbers) {
+      const line = `${split ? `${split}: ` : ""}${claim}: ${value}`;
+      if (reported !== null && reported !== value) fail(`${line} (the file says ${reported})`);
+      else log(`ok    ${line}${reported === null ? " (computed here, not stored in the file)" : ""}  [${file}]`);
+    }
+    for (const note of notes) log(`note  ${note}`);
+  };
+
   const reports = readEvidence(root);
   if (reports.every((report) => report.numbers.length === 0)) fail("no evidence file gives any number");
-  for (const { file, status, numbers, problems, notes } of reports) {
+  for (const report of reports) {
+    const { file, status, problems } = report;
     log("");
     log(file);
     if (status === "not_run") {
@@ -26,12 +36,16 @@ export function verifyEvidence(root: string, log: (line: string) => void): boole
       continue;
     }
     for (const problem of problems) fail(problem);
-    for (const { claim, split, value, reported } of numbers) {
-      const line = `${split ? `${split}: ` : ""}${claim}: ${value}`;
-      if (reported !== null && reported !== value) fail(`${line} (the file says ${reported})`);
-      else log(`ok    ${line}${reported === null ? " (computed here, not stored in the file)" : ""}  [${file}]`);
-    }
-    for (const note of notes) log(`note  ${note}`);
+    showNumbers(report);
+  }
+
+  for (const { file, record, report, problems } of readRuns(root)) {
+    log("");
+    log(file);
+    const rules = record.followsProtocol ? `followed ${record.protocol?.file}` : `not a final run: ${record.notes.join("; ")}`;
+    log(`----  ${record.status}; ${rules}`);
+    for (const problem of problems) fail(problem);
+    if (report) showNumbers(report);
   }
 
   log("");

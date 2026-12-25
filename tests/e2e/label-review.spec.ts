@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readStats } from "../../scripts/lib/stats";
 
 for (const path of ["/proof", "/about"]) {
   test(`${path} shows the author's label review with its counts`, async ({ page }) => {
@@ -21,3 +22,30 @@ for (const path of ["/proof", "/about"]) {
     await expect(page.getByText("Titles from your reference list are sent to paper databases")).toBeVisible();
   });
 }
+
+test("/proof shows every number that npm run stats gives, its misses and its limits", async ({ page }) => {
+  const stats = readStats(process.cwd());
+  await page.goto("/proof");
+  if (stats.finalDone) await expect(page.getByRole("region", { name: "Final runs" })).toBeVisible();
+  else await expect(page.getByTestId("final-not-run")).toHaveText("Final benchmark: not yet run.");
+  for (const [name, table] of [
+    ["Working runs, dev and test cases", stats.working],
+    ["Working runs without dev and test cases", stats.whole],
+  ] as const) {
+    const rows = page.getByRole("region", { name, exact: true }).locator("tbody tr");
+    await expect(rows).toHaveCount(table.rows.length);
+    expect(await rows.evaluateAll((all) => all.map((row) => [...row.querySelectorAll("th,td")].slice(0, -1).map((cell) => cell.textContent)))).toEqual(
+      table.rows.map((row) => [row.claim, ...row.values]),
+    );
+  }
+  for (const { id } of stats.misses) await expect(page.getByText(id).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What these numbers do not show" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Known limits" })).toBeVisible();
+});
+
+test("/proof fits a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/proof");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});

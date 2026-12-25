@@ -23,7 +23,7 @@ These are saved results of a real run, so they use no keys.
 
 ## 3. Open the Proof page (30 seconds)
 
-TODO: the page does not show the benchmark numbers yet. Until it does, see [Receipts in the README](README.md#receipts).
+It shows our test results, the cases CiteSure got wrong, what the numbers do not show and the known limits. The same numbers are under [Receipts in the README](README.md#receipts).
 
 ## 4. Check our numbers yourself (1 minute)
 

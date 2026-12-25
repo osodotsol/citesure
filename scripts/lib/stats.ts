@@ -2,14 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseLabelReview, reviewStatement } from "../../bench/scripts/lib/label-review";
 import type { Check } from "../../lib/model";
-import { readEvidence, type EvidenceReport, type Split } from "./evidence-numbers";
+import { readEvidence, readFinalRuns, type EvidenceReport, type Split } from "./evidence-numbers";
 
 export const STATS_START = "<!-- stats:start -->";
 export const STATS_END = "<!-- stats:end -->";
 export const NOT_RUN = "not yet run";
-
-const table = (head: string[], rows: string[][]) =>
-  [head, head.map(() => "---"), ...rows].map((cells) => `| ${cells.join(" | ")} |`).join("\n");
 
 function valueOf(report: EvidenceReport, claim: string, split: Split | null): string {
   if (report.status === "not_run") return NOT_RUN;
@@ -19,36 +16,68 @@ function valueOf(report: EvidenceReport, claim: string, split: Split | null): st
   return found.value;
 }
 
+export type StatsRow = { claim: string; values: string[]; command: string; file: string };
+export type StatsTable = { head: string[]; rows: StatsRow[] };
+
+function tableOf(reports: EvidenceReport[], splits: (Split | null)[], head: string[]): StatsTable {
+  return {
+    head,
+    rows: reports.flatMap((report) =>
+      report.claims.map((claim) => ({
+        claim,
+        values: splits.map((split) => valueOf(report, claim, split)),
+        command: report.command,
+        file: report.file,
+      })),
+    ),
+  };
+}
+
+/** Everything README.md and the Proof page show, recomputed from evidence/. */
+export function readStats(root: string) {
+  const working = readEvidence(root);
+  const final = readFinalRuns(root);
+  const review = parseLabelReview(fs.readFileSync(path.join(root, "docs", "LABEL-REVIEW.md"), "utf8"));
+  const runs = [...final, ...working].flatMap(({ file, run }) => (run ? [`${file.replace("evidence/", "")}: ${run}`] : []));
+  const splitTable = (reports: EvidenceReport[]) => tableOf(reports, ["dev", "test"], ["Claim", "Dev", "Test"]);
+  return {
+    final: splitTable(final),
+    finalDone: final.some((report) => report.status === "ok"),
+    working: splitTable(working.filter((report) => report.hasSplits)),
+    whole: tableOf(working.filter((report) => !report.hasSplits), [null], ["Claim", "Number"]),
+    misses: [...final, ...working].flatMap(({ file, misses }) => misses.map((miss) => ({ ...miss, file }))),
+    notes: [...final, ...working].flatMap(({ file, notes }) => notes.map((note) => ({ file, note }))),
+    labels: reviewStatement(review),
+    runs,
+  };
+}
+
+export const WORKING_RUNS = "Working runs, before pass rules were written. Not a final benchmark.";
+
+function markdown({ head, rows }: StatsTable): string {
+  const cells = rows.map(({ claim, values, command, file }) => [
+    claim,
+    ...values,
+    `\`${command}\``,
+    `[${path.basename(file)}](${file})`,
+  ]);
+  const heads = [...head, "Command", "File"];
+  return [heads, heads.map(() => "---"), ...cells].map((row) => `| ${row.join(" | ")} |`).join("\n");
+}
+
 /** The text between the markers. Every number is recomputed from evidence/. */
 export function renderStats(root: string): string {
-  const reports = readEvidence(root);
-  const source = ({ command, file }: EvidenceReport) => [`\`${command}\``, `[${path.basename(file)}](${file})`];
-  const split = reports.filter((report) => report.hasSplits);
-  const whole = reports.filter((report) => !report.hasSplits);
-  const review = parseLabelReview(fs.readFileSync(path.join(root, "docs", "LABEL-REVIEW.md"), "utf8"));
-  const runs = reports.flatMap(({ file, run }) => (run ? [`${path.basename(file)}: ${run}`] : []));
+  const stats = readStats(root);
   return [
-    "Working runs, before pass rules were written. Not a final benchmark.",
-    table(
-      ["Claim", "Dev", "Test", "Command", "File"],
-      split.flatMap((report) =>
-        report.claims.map((claim) => [
-          claim,
-          valueOf(report, claim, "dev"),
-          valueOf(report, claim, "test"),
-          ...source(report),
-        ]),
-      ),
-    ),
+    ...(stats.finalDone
+      ? ["Final runs, under [pass rules](evidence/README.md) committed first:", markdown(stats.final)]
+      : [`Final runs, under [pass rules](evidence/README.md) committed first: **${NOT_RUN}**.`]),
+    WORKING_RUNS,
+    markdown(stats.working),
     "These have no dev and test split:",
-    table(
-      ["Claim", "Number", "Command", "File"],
-      whole.flatMap((report) =>
-        report.claims.map((claim) => [claim, valueOf(report, claim, null), ...source(report)]),
-      ),
-    ),
-    `Judge labels: ${reviewStatement(review)}`,
-    ...(runs.length > 0 ? [`Runs: ${runs.join("; ")}.`] : []),
+    markdown(stats.whole),
+    `Judge labels: ${stats.labels}`,
+    ...(stats.runs.length > 0 ? [`Runs: ${stats.runs.join("; ")}.`] : []),
   ].join("\n\n");
 }
 

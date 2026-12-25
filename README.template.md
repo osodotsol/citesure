@@ -17,7 +17,7 @@ In plain words: experts can miss a made-up reference. A real paper cited for som
 >
 > 1. Open the live app: TODO (link).
 > 2. On the Check page, open **Demo draft (planted errors)** and run it. It shows saved results of a real run, with three mistakes we put in on purpose.
-> 3. Open the Proof page. TODO: it does not show the benchmark numbers yet, so use the table below.
+> 3. Open the Proof page. It shows the numbers in the table below, the cases CiteSure got wrong and what the numbers do not show.
 > 4. Run `npm ci`, then `npm run verify`. It needs no keys, recomputes the numbers below from the saved results and ends with `VERIFY OK`.
 >
 > More detail: [JUDGES.md](JUDGES.md)

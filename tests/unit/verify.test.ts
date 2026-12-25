@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { authorLabels, readEvidence } from "@/scripts/lib/evidence-numbers";
+import { authorLabels } from "@/bench/scripts/lib/label-review";
+import { readEvidence } from "@/scripts/lib/evidence-numbers";
 import { verifyEvidence } from "@/scripts/lib/verify";
 import { copyEvidenceRoot, repoRoot } from "./evidence-root";
 

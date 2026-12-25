@@ -17,7 +17,7 @@ In plain words: experts can miss a made-up reference. A real paper cited for som
 >
 > 1. Open the live app: TODO (link).
 > 2. On the Check page, open **Demo draft (planted errors)** and run it. It shows saved results of a real run, with three mistakes we put in on purpose.
-> 3. Open the Proof page. TODO: it does not show the benchmark numbers yet, so use the table below.
+> 3. Open the Proof page. It shows the numbers in the table below, the cases CiteSure got wrong and what the numbers do not show.
 > 4. Run `npm ci`, then `npm run verify`. It needs no keys, recomputes the numbers below from the saved results and ends with `VERIFY OK`.
 >
 > More detail: [JUDGES.md](JUDGES.md)
@@ -27,6 +27,8 @@ In plain words: experts can miss a made-up reference. A real paper cited for som
 The results are counts, such as 9/10, and the times are in seconds. They are recomputed from the saved results in [evidence/](evidence/README.md) and the labels in `bench/corpus` and `docs/LABEL-REVIEW.md`. We used the dev cases while building. The test cases were meant to stay unseen, but [some changes came after we saw their results](#limits-and-safety).
 
 <!-- stats:start -->
+
+Final runs, under [pass rules](evidence/README.md) committed first: **not yet run**.
 
 Working runs, before pass rules were written. Not a final benchmark.
 
@@ -44,6 +46,9 @@ Working runs, before pass rules were written. Not a final benchmark.
 | The same, using the author’s label where the author disagreed | 15/17 | 17/17 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
 | The same, only labels the author agreed with | 8/9 | 10/10 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
 | “Supported” was right when shown | 5/5 | 5/5 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
+| “Supported” was right when shown, using the author’s label | 4/5 | 5/5 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
+| Supported and contradicted mixed up | 0/8 | 0/8 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
+| Supported and contradicted mixed up, using the author’s label | 0/7 | 0/8 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
 | Model quotes dropped because they are not in the abstract | 0/11 | 0/13 | `npm run bench:judge` | [judge-bench.json](evidence/judge-bench.json) |
 
 These have no dev and test split:

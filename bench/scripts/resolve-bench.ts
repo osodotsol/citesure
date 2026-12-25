@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { resolveReference, createResolveContext } from "../../lib/resolve";
 import { getEvidenceForSource } from "../../lib/evidence";
 import type { DiffersField } from "../../lib/model";
+import { beginRun } from "./lib/record-run";
 import { toResolveRequest } from "./lib/request";
 import {
   countLabel,
@@ -129,13 +129,7 @@ function ratio(numerator: number, denominator: number): number | null {
   return denominator === 0 ? null : Number((numerator / denominator).toFixed(4));
 }
 
-function getCommit(): string | null {
-  try {
-    return execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
-  } catch {
-    return null;
-  }
-}
+const run = beginRun(root, "resolve-bench");
 
 async function runSplit(
   manifest: Manifest,
@@ -443,8 +437,8 @@ async function main() {
   const keyPresent = Boolean(process.env.OPENALEX_API_KEY);
 
   const output: Record<string, unknown> = {
-    generatedAt: new Date().toISOString(),
-    commit: getCommit(),
+    generatedAt: run.generatedAt,
+    commit: run.commit,
     script: "bench/scripts/resolve-bench.ts",
     openAlexKeyPresent: keyPresent,
     relabelsApplied: (manifest.relabels ?? []).map((relabel) => ({
@@ -491,6 +485,7 @@ async function main() {
     );
   }
 
+  const file = run.save(output, output.valid ? "valid" : "invalid", split === "all" ? [] : ["only one split was run"]);
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
 
@@ -511,10 +506,11 @@ async function main() {
     for (const warning of warnings) console.warn(`!!! ${warning}`);
     console.warn("!!! Invalid split numbers must not be shown or reported.\n");
   }
-  console.log(`wrote ${path.relative(root, outputPath)}`);
+  console.log(`wrote ${file} and ${path.relative(root, outputPath)}`);
 }
 
 main().catch((error) => {
   console.error(error instanceof Error ? error.message : String(error));
+  console.error(`wrote ${run.save({}, "failed")}`);
   process.exitCode = 1;
 });

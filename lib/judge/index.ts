@@ -45,6 +45,14 @@ export type JudgeOutcome =
   | { status: "judged"; judgment: Judgment }
   | { status: "failed"; error: CheckError };
 
+/** One reply as the model wrote it, with the checks it was asked about. */
+export type RawJudgeReply = { checkIds: string[]; model: string; text: string };
+
+export type JudgeContext = GeminiContext & {
+  /** Benchmarks save replies here. The product never sets it, because replies can repeat draft text. */
+  onReply?: (reply: RawJudgeReply) => void;
+};
+
 /** Short per-item ids ("p1") are easier for a model to copy than our real ones. */
 function toPromptData(items: JudgeItem[]) {
   return {
@@ -111,9 +119,21 @@ function toOutcome(item: JudgeItem, result: JudgeItemResult, model: string): Jud
   };
 }
 
+/** The judgments in one reply, for the checks it was asked about. */
+export function judgmentsFrom(reply: RawJudgeReply, items: JudgeItem[]): Map<string, JudgeOutcome> {
+  const asked = items.filter((item) => reply.checkIds.includes(item.checkId));
+  const results = readReply(reply.text, asked);
+  return new Map(
+    asked.flatMap((item) => {
+      const result = results.get(item.checkId);
+      return result ? [[item.checkId, toOutcome(item, result, reply.model)] as const] : [];
+    }),
+  );
+}
+
 async function judgeBatch(
   batch: JudgeItem[],
-  context: GeminiContext,
+  context: JudgeContext,
 ): Promise<Map<string, JudgeOutcome>> {
   const outcomes = new Map<string, JudgeOutcome>();
   let pending = batch;
@@ -128,11 +148,9 @@ async function judgeBatch(
         },
         context,
       );
-      const results = readReply(text, pending);
-      for (const item of pending) {
-        const result = results.get(item.checkId);
-        if (result) outcomes.set(item.checkId, toOutcome(item, result, model));
-      }
+      const reply = { checkIds: pending.map((item) => item.checkId), model, text };
+      context.onReply?.(reply);
+      for (const [checkId, outcome] of judgmentsFrom(reply, pending)) outcomes.set(checkId, outcome);
     } catch (error) {
       code = error instanceof GeminiUnavailableError ? error.code : "F16";
       break;
@@ -153,7 +171,7 @@ async function judgeBatch(
  */
 export async function judgeClaims(
   items: JudgeItem[],
-  context: GeminiContext = {},
+  context: JudgeContext = {},
 ): Promise<Map<string, JudgeOutcome>> {
   if (new Set(items.map((item) => item.checkId)).size !== items.length) {
     throw new Error("checkIds must be unique");

@@ -7,13 +7,13 @@
  * are cached inside a process, so a second run in the same one would look faster
  * than it is. Never edit the results by hand.
  */
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { POST } from "../../app/api/runs/route";
 import { parseDraft } from "../../lib/parse";
 import { planChecks } from "../../lib/session/live-run";
+import { beginRun } from "./lib/record-run";
 import { summarizeTimes, TIMED_CITATIONS, timeRun, type TimedRun } from "./lib/run-time";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -22,13 +22,7 @@ const OUTPUT = path.join(root, "bench", "results", "run-time.json");
 
 type Recorded = TimedRun & { generatedAt: string; commit: string | null };
 
-function getCommit(): string | null {
-  try {
-    return execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
-  } catch {
-    return null;
-  }
-}
+const record = beginRun(root, "run-time");
 
 async function main() {
   const missing = ["OPENALEX_API_KEY", "GEMINI_API_KEY"].filter((name) => !process.env[name]);
@@ -46,9 +40,9 @@ async function main() {
     POST(new Request("http://localhost/api/runs", { method: "POST", body: JSON.stringify(request) })),
   ).finally(() => (console.info = info));
 
-  const commit = getCommit();
+  const { commit, generatedAt } = record;
   const previous: Recorded[] = fs.existsSync(OUTPUT) ? JSON.parse(fs.readFileSync(OUTPUT, "utf8")).runs : [];
-  const runs: Recorded[] = [...previous, { generatedAt: new Date().toISOString(), commit, ...run }];
+  const runs: Recorded[] = [...previous, { generatedAt, commit, ...run }];
   // Runs of older code are kept but not mixed into the summary.
   const summary = summarizeTimes(runs.filter((item) => item.commit === commit));
   fs.writeFileSync(
@@ -56,6 +50,17 @@ async function main() {
     `${JSON.stringify({ script: "bench/scripts/run-time.ts", summaryCommit: commit, summary, runs }, null, 2)}\n`,
     "utf8",
   );
+
+  const file = record.save(
+    {
+      script: "bench/scripts/run-time.ts",
+      summaryCommit: commit,
+      summary: summarizeTimes([run]),
+      runs: [{ generatedAt, commit, ...run }],
+    },
+    run.valid ? "valid" : "invalid",
+  );
+  console.log(`wrote ${file}`);
 
   const seconds = (ms: number | null) => (ms === null ? "none" : `${(ms / 1000).toFixed(1)} s`);
   console.log(`total ${seconds(run.totalMs)}, first result ${seconds(run.firstResultMs)}, ${run.requests} request(s)`);
@@ -69,5 +74,6 @@ async function main() {
 
 main().catch((error) => {
   console.error(error instanceof Error ? error.message : String(error));
+  console.error(`wrote ${record.save({}, "failed")}`);
   process.exitCode = 1;
 });

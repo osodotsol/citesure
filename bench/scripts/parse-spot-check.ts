@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseDraft } from "../../lib/parse";
+import { beginRun } from "./lib/record-run";
 
 type PaperMeta = {
   id: string;
@@ -56,13 +56,7 @@ function countActualReferences(text: string): number {
   return max;
 }
 
-function getCommit(): string | null {
-  try {
-    return execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
-  } catch {
-    return null;
-  }
-}
+const run = beginRun(root, "parse-spot-check");
 
 async function main() {
   const results = [];
@@ -87,12 +81,13 @@ async function main() {
   }
 
   const report = {
-    generatedAt: new Date().toISOString(),
-    commit: getCommit(),
+    generatedAt: run.generatedAt,
+    commit: run.commit,
     script: "bench/scripts/parse-spot-check.ts",
     papers: results,
   };
 
+  const file = run.save(report, "valid");
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
   for (const paper of results) {
@@ -100,10 +95,11 @@ async function main() {
       `${paper.id}: parsed ${paper.parsedReferenceCount} / actual ${paper.actualReferenceCount}${paper.cappedAt60 ? " (capped at 60)" : ""}`,
     );
   }
-  console.log(`wrote ${path.relative(root, outputPath)}`);
+  console.log(`wrote ${file} and ${path.relative(root, outputPath)}`);
 }
 
 main().catch((error) => {
   console.error(error instanceof Error ? error.message : String(error));
+  console.error(`wrote ${run.save({}, "failed")}`);
   process.exitCode = 1;
 });

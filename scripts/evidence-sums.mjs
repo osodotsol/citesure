@@ -1,5 +1,5 @@
 /**
- * Write evidence/SHA256SUMS, one line for each .json and .txt file in evidence/.
+ * Write evidence/SHA256SUMS, one line for each .json and .txt file in evidence/ and its folders.
  * The format is the one `sha256sum -c` reads. Run with `npm run evidence:sums`.
  */
 import { createHash } from "node:crypto";
@@ -12,7 +12,8 @@ export const SUMS_FILE = "SHA256SUMS";
 /** @param {string} dir */
 export function computeSums(dir) {
   return fs
-    .readdirSync(dir)
+    .readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .map((name) => name.replaceAll("\\", "/"))
     .filter((name) => /\.(?:json|txt)$/u.test(name))
     .sort()
     .map((name) => {
@@ -42,9 +43,17 @@ export function sumProblems(dir) {
   });
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const dir = path.join(import.meta.dirname, "..", "evidence");
+/**
+ * @param {string} dir
+ * @returns {number} how many files are listed
+ */
+export function writeSums(dir) {
   const sums = computeSums(dir);
   fs.writeFileSync(path.join(dir, SUMS_FILE), sums, "utf8");
-  console.log(`wrote evidence/${SUMS_FILE} (${sums.split("\n").length - 1} files)`);
+  return sums.split("\n").length - 1;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const dir = path.join(import.meta.dirname, "..", "evidence");
+  console.log(`wrote evidence/${SUMS_FILE} (${writeSums(dir)} files)`);
 }

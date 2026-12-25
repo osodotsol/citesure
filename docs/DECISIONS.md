@@ -236,3 +236,8 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
 - **Failure states mapped to tests** in `docs/FAILURE-STATES.md`; a unit test checks that each named test exists. Missing tests were added for F02, F03/F04, F09, F11, F12, F18 and F20. Four gaps are listed there. Status: done.
 - **F20 did not do what the plan says.** A blocked download only showed a message. It now copies the report, and says so if copying fails too. Status: done.
 - **Exported reports say when they are partial** (cancelled, unfinished, still running, or checks that a service failed), in the text and the file name, and always carry a line about abstract-only evidence. Status: done.
+- **Dated run records.** Benchmark scripts add each run to `evidence/runs/<date>-<commit>/` with its status, and never replace a file. The first valid run under committed rules is the final one, so a better repeat cannot take its place. Status: done.
+- **Raw judge replies are saved and graded again** by `npm run verify`, through the product's own reply reader and quote checks. The hook that saves them is used by the benchmark only. Status: done; takes effect on the next run.
+- **`bench:judge` now asks only `gemini-3.5-flash-lite`, one split at a time.** The other two models never answered. `GEMINI_MODELS` no longer affects the benchmark. A run answered by any other model is invalid. Status: done.
+- **Both label versions.** Every judge result that depends on labels is reported with the original and with the author-reviewed labels, together with the supported/contradicted mix-ups. Status: done.
+- **Proof page** uses the same code as `npm run stats` and lists every wrong case. Status: done.

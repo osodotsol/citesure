@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { computeSums, SUMS_FILE, sumProblems } from "@/scripts/evidence-sums.mjs";
+import { computeSums, SUMS_FILE, sumProblems, writeSums } from "@/scripts/evidence-sums.mjs";
 
 let dir: string;
 const write = (name: string, text: string) => fs.writeFileSync(path.join(dir, name), text);
@@ -33,6 +33,14 @@ describe("evidence sums", () => {
       "b.json has changed",
       "new.json is not listed in SHA256SUMS",
     ]);
+  });
+
+  it("covers dated runs in folders, with forward slashes", () => {
+    fs.mkdirSync(path.join(dir, "runs", "2026-12-25-abc1234"), { recursive: true });
+    write("runs/2026-12-25-abc1234/judge-bench.json", "{}");
+    expect(sumProblems(dir)).toEqual(["runs/2026-12-25-abc1234/judge-bench.json is not listed in SHA256SUMS"]);
+    expect(writeSums(dir)).toBe(3);
+    expect(sumProblems(dir)).toEqual([]);
   });
 
   it("reports a missing sums file", () => {

@@ -3,12 +3,17 @@ import path from "node:path";
 import {
   countRequests,
   judgeValidity,
+  oppositeErrors,
+  shuffleCases,
   summarizeJudged,
+  withAuthorLabels,
   type JudgeCaseResult,
 } from "../../bench/scripts/lib/judge-metrics";
-import { parseLabelReview } from "../../bench/scripts/lib/label-review";
+import { gradeReplies } from "../../bench/scripts/lib/judge-run";
+import { authorLabels, parseLabelReview } from "../../bench/scripts/lib/label-review";
+import { PROTOCOL_FILES, sha256, type RunRecord } from "../../bench/scripts/lib/protocol";
 import { isRunValid, summarizeTimes, type TimedRun } from "../../bench/scripts/lib/run-time";
-import { loadSupportCorpus, type JudgedLabel, type SupportCase } from "../../bench/scripts/lib/support-cases";
+import { loadSupportCorpus, type SupportCase } from "../../bench/scripts/lib/support-cases";
 import {
   countLabel,
   isFabricatedFlagged,
@@ -17,6 +22,7 @@ import {
   type ResolverResultFields,
 } from "../../bench/scripts/lib/validity";
 import { groundJudgment } from "../../lib/ground";
+import type { RawJudgeReply } from "../../lib/judge";
 import type { EvidencePassage } from "../../lib/model";
 
 export type Split = "dev" | "test";
@@ -47,10 +53,14 @@ export type EvidenceReport = {
   problems: string[];
   /** What could not be recomputed. */
   notes: string[];
+  /** Cases with a wrong result. */
+  misses: Miss[];
 };
 
+export type Miss = { id: string; split: Split; what: string };
+
 type Json = Record<string, unknown>;
-type Computed = Pick<EvidenceReport, "numbers" | "problems" | "notes"> & { run?: string };
+type Computed = Pick<EvidenceReport, "numbers" | "problems" | "notes"> & { run?: string; misses?: Miss[] };
 
 const readJson = (file: string) => JSON.parse(fs.readFileSync(file, "utf8")) as Json;
 
@@ -95,10 +105,18 @@ const RESOLVE_CLAIMS = [
   "Ambiguous references reported as ambiguous",
 ];
 
+const namesEveryMistake = (actual: ResolveRow["actual"], expected: ResolveExpected) =>
+  actual.identity === "found" &&
+  actual.accuracy === "differs" &&
+  (expected.differs ?? []).every((field) => actual.differs.includes(field));
+const isHarmlessFlagged = (actual: ResolveRow["actual"]) =>
+  actual.identity !== "found" || !["matches", "minor_differences"].includes(actual.accuracy);
+
 function resolveNumbers(root: string, json: Json): Computed {
   const manifest = readJson(path.join(root, "bench/corpus/refs/manifest.json")) as unknown as Manifest;
   const before = new Map((manifest.relabels ?? []).map((item) => [item.id, item.before]));
   const problems: string[] = [];
+  const misses: Miss[] = [];
   const numbers = SPLITS.flatMap((split): EvidenceNumber[] => {
     const data = json[split] as ResolveSplit;
     const rows = new Map(data.results.map((row) => [row.id, row.actual]));
@@ -107,6 +125,24 @@ function resolveNumbers(root: string, json: Json): Computed {
     const wrongIds = idProblems(split, data.results, ids);
     problems.push(...wrongIds);
     if (wrongIds.length > 0) return [];
+
+    const wrong: Record<Category, (actual: ResolveRow["actual"], expected: ResolveExpected) => string | false> = {
+      genuine: (actual, expected) =>
+        (actual.identity !== "found" && "genuine reference not found") ||
+        (expected.accuracy === "matches" && isGenuineFalseAlarm(actual) && "genuine reference flagged by mistake"),
+      fabricated: (actual) => !isFabricatedFlagged(actual) && "fabricated reference not flagged",
+      altered: (actual, expected) =>
+        (!isGenuineFalseAlarm(actual) && "planted mistake not flagged") ||
+        (!namesEveryMistake(actual, expected) && "flagged, but not for the planted mistake"),
+      ambiguous: (actual) => actual.identity !== "ambiguous" && "several matches not reported",
+      tolerated: (actual) => isHarmlessFlagged(actual) && "harmless difference flagged by mistake",
+    };
+    for (const category of categories) {
+      for (const { id, expected } of manifest[category][split]) {
+        const what = wrong[category](rows.get(id)!, expected);
+        if (what) misses.push({ id, split, what });
+      }
+    }
 
     // Labels come from the corpus, not from the copy inside the results file.
     const count = (
@@ -140,17 +176,8 @@ function resolveNumbers(root: string, json: Json): Computed {
       ),
       count("fabricated", isFabricatedFlagged),
       count("altered", isGenuineFalseAlarm),
-      count(
-        "altered",
-        (actual, expected) =>
-          actual.identity === "found" &&
-          actual.accuracy === "differs" &&
-          (expected.differs ?? []).every((field) => actual.differs.includes(field)),
-      ),
-      count(
-        "tolerated",
-        (actual) => actual.identity !== "found" || !["matches", "minor_differences"].includes(actual.accuracy),
-      ),
+      count("altered", namesEveryMistake),
+      count("tolerated", isHarmlessFlagged),
       count("ambiguous", (actual) => actual.identity === "ambiguous"),
     ];
     const stored = (countKey: string, totalKey: string) => `${data[countKey]}/${data[totalKey]}`;
@@ -166,7 +193,7 @@ function resolveNumbers(root: string, json: Json): Computed {
     ];
     return RESOLVE_CLAIMS.map((claim, index) => ({ claim, split, value: values[index], reported: reported[index] }));
   });
-  return { numbers, problems, notes: [], run: runLabel(json.generatedAt, json.commit) };
+  return { numbers, problems, notes: [], misses, run: runLabel(json.generatedAt, json.commit) };
 }
 
 // ------------------------------------------------------------------ judge-bench
@@ -174,8 +201,12 @@ function resolveNumbers(root: string, json: Json): Computed {
 type JudgeSplit = {
   valid: boolean;
   all: ReturnType<typeof summarizeJudged>;
+  /** Missing in runs before 25 December 2026. */
+  authorReviewed?: ReturnType<typeof summarizeJudged>;
   authorAgreed: ReturnType<typeof summarizeJudged>;
   results: JudgeCaseResult[];
+  /** Saved since 25 December 2026. */
+  rawReplies?: RawJudgeReply[];
 };
 
 const JUDGE_CLAIMS = [
@@ -183,18 +214,11 @@ const JUDGE_CLAIMS = [
   "The same, using the author’s label where the author disagreed",
   "The same, only labels the author agreed with",
   "“Supported” was right when shown",
+  "“Supported” was right when shown, using the author’s label",
+  "Supported and contradicted mixed up",
+  "Supported and contradicted mixed up, using the author’s label",
   "Model quotes dropped because they are not in the abstract",
 ];
-
-/** The label the author wrote next to a ticked Disagree box. */
-export function authorLabels(sheet: string): Map<string, JudgedLabel> {
-  const labels = new Map<string, JudgedLabel>();
-  for (const section of sheet.split(/^## /mu).slice(1)) {
-    const label = section.match(/^- \[[xX]\] Disagree\. Correct label:\s*`(\w+)`/mu)?.[1];
-    if (label) labels.set(section.split(/\s/u, 1)[0], label as JudgedLabel);
-  }
-  return labels;
-}
 
 /**
  * Grade one saved answer again. With the model's quotes, the quote checks run
@@ -224,6 +248,22 @@ function regrade(row: JudgeCaseResult, item: SupportCase, passage: EvidencePassa
     : { row: graded, problem: `${row.id}: result ${row.final} does not follow from the model's label ${row.modelLabel}` };
 }
 
+/** Read every saved reply again, exactly as the judge did, and compare with the saved results. */
+function replay(
+  data: JudgeSplit,
+  sent: SupportCase[],
+  abstracts: ReturnType<typeof loadSupportCorpus>["abstracts"],
+): { row: JudgeCaseResult; problem?: string }[] {
+  const saved = new Map(data.results.map((row) => [row.id, row]));
+  const essence = ({ modelLabel, final, model, quotes, downgradedBy }: JudgeCaseResult) =>
+    JSON.stringify([modelLabel, final, model, quotes.returned, quotes.dropped, downgradedBy]);
+  return gradeReplies(sent, abstracts, data.rawReplies!).map((row) =>
+    essence(row) === essence(saved.get(row.id)!)
+      ? { row }
+      : { row, problem: `${row.id}: the saved replies give ${row.final}, the results say ${saved.get(row.id)!.final}` },
+  );
+}
+
 function judgeNumbers(root: string, json: Json): Computed {
   const { cases, abstracts } = loadSupportCorpus(root);
   const sheet = fs.readFileSync(path.join(root, "docs", "LABEL-REVIEW.md"), "utf8");
@@ -231,6 +271,7 @@ function judgeNumbers(root: string, json: Json): Computed {
   const corrections = authorLabels(sheet);
   const problems: string[] = [];
   let withoutQuotes = false;
+  const misses: Miss[] = [];
 
   const numbers = SPLITS.flatMap((split): EvidenceNumber[] => {
     const data = json[split] as JudgeSplit;
@@ -239,28 +280,43 @@ function judgeNumbers(root: string, json: Json): Computed {
     problems.push(...wrongIds);
     if (wrongIds.length > 0) return [];
 
-    const rows = data.results.map((saved) => {
-      const item = byId.get(saved.id)!;
-      if (saved.modelLabel !== null && !saved.modelQuotes) withoutQuotes = true;
-      const { row, problem } = regrade(saved, item, abstracts.get(item.paperId)!.passage);
-      if (problem) problems.push(problem);
-      return row;
-    });
+    const regraded = data.rawReplies
+      ? replay(data, shuffleCases([...byId.values()]), abstracts)
+      : data.results.map((saved) => {
+          withoutQuotes ||= saved.modelLabel !== null && !saved.modelQuotes;
+          const item = byId.get(saved.id)!;
+          return regrade(saved, item, abstracts.get(item.paperId)!.passage);
+        });
+    const rows = regraded.map(({ row }) => row);
+    problems.push(...regraded.flatMap(({ problem }) => problem ?? []));
+    for (const row of rows) {
+      const says = (label: string) => label.replaceAll("_", " ");
+      if (row.final !== row.expected) {
+        misses.push({ id: row.id, split, what: `labelled ${says(row.expected)}, judged ${says(row.final)}` });
+      }
+    }
     const { requests, failed } = countRequests(rows);
-    if (judgeValidity(json.geminiKeyPresent === true, requests, failed).valid !== data.valid) {
+    if (judgeValidity(json.geminiKeyPresent === true, requests, failed, rows.map((row) => row.model)).valid !== data.valid) {
       problems.push(`${split}: "valid" does not match the failures in the file`);
     }
     const all = summarizeJudged(rows);
     const agreed = summarizeJudged(rows.filter((row) => review.get(row.id) === "agree"));
-    const corrected = summarizeJudged(
-      rows.map((row) => ({ ...row, expected: corrections.get(row.id) ?? row.expected })),
-    );
+    const authorRows = withAuthorLabels(rows, corrections);
+    const corrected = summarizeJudged(authorRows);
+    const opposite = (results: JudgeCaseResult[]) =>
+      countLabel(
+        oppositeErrors(results).length,
+        results.filter(({ expected }) => expected === "supported" || expected === "contradicted").length,
+      );
     const dropped = (summary: typeof all) => `${summary.quotes.dropped}/${summary.quotes.returned}`;
     const values: [string, string | null][] = [
       [all.correct, data.all.correct],
-      [corrected.correct, null],
+      [corrected.correct, data.authorReviewed?.correct ?? null],
       [agreed.correct, data.authorAgreed.correct],
       [all.supportedShownCorrectly, data.all.supportedShownCorrectly],
+      [corrected.supportedShownCorrectly, data.authorReviewed?.supportedShownCorrectly ?? null],
+      [opposite(rows), null],
+      [opposite(authorRows), null],
       [dropped(all), dropped(data.all)],
     ];
     return values.map(([value, reported], index) => ({ claim: JUDGE_CLAIMS[index], split, value, reported }));
@@ -270,7 +326,7 @@ function judgeNumbers(root: string, json: Json): Computed {
         "this run did not save Gemini's raw replies. Answers are graded again from the model label saved for each case; the quote checks cannot be repeated, and quote counts are sums of saved counts",
       ]
     : [];
-  return { numbers, problems, notes, run: runLabel(json.generatedAt, json.commit) };
+  return { numbers, problems, notes, misses, run: runLabel(json.generatedAt, json.commit) };
 }
 
 // ------------------------------------------------------- parse-accuracy, run-time
@@ -340,21 +396,97 @@ const FILES = [
   { file: "run-time.json", command: "npm run bench:run-time", claims: TIME_CLAIMS, hasSplits: false, compute: timeNumbers },
 ];
 
-/** Recompute every headline number from the files in evidence/. */
+type FileSpec = (typeof FILES)[number];
+
+function readReport(root: string, relative: string, { command, claims, hasSplits, compute }: FileSpec): EvidenceReport {
+  const base = { file: relative, command, claims, hasSplits, misses: [] };
+  const full = path.join(root, relative);
+  const json = fs.existsSync(full) ? readJson(full) : undefined;
+  // run-time.json has no `valid`; its summary is null when no run was valid.
+  if (!json || json.valid === false || json.summary === null) {
+    return { ...base, status: "not_run", numbers: [], problems: [], notes: [] };
+  }
+  try {
+    return { ...base, status: "ok", ...compute(root, json) };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return { ...base, status: "ok", numbers: [], problems: [`cannot be read: ${message}`], notes: [] };
+  }
+}
+
+/** Recompute every headline number from the working runs in evidence/. */
 export function readEvidence(root: string): EvidenceReport[] {
-  return FILES.map(({ file, command, claims, hasSplits, compute }): EvidenceReport => {
-    const base = { file: `evidence/${file}`, command, claims, hasSplits };
-    const full = path.join(root, "evidence", file);
-    const json = fs.existsSync(full) ? readJson(full) : undefined;
-    // run-time.json has no `valid`; its summary is null when no run was valid.
-    if (!json || json.valid === false || json.summary === null) {
-      return { ...base, status: "not_run", numbers: [], problems: [], notes: [] };
-    }
-    try {
-      return { ...base, status: "ok", ...compute(root, json) };
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      return { ...base, status: "ok", numbers: [], problems: [`cannot be read: ${message}`], notes: [] };
-    }
+  return FILES.map((spec) => readReport(root, `evidence/${spec.file}`, spec));
+}
+
+// ------------------------------------------------------------------ evidence/runs
+
+export type DatedRun = {
+  file: string;
+  name: string;
+  generatedAt: string;
+  record: RunRecord;
+  /** Null for a run that failed, was invalid, or has no headline numbers. */
+  report: EvidenceReport | null;
+  problems: string[];
+};
+
+/** Every run in evidence/runs, oldest first, with its numbers recomputed. */
+export function readRuns(root: string): DatedRun[] {
+  const runs = path.join(root, "evidence", "runs");
+  if (!fs.existsSync(runs)) return [];
+  return fs
+    .readdirSync(runs, { recursive: true, encoding: "utf8" })
+    .map((file) => file.replaceAll("\\", "/"))
+    .filter((file) => file.endsWith(".json"))
+    .map((file): DatedRun => {
+      const relative = `evidence/runs/${file}`;
+      const json = readJson(path.join(root, relative));
+      const record = json.run as RunRecord;
+      const generatedAt = String(json.generatedAt);
+      const name = path.basename(file, ".json").replace(/-\d+$/u, "");
+      const problems: string[] = [];
+      if (path.dirname(file) !== `${generatedAt.slice(0, 10)}-${String(json.commit).slice(0, 7)}`) {
+        problems.push("the folder name does not match the date and commit in the file");
+      }
+      if (record.followsProtocol !== (record.protocol !== null && record.notes.length === 0)) {
+        problems.push('"followsProtocol" does not match the notes in the file');
+      }
+      if (record.protocol) {
+        const rules = path.join(root, "evidence", PROTOCOL_FILES[name] ?? "");
+        const same = PROTOCOL_FILES[name] && fs.existsSync(rules) && sha256(fs.readFileSync(rules)) === record.protocol.sha256;
+        if (!same) problems.push("the pass rules changed after this run");
+      }
+      const spec = FILES.find((item) => item.file === `${name}.json`);
+      const report = spec && record.status === "valid" ? readReport(root, relative, spec) : null;
+      if (report?.status === "not_run") problems.push("marked valid, but its results say otherwise");
+      return { file: relative, name, generatedAt, record, report, problems: [...problems, ...(report?.problems ?? [])] };
+    })
+    .sort((left, right) => left.generatedAt.localeCompare(right.generatedAt) || left.file.localeCompare(right.file));
+}
+
+/**
+ * The final run of each benchmark that has pass rules. Only the first valid run
+ * under the rules counts, so a better repeat can never replace it.
+ */
+export function readFinalRuns(root: string): EvidenceReport[] {
+  const runs = readRuns(root);
+  return FILES.filter((spec) => PROTOCOL_FILES[path.basename(spec.file, ".json")]).map((spec) => {
+    const counted = runs.find(
+      ({ name, record }) => `${name}.json` === spec.file && record.followsProtocol && record.status === "valid",
+    );
+    return (
+      counted?.report ?? {
+        file: "evidence/runs/",
+        command: spec.command,
+        claims: spec.claims,
+        hasSplits: spec.hasSplits,
+        status: "not_run",
+        numbers: [],
+        problems: [],
+        notes: [],
+        misses: [],
+      }
+    );
   });
 }

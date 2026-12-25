@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseDraft } from "../../lib/parse";
+import { beginRun } from "./lib/record-run";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDir, "..", "..");
@@ -66,13 +66,7 @@ function sameArray(a: string[], b: string[]): boolean {
   return a.length === b.length && a.every((value, index) => value === b[index]);
 }
 
-function getCommit(): string | null {
-  try {
-    return execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
-  } catch {
-    return null;
-  }
-}
+const run = beginRun(root, "parse-accuracy");
 
 async function main() {
   const expectedFiles = fs
@@ -250,8 +244,8 @@ async function main() {
   }
 
   const report = {
-    generatedAt: new Date().toISOString(),
-    commit: getCommit(),
+    generatedAt: run.generatedAt,
+    commit: run.commit,
     script: "bench/scripts/parse-accuracy.ts",
     corpus: {
       documents: expectedFiles.length,
@@ -272,6 +266,7 @@ async function main() {
     failures: allFailures,
   };
 
+  const file = run.save(report, "valid");
   fs.mkdirSync(resultsDir, { recursive: true });
   fs.writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 
@@ -283,10 +278,11 @@ async function main() {
     console.log(`failures: ${allFailures.length}`);
     for (const failure of allFailures.slice(0, 20)) console.log(`  - ${failure}`);
   }
-  console.log(`wrote ${path.relative(root, outputPath)}`);
+  console.log(`wrote ${file} and ${path.relative(root, outputPath)}`);
 }
 
 main().catch((error) => {
   console.error(error instanceof Error ? error.message : String(error));
+  console.error(`wrote ${run.save({}, "failed")}`);
   process.exitCode = 1;
 });

@@ -1,10 +1,20 @@
 # Evidence
 
-**Working runs, before pass rules.** These are exact copies of `bench/results/*.json`, made on 24 December 2026. No pass rule was written down before these runs, so they show how the code behaved on that day. They are not a final benchmark.
+**Working runs, before pass rules.** The files directly in this folder are exact copies of `bench/results/*.json`, made on 24 December 2026. No pass rule was written down before these runs, so they show how the code behaved on that day. They are not a final benchmark.
 
-A final run needs its pass rules committed first, as `evidence/PROTOCOL-<name>.txt`. None exists yet.
+## Final runs
 
-## Files
+The pass rules are in `PROTOCOL-resolve.txt` and `PROTOCOL-judge.txt`. They were committed before any final run. **No final run has been made yet.**
+
+Each run of a benchmark script adds a file to `runs/<date>-<commit>/` and never replaces one. The file starts with a `run` block:
+
+- `status`: `valid`, `invalid` (too many failed requests or a missing key) or `failed` (the script stopped early).
+- `protocol`: the rules that were committed before the run, with their hash.
+- `followsProtocol` and `notes`: whether the run may count as final, and if not, why.
+
+The first valid run that follows the rules is the final one. Later runs stay in the folder but never replace it. The judge's files also hold every reply as Gemini wrote it, and `npm run verify` grades those replies again. The `run` block is written by our own script, so compare it with the commit dates in git.
+
+## Files in this folder
 
 Commit is the one recorded in the file. The files do not record whether there were uncommitted changes. Dates are UTC.
 
@@ -41,6 +51,8 @@ Commit is the one recorded in the file. The files do not record whether there we
 
 **Judging support (`judge-bench`)**
 
+- Results that depend on labels are shown twice: with the original labels, and with the author's label where the author disagreed.
+- **Mixed up** counts cases labelled supported that came back contradicted, or the reverse, out of all cases with either label.
 - **Correct** counts the result a user would see, after the quote checks. A case with no result counts as wrong.
 - **Quotes dropped** are sentences the model returned that are not in the abstract, out of all it returned.
 - A request holds up to four claims and is counted after retries. A split is invalid when `GEMINI_API_KEY` is missing or more than 20% of its requests failed.

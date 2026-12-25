@@ -1,3 +1,5 @@
+import type { JudgedLabel } from "./support-cases";
+
 export type ReviewAnswer = "agree" | "disagree" | "unreviewed";
 
 /**
@@ -21,6 +23,16 @@ export function parseLabelReview(markdown: string): Map<string, ReviewAnswer> {
     answers.set(id, agreed ? "agree" : disagreed ? "disagree" : "unreviewed");
   }
   return answers;
+}
+
+/** The label the author wrote next to a ticked Disagree box. */
+export function authorLabels(sheet: string): Map<string, JudgedLabel> {
+  const labels = new Map<string, JudgedLabel>();
+  for (const section of sheet.split(/^## /mu).slice(1)) {
+    const label = section.match(/^- \[[xX]\] Disagree\. Correct label:\s*`(\w+)`/mu)?.[1];
+    if (label) labels.set(section.split(/\s/u, 1)[0], label as JudgedLabel);
+  }
+  return labels;
 }
 
 /** The only place review wording may say what the review is not. */
