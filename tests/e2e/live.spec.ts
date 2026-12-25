@@ -238,3 +238,43 @@ test("a refused run shows the paused card and offers the rest again", async ({ p
   await expect(page.getByText("Not finished: 0 of 3 checked.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Resume remaining" })).toBeVisible();
 });
+
+test("F20: a blocked download copies the report instead, and says when that fails too", async ({ page }) => {
+  await page.addInitScript(() => {
+    URL.createObjectURL = () => {
+      throw new Error("blocked");
+    };
+    const target = window as unknown as { copied: string[]; copyBlocked: boolean };
+    target.copied = [];
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          if (target.copyBlocked) throw new Error("blocked");
+          target.copied.push(text);
+        },
+      },
+    });
+  });
+  await startRun(page);
+  await answer(page, 0, "chk_1", looksFine);
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await page.getByRole("button", { name: "Export report" }).click();
+  await expect(page.getByText("Download blocked; copied instead.")).toBeVisible();
+  const [report] = await page.evaluate(() => (window as unknown as { copied: string[] }).copied);
+  expect(report).toContain("PARTIAL REPORT.** The run was cancelled: 1 of 3 citations have a result.");
+
+  await page.evaluate(() => void ((window as unknown as { copyBlocked: boolean }).copyBlocked = true));
+  await page.getByRole("button", { name: "Export report" }).click();
+  await expect(page.getByText("Nothing was exported.")).toBeVisible();
+});
+
+test("a cancelled run downloads a report marked partial", async ({ page }) => {
+  await startRun(page);
+  await answer(page, 0, "chk_1", looksFine);
+  await page.getByRole("button", { name: "Cancel" }).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export report" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("citesure-partial-report.md");
+  expect(fs.readFileSync(await file.path(), "utf8")).toContain("**Limits:** support was judged from abstracts only");
+});

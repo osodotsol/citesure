@@ -11,10 +11,42 @@ import {
   summarizeChecks,
 } from "@/lib/presentation";
 
+export type ReportRun = {
+  /** Checks the whole draft needs. */
+  planned: number;
+  cancelled?: boolean;
+  running?: boolean;
+};
+
 export type ReportOptions = {
+  /** Left out when every planned check is in the report. */
+  run?: ReportRun;
   label?: string;
   generatedAt?: string;
 };
+
+/** Why these results are not the whole answer; empty for a complete run. */
+export function partialReasons(checks: Check[], run?: ReportRun): string[] {
+  const reasons: string[] = [];
+  if (run && checks.length < run.planned) {
+    const why = run.cancelled ? "The run was cancelled" : "The run did not finish";
+    reasons.push(`${why}: ${checks.length} of ${run.planned} citations have a result.`);
+  }
+  if (run?.running) reasons.push("Some citations were still being checked.");
+  const failed = checks.filter((check) => check.stage === "couldnt_check").length;
+  if (failed > 0) reasons.push(`${failed} of ${checks.length} couldn’t be checked because a service failed.`);
+  return reasons;
+}
+
+/** What the evidence behind these results can and cannot show. */
+export function limitsLine(checks: Check[]): string {
+  const snippets = checks.some((check) => check.evidenceScope === "full_text_snippets");
+  const read = snippets ? "abstracts and short open-access excerpts" : "abstracts only";
+  return (
+    `**Limits:** support was judged from ${read}, never the full paper. ` +
+    "“Not confirmed” does not mean the paper doesn’t say it. CiteSure can be wrong, so read the source before you change a citation."
+  );
+}
 
 function row(label: string, value: string, detail?: string): string {
   return `- **${label}:** ${value}${detail ? ` — ${detail}` : ""}`;
@@ -29,7 +61,9 @@ export function buildMarkdownReport(
   const lines: string[] = ["# CiteSure report", ""];
   if (options.label) lines.push(`_${options.label}_`, "");
   if (options.generatedAt) lines.push(`Generated: ${options.generatedAt}`, "");
-  lines.push(summarizeChecks(parse, checks), "");
+  const partial = partialReasons(checks, options.run);
+  if (partial.length > 0) lines.push(`**PARTIAL REPORT.** ${partial.join(" ")}`, "");
+  lines.push(summarizeChecks(parse, checks), "", limitsLine(checks), "");
 
   const claimsById = new Map(parse.claims.map((claim) => [claim.id, claim]));
   const referencesById = new Map(parse.references.map((reference) => [reference.id, reference]));

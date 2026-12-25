@@ -26,7 +26,7 @@ import {
   summarizeChecks,
   type ResultTypeFilter,
 } from "@/lib/presentation";
-import { buildMarkdownReport } from "@/lib/report";
+import { buildMarkdownReport, partialReasons, type ReportRun } from "@/lib/report";
 import {
   isSampleId,
   loadSample,
@@ -461,25 +461,34 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
     }));
   }
 
-  function exportReport() {
+  async function exportReport() {
     if (!parse) return;
+    const run: ReportRun = { planned: total, cancelled: stopped, running: liveRunning };
+    const markdown = buildMarkdownReport(parse, revealed, {
+      label: sample?.label,
+      generatedAt: new Date().toISOString(),
+      run,
+    });
     try {
-      const markdown = buildMarkdownReport(parse, revealed, {
-        label: sample?.label,
-        generatedAt: new Date().toISOString(),
-      });
       const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = sample ? `citesure-${sample.id}-report.md` : "citesure-report.md";
+      const partial = partialReasons(revealed, run).length > 0 ? "partial-" : "";
+      link.download = `citesure-${sample ? `${sample.id}-` : ""}${partial}report.md`;
       document.body.appendChild(link);
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
       setResultsNotice("Report downloaded as Markdown.");
     } catch {
-      setResultsNotice("Download was blocked in this browser.");
+      // F20
+      try {
+        await navigator.clipboard.writeText(markdown);
+        setResultsNotice("Download blocked; copied instead. Paste it where you want to keep it.");
+      } catch {
+        setResultsNotice("Download and copying were both blocked in this browser. Nothing was exported.");
+      }
     }
   }
 
@@ -826,7 +835,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 what was not checked.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Button type="button" size="sm" variant="outline" onClick={exportReport}>
+                <Button type="button" size="sm" variant="outline" onClick={() => void exportReport()}>
                   <Download aria-hidden="true" />
                   Export report
                 </Button>
