@@ -15,8 +15,8 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "CiteSure",
-  description: "Your references are real. But do they say what you claim?",
+  title: "CiteSure: check what your citations claim",
+  description: "Paste a draft. CiteSure checks every citation three ways and shows the evidence behind each answer.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

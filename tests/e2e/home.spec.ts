@@ -3,7 +3,7 @@ import { readStats } from "../../scripts/lib/stats";
 
 test("landing shows the headline, actions and a labelled sample card", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("CiteSure");
+  await expect(page).toHaveTitle("CiteSure: check what your citations claim");
   await expect(
     page.getByRole("heading", {
       level: 1,
