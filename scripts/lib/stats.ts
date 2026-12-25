@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseLabelReview, reviewStatement } from "../../bench/scripts/lib/label-review";
 import type { Check } from "../../lib/model";
+import type { RealSample } from "../../lib/samples";
 import { readEvidence, readFinalRuns, type EvidenceReport, type Split } from "./evidence-numbers";
 
 export const STATS_START = "<!-- stats:start -->";
@@ -91,17 +92,34 @@ export function realSampleSupport(root: string): string {
   return `${checks.filter((check) => check.support?.label === "supported").length} of ${checks.length}`;
 }
 
+/** One row for each saved sample, with the date and commit its own file records. */
+export function samplesTable(root: string): string {
+  const rows = ["planted", "lora", "proteins"].map((id) => {
+    const file = `samples/${id}.json`;
+    const sample = JSON.parse(fs.readFileSync(path.join(root, file), "utf8")) as RealSample;
+    const kind = sample.planted ? `our own draft, with ${sample.planted.length} planted errors` : `a passage quoted from [${sample.source.title}](${sample.source.url})`;
+    return [
+      `[${sample.name}](${file})`,
+      kind,
+      String(sample.checks.length),
+      `${sample.generatedAt.slice(0, 10)} ${sample.generatedAt.slice(11, 16)} UTC`,
+      `\`${String(sample.commit).slice(0, 7)}\``,
+      sample.run.judgeModels.map((model) => `\`${model}\``).join(", "),
+    ];
+  });
+  const head = ["Sample", "What it is", "Citations", "Real run on", "Commit", "Judged by"];
+  return [head, head.map(() => "---"), ...rows].map((cells) => `| ${cells.join(" | ")} |`).join("\n");
+}
+
 /** Fill a README template. Fails on missing markers or an unknown placeholder. */
 export function renderReadme(template: string, root: string): string {
   const text = template.replace(/\r\n/gu, "\n");
   const start = text.indexOf(STATS_START);
   const end = text.indexOf(STATS_END);
   if (start === -1 || end < start) throw new Error("the stats markers are missing or in the wrong order");
-  const filled =
-    `${text.slice(0, start + STATS_START.length)}\n\n${renderStats(root)}\n\n${text.slice(end)}`.replaceAll(
-      "{{real-sample-support}}",
-      realSampleSupport(root),
-    );
+  const filled = `${text.slice(0, start + STATS_START.length)}\n\n${renderStats(root)}\n\n${text.slice(end)}`
+    .replaceAll("{{real-sample-support}}", realSampleSupport(root))
+    .replaceAll("{{samples-table}}", samplesTable(root));
   const unknown = filled.match(/\{\{[^}]*\}\}/u);
   if (unknown) throw new Error(`unknown placeholder ${unknown[0]}`);
   return filled;

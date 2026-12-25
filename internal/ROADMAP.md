@@ -80,8 +80,8 @@ Milestone checklists copied from `internal/PLAN.md` → Milestones and schedule.
 - [x] Tests for F01–F23 (unit or e2e with recorded replies). (`docs/FAILURE-STATES.md`; F03 and F04 are not built.)
 - [x] Privacy test: full run, inspect logs, code review for storage calls; then finalise the privacy wording. (`tests/contract/privacy.test.ts`; look at the logs again on the first deploy.)
 - [ ] Security checks: bundle has no keys, no HTML rendering of external text, size limits, rate limit.
-- [ ] Full benchmarks; Proof page and landing strip read results; README live/sample table. (Proof page and pass rules done; the final runs need Samuel's keys. No landing strip or live/sample table yet.)
-- [ ] Accessibility pass. Feature freeze at 09:30 on 25 Dec.
+- [x] Full benchmarks; Proof page and landing strip read results; README live/sample table. (Final runs on `5567bb1`. The live link is still a TODO.)
+- [x] Accessibility pass. (`tests/e2e/a11y.spec.ts`; no screen reader was tried.) Feature freeze at 09:30 on 25 Dec.
 
 * **Skeptical focus:** would a judge trust these numbers? Are any claims in the UI untested?
 

@@ -11,11 +11,11 @@ On 21 January 2026, [GPTZero published an analysis](https://gptzero.me/news/neur
 
 In plain words: experts can miss a made-up reference. A real paper cited for something it never says is even easier to miss, because the link works and the title is right. CiteSure looks for both before you submit.
 
-**Live app:** TODO (link) · **Video:** TODO (link) · [For judges](JUDGES.md) · [Evidence](evidence/README.md) · [Decision log](docs/DECISIONS.md) · [How AI was used](AI_USAGE.md) · [Security](SECURITY.md)
+**Live app:** TODO: add live link · **Video:** TODO: add video link · [For judges](JUDGES.md) · [Evidence](evidence/README.md) · [Decision log](docs/DECISIONS.md) · [How AI was used](AI_USAGE.md) · [Security](SECURITY.md)
 
 > ### Judges: start here (3 minutes)
 >
-> 1. Open the live app: TODO (link).
+> 1. Open the live app: TODO: add live link.
 > 2. On the Check page, open **Demo draft (planted errors)** and run it. It shows saved results of a real run, with three mistakes we put in on purpose.
 > 3. Open the Proof page. It shows the numbers in the table below, the cases CiteSure got wrong and what the numbers do not show.
 > 4. Run `npm ci`, then `npm run verify`. It needs no keys, recomputes the numbers below from the saved results and ends with `VERIFY OK`.
@@ -87,6 +87,16 @@ Runs: runs/2026-12-25-5567bb1/resolve-bench.json: 2026-12-25, commit 5567bb1; ru
 <!-- stats:end -->
 
 The commands that call paper databases or Gemini need keys. `npm run verify` checks the saved results without any.
+
+## Saved samples
+
+The samples in the app are saved results of real runs. Opening one replays the file and calls no service. A run today could differ, because the code, the paper databases and the model change.
+
+| Sample | What it is | Citations | Real run on | Commit | Judged by |
+| --- | --- | --- | --- | --- | --- |
+| [Model tuning draft](samples/planted.json) | our own draft, with 3 planted errors | 5 | 2026-12-24 14:12 UTC | `c93be72` | `gemini-3.5-flash-lite` |
+| [Language model tuning passage](samples/lora.json) | a passage quoted from [The Primacy of Magnitude in Low-Rank Adaptation (NeurIPS 2025)](https://papers.neurips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf) | 12 | 2026-12-24 14:11 UTC | `c93be72` | `gemini-3.5-flash-lite` |
+| [Protein structure passage](samples/proteins.json) | a passage quoted from [NeuralPLexer3 (NeurIPS 2025)](https://papers.neurips.cc/paper_files/paper/2025/file/0010031a1b4910aa67edbda26a705518-Paper-Conference.pdf) | 9 | 2026-12-24 14:45 UTC | `e628249` | `gemini-3.5-flash-lite` |
 
 ## What CiteSure does differently
 

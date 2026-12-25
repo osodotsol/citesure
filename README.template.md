@@ -11,11 +11,11 @@ On 21 January 2026, [GPTZero published an analysis](https://gptzero.me/news/neur
 
 In plain words: experts can miss a made-up reference. A real paper cited for something it never says is even easier to miss, because the link works and the title is right. CiteSure looks for both before you submit.
 
-**Live app:** TODO (link) · **Video:** TODO (link) · [For judges](JUDGES.md) · [Evidence](evidence/README.md) · [Decision log](docs/DECISIONS.md) · [How AI was used](AI_USAGE.md) · [Security](SECURITY.md)
+**Live app:** TODO: add live link · **Video:** TODO: add video link · [For judges](JUDGES.md) · [Evidence](evidence/README.md) · [Decision log](docs/DECISIONS.md) · [How AI was used](AI_USAGE.md) · [Security](SECURITY.md)
 
 > ### Judges: start here (3 minutes)
 >
-> 1. Open the live app: TODO (link).
+> 1. Open the live app: TODO: add live link.
 > 2. On the Check page, open **Demo draft (planted errors)** and run it. It shows saved results of a real run, with three mistakes we put in on purpose.
 > 3. Open the Proof page. It shows the numbers in the table below, the cases CiteSure got wrong and what the numbers do not show.
 > 4. Run `npm ci`, then `npm run verify`. It needs no keys, recomputes the numbers below from the saved results and ends with `VERIFY OK`.
@@ -30,6 +30,12 @@ The results are counts, such as 9/10, and the times are in seconds. They are rec
 <!-- stats:end -->
 
 The commands that call paper databases or Gemini need keys. `npm run verify` checks the saved results without any.
+
+## Saved samples
+
+The samples in the app are saved results of real runs. Opening one replays the file and calls no service. A run today could differ, because the code, the paper databases and the model change.
+
+{{samples-table}}
 
 ## What CiteSure does differently
 

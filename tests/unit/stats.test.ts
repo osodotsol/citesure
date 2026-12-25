@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { readStats, realSampleSupport, renderReadme, renderStats, STATS_END, STATS_START } from "@/scripts/lib/stats";
+import { readStats, realSampleSupport, renderReadme, samplesTable, renderStats, STATS_END, STATS_START } from "@/scripts/lib/stats";
 import { copyEvidenceRoot, repoRoot } from "./evidence-root";
 
 let copy: ReturnType<typeof copyEvidenceRoot>;
@@ -55,6 +55,18 @@ describe("renderStats", () => {
     expect(row(renderStats(copy.root), "AI judge gave the labelled answer")[2]).toBe("16/17");
     copy.edit("judge-bench.json", (json) => json.dev.results.pop());
     expect(() => renderStats(copy.root)).toThrow(/cannot be recomputed/u);
+  });
+});
+
+describe("samplesTable", () => {
+  it("takes every date, commit and count from the sample file", () => {
+    const file = path.join(copy.root, "samples", "lora.json");
+    const sample = JSON.parse(fs.readFileSync(file, "utf8"));
+    fs.writeFileSync(file, JSON.stringify({ ...sample, generatedAt: "2026-01-02T03:04:05.000Z", commit: "abcdef0123", checks: sample.checks.slice(0, 2) }));
+    const rows = samplesTable(copy.root).split("\n");
+    expect(rows).toHaveLength(5);
+    expect(rows[3]).toContain("| 2 | 2026-01-02 03:04 UTC | `abcdef0` |");
+    expect(rows[2]).toContain("3 planted errors");
   });
 });
 
