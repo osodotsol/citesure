@@ -1,0 +1,25 @@
+/* A faint dot grid, and a second set of dots that shows only near the pointer. */
+.grid,
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--foreground) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+.grid { opacity: 0.1; }
+.spotlight {
+  opacity: 0;
+  transition: opacity 300ms ease;
+  mask-image: radial-gradient(circle 180px at var(--spot-x, 50%) var(--spot-y, 50%), #000, transparent);
+}
+.spotlight[data-active="true"] { opacity: 0.25; }
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .spotlight { display: none; }
+}
+@media print {
+  .grid,
+  .spotlight { display: none; }
+}

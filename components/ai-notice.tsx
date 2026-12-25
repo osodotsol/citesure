@@ -23,7 +23,7 @@ export function AiNotice({
         Your citing sentences go to Google Gemini (free tier), which may use them. Don’t paste confidential work.
       </p>
       <details className="group" data-testid="ai-notice-more">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-sm font-medium underline underline-offset-4 [&::-webkit-details-marker]:hidden">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-sm font-medium link-slide link-rest [&::-webkit-details-marker]:hidden">
           Read more
           <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
@@ -35,7 +35,7 @@ export function AiNotice({
             <Link
               href="/how-it-works#privacy"
               target="_blank"
-              className="rounded-sm text-primary underline underline-offset-4"
+              className="rounded-sm text-primary link-slide link-rest"
             >
               How it works
             </Link>

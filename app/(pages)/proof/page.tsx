@@ -12,7 +12,7 @@ import { readStats, realSampleSupport, type StatsTable as Stats } from "@/script
 export const metadata: Metadata = { title: "Proof | CiteSure" };
 
 const h2Class = "text-2xl font-semibold tracking-tight";
-const linkClass = "rounded-sm text-primary underline underline-offset-4";
+const linkClass = "rounded-sm text-primary link-slide link-rest";
 
 /** Each file once, however many rows it has. */
 function FileLinks({ table }: { table: Stats }) {

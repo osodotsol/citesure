@@ -5,7 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const linkClass =
-  "rounded-sm text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
+  "rounded-sm text-sm text-muted-foreground link-slide hover:text-foreground";
 
 export function SiteHeader() {
   return (

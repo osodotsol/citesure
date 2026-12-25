@@ -34,6 +34,7 @@
   --font-sans: var(--font-inter);
   --font-serif: var(--font-source-serif);
   --font-heading: var(--font-source-serif);
+  --shadow-lift: 0 4px 14px rgb(21 23 26 / 0.08);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -124,6 +125,41 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Text links: an underline slides in from the left under the pointer. Links inside
+ * a sentence also keep a thin line at rest (link-rest), so colour is never the only sign.
+ */
+@layer components {
+  .link-slide {
+    --slide: linear-gradient(currentColor, currentColor);
+    background-image: var(--slide);
+    background-repeat: no-repeat;
+    background-position: 0 calc(100% - 2px);
+    background-size: 0 2px;
+    transition: background-size 200ms ease, color 150ms ease;
+  }
+  .link-rest {
+    --rest: color-mix(in srgb, currentColor 70%, transparent);
+    background-image: var(--slide), linear-gradient(var(--rest), var(--rest));
+    background-size: 0 2px, 100% 1px;
+  }
+  @media (hover: hover) {
+    .link-slide:hover:not(:disabled) {
+      background-size: 100% 2px;
+    }
+    .link-rest:hover:not(:disabled) {
+      background-size: 100% 2px, 100% 1px;
+    }
+  }
+  /* Backgrounds may be dropped here, so use a real underline. */
+  @media print, (forced-colors: active) {
+    .link-slide {
+      background-image: none;
+      text-decoration: underline;
+    }
   }
 }
 

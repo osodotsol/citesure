@@ -40,14 +40,21 @@ describe("WCAG 2.2 AA contrast", () => {
 });
 
 describe("one light theme", () => {
-  it("has no dark theme, gradient or decorative background", () => {
+  it("has no dark theme, and gradients only in the hero dots and the link underline", () => {
     const sources = ["app", "components"].flatMap((folder) =>
       fs
         .readdirSync(path.resolve(__dirname, "..", "..", folder), { recursive: true, encoding: "utf8" })
         .filter((file) => /\.(?:tsx|css)$/u.test(file))
         .map((file) => fs.readFileSync(path.resolve(__dirname, "..", "..", folder, file), "utf8")),
     );
-    expect(sources.join("\n")).not.toMatch(/dark:|\.dark\b|prefers-color-scheme|gradient/u);
+    expect(sources.join("\n")).not.toMatch(/dark:|\.dark\b|prefers-color-scheme/u);
+    const gradients = sources.flatMap((source) => source.match(/[\w-]*gradient\([^,]*,/gu) ?? []);
+    expect(gradients.sort()).toEqual([
+      "linear-gradient(currentColor,",
+      "linear-gradient(var(--rest),",
+      "radial-gradient(circle 180px at var(--spot-x,",
+      "radial-gradient(circle,",
+    ]);
     expect(tokens.background).toBe("#ffffff");
   });
   it("keeps colours in the tokens", () => {

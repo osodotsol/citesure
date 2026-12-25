@@ -12,7 +12,7 @@ import { LivePausedCard } from "@/components/live-paused-card";
 import { buildReportData, evidenceLine } from "@/components/report-data";
 import { ReportView } from "@/components/report-view";
 import { ReferenceEditor } from "@/components/reference-editor";
-import { Button } from "@/components/ui/button";
+import { Button, liftClass } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { ParseResultSchema, type Attention, type Check, type ParseResult, type Reference } from "@/lib/model";
@@ -49,6 +49,7 @@ import {
   type LiveRunAction,
 } from "@/lib/session/live-run";
 import { runLiveChecks } from "@/lib/session/run-client";
+import { cn } from "@/lib/utils";
 
 type Step = "input" | "review" | "running" | "results";
 
@@ -136,7 +137,7 @@ function SampleBanner({ sample }: { sample: WorkspaceSample }) {
       {sample.source && (
         <span className="w-full text-muted-foreground">
           {sample.planted ? "Adapted from the cited abstracts and " : "Quoted from "}
-          <a href={sample.source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+          <a href={sample.source.url} target="_blank" rel="noreferrer" className="link-slide link-rest">
             {sample.source.title}
           </a>
         </span>
@@ -617,7 +618,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                   type="button"
                   disabled={state.parsing}
                   onClick={clearExample}
-                  className="cursor-pointer rounded-sm text-primary underline underline-offset-4 disabled:opacity-50"
+                  className="cursor-pointer rounded-sm text-primary link-slide link-rest disabled:opacity-50"
                 >
                   Clear and paste your own
                 </button>
@@ -698,7 +699,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                     key={item.id}
                     type="button"
                     variant="outline"
-                    className="h-auto min-h-9 max-w-full py-1.5 text-left whitespace-normal"
+                    className={cn("h-auto min-h-9 max-w-full py-1.5 text-left whitespace-normal", liftClass)}
                     onClick={() => loadSampleIntoWorkspace(item)}
                   >
                     {savedResultLabel(item)}
@@ -942,7 +943,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 <button
                   type="button"
                   onClick={() => void downloadData()}
-                  className="cursor-pointer rounded-sm text-xs text-primary underline underline-offset-4"
+                  className="cursor-pointer rounded-sm text-xs text-primary link-slide link-rest"
                 >
                   Download data (JSON)
                 </button>

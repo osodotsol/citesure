@@ -3,6 +3,7 @@ import { RESULT_QUESTIONS } from "@/lib/presentation";
 import { buttonVariants } from "@/components/ui/button";
 import { CaseFile } from "@/components/case-file";
 import { buildCaseFile } from "@/components/case-file-data";
+import { HeroBackdrop } from "@/components/hero-backdrop";
 import { MeasuredLine } from "@/components/measured";
 import { readRealSamples } from "@/lib/real-samples";
 import { plantedOutcomes } from "@/lib/samples";
@@ -25,6 +26,9 @@ const QUESTIONS = [
   },
 ];
 
+/** Hero text sits on solid white, so the dots never run behind the words. */
+const clear = "bg-background";
+
 export default function Home() {
   const demo = readRealSamples().find((item) => item.planted);
   const caseFile = demo ? buildCaseFile(demo) : null;
@@ -35,13 +39,15 @@ export default function Home() {
   return (
     <main id="main-content" className="flex-1">
       {/* The first screen holds one idea; everything else starts below it. */}
+      <div className="relative isolate overflow-hidden" data-testid="hero">
+      <HeroBackdrop />
       <section className="mx-auto w-full max-w-6xl px-4 pt-3 pb-10 sm:px-6 sm:pt-10 lg:flex lg:min-h-[calc(100svh-3.25rem)] lg:items-center lg:py-6">
         <div className="grid w-full gap-3 sm:gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-14">
           <div className="space-y-4 sm:space-y-6">
-            <h1 className="font-serif text-[clamp(2.4rem,4.8vw,4.125rem)] leading-none font-extrabold tracking-[-0.035em]">
+            <h1 className={cn("font-serif text-[clamp(2.4rem,4.8vw,4.125rem)] leading-none font-extrabold tracking-[-0.035em]", clear)}>
               Your references are real. But do they say what you claim?
             </h1>
-            <p className="max-w-xl text-sm text-muted-foreground sm:text-base" data-testid="subhead">
+            <p className={cn("max-w-xl text-sm text-muted-foreground sm:text-base", clear)} data-testid="subhead">
               Paste a draft. CiteSure checks every citation three ways and shows the evidence behind each answer.
             </p>
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -57,7 +63,7 @@ export default function Home() {
                 </Link>
               )}
             </div>
-            <div className="space-y-2">
+            <div className={cn("max-w-xl space-y-2", clear)}>
               <MeasuredLine />
               <p className="max-w-xl text-xs text-muted-foreground">
                 In January 2026, GPTZero reported fabricated citations in papers accepted at NeurIPS 2025.
@@ -67,12 +73,13 @@ export default function Home() {
           </div>
 
           {caseFile && (
-            <div className="min-w-0">
+            <div className={cn("min-w-0", clear)}>
               <CaseFile data={caseFile} />
             </div>
           )}
         </div>
       </section>
+      </div>
 
       <section id="how-it-works" className="scroll-mt-6 border-t border-border bg-background">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28">

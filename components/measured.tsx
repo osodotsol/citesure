@@ -23,7 +23,7 @@ export function MeasuredLine() {
   return (
     <p className="max-w-xl text-sm sm:text-base" data-testid="measured-line">
       On test references we kept aside, CiteSure flagged {flagged} of {total} made-up ones.{" "}
-      <Link href="/proof" className="rounded-sm whitespace-nowrap text-primary underline underline-offset-4">
+      <Link href="/proof" className="rounded-sm whitespace-nowrap text-primary link-slide link-rest">
         See how we measured
       </Link>
     </p>

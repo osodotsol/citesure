@@ -16,7 +16,7 @@ import { suggestedReference } from "@/components/apa-reference";
 import { AttentionChip } from "@/components/attention-chip";
 import { ReferenceEditor } from "@/components/reference-editor";
 import { SuggestedReference } from "@/components/suggested-reference";
-import { Button } from "@/components/ui/button";
+import { Button, liftClass } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import type {
@@ -41,6 +41,7 @@ import {
   safeHref,
 } from "@/lib/presentation";
 import { canRetry } from "@/lib/rules/attention";
+import { cn } from "@/lib/utils";
 
 function referenceField(reference: Reference, field: DiffersField): string | undefined {
   switch (field) {
@@ -81,7 +82,7 @@ function RecordSummary({ record }: { record: SourceRecord }) {
           href={href}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex items-center gap-1 rounded-sm text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex items-center gap-1 rounded-sm text-sm text-primary link-slide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           View record
           <ExternalLink className="size-3.5" aria-hidden="true" />
@@ -241,7 +242,7 @@ export function CheckCard({
       aria-label={`${check.attention ? attentionLabel(check.attention) : "Check"}: ${claimText}`}
       data-testid={`check-card-${check.id}`}
       data-attention={check.attention}
-      className="gap-0 overflow-hidden"
+      className={cn("gap-0 overflow-hidden", liftClass)}
     >
       <CardHeader className="gap-2">
         <div className="flex flex-wrap items-center gap-2">

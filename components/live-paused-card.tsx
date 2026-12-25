@@ -9,7 +9,7 @@ export function LivePausedCard() {
       className="flex flex-wrap items-center gap-3 rounded-lg border border-couldnt-border bg-card px-4 py-3 text-sm"
     >
       <p>{LIVE_PAUSED_MESSAGE}</p>
-      <a href="/check?sample=planted" target="_blank" rel="noreferrer" className="font-medium underline underline-offset-4">
+      <a href="/check?sample=planted" target="_blank" rel="noreferrer" className="font-medium link-slide link-rest">
         Open the saved sample
       </a>
     </div>
