@@ -289,3 +289,34 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
   ```
 
   Status: done.
+
+### 2026-12-25: UI and copy fix pass
+
+- **Fact checks before the copy (Samuel).** Results, from reading the code:
+  - *Semantic Scholar* is called only when `S2_API_KEY` is set, and then for both lookups and abstracts (`lib/resolve/index.ts`, `lib/evidence/index.ts`). No saved run used it. arXiv is searched for every reference, except one with an arXiv number that OpenAlex or Crossref already matched. Semantic Scholar is removed from the pages and the README. A deployment that sets the key must name it on the site first.
+  - *"Is it cited correctly?"* compares title, first author and year (`lib/resolve/matching.ts`). At least one author surname must be shared, the first author must be in the record, and years one apart count as the same. A different venue alone never makes a reference differ; it is only listed next to another difference. Copy now says "title, first author and year".
+  - *Citation formats read:* numbered `[1]`, `[1, 4]`, `[1-3]`, and author-year `(Smith, 2020)`, `(Smith & Lee, 2020; Jones, 2019)`, `Smith et al. (2020)`. Footnotes and superscripts are not read (`lib/parse/markers.ts`).
+  - *Snippets:* the pipeline never fetches any. Every claim about them is removed; the data shape in `lib/model` and the hand-made fixtures still allow them.
+  - *Attribution:* arXiv's API terms, read on 2026-12-25, ask for no credit line, so the footer names the sources and nothing more.
+- **Copy that differs from Samuel's text, to match the code.** (1) Landing: "On test references we kept aside" instead of "On references it had never seen", because the test cases had been run before the final run and some code changed after their results were seen. (2) Read more, and the matching Responsible AI line, add "and references our code can't read", because those entries also go to Gemini. (3) The database line names DOIs and arXiv numbers next to titles, because lookups send them. Gemini also gets the abstracts, which are public and not part of the draft. Status: Samuel to confirm.
+- **One button on Check.** "Check citations" reads the draft and starts the checks. A draft with warnings, or with nothing to check, stops at Review first, so F05, F06 and F07 keep their recovery. Saved results open at once. **Proposed change to PLAN.md → Screens → Workspace:** describe this flow. Status: done; plan wording proposed.
+- **Answer labels.** "Yes", "[field] differs", "Nothing to compare", "Supported", "Partly supported", "Not confirmed", "Contradicted" and "Can't assess: ...". The evidence scope moved from the answer to the Evidence footer ("Not checked: full text."). **Proposed change to PLAN.md → Screens → Card anatomy and Status language:** use these. Status: done; plan wording proposed.
+- **Plan review: FAIL, fixed.** Real problems found: the copy said arXiv is searched only when the others give no clear match; the database line left out DOIs and arXiv numbers; a verdict lowered by the quote check (R1, R4) read as "The available text doesn't cover this claim", which may be untrue; a failed request after pasting a missing reference list left Review empty (an older bug). Each is fixed, the last two with tests, and no run can start without the ticked box, whichever button asks for it. Not changed: the hand-made fixtures, which open only by address and are labelled "Sample (fixture)", still show a snippet; and counts in prose such as "two saved runs". Status: done.
+- **Tiles replace the summary sentence, the filter row and the result type filter.** The exported report keeps the summary sentence. Status: done.
+- **Landing animation** now holds its words once, instead of a hidden copy for screen readers and an overlay copy for the highlight. The highlight fades with background colour, which does not shift the layout. Status: done.
+- **Proof shows the final run only,** with misses under both label versions. The privacy section moved to `/how-it-works`, which replaces `/about` (redirect). The sentence about Vercel's outgoing request list was removed on Samuel's instruction. Status: done.
+- **README still lists the working runs.** The table between the stats markers is written by `scripts/lib/stats.ts`, which this task may not change. Status: open, Samuel to decide.
+- **The benchmarks are still not affected.** Only `lib/presentation.ts` and `lib/report.ts` changed in `lib/`, and only words (`attentionReason` also takes the reference, to fill in its values). The imports of every file were followed to the end again; the first line is a control that does reach one:
+
+  ```
+  app/api/parse/**/*.ts: 1 files, 1 reach presentation.ts or report.ts
+     app/api/parse/route.ts -> lib/presentation.ts
+  bench/**/*.ts: 20 files, 0 reach presentation.ts or report.ts
+  lib/resolve/**/*.ts: 12 files, 0 reach presentation.ts or report.ts
+  lib/judge/**/*.ts: 3 files, 0 reach presentation.ts or report.ts
+  lib/ground/**/*.ts: 2 files, 0 reach presentation.ts or report.ts
+  lib/rules/**/*.ts: 5 files, 0 reach presentation.ts or report.ts
+  lib/evidence/**/*.ts: 2 files, 0 reach presentation.ts or report.ts
+  ```
+
+  Status: done.
