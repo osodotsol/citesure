@@ -1,39 +1,56 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const spotlight = (page: Page) => page.getByTestId("hero-spotlight");
-const center = async (page: Page) => {
-  const box = (await page.getByTestId("hero").boundingBox())!;
-  return { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + 60), box };
-};
+const spotlight = (page: Page) => page.getByTestId("spotlight");
+const spot = (page: Page) =>
+  spotlight(page).evaluate((item) => [item.style.getPropertyValue("--spot-x"), item.style.getPropertyValue("--spot-y")].map(parseFloat));
 
-test("the spotlight follows the pointer, takes no clicks and hides when the pointer leaves", async ({ page }) => {
+test("the spotlight is under the pointer everywhere on the page, and never takes a click", async ({ page }) => {
   await page.goto("/");
   await expect(spotlight(page)).toHaveCSS("opacity", "0");
-  const { x, y, box } = await center(page);
   // Repeated until the page has hydrated and listens to the pointer.
   await expect(async () => {
-    await page.mouse.move(x - 5, y);
-    await page.mouse.move(x, y);
+    await page.mouse.move(300, 300);
+    await page.mouse.move(305, 300);
     await expect(spotlight(page)).toHaveAttribute("data-active", "true", { timeout: 500 });
   }).toPass();
-  await expect
-    .poll(() => spotlight(page).evaluate((item) => [item.style.getPropertyValue("--spot-x"), item.style.getPropertyValue("--spot-y")].map(parseFloat)))
-    .toEqual([x - box.x, y - box.y]);
-  await expect(spotlight(page)).toHaveCSS("opacity", "0.25");
-  for (const id of ["hero-grid", "hero-spotlight"]) await expect(page.getByTestId(id)).toHaveCSS("pointer-events", "none");
-  await page.mouse.move(x, 5);
-  await expect(spotlight(page)).toHaveCSS("opacity", "0");
+  await expect(spotlight(page)).toHaveCSS("opacity", "1");
+  for (const target of [
+    page.getByRole("heading", { level: 1 }),
+    page.getByTestId("case-file"),
+    page.getByRole("heading", { level: 2, name: "Three questions per citation" }),
+    page.getByRole("contentinfo"),
+    page.getByRole("banner"),
+  ]) {
+    await target.scrollIntoViewIfNeeded();
+    const box = (await target.boundingBox())!;
+    const point = [Math.round(box.x + box.width / 2), Math.round(box.y + box.height / 2)];
+    await page.mouse.move(point[0], point[1]);
+    await expect.poll(() => spot(page)).toEqual(point);
+    // Nothing between the pointer and the page may hide the glow, except buttons and highlights.
+    const covers = await target.evaluate((element) => {
+      const found: string[] = [];
+      for (let node: Element | null = element; node && node !== document.body; node = node.parentElement) {
+        if (getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)") found.push(node.className);
+      }
+      return found;
+    });
+    expect(covers).toEqual([]);
+  }
+  for (const id of ["dot-grid", "spotlight"]) {
+    await expect(page.getByTestId(id)).toHaveCSS("pointer-events", "none");
+    const size = (await page.getByTestId(id).boundingBox())!;
+    expect(size.height).toBe(page.viewportSize()!.height);
+  }
 });
 
 test("reduced motion keeps the still grid and turns the spotlight and lift off", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByTestId("hero-grid")).toBeVisible();
+  await expect(page.getByTestId("dot-grid")).toBeVisible();
   await expect(spotlight(page)).toBeHidden();
-  const { x, y } = await center(page);
   await page.waitForLoadState("networkidle");
-  await page.mouse.move(x, y);
-  await page.mouse.move(x + 20, y);
+  await page.mouse.move(300, 300);
+  await page.mouse.move(320, 300);
   await expect(spotlight(page)).not.toHaveAttribute("data-active");
   await page.goto("/check?sample=transformer&report=1");
   const card = page.getByTestId("check-card-chk_1");
@@ -46,25 +63,9 @@ test("a touch device gets the still grid only", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("/");
   expect(await page.evaluate(() => matchMedia("(hover: none)").matches)).toBe(true);
-  await expect(page.getByTestId("hero-grid")).toBeVisible();
+  await expect(page.getByTestId("dot-grid")).toBeVisible();
   await expect(spotlight(page)).toBeHidden();
   await context.close();
-});
-
-test("no hero text has dots behind it, so its contrast is unchanged", async ({ page }) => {
-  await page.goto("/");
-  const bare = await page.getByTestId("hero").evaluate((hero) => {
-    const found: string[] = [];
-    const walker = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      if (!walker.currentNode.textContent?.trim()) continue;
-      let node = walker.currentNode.parentElement;
-      while (node && node !== hero && /^(?:rgba\(.*, 0\)|transparent)$/u.test(getComputedStyle(node).backgroundColor)) node = node.parentElement;
-      if (!node || node === hero) found.push(walker.currentNode.textContent);
-    }
-    return found;
-  });
-  expect(bare).toEqual([]);
 });
 
 test("result cards and saved-result buttons lift, and links slide an underline in", async ({ page }) => {

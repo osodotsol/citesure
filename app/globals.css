@@ -79,6 +79,10 @@
   --fine-border: #2e8b4e;
   --couldnt: #5c6066;
   --couldnt-border: #80868d;
+  /* Landing page backdrop: resting dots, and the glow and dots near the pointer. */
+  --dot: #dadde1;
+  --glow: #d3f1dd;
+  --glow-dot: #bdebcc;
   --radius: 0.5rem;
 }
 
@@ -161,6 +165,11 @@
       text-decoration: underline;
     }
   }
+}
+
+/* The landing page backdrop runs behind the header and footer too. */
+body:has([data-page-backdrop]) :is(.site-header, .site-footer) {
+  background: none;
 }
 
 /* The print view of the results stands alone: no site header, footer or skip link. */

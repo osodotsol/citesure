@@ -26,6 +26,9 @@ describe("WCAG 2.2 AA contrast", () => {
   it.each(["foreground", "muted-foreground", "primary", "destructive", ...VERDICTS])("%s text reaches 4.5:1", (name) => {
     for (const surface of SURFACES) expect(contrast(tokens[name], tokens[surface]), surface).toBeGreaterThanOrEqual(4.5);
   });
+  it.each(["foreground", "muted-foreground", "primary", "attention", "fine"])("%s text reaches 4.5:1 on the landing backdrop", (name) => {
+    for (const surface of ["dot", "glow", "glow-dot"]) expect(contrast(tokens[name], tokens[surface]), surface).toBeGreaterThanOrEqual(4.5);
+  });
   it.each([
     ["primary-foreground", "primary"],
     ["secondary-foreground", "secondary"],
@@ -40,7 +43,7 @@ describe("WCAG 2.2 AA contrast", () => {
 });
 
 describe("one light theme", () => {
-  it("has no dark theme, and gradients only in the hero dots and the link underline", () => {
+  it("has no dark theme, and gradients only in the landing backdrop and the link underline", () => {
     const sources = ["app", "components"].flatMap((folder) =>
       fs
         .readdirSync(path.resolve(__dirname, "..", "..", folder), { recursive: true, encoding: "utf8" })
@@ -53,6 +56,7 @@ describe("one light theme", () => {
       "linear-gradient(currentColor,",
       "linear-gradient(var(--rest),",
       "radial-gradient(circle 180px at var(--spot-x,",
+      "radial-gradient(circle,",
       "radial-gradient(circle,",
     ]);
     expect(tokens.background).toBe("#ffffff");

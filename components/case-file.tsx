@@ -48,7 +48,7 @@ export function CaseFile({ data }: { data: CaseFileData }) {
             )}
           </p>
 
-          <div className="mt-6 rounded-sm border border-foreground bg-background px-3 py-2.5 sm:mt-8 sm:px-4 sm:py-3">
+          <div className="mt-6 rounded-sm border border-foreground px-3 py-2.5 sm:mt-8 sm:px-4 sm:py-3">
             <p className={labelClass}>In the abstract of {source}</p>
             <p className="relative mt-1 font-serif text-sm leading-snug sm:text-base sm:leading-snug">
               {data.quote.map((segment, index) =>

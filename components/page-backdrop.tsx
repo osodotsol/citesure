@@ -1,27 +1,26 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "./hero-backdrop.module.css";
+import styles from "./page-backdrop.module.css";
 
 const STILL = "(prefers-reduced-motion: reduce), (hover: none)";
 
-/** Decoration for the landing hero. Its parent must be positioned and isolated; the text in front has a solid background. */
-export function HeroBackdrop() {
+/** Decoration behind the whole landing page. globals.css makes the header and footer see-through while it is there. */
+export function PageBackdrop() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const spotlight = ref.current;
-    const area = spotlight?.parentElement;
-    if (!spotlight || !area) return;
+    if (!spotlight) return;
+    const root = document.documentElement;
     const still = window.matchMedia(STILL);
     let frame = 0;
     let x = 0;
     let y = 0;
     const draw = () => {
       frame = 0;
-      const box = area.getBoundingClientRect();
-      spotlight.style.setProperty("--spot-x", `${x - box.left}px`);
-      spotlight.style.setProperty("--spot-y", `${y - box.top}px`);
+      spotlight.style.setProperty("--spot-x", `${x}px`);
+      spotlight.style.setProperty("--spot-y", `${y}px`);
       spotlight.dataset.active = "true";
     };
     const hide = () => {
@@ -35,21 +34,21 @@ export function HeroBackdrop() {
       y = event.clientY;
       frame ||= requestAnimationFrame(draw);
     };
-    area.addEventListener("pointermove", move);
-    area.addEventListener("pointerleave", hide);
+    root.addEventListener("pointermove", move);
+    root.addEventListener("pointerleave", hide);
     still.addEventListener("change", hide);
     return () => {
       hide();
-      area.removeEventListener("pointermove", move);
-      area.removeEventListener("pointerleave", hide);
+      root.removeEventListener("pointermove", move);
+      root.removeEventListener("pointerleave", hide);
       still.removeEventListener("change", hide);
     };
   }, []);
 
   return (
     <>
-      <div aria-hidden="true" data-testid="hero-grid" className={styles.grid} />
-      <div ref={ref} aria-hidden="true" data-testid="hero-spotlight" className={styles.spotlight} />
+      <div aria-hidden="true" data-page-backdrop data-testid="dot-grid" className={styles.grid} />
+      <div ref={ref} aria-hidden="true" data-testid="spotlight" className={styles.spotlight} />
     </>
   );
 }
