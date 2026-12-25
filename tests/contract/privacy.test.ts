@@ -71,6 +71,7 @@ const PROMISE_WRITES = ["writeFile", "appendFile", "open", "mkdir", "copyFile", 
 const written: string[] = [];
 const logged: string[] = [];
 const outgoing: { url: string; body: string }[] = [];
+const cacheModes: (string | undefined)[] = [];
 
 beforeAll(() => {
   server.listen({ onUnhandledRequest: "error" } as never);
@@ -83,7 +84,12 @@ beforeAll(() => {
 beforeEach(() => {
   vi.stubEnv("GEMINI_API_KEY", "test-key");
   vi.stubEnv("GEMINI_MODELS", "gemini-small");
-  for (const list of [written, logged, outgoing]) list.length = 0;
+  for (const list of [written, logged, outgoing, cacheModes]) list.length = 0;
+  const send = globalThis.fetch;
+  vi.spyOn(globalThis, "fetch").mockImplementation((url, init) => {
+    cacheModes.push(init?.cache);
+    return send(url, init);
+  });
   const text = (value: unknown) => (value instanceof Uint8Array ? Buffer.from(value).toString() : String(value));
   for (const name of FS_WRITES) {
     vi.spyOn(fs, name).mockImplementation(((...args: unknown[]) => void written.push(`${name} ${args.map(text).join(" ")}`)) as never);
@@ -166,6 +172,9 @@ describe("privacy of a full run", { timeout: 30_000 }, () => {
     expect(hosts).toContain("api.crossref.org");
     expect(hosts).toContain("generativelanguage.googleapis.com");
     for (const { url } of outgoing) expect(url).not.toMatch(NEVER_IN_A_URL);
+    // Next.js may save any other request in its data cache.
+    expect(cacheModes).toHaveLength(outgoing.length);
+    expect(new Set(cacheModes)).toEqual(new Set(["no-store"]));
 
     // Gemini gets only citing sentences and unreadable entries, with storage off.
     const bodies = outgoing.filter(({ url }) => url === GEMINI).map(({ body }) => body);

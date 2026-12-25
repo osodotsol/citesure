@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { realSampleSupport, renderReadme, renderStats, STATS_END, STATS_START } from "@/scripts/lib/stats";
+import { readStats, realSampleSupport, renderReadme, renderStats, STATS_END, STATS_START } from "@/scripts/lib/stats";
 import { copyEvidenceRoot, repoRoot } from "./evidence-root";
 
 let copy: ReturnType<typeof copyEvidenceRoot>;
@@ -19,6 +19,20 @@ describe("renderStats", () => {
       "", "Fabricated references flagged", "10/10", "9/10",
       "`npm run bench:resolve`", "[resolve-bench.json](evidence/resolve-bench.json)", "",
     ]);
+  });
+
+  it("gives the judge's answers by label under both label versions, with the model", () => {
+    const [{ tables }] = readStats(copy.root).judge;
+    expect(tables.map(({ split, labels }) => `${split} ${labels}`)).toEqual([
+      "dev original", "dev author-reviewed", "test original", "test author-reviewed",
+    ]);
+    for (const { models, confusion } of tables) {
+      expect(models).toEqual(["gemini-3.5-flash-lite"]);
+      expect(Object.values(confusion).flatMap((row) => Object.values(row)).reduce((sum, n) => sum + n, 0)).toBe(17);
+    }
+    // The author's label moves one dev case from supported to partially supported.
+    expect(tables[0].correctPerLabel.supported).toBe("5/5");
+    expect(tables[1].correctPerLabel).toMatchObject({ supported: "4/4", partially_supported: "3/5" });
   });
 
   it("never writes a percentage", () => {

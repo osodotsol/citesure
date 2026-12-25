@@ -47,6 +47,7 @@ export function readStats(root: string) {
     whole: tableOf(working.filter((report) => !report.hasSplits), [null], ["Claim", "Number"]),
     misses: [...final, ...working].flatMap(({ file, misses }) => misses.map((miss) => ({ ...miss, file }))),
     notes: [...final, ...working].flatMap(({ file, notes }) => notes.map((note) => ({ file, note }))),
+    judge: [...final, ...working].flatMap(({ file, judge }) => (judge ? [{ file, tables: judge }] : [])),
     labels: reviewStatement(review),
     runs,
   };

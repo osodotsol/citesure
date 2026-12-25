@@ -87,6 +87,8 @@ export async function runChecks(request: RunRequest, options: RunOptions): Promi
   const claims = new Map(request.claims.map((claim) => [claim.id, claim]));
   const references = new Map(request.references.map((reference) => [reference.id, reference]));
   const finished: Check[] = [];
+  // The browser chose the ids, so the log uses each check's position instead.
+  const logId = new Map(request.checks.map((check, index) => [check.id, `check_${index + 1}`]));
   let crashed = false;
   let paused = false;
   const stopped = () => paused || Boolean(signal?.aborted);
@@ -119,7 +121,7 @@ export async function runChecks(request: RunRequest, options: RunOptions): Promi
       log({
         stage: working.stage,
         outcome: code ? "fail" : "ok",
-        checkId: item.id,
+        checkId: logId.get(item.id),
         ms: Date.now() - stageStarted,
         ...(code ? { code } : {}),
       });
@@ -203,7 +205,7 @@ export async function runChecks(request: RunRequest, options: RunOptions): Promi
       } catch {
         if (stopped()) return;
         crashed = true;
-        log({ stage: "run", outcome: "fail", checkId: item.id, ms: 0, code: "F22" });
+        log({ stage: "run", outcome: "fail", checkId: logId.get(item.id), ms: 0, code: "F22" });
       }
     }
   };

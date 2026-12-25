@@ -30,7 +30,7 @@ describe("verifyEvidence", () => {
     expect(ok).toBe(true);
     expect(fetchSpy).not.toHaveBeenCalled();
     for (const line of text.split("\n").filter((item) => /\d+\/\d+/u.test(item) && item.startsWith("ok"))) {
-      expect(line).toMatch(/\[evidence\/[\w-]+\.json\]$/u);
+      expect(line).toMatch(/\[evidence\/(?:runs\/[\w-]+\/)?[\w-]+\.json\]$/u);
     }
   });
 

@@ -38,6 +38,14 @@ test("/proof shows every number that npm run stats gives, its misses and its lim
       table.rows.map((row) => [row.claim, ...row.values]),
     );
   }
+  for (const { file, tables } of stats.judge) {
+    await expect(page.getByText(`${file}, judged by ${tables[0].models.join(", ")}`)).toBeVisible();
+    for (const { split, labels, correctPerLabel } of tables) {
+      const table = page.getByRole("table", { name: `${split === "dev" ? "Dev" : "Test"} cases, ${labels} labels`, exact: true });
+      const correct = await table.locator("tbody tr td:last-child").first().allTextContents();
+      expect(correct).toEqual([Object.values(correctPerLabel)[0]]);
+    }
+  }
   for (const { id } of stats.misses) await expect(page.getByText(id).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "What these numbers do not show" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Known limits" })).toBeVisible();

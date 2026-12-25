@@ -1,5 +1,6 @@
 import { LabelReviewNote } from "@/components/label-review-note";
 import { PrivacyClaim } from "@/components/privacy-claim";
+import { ConfusionTable } from "@/components/confusion-table";
 import { StatsTable } from "@/components/stats-table";
 import { NOT_RUN, readStats, realSampleSupport, WORKING_RUNS } from "@/scripts/lib/stats";
 
@@ -59,6 +60,29 @@ export default function ProofPage() {
             <p key={`${file}-${note}`} className="text-sm text-muted-foreground">
               Note on {file}: {note}.
             </p>
+          ))}
+        </section>
+
+        <section aria-labelledby="labels-heading" className="space-y-3">
+          <h2 id="labels-heading" className="text-xl font-semibold">
+            The judge, label by label
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Each row is the label a case has, each column the result CiteSure showed. The tables come in
+            pairs, because the author disagreed with some original labels.
+          </p>
+          {stats.judge.length === 0 && <p className="font-serif text-lg font-semibold">Judge benchmark: {NOT_RUN}.</p>}
+          {stats.judge.map(({ file, tables }) => (
+            <div key={file} className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                {file}, judged by {[...new Set(tables.flatMap((table) => table.models))].join(", ")}
+              </p>
+              <div className="grid gap-4 md:grid-cols-2">
+                {tables.map((table) => (
+                  <ConfusionTable key={`${table.split}-${table.labels}`} table={table} />
+                ))}
+              </div>
+            </div>
           ))}
         </section>
 

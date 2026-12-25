@@ -55,12 +55,27 @@ export type EvidenceReport = {
   notes: string[];
   /** Cases with a wrong result. */
   misses: Miss[];
+  /** The judge's answers by label; only for judge files. */
+  judge?: JudgeTable[];
+};
+
+export type JudgeTable = {
+  split: Split;
+  labels: "original" | "author-reviewed";
+  models: string[];
+  correctPerLabel: Record<string, string>;
+  /** Rows are the label, columns the result shown. */
+  confusion: Record<string, Record<string, number>>;
 };
 
 export type Miss = { id: string; split: Split; what: string };
 
 type Json = Record<string, unknown>;
-type Computed = Pick<EvidenceReport, "numbers" | "problems" | "notes"> & { run?: string; misses?: Miss[] };
+type Computed = Pick<EvidenceReport, "numbers" | "problems" | "notes"> & {
+  run?: string;
+  misses?: Miss[];
+  judge?: JudgeTable[];
+};
 
 const readJson = (file: string) => JSON.parse(fs.readFileSync(file, "utf8")) as Json;
 
@@ -272,6 +287,7 @@ function judgeNumbers(root: string, json: Json): Computed {
   const problems: string[] = [];
   let withoutQuotes = false;
   const misses: Miss[] = [];
+  const judge: JudgeTable[] = [];
 
   const numbers = SPLITS.flatMap((split): EvidenceNumber[] => {
     const data = json[split] as JudgeSplit;
@@ -303,6 +319,10 @@ function judgeNumbers(root: string, json: Json): Computed {
     const agreed = summarizeJudged(rows.filter((row) => review.get(row.id) === "agree"));
     const authorRows = withAuthorLabels(rows, corrections);
     const corrected = summarizeJudged(authorRows);
+    const models = [...new Set(rows.flatMap((row) => row.model ?? []))];
+    for (const [labels, { correctPerLabel, confusion }] of [["original", all], ["author-reviewed", corrected]] as const) {
+      judge.push({ split, labels, models, correctPerLabel, confusion });
+    }
     const opposite = (results: JudgeCaseResult[]) =>
       countLabel(
         oppositeErrors(results).length,
@@ -326,7 +346,7 @@ function judgeNumbers(root: string, json: Json): Computed {
         "this run did not save Gemini's raw replies. Answers are graded again from the model label saved for each case; the quote checks cannot be repeated, and quote counts are sums of saved counts",
       ]
     : [];
-  return { numbers, problems, notes, misses, run: runLabel(json.generatedAt, json.commit) };
+  return { numbers, problems, notes, misses, judge, run: runLabel(json.generatedAt, json.commit) };
 }
 
 // ------------------------------------------------------- parse-accuracy, run-time

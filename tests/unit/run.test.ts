@@ -148,6 +148,14 @@ describe("runChecks", () => {
     await collectRun(makeRunRequest(pairs(3)), deps);
     expect(logs.length).toBeGreaterThan(0);
     expect(JSON.stringify(logs)).not.toMatch(/SECRET|attention mechanisms/u);
+
+    // The browser chooses the ids, so they are not logged either.
+    const odd = makeRunRequest(pairs(1));
+    odd.checks[0].id = "SECRET id";
+    const second = fakeDeps();
+    await collectRun(odd, second.deps);
+    expect(second.logs.map((event) => event.checkId)).toContain("check_1");
+    expect(JSON.stringify(second.logs)).not.toContain("SECRET");
   });
 });
 
