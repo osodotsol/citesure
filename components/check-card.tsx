@@ -401,6 +401,7 @@ export function CheckCard({
             {canRetry(check) && (
               <Button
                 size="sm"
+                variant="outline"
                 disabled={actions?.disabled}
                 focusableWhenDisabled
                 onClick={() => (actions ? actions.onRecheck() : setNotice(SAMPLE_NOTICE))}
@@ -488,7 +489,7 @@ export function CheckCard({
                       <RecordSummary record={candidate} />
                       <Button
                         size="sm"
-                        variant={chosen ? "default" : "outline"}
+                        variant={chosen ? "secondary" : "outline"}
                         aria-pressed={chosen}
                         disabled={actions?.disabled}
                 focusableWhenDisabled

@@ -75,7 +75,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="how-it-works" className="scroll-mt-6 border-t border-border bg-card/60">
+      <section id="how-it-works" className="scroll-mt-6 border-t border-border bg-background">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
           <h2 className="text-2xl font-semibold">What we check</h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">

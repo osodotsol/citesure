@@ -16,7 +16,7 @@ const chipVariants = cva(
         fine: "border-fine-border text-fine",
         couldnt: "border-couldnt-border border-dashed text-couldnt",
         neutral: "border-border bg-muted text-muted-foreground",
-        sample: "border-primary/50 bg-accent text-accent-foreground",
+        sample: "border-input bg-muted text-foreground",
       },
     },
     defaultVariants: { tone: "neutral" },

@@ -14,7 +14,7 @@ export function AiNotice({
   return (
     <section
       aria-labelledby="ai-notice-heading"
-      className="max-w-3xl space-y-3 rounded-xl border border-attention-border bg-card px-4 py-4 text-sm sm:px-5"
+      className="max-w-3xl space-y-3 rounded-xl border border-input bg-card px-4 py-4 text-sm sm:px-5"
     >
       <h2 id="ai-notice-heading" className="text-base font-semibold">
         Before you check: Google may use what we send
@@ -32,7 +32,7 @@ export function AiNotice({
           type="checkbox"
           checked={accepted}
           onChange={(event) => onChange(event.target.checked)}
-          className="mt-0.5 size-4 shrink-0 accent-primary"
+          className="mt-0.5 size-4 shrink-0 accent-foreground"
         />
         I understand, and my draft is not confidential
       </label>

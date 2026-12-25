@@ -18,17 +18,43 @@ const contrast = (left: string, right: string) => {
   return (light + 0.05) / (dark + 0.05);
 };
 
-describe.each([
-  ["light", tokensOf("\n:root")],
-  ["dark", tokensOf("\n  :root:not(.light)")],
-])("WCAG 2.2 AA contrast, %s", (_name, tokens) => {
-  it.each(["foreground", "muted-foreground", "primary", "destructive", "attention", "review", "fine", "couldnt"])(
-    "%s text reaches 4.5:1",
-    (name) => {
-      for (const surface of ["background", "card"]) expect(contrast(tokens[name], tokens[surface])).toBeGreaterThanOrEqual(4.5);
-    },
-  );
-  it.each(["input", "ring"])("the %s line reaches 3:1", (name) => {
-    for (const surface of ["background", "card"]) expect(contrast(tokens[name], tokens[surface])).toBeGreaterThanOrEqual(3);
+const tokens = tokensOf("\n:root");
+const SURFACES = ["background", "card", "muted", "accent"];
+const VERDICTS = ["attention", "review", "fine", "couldnt"];
+
+describe("WCAG 2.2 AA contrast", () => {
+  it.each(["foreground", "muted-foreground", "primary", "destructive", ...VERDICTS])("%s text reaches 4.5:1", (name) => {
+    for (const surface of SURFACES) expect(contrast(tokens[name], tokens[surface]), surface).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each([
+    ["primary-foreground", "primary"],
+    ["secondary-foreground", "secondary"],
+    ["mark-foreground", "mark"],
+    ["accent-foreground", "accent"],
+  ])("%s on %s reaches 4.5:1", (text, surface) => {
+    expect(contrast(tokens[text], tokens[surface])).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each(["input", "ring", ...VERDICTS.map((name) => `${name}-border`)])("the %s line reaches 3:1", (name) => {
+    for (const surface of SURFACES) expect(contrast(tokens[name], tokens[surface]), surface).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("one light theme", () => {
+  it("has no dark theme, gradient or decorative background", () => {
+    const sources = ["app", "components"].flatMap((folder) =>
+      fs
+        .readdirSync(path.resolve(__dirname, "..", "..", folder), { recursive: true, encoding: "utf8" })
+        .filter((file) => /\.(?:tsx|css)$/u.test(file))
+        .map((file) => fs.readFileSync(path.resolve(__dirname, "..", "..", folder, file), "utf8")),
+    );
+    expect(sources.join("\n")).not.toMatch(/dark:|\.dark\b|prefers-color-scheme|gradient/u);
+    expect(tokens.background).toBe("#ffffff");
+  });
+  it("keeps colours in the tokens", () => {
+    const components = fs
+      .readdirSync(path.resolve(__dirname, "..", "..", "components"), { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith(".tsx"))
+      .map((file) => fs.readFileSync(path.resolve(__dirname, "..", "..", "components", file), "utf8"));
+    expect(components.join("\n")).not.toMatch(/#[0-9a-f]{6}\b|rgba?\(|oklch\(|(?:bg|text|border)-(?:green|red|blue|amber|slate|gray)-\d/iu);
   });
 });

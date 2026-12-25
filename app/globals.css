@@ -2,8 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -33,19 +31,6 @@
   --color-fine-border: var(--fine-border);
   --color-couldnt: var(--couldnt);
   --color-couldnt-border: var(--couldnt-border);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-source-serif);
   --font-heading: var(--font-source-serif);
@@ -58,145 +43,42 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Light tokens: off-white paper, near-black ink, one deep-blue accent. */
+/*
+ * One light theme: white page, near-black text, and one green accent for the
+ * primary button, links and focus rings. Contrast is checked in tests/unit/contrast.test.ts.
+ */
 :root {
   color-scheme: light;
-  --background: #faf8f2;
-  --foreground: #1b1b19;
-  --card: #fffefa;
-  --card-foreground: #1b1b19;
-  --popover: #fffefa;
-  --popover-foreground: #1b1b19;
-  --primary: #1e3a7a;
-  --primary-foreground: #fbfaf6;
-  --secondary: #ede9df;
-  --secondary-foreground: #1b1b19;
-  --muted: #f0ede4;
-  --muted-foreground: #5b5953;
-  --accent: #e7ecf7;
-  --accent-foreground: #1e3a7a;
-  --destructive: #9b2c2c;
-  --border: #d9d4c7;
-  --input: #857f70;
-  --ring: #1e3a7a;
-  --mark: #f3e6b8;
-  --mark-foreground: #1b1b19;
-  --attention: #7a4d00;
-  --attention-border: #b7791f;
-  --review: #3f4f63;
-  --review-border: #7b8ca1;
-  --fine: #245c3d;
-  --fine-border: #5e9275;
-  --couldnt: #54585e;
-  --couldnt-border: #8f959d;
-  --chart-1: #1e3a7a;
-  --chart-2: #5e9275;
-  --chart-3: #b7791f;
-  --chart-4: #7b8ca1;
-  --chart-5: #8f959d;
+  --background: #ffffff;
+  --foreground: #15171a;
+  --card: #ffffff;
+  --card-foreground: #15171a;
+  --popover: #ffffff;
+  --popover-foreground: #15171a;
+  --primary: #166534;
+  --primary-foreground: #ffffff;
+  --secondary: #eceef0;
+  --secondary-foreground: #15171a;
+  --muted: #f5f6f7;
+  --muted-foreground: #565b63;
+  --accent: #f5f6f7;
+  --accent-foreground: #15171a;
+  --destructive: #a32020;
+  --border: #e3e5e8;
+  --input: #868c95;
+  --ring: #166534;
+  --mark: #e4e7eb;
+  --mark-foreground: #15171a;
+  /* Verdicts: always shown with an icon and a word. */
+  --attention: #8a4b00;
+  --attention-border: #b26a00;
+  --review: #3f5168;
+  --review-border: #64748b;
+  --fine: #1b7038;
+  --fine-border: #2e8b4e;
+  --couldnt: #5c6066;
+  --couldnt-border: #80868d;
   --radius: 0.5rem;
-  --sidebar: #f5f2ea;
-  --sidebar-foreground: #1b1b19;
-  --sidebar-primary: #1e3a7a;
-  --sidebar-primary-foreground: #fbfaf6;
-  --sidebar-accent: #e7ecf7;
-  --sidebar-accent-foreground: #1e3a7a;
-  --sidebar-border: #d9d4c7;
-  --sidebar-ring: #1e3a7a;
-}
-
-/* Dark tokens: derived from the same roles, not separate colours. */
-.dark {
-  color-scheme: dark;
-  --background: #14161a;
-  --foreground: #eceae3;
-  --card: #1b1e24;
-  --card-foreground: #eceae3;
-  --popover: #1b1e24;
-  --popover-foreground: #eceae3;
-  --primary: #9db7f5;
-  --primary-foreground: #10182b;
-  --secondary: #262b35;
-  --secondary-foreground: #eceae3;
-  --muted: #22262f;
-  --muted-foreground: #adb2bd;
-  --accent: #23304d;
-  --accent-foreground: #c7d6fb;
-  --destructive: #f08a8a;
-  --border: #343a47;
-  --input: #727c90;
-  --ring: #9db7f5;
-  --mark: #4a4222;
-  --mark-foreground: #f7f3e6;
-  --attention: #f0c274;
-  --attention-border: #c4943e;
-  --review: #b9c7da;
-  --review-border: #7b8ca1;
-  --fine: #8ed0a9;
-  --fine-border: #5e9275;
-  --couldnt: #b3b8c0;
-  --couldnt-border: #7f8691;
-  --chart-1: #9db7f5;
-  --chart-2: #8ed0a9;
-  --chart-3: #f0c274;
-  --chart-4: #b9c7da;
-  --chart-5: #b3b8c0;
-  --sidebar: #181b21;
-  --sidebar-foreground: #eceae3;
-  --sidebar-primary: #9db7f5;
-  --sidebar-primary-foreground: #10182b;
-  --sidebar-accent: #23304d;
-  --sidebar-accent-foreground: #c7d6fb;
-  --sidebar-border: #343a47;
-  --sidebar-ring: #9db7f5;
-}
-
-/* Follow the system preference unless a .light or .dark class overrides it. */
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    color-scheme: dark;
-    --background: #14161a;
-    --foreground: #eceae3;
-    --card: #1b1e24;
-    --card-foreground: #eceae3;
-    --popover: #1b1e24;
-    --popover-foreground: #eceae3;
-    --primary: #9db7f5;
-    --primary-foreground: #10182b;
-    --secondary: #262b35;
-    --secondary-foreground: #eceae3;
-    --muted: #22262f;
-    --muted-foreground: #adb2bd;
-    --accent: #23304d;
-    --accent-foreground: #c7d6fb;
-    --destructive: #f08a8a;
-    --border: #343a47;
-    --input: #727c90;
-    --ring: #9db7f5;
-    --mark: #4a4222;
-    --mark-foreground: #f7f3e6;
-    --attention: #f0c274;
-    --attention-border: #c4943e;
-    --review: #b9c7da;
-    --review-border: #7b8ca1;
-    --fine: #8ed0a9;
-    --fine-border: #5e9275;
-    --couldnt: #b3b8c0;
-    --couldnt-border: #7f8691;
-    --chart-1: #9db7f5;
-    --chart-2: #8ed0a9;
-    --chart-3: #f0c274;
-    --chart-4: #b9c7da;
-    --chart-5: #b3b8c0;
-    --sidebar: #181b21;
-    --sidebar-foreground: #eceae3;
-    --sidebar-primary: #9db7f5;
-    --sidebar-primary-foreground: #10182b;
-    --sidebar-accent: #23304d;
-    --sidebar-accent-foreground: #c7d6fb;
-    --sidebar-border: #343a47;
-    --sidebar-ring: #9db7f5;
-  }
 }
 
 @layer base {

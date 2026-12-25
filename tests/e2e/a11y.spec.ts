@@ -65,11 +65,13 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
   ],
 ];
 
+// The site has one light theme. A dark system setting must not change it.
 for (const colorScheme of ["light", "dark"] as const) {
   for (const [name, open] of SCREENS) {
-    test(`axe finds nothing on ${name}, ${colorScheme}`, async ({ page }) => {
+    test(`axe finds nothing on ${name}, with a ${colorScheme} system setting`, async ({ page }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await open(page);
+      expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(255, 255, 255)");
       expect(await problems(page)).toEqual([]);
     });
   }
@@ -77,7 +79,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 
 for (const colorScheme of ["light", "dark"] as const) {
   for (const url of ["/", "/check", "/check?sample=transformer&report=1", "/proof"]) {
-    test(`every stop of the Tab key on ${url} is visible, in page order, ${colorScheme}`, async ({ page }) => {
+    test(`every stop of the Tab key on ${url} is visible, in page order, with a ${colorScheme} system setting`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await page.goto(url);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

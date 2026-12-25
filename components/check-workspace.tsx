@@ -122,7 +122,7 @@ function formatCount(value: number): string {
 function SampleBanner({ sample }: { sample: WorkspaceSample }) {
   return (
     <div
-      className="flex flex-wrap items-center gap-2 rounded-lg border border-primary/30 bg-accent px-4 py-2 text-sm"
+      className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted px-4 py-2 text-sm"
       data-testid="sample-label"
     >
       <Chip tone="sample">{sample.label}</Chip>
@@ -748,10 +748,10 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               {parse.issues.length === 0 ? (
                 <p className="text-sm text-muted-foreground">No warnings.</p>
               ) : (
-                <ul className="space-y-2 rounded-xl border border-attention-border bg-card px-4 py-3 text-sm">
+                <ul className="space-y-2 rounded-xl border border-border bg-card px-4 py-3 text-sm">
                   {parse.issues.map((issue, index) => (
                     <li key={`${issue.code}-${index}`} className="flex flex-wrap gap-2">
-                      <span className="font-medium text-attention">{issue.code}</span>
+                      <span className="font-medium">{issue.code}</span>
                       <span>{issue.message}</span>
                     </li>
                   ))}
@@ -954,7 +954,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 <Button
                   type="button"
                   size="sm"
-                  variant={attentionFilter === "all" ? "default" : "outline"}
+                  variant={attentionFilter === "all" ? "secondary" : "outline"}
                   aria-pressed={attentionFilter === "all"}
                   onClick={() => setAttentionFilter("all")}
                 >
@@ -965,7 +965,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                     key={attention}
                     type="button"
                     size="sm"
-                    variant={attentionFilter === attention ? "default" : "outline"}
+                    variant={attentionFilter === attention ? "secondary" : "outline"}
                     aria-pressed={attentionFilter === attention}
                     onClick={() => setAttentionFilter(attention)}
                   >
