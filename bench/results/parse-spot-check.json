@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T21:25:38.397Z",
-  "commit": "6ea45e3a3de3e9f69eaf4f0fd2d431c255cb177c",
+  "generatedAt": "2026-12-25T03:06:47.034Z",
+  "commit": "fdbc220e056937bef9a58772361edda446287f8b",
   "script": "bench/scripts/parse-spot-check.ts",
   "papers": [
     {
