@@ -1,8 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { PRIVACY_CLAIM } from "../../components/privacy-claim";
-import { pasteDraft } from "./helpers";
+import { checkCitations, pasteDraft } from "./helpers";
 
 /** Mocked live mode: the real page and parser, with a hand-driven /api/runs stream. */
 type MockRun = { body: { checks: { id: string; claimId: string; referenceId: string; chosenCandidateId?: string }[]; references: { id: string; year?: number }[]; aiNoticeAccepted: boolean }; aborted: boolean };
@@ -28,7 +27,7 @@ const DRAFT = [
   "[2] Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT. arXiv:1810.04805.",
 ].join("\n");
 
-async function openReview(page: Page) {
+async function openDraft(page: Page) {
   await page.addInitScript(() => {
     const target = window as unknown as MockWindow;
     target.mockRuns = [];
@@ -54,13 +53,10 @@ async function openReview(page: Page) {
   });
   await page.goto("/check");
   await pasteDraft(page, DRAFT);
-  await page.getByRole("button", { name: "Read my references" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Review what we read" })).toBeVisible();
 }
 async function startRun(page: Page) {
-  await openReview(page);
-  await page.getByLabel("I understand, and my draft is not confidential").check();
-  await page.getByRole("button", { name: "Check 3 citations" }).click();
+  await openDraft(page);
+  await checkCitations(page);
   await expect(page.getByRole("heading", { level: 1, name: "Checking citations" })).toBeVisible();
 }
 const runs = (page: Page): Promise<MockRun[]> =>
@@ -86,44 +82,65 @@ const runDone = {
   },
 };
 
-const NOTICE =
-  "Your citing sentences are sent to Google’s Gemini (free tier), which may use them to improve its products. Use non-confidential drafts.";
+const NOTICE = "Your citing sentences go to Google Gemini (free tier), which may use them. Don’t paste confidential work.";
 
 test("nothing can run until the Gemini notice is accepted", async ({ page }) => {
-  await openReview(page);
+  const reads: string[] = [];
+  page.on("request", (request) => void (request.url().endsWith("/api/parse") && reads.push(request.url())));
+  await openDraft(page);
+  const box = page.getByLabel("I understand");
+  const check = page.getByRole("button", { name: "Check citations" });
   await expect(page.getByText(NOTICE)).toBeVisible();
-  await expect(page.getByLabel("I understand, and my draft is not confidential")).not.toBeChecked();
-  await expect(page.getByRole("button", { name: "Check 3 citations" })).toBeDisabled();
-  expect(await runs(page)).toEqual([]);
-  await page.getByLabel("I understand, and my draft is not confidential").check();
-  await expect(page.getByRole("button", { name: "Check 3 citations" })).toBeEnabled();
-  await page.getByLabel("I understand, and my draft is not confidential").uncheck();
-  await expect(page.getByRole("button", { name: "Check 3 citations" })).toBeDisabled();
+  await expect(box).not.toBeChecked();
+  await expect(box).toHaveAttribute("required", "");
+  await expect(check).toBeDisabled();
+  await expect(page.getByText("Tick the box first.")).toBeVisible();
+  await check.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  expect([reads, await runs(page)]).toEqual([[], []]);
+  await box.check();
+  await expect(check).toBeEnabled();
+  await expect(page.getByText("Results appear as each citation is checked.")).toBeVisible();
+  await box.uncheck();
+  await expect(check).toBeDisabled();
 });
 
-test("the notice is one line, and Read more opens and closes with the keyboard", async ({ page }) => {
+test("the notice, Read more, the box, the button and the helper come in that order", async ({ page }) => {
+  await page.goto("/check");
+  const tops = await Promise.all(
+    [
+      page.getByText(NOTICE),
+      page.getByText("Read more", { exact: true }),
+      page.getByLabel("I understand"),
+      page.getByRole("button", { name: "Check citations" }),
+      page.getByText("Tick the box first."),
+    ].map(async (item) => (await item.boundingBox())!.y),
+  );
+  expect(tops).toEqual([...tops].sort((left, right) => left - right));
+});
+
+test("Read more is closed at first, opens and closes with the keyboard, and has three lines", async ({ page }) => {
   await page.goto("/check");
   await expect(page.getByText(NOTICE)).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   const more = page.getByTestId("ai-notice-more");
-  const claim = more.getByText(PRIVACY_CLAIM, { exact: true });
-  await expect(claim).toBeHidden();
+  const lines = more.locator("p");
+  await expect(lines.first()).toBeHidden();
 
-  await page.getByRole("button", { name: "Check", exact: true }).focus();
+  await page.getByLabel("Paste your draft, including the reference list.").focus();
   await page.keyboard.press("Tab");
   await expect(more.locator("summary")).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(claim).toBeVisible();
-  for (const text of [
-    "We send Gemini your citing sentences, and any reference entries our own code cannot read. The rest of your draft is not sent to Gemini.",
-    "Google’s terms say human reviewers may read what is sent to the free tier.",
-    "Reference details are looked up in OpenAlex, Crossref and arXiv.",
-  ]) {
-    await expect(more.getByText(text, { exact: true })).toBeVisible();
-  }
-  await expect(more).not.toContainText("—");
+  await expect(lines).toHaveText([
+    "We send Gemini only the sentences with citations, and references our code can’t read, not your whole draft.",
+    "Reference titles, DOIs and arXiv numbers are searched in paper databases.",
+    "We don’t store your draft. Details on How it works.",
+  ]);
+  await expect(lines.first()).toBeVisible();
+  await expect(more.getByRole("link", { name: "How it works" })).toHaveAttribute("href", "/how-it-works#privacy");
   await page.keyboard.press("Space");
-  await expect(claim).toBeHidden();
+  await expect(lines.first()).toBeHidden();
 });
 
 test("live run streams cards, groups references, names the judge and stores nothing", async ({ page }) => {
@@ -149,7 +166,7 @@ test("live run streams cards, groups references, names the judge and stores noth
   await expect(group.getByText("None of these references backs this sentence")).toBeVisible();
   const card = page.getByTestId("check-card-chk_1");
   await card.locator("summary").click();
-  await expect(card.getByText(`Judged by ${looksFine.support.model}`)).toBeVisible();
+  await expect(card.getByText(`Judged by ${looksFine.support.model}.`)).toBeVisible();
 
   const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie);
   expect(stored).not.toMatch(/Transformers|Vaswani|Pre-training/u);
@@ -251,7 +268,7 @@ test("a refused read shows the paused card and keeps the draft", async ({ page }
   await page.goto("/check");
   const box = page.getByLabel("Paste your draft, including the reference list.");
   await pasteDraft(page, DRAFT);
-  await page.getByRole("button", { name: "Read my references" }).click();
+  await checkCitations(page);
   await expect(page.getByTestId("live-paused")).toContainText(PAUSED);
   await expect(box).toHaveValue(DRAFT);
 
@@ -264,9 +281,7 @@ test("a refused run shows the paused card and offers the rest again", async ({ p
   await page.route("**/api/runs", (route) => route.fulfill(refusal));
   await page.goto("/check");
   await pasteDraft(page, DRAFT);
-  await page.getByRole("button", { name: "Read my references" }).click();
-  await page.getByLabel("I understand, and my draft is not confidential").check();
-  await page.getByRole("button", { name: "Check 3 citations" }).click();
+  await checkCitations(page);
   await expect(page.getByTestId("live-paused")).toContainText(PAUSED);
   await expect(page.getByText("Not finished: 0 of 3 checked.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Resume remaining" })).toBeVisible();
@@ -319,17 +334,17 @@ test("the example is loaded and labelled, and runs live only after the box and C
   page.on("request", (request) => void (request.url().endsWith("/api/parse") && (reads += 1)));
   await page.route("**/api/runs", (route) => void bodies.push(route.request().postDataJSON()));
   await page.goto("/check");
-  await expect(page.getByTestId("example-label")).toContainText("Example draft: real pipeline, 3 planted errors");
+  await expect(page.getByTestId("example-label")).toHaveText(/^Example loaded: a short draft with 3 planted errors\./u);
   await expect(page.getByLabel("Paste your draft, including the reference list.")).toHaveValue(example.draft);
 
-  const check = page.getByRole("button", { name: "Check", exact: true });
+  const check = page.getByRole("button", { name: "Check citations" });
   await expect(check).toBeDisabled();
   await check.focus();
   await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
   expect([reads, bodies.length]).toEqual([0, 0]);
 
-  await page.getByLabel("I understand, and my draft is not confidential").check();
+  await page.getByLabel("I understand").check();
   await page.waitForTimeout(300);
   expect([reads, bodies.length]).toEqual([0, 0]);
   await check.click();
@@ -350,6 +365,5 @@ test("clearing the example empties the box for the visitor's own draft", async (
   await expect(box).toBeFocused();
   await expect(page.getByTestId("example-label")).toHaveCount(0);
   await box.fill(DRAFT);
-  await expect(page.getByRole("button", { name: "Check", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Read my references" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Check citations" })).toBeDisabled();
 });

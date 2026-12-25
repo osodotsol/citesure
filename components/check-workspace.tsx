@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Download, Pencil, Trash2 } from "lucide-react";
 import { AI_NOTICE_ID, AiNotice } from "@/components/ai-notice";
+import { AttentionTiles } from "@/components/attention-tiles";
 import type { CheckActions } from "@/components/check-card";
 import { CheckList } from "@/components/check-list";
 import { LivePausedCard } from "@/components/live-paused-card";
@@ -13,25 +14,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { ParseResultSchema, type Attention, type Check, type ParseResult, type Reference } from "@/lib/model";
 import {
-  ATTENTION_META,
   MAX_DRAFT_CHARS,
-  RESULT_TYPE_OPTIONS,
-  attentionLabel,
   countAttention,
   countRetryable,
   filterChecks,
   formatReferenceAuthors,
   runProgress,
   sortChecks,
-  summarizeChecks,
-  type ResultTypeFilter,
 } from "@/lib/presentation";
 import { buildMarkdownReport, partialReasons, type ReportRun } from "@/lib/report";
 import {
   isSampleId,
   loadSample,
-  pickerLabel,
   plantedNote,
+  plantedOutcomes,
   type RealSample,
   type WorkspaceSample,
 } from "@/lib/samples";
@@ -50,7 +46,6 @@ import {
   type LiveRunAction,
 } from "@/lib/session/live-run";
 import { runLiveChecks } from "@/lib/session/run-client";
-import { cn } from "@/lib/utils";
 
 type Step = "input" | "review" | "running" | "results";
 
@@ -147,8 +142,14 @@ function SampleBanner({ sample }: { sample: WorkspaceSample }) {
   );
 }
 
-const inputClass =
-  "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30";
+/** "Planted errors demo: 3 caught" or "Real run, 24 Dec 2026: protein structure passage" */
+function savedResultLabel(sample: RealSample): string {
+  if (sample.planted) {
+    return `Planted errors demo: ${plantedOutcomes(sample).filter(({ caught }) => caught).length} caught`;
+  }
+  const date = sample.label.match(/\d{1,2} [A-Z][a-z]{2} \d{4}/u)?.[0];
+  return `Real run${date ? `, ${date}` : ""}: ${sample.name.charAt(0).toLowerCase()}${sample.name.slice(1)}`;
+}
 
 export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
   const searchParams = useSearchParams();
@@ -156,7 +157,6 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
     initialState(samples, searchParams.get("sample"), searchParams.get("report")),
   );
   const [attentionFilter, setAttentionFilter] = useState<Attention | "all">("all");
-  const [resultFilter, setResultFilter] = useState<ResultTypeFilter>("all");
   const [editingRefId, setEditingRefId] = useState<string | null>(null);
   const [reviewNotice, setReviewNotice] = useState<string | null>(null);
   const [resultsNotice, setResultsNotice] = useState<string | null>(null);
@@ -231,7 +231,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
     ids: string[],
     options: { discard?: boolean; showRunning?: boolean } = {},
   ) {
-    if (ids.length === 0) return;
+    if (ids.length === 0 || !state.noticeAccepted) return;
     runRef.current?.abort();
     const controller = new AbortController();
     runRef.current = controller;
@@ -286,7 +286,6 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
 
   function resetFilters() {
     setAttentionFilter("all");
-    setResultFilter("all");
     setEditingRefId(null);
     setReviewNotice(null);
     setResultsNotice(null);
@@ -298,10 +297,11 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
     resetFilters();
     setState({
       ...emptyState(),
-      step: "review",
+      step: "results",
       draft: loaded.draft,
       sample: loaded,
       parse: loaded.parse,
+      revealedCount: loaded.checks.length,
     });
   }
 
@@ -403,12 +403,20 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
     }
   }
 
-  /** Read and check the example in one step: a live run, with the same consent as any draft. */
-  async function checkExample() {
-    if (!isExample || !state.noticeAccepted) return;
+  /** Read the draft and start checking. A draft with warnings stops at the review step first. */
+  async function checkDraft() {
+    if (!state.noticeAccepted) return;
+    if (state.sample) {
+      setState((previous) => ({ ...previous, step: "review", inputError: null, inputNotice: null }));
+      return;
+    }
     const parsed = await submitDraft(state.draft, "stay");
     if (!parsed || !mountedRef.current) return;
     resetFilters();
+    if (parsed.issues.length > 0 || planChecks(parsed).length === 0) {
+      setState((previous) => (previous.parse === parsed ? { ...previous, step: "review" } : previous));
+      return;
+    }
     const run = createLiveRun(parsed);
     launch(run, parsed, run.items.map((item) => item.id), { showRunning: true });
   }
@@ -418,21 +426,15 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
     draftRef.current?.focus();
   }
 
-  async function handleReadReferences() {
-    if (state.sample && state.draft === state.sample.draft) {
-      setState((previous) => ({ ...previous, step: "review", inputError: null, inputNotice: null }));
-      return;
-    }
-    await submitDraft(state.draft);
-  }
-
   async function handleUseFallbackList() {
     const list = fallbackList.trim();
     if (!list) return;
     const combined = `${state.draft.trim()}\n\nReferences\n\n${list}`;
     setFallbackList("");
     setState((previous) => ({ ...previous, draft: combined, parse: null }));
-    await submitDraft(combined);
+    const parsed = await submitDraft(combined);
+    // The box now holds the draft and the list, and the input step shows what went wrong.
+    if (!parsed && mountedRef.current) setState((previous) => ({ ...previous, step: "input" }));
   }
 
   function startRun() {
@@ -551,7 +553,6 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
         type="button"
         size="lg"
         disabled={plannedChecks === 0 || (!sample && !state.noticeAccepted)}
-        aria-describedby={sample ? undefined : AI_NOTICE_ID}
         onClick={startRun}
       >
         Check {plannedChecks} {plannedChecks === 1 ? "citation" : "citations"}
@@ -570,25 +571,28 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
   return (
     <main id="main-content" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
       <div className="space-y-6">
-        <div className="space-y-2">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Workspace</p>
-          <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-semibold tracking-tight outline-none sm:text-4xl">
-            {heading}
-          </h1>
-        </div>
+        <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-semibold tracking-tight outline-none sm:text-4xl">
+          {heading}
+        </h1>
 
         {sample && <SampleBanner sample={sample} />}
 
         {state.step === "input" && (
           <div className="max-w-3xl space-y-5">
             {isExample && (
-              <div className="flex flex-wrap items-center gap-3" data-testid="example-label">
-                <Chip tone="sample">
-                  Example draft: real pipeline, {example.planted?.length} planted errors
-                </Chip>
-                <Button type="button" size="sm" variant="outline" disabled={state.parsing} onClick={clearExample}>
+              <div
+                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm"
+                data-testid="example-label"
+              >
+                <p>Example loaded: a short draft with {example.planted?.length} planted errors.</p>
+                <button
+                  type="button"
+                  disabled={state.parsing}
+                  onClick={clearExample}
+                  className="cursor-pointer rounded-sm text-primary underline underline-offset-4 disabled:opacity-50"
+                >
                   Clear and paste your own
-                </Button>
+                </button>
               </div>
             )}
             {state.inputLimited && <LivePausedCard />}
@@ -597,6 +601,10 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 <label htmlFor="draft" className="block text-base font-medium">
                   Paste your draft, including the reference list.
                 </label>
+                <p id="draft-hint" className="text-sm text-muted-foreground">
+                  We read numbered citations like [1], [1, 4] or [1-3], and author-year ones like (Smith, 2020) or
+                  Smith et al. (2020). Footnotes and superscript numbers are not read.
+                </p>
                 <textarea
                   id="draft"
                   ref={draftRef}
@@ -606,7 +614,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                   rows={7}
                   placeholder="Paste your draft here…"
                   aria-invalid={state.inputError ? true : undefined}
-                  aria-describedby="draft-count draft-messages"
+                  aria-describedby="draft-hint draft-count draft-messages"
                   className="min-h-44 w-full resize-y rounded-lg border border-input bg-background px-4 py-3 text-base leading-relaxed outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
                 />
                 <div id="draft-count" className="text-right text-xs text-muted-foreground">
@@ -635,51 +643,41 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
             <AiNotice
               accepted={state.noticeAccepted}
               onChange={(noticeAccepted) => setState((previous) => ({ ...previous, noticeAccepted }))}
-            >
-              {isExample ? (
-                <Button
-                  type="button"
-                  size="lg"
-                  disabled={state.parsing || !state.noticeAccepted}
-                  focusableWhenDisabled
-                  aria-describedby={`${AI_NOTICE_ID} check-example-hint`}
-                  onClick={() => void checkExample()}
-                >
-                  {state.parsing ? "Reading…" : "Check"}
-                </Button>
-              ) : (
-                <Button
-                  type="button"
-                  size="lg"
-                  disabled={state.parsing}
-                  aria-describedby={AI_NOTICE_ID}
-                  onClick={() => void handleReadReferences()}
-                >
-                  {state.parsing ? "Reading…" : "Read my references"}
-                </Button>
-              )}
-            </AiNotice>
-            {isExample && (
-              <p id="check-example-hint" className="text-sm text-muted-foreground">
-                {state.noticeAccepted ? "Check runs the example live." : "Tick the box first. Then Check runs the example live."}
+            />
+            <div className="space-y-2">
+              <Button
+                type="button"
+                size="lg"
+                disabled={state.parsing || !state.noticeAccepted}
+                focusableWhenDisabled
+                aria-describedby={`${AI_NOTICE_ID} check-hint`}
+                onClick={() => void checkDraft()}
+              >
+                {state.parsing ? "Reading…" : "Check citations"}
+              </Button>
+              <p id="check-hint" className="text-sm text-muted-foreground">
+                {state.noticeAccepted ? "Results appear as each citation is checked." : "Tick the box first."}
               </p>
-            )}
+            </div>
 
-            <div className="space-y-3 border-t border-border pt-5">
-              <p className="text-sm font-medium">Or open saved results</p>
+            <section aria-labelledby="saved-heading" className="space-y-3 border-t border-border pt-5">
+              <h2 id="saved-heading" className="font-sans text-base font-medium">
+                Or open a saved result (instant)
+              </h2>
               <div className="flex flex-wrap gap-2">
                 {samples.map((item) => (
                   <Button
                     key={item.id}
                     type="button"
                     variant="outline"
+                    className="h-auto min-h-9 max-w-full py-1.5 text-left whitespace-normal"
                     onClick={() => loadSampleIntoWorkspace(item)}
                   >
-                    {pickerLabel(item)} · {item.name}
+                    {savedResultLabel(item)}
                   </Button>
                 ))}
               </div>
-            </div>
+            </section>
           </div>
         )}
 
@@ -833,16 +831,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               )}
             </section>
 
-            {sample ? (
-              reviewActions
-            ) : (
-              <AiNotice
-                accepted={state.noticeAccepted}
-                onChange={(noticeAccepted) => setState((previous) => ({ ...previous, noticeAccepted }))}
-              >
-                {reviewActions}
-              </AiNotice>
-            )}
+            {reviewActions}
             {plannedChecks === 0 && (
               <p className="text-sm text-muted-foreground">
                 No citation in the text matches a reference, so there is nothing to check.
@@ -912,10 +901,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
         {state.step === "results" && parse && (sample || live) && (
           <div className="space-y-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <p className="max-w-3xl text-muted-foreground">
-                Most urgent first. Open a card to see the separate results, the source’s own words and
-                what was not checked.
-              </p>
+              <p className="text-muted-foreground">Most urgent first. Open a card for the evidence.</p>
               <div className="flex flex-wrap gap-2">
                 <Button type="button" size="sm" variant="outline" onClick={() => void exportReport()}>
                   <Download aria-hidden="true" />
@@ -991,7 +977,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 </div>
               )}
 
-            <p className="text-base">{summarizeChecks(parse, revealed)}</p>
+            <AttentionTiles checks={revealed} selected={attentionFilter} onSelect={setAttentionFilter} />
 
             {parse.issues
               .filter((issue) => issue.code === "F06")
@@ -1006,56 +992,13 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
               {resultsNotice}
             </p>
 
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by attention level">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={attentionFilter === "all" ? "secondary" : "outline"}
-                  aria-pressed={attentionFilter === "all"}
-                  onClick={() => setAttentionFilter("all")}
-                >
-                  All ({revealed.length})
-                </Button>
-                {(Object.keys(ATTENTION_META) as Attention[]).map((attention) => (
-                  <Button
-                    key={attention}
-                    type="button"
-                    size="sm"
-                    variant={attentionFilter === attention ? "secondary" : "outline"}
-                    aria-pressed={attentionFilter === attention}
-                    onClick={() => setAttentionFilter(attention)}
-                  >
-                    {attentionLabel(attention)} ({countAttention(revealed, attention)})
-                  </Button>
-                ))}
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <label htmlFor="result-type" className="text-sm text-muted-foreground">
-                  Result type
-                </label>
-                <select
-                  id="result-type"
-                  value={resultFilter}
-                  onChange={(event) => setResultFilter(event.target.value as ResultTypeFilter)}
-                  className={cn(inputClass, "w-auto min-w-52")}
-                >
-                  {RESULT_TYPE_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
             <h2 className="sr-only">Citations checked</h2>
             {(() => {
-              const visible = filterChecks(sortChecks(revealed), attentionFilter, resultFilter);
+              const visible = filterChecks(sortChecks(revealed), attentionFilter, "all");
               if (visible.length === 0) {
                 return (
                   <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-                    No cards match these filters.
+                    No citation has this result.
                   </p>
                 );
               }

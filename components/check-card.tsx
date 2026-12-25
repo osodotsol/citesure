@@ -11,10 +11,12 @@ import {
   RotateCcw,
   Search,
 } from "lucide-react";
+import { Answer, answerTones, type AnswerTone } from "@/components/answer";
 import { AttentionChip } from "@/components/attention-chip";
 import { ReferenceEditor } from "@/components/reference-editor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Chip } from "@/components/ui/chip";
 import type {
   Check as CheckModel,
   Claim,
@@ -30,7 +32,6 @@ import {
   fieldLabel,
   formatDetails,
   formatFound,
-  formatReferenceAuthors,
   formatRetrievedAt,
   formatSourceAuthors,
   formatSupport,
@@ -42,16 +43,13 @@ import {
   searchedProviders,
 } from "@/lib/presentation";
 import { canRetry } from "@/lib/rules/attention";
-import { cn } from "@/lib/utils";
-
-const REFERENCE_FIELDS: DiffersField[] = ["title", "authors", "year", "venue"];
 
 function referenceField(reference: Reference, field: DiffersField): string | undefined {
   switch (field) {
     case "title":
       return reference.title;
     case "authors":
-      return reference.authors.length > 0 ? formatReferenceAuthors(reference) : undefined;
+      return reference.authors[0];
     case "year":
       return reference.year !== undefined ? String(reference.year) : undefined;
     case "venue":
@@ -64,7 +62,7 @@ function sourceField(source: SourceRecord, field: DiffersField): string | undefi
     case "title":
       return source.title;
     case "authors":
-      return formatSourceAuthors(source);
+      return source.authors[0];
     case "year":
       return source.year !== undefined ? String(source.year) : undefined;
     case "venue":
@@ -112,61 +110,31 @@ function SentenceText({ text, marker }: { text: string; marker: string }) {
   );
 }
 
-/** The reference as the user wrote it, field by field, with what the record says where they differ. */
-function ReferenceAsWritten({
-  reference,
-  source,
-  differs,
-}: {
-  reference?: Reference;
-  source?: SourceRecord;
-  differs: DiffersField[];
-}) {
+/** Only the fields that differ: "Year: 2018 → record says 2021". */
+function DifferingFields({ reference, source, differs }: { reference: Reference; source: SourceRecord; differs: DiffersField[] }) {
   return (
-    <>
-      <p className="mt-1 text-sm break-words">{reference?.raw ?? "Reference not found."}</p>
-      {reference && (
-        <dl className="mt-2 space-y-1 text-sm">
-          {REFERENCE_FIELDS.map((field) => {
-            const isDiff = differs.includes(field);
-            const value = referenceField(reference, field) ?? (isDiff ? "Not listed" : undefined);
-            if (!value) return null;
-            const recordValue = source ? sourceField(source, field) : undefined;
-            return (
-              <div key={field} className="flex flex-wrap gap-x-2">
-                <dt className="text-muted-foreground">{fieldLabel(field)}:</dt>
-                <dd
-                  className={cn(
-                    "min-w-0 break-words",
-                    isDiff && "underline decoration-attention-border decoration-2 underline-offset-4",
-                  )}
-                >
-                  {value}
-                </dd>
-                {isDiff && recordValue && (
-                  <dd className="text-xs text-attention">Record: {recordValue}</dd>
-                )}
-              </div>
-            );
-          })}
-        </dl>
-      )}
-      {reference && !reference.readable && (
-        <p className="mt-2 text-sm text-couldnt">
-          We couldn’t read this reference; edit it to check.
-        </p>
-      )}
-    </>
+    <ul className="space-y-1 text-sm" data-testid="differing-fields">
+      {differs.map((field) => (
+        <li key={field} className="break-words">
+          <span className="text-muted-foreground">{fieldLabel(field)}:</span>{" "}
+          <span>{referenceField(reference, field) ?? "not given"}</span> <span aria-hidden="true">→</span>{" "}
+          <mark className="rounded-sm bg-mark px-1 font-medium text-mark-foreground">
+            record says {sourceField(source, field) ?? "nothing"}
+          </mark>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-/** The source's own words, closed until the reader opens it. */
+/** The source's own words. Open at once when the card needs attention and has a quote to show. */
 function EvidencePanel({ check }: { check: CheckModel }) {
   return (
     <details
-      className="group rounded-lg border border-border bg-background/50"
+      className="group rounded-lg border border-border"
+      open={check.attention === "needs_attention" && check.support.quotes.length > 0}
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-4 py-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/40 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-2">
           <BookOpen className="size-4" aria-hidden="true" />
           Evidence
@@ -177,9 +145,6 @@ function EvidencePanel({ check }: { check: CheckModel }) {
         />
       </summary>
       <div className="space-y-4 border-t border-border px-4 py-4">
-        {check.judgeModel && (
-          <p className="text-xs text-muted-foreground">Judged by {check.judgeModel}</p>
-        )}
         {check.passages.length === 0 ? (
           <p className="text-sm text-muted-foreground">No source text was available to show.</p>
         ) : (
@@ -190,10 +155,7 @@ function EvidencePanel({ check }: { check: CheckModel }) {
                 <blockquote className="font-serif text-base leading-7">
                   {passageSegments(passage, check.support.quotes).map((segment, index) =>
                     segment.highlighted ? (
-                      <mark
-                        key={index}
-                        className="rounded-sm bg-mark px-0.5 text-mark-foreground"
-                      >
+                      <mark key={index} className="rounded-sm bg-mark px-0.5 text-mark-foreground">
                         {segment.text}
                       </mark>
                     ) : (
@@ -209,7 +171,7 @@ function EvidencePanel({ check }: { check: CheckModel }) {
                       href={href}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1 rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      className="inline-flex items-center gap-1 rounded-sm text-primary underline underline-offset-4"
                     >
                       Open source
                       <ExternalLink className="size-3" aria-hidden="true" />
@@ -220,6 +182,11 @@ function EvidencePanel({ check }: { check: CheckModel }) {
             );
           })
         )}
+        <div className="space-y-0.5 border-t border-border pt-3 text-xs text-muted-foreground" data-testid="evidence-footer">
+          <p>Searched: {searchedProviders(check)}.</p>
+          {check.judgeModel && <p>Judged by {check.judgeModel}.</p>}
+          <p>Not checked: {notCheckedNote(check)}</p>
+        </div>
       </div>
     </details>
   );
@@ -237,6 +204,8 @@ export type CheckActions = {
 
 const SAMPLE_NOTICE = "This is a sample. Paste your own draft to run real checks.";
 
+const smallHeading = "font-sans text-xs font-medium text-muted-foreground";
+
 type CheckCardProps = {
   check: CheckModel;
   claim?: Claim;
@@ -251,9 +220,9 @@ type CheckCardProps = {
 };
 
 /**
- * One card per citation-reference pair: attention chip, claim sentence,
- * reference vs record, three result rows, evidence panel, what was not
- * checked, and the card actions (ui-system → Workspace: Results).
+ * One card per citation-reference pair: status and verdict line, the user's
+ * sentence, three answers, reference beside record, evidence with its footer,
+ * and the card actions (ui-system → Workspace: Results).
  */
 export function CheckCard({
   check,
@@ -274,6 +243,7 @@ export function CheckCard({
   const found = formatFound(check);
   const details = formatDetails(check);
   const support = formatSupport(check);
+  const tones = answerTones(check);
   const differs = check.accuracy.status === "differs" ? check.accuracy.differs : [];
   const claimText = claim?.text ?? "Sentence not found in the parsed draft.";
   const marker = citation?.marker ?? "";
@@ -303,10 +273,10 @@ export function CheckCard({
         <div className="flex flex-wrap items-center gap-2">
           {check.attention && <AttentionChip attention={check.attention} />}
           <span className="text-xs text-muted-foreground">
-            Reference {reference?.index ?? "—"} · {marker || "no marker"}
+            {["Reference", reference?.index].filter((part) => part != null).join(" ")} · {marker || "no marker"}
           </span>
         </div>
-        <p className="text-sm text-foreground/90">{attentionReason(check)}</p>
+        <h3 className="font-sans text-lg leading-snug font-bold">{attentionReason(check, reference)}</h3>
         {changedFrom && (
           <p className="text-sm text-muted-foreground">
             Result changed on recheck. Before: {formatFound(changedFrom).value} ·{" "}
@@ -322,32 +292,42 @@ export function CheckCard({
 
       <CardContent className="space-y-4 pt-4">
         {!grouped && (
-        <div className="rounded-lg border border-border bg-background/60 px-4 py-3">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Your sentence
-          </p>
+        <div className="border-l-2 border-input pl-4">
+          <h4 className={smallHeading}>Your sentence</h4>
           <p className="mt-1 font-serif text-lg leading-relaxed">
             <SentenceText text={claimText} marker={marker} />
           </p>
         </div>
         )}
 
+        <dl className="divide-y divide-border rounded-lg border border-border">
+          <ResultRow label={RESULT_QUESTIONS.found} tone={tones.found} {...found} />
+          <ResultRow label={RESULT_QUESTIONS.details} tone={tones.details} {...details} />
+          <ResultRow
+            label={RESULT_QUESTIONS.support}
+            tone={tones.support}
+            {...support}
+            judgedByAi={Boolean(check.support.model)}
+          />
+        </dl>
+
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="min-w-0">
-            <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Reference as written
-            </h3>
-            <ReferenceAsWritten reference={reference} source={check.source} differs={differs} />
+            <h4 className={smallHeading}>Reference as written</h4>
+            <p className="mt-1 text-sm break-words">{reference?.raw ?? "Reference not found."}</p>
+            {reference && !reference.readable && (
+              <p className="mt-2 text-sm text-couldnt">We couldn’t read this reference; edit it to check.</p>
+            )}
           </div>
 
           <div className="min-w-0">
-            <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            <h4 className={smallHeading}>
               {check.identity === "found"
                 ? "Record found"
                 : check.identity === "ambiguous"
                   ? "Possible matches"
                   : "Record"}
-            </h3>
+            </h4>
             <div className="mt-1">
               {check.identity === "found" && check.source ? (
                 <RecordSummary record={check.source} />
@@ -371,30 +351,11 @@ export function CheckCard({
             </div>
           </div>
         </div>
-
-        <dl className="divide-y divide-border rounded-lg border border-border">
-          <ResultRow label={RESULT_QUESTIONS.found} value={found.value} detail={found.detail} />
-          <ResultRow label={RESULT_QUESTIONS.details} value={details.value} detail={details.detail} />
-          <ResultRow
-            label={RESULT_QUESTIONS.support}
-            value={support.value}
-            detail={support.detail}
-            readByAi={Boolean(check.support.model)}
-          />
-        </dl>
-
-        <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">Searched:</span> {searchedProviders(check)}
-        </p>
+        {reference && check.source && differs.length > 0 && (
+          <DifferingFields reference={reference} source={check.source} differs={differs} />
+        )}
 
         <EvidencePanel check={check} />
-
-        <div className="rounded-lg border border-dashed border-border px-4 py-3">
-          <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            What we didn’t read
-          </h3>
-          <p className="mt-1 text-sm text-muted-foreground">{notCheckedNote(check)}</p>
-        </div>
 
         <div className="space-y-3 border-t border-border pt-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -513,27 +474,23 @@ function ResultRow({
   label,
   value,
   detail,
-  readByAi = false,
+  tone,
+  judgedByAi = false,
 }: {
   label: string;
   value: string;
   detail?: string;
-  readByAi?: boolean;
+  tone: AnswerTone;
+  judgedByAi?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:gap-4">
-      <dt className="shrink-0 sm:w-40 text-sm font-medium text-foreground">{label}</dt>
-      <dd className="min-w-0 space-y-1 text-sm">
-        <p className="flex flex-wrap items-center gap-2">
-          <span>{value}</span>
-          {readByAi && (
-            <span className="text-[11px] tracking-wide text-muted-foreground uppercase">
-              read by AI
-            </span>
-          )}
-        </p>
-        {detail && <p className="text-muted-foreground">{detail}</p>}
+    <div className="grid gap-x-6 gap-y-1 px-4 py-3 text-sm sm:grid-cols-[1fr_auto]">
+      <dt className="font-medium">{label}</dt>
+      <dd className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
+        <Answer tone={tone}>{value}</Answer>
+        {judgedByAi && <Chip tone="neutral">AI judgment</Chip>}
       </dd>
+      {detail && <dd className="text-muted-foreground sm:col-span-2">{detail}</dd>}
     </div>
   );
 }

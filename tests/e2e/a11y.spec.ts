@@ -1,6 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { pasteDraft } from "./helpers";
+import { checkCitations, pasteDraft } from "./helpers";
 
 /** axe-core comes with eslint-config-next, so this adds no dependency. */
 const AXE = path.join("node_modules", "axe-core", "axe.min.js");
@@ -21,14 +21,22 @@ const DRAFT = "A claim [1].\n\nReferences\n\n[1] Vaswani, A. (2017). Attention i
 const SCREENS: [string, (page: Page) => Promise<void>][] = [
   ["landing", async (page) => void (await page.goto("/"))],
   ["proof", async (page) => void (await page.goto("/proof"))],
-  ["about", async (page) => void (await page.goto("/about"))],
+  ["how it works", async (page) => void (await page.goto("/how-it-works"))],
+  [
+    "proof with all numbers open",
+    async (page) => {
+      await page.goto("/proof");
+      await page.getByText("Show all numbers").click();
+      await expect(page.getByRole("region", { name: "Final run", exact: true })).toBeVisible();
+    },
+  ],
   ["check input with the example", async (page) => void (await page.goto("/check"))],
   [
     "check input with Read more open",
     async (page) => {
       await page.goto("/check");
       await page.getByText("Read more", { exact: true }).click();
-      await expect(page.getByTestId("privacy-claim")).toBeVisible();
+      await expect(page.getByText("Reference titles, DOIs and arXiv numbers are searched in paper databases.")).toBeVisible();
     },
   ],
   [
@@ -36,7 +44,7 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
     async (page) => {
       await page.goto("/check");
       await page.getByRole("button", { name: "Clear and paste your own" }).click();
-      await page.getByRole("button", { name: "Read my references" }).click();
+      await checkCitations(page);
       await expect(page.locator("#draft-messages").getByRole("alert")).toBeVisible();
     },
   ],
@@ -45,7 +53,7 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
     async (page) => {
       await page.goto("/check");
       await pasteDraft(page, DRAFT);
-      await page.getByRole("button", { name: "Read my references" }).click();
+      await checkCitations(page);
       await page.getByRole("button", { name: "Edit reference 1" }).click();
       await page.getByLabel("Year").fill("x");
       await page.getByRole("button", { name: "Save reference" }).click();
@@ -58,8 +66,8 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
       await page.route("**/api/runs", () => undefined);
       await page.goto("/check");
       await pasteDraft(page, DRAFT);
-      await page.getByRole("button", { name: "Read my references" }).click();
-      await page.getByLabel("I understand, and my draft is not confidential").check();
+      // The unreadable entry [2] stops at the review step.
+      await checkCitations(page);
       await page.getByRole("button", { name: "Check 1 citation" }).click();
       await expect(page.getByRole("heading", { level: 1, name: "Checking citations" })).toBeVisible();
     },
@@ -89,7 +97,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 }
 
 for (const colorScheme of ["light", "dark"] as const) {
-  for (const url of ["/", "/check", "/check?sample=transformer&report=1", "/proof"]) {
+  for (const url of ["/", "/check", "/check?sample=transformer&report=1", "/proof", "/how-it-works"]) {
     test(`every stop of the Tab key on ${url} is visible, in page order, with a ${colorScheme} system setting`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await page.goto(url);
@@ -102,7 +110,7 @@ for (const colorScheme of ["light", "dark"] as const) {
         return color;
       });
       let stops = 0;
-      for (; stops < 60; stops += 1) {
+      for (; stops < 80; stops += 1) {
         await page.keyboard.press("Tab");
         const stop = await page.evaluate(() => {
           const target = window as unknown as { last?: Element };
@@ -156,13 +164,13 @@ test("axe finds nothing on landing in the middle and at the end of the animation
   }
 });
 
-test("button borders reach 3:1 and a chosen filter has a dark border", async ({ page }) => {
+test("button borders reach 3:1 and a chosen tile has a dark border", async ({ page }) => {
   await page.goto("/check?sample=transformer&report=1");
   const borderOf = (name: RegExp) =>
     page.getByRole("button", { name }).first().evaluate((button) => getComputedStyle(button).borderTopColor);
   // --input and --foreground; tests/unit/contrast.test.ts checks their contrast.
-  expect(await borderOf(/^Needs attention \(/u)).toBe("rgb(134, 140, 149)");
-  expect(await borderOf(/^All \(/u)).toBe("rgb(21, 23, 26)");
+  expect(await borderOf(/Needs attention$/u)).toBe("rgb(134, 140, 149)");
+  expect(await borderOf(/All$/u)).toBe("rgb(21, 23, 26)");
 });
 
 test("reduced motion stops transitions", async ({ page }) => {
@@ -176,7 +184,7 @@ test("reduced motion stops transitions", async ({ page }) => {
 
 test("each page has its own title", async ({ page }) => {
   const titles: string[] = [];
-  for (const url of ["/", "/check", "/proof", "/about"]) {
+  for (const url of ["/", "/check", "/proof", "/how-it-works"]) {
     await page.goto(url);
     titles.push(await page.title());
   }
