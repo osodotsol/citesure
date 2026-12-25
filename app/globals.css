@@ -126,3 +126,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* The print view of the results stands alone: no site header, footer or skip link. */
+body:has([data-report]) :is(.site-header, .site-footer) {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+  .site-header,
+  .site-footer,
+  a[href="#main-content"] {
+    display: none;
+  }
+  body {
+    font-size: 11pt;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

@@ -42,7 +42,7 @@ const SENT = [
 const COMMITMENTS = [
   "Never accuses. Results describe evidence, never honesty.",
   "Shows the source’s own words, with where they came from.",
-  "States what wasn’t checked on every card.",
+  "States what wasn’t checked, under every list of results.",
   "The person decides. No automatic grading, reporting or sharing.",
   "From your draft, sends the AI only sentences with citations, and references our code can’t read. Never the whole draft.",
   "Publishes its accuracy, including failures, from benchmarks anyone can recalculate.",

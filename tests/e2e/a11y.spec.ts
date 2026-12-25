@@ -73,6 +73,14 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
     },
   ],
   [
+    "the report view",
+    async (page) => {
+      await page.goto("/check?sample=transformer&report=1");
+      await page.getByRole("button", { name: "Download PDF" }).click();
+      await expect(page.getByRole("heading", { level: 1, name: "CiteSure report" })).toBeVisible();
+    },
+  ],
+  [
     "results with every panel open",
     async (page) => {
       await page.goto("/check?sample=transformer&report=1");

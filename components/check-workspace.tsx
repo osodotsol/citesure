@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Download, Pencil, Trash2 } from "lucide-react";
 import { AI_NOTICE_ID, AiNotice } from "@/components/ai-notice";
@@ -8,6 +9,8 @@ import { AttentionTiles } from "@/components/attention-tiles";
 import type { CheckActions } from "@/components/check-card";
 import { CheckList } from "@/components/check-list";
 import { LivePausedCard } from "@/components/live-paused-card";
+import { buildReportData, evidenceLine } from "@/components/report-data";
+import { ReportView } from "@/components/report-view";
 import { ReferenceEditor } from "@/components/reference-editor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -22,7 +25,7 @@ import {
   runProgress,
   sortChecks,
 } from "@/lib/presentation";
-import { buildMarkdownReport, partialReasons, type ReportRun } from "@/lib/report";
+import { partialReasons, type ReportRun } from "@/lib/report";
 import {
   isSampleId,
   loadSample,
@@ -160,6 +163,8 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
   const [editingRefId, setEditingRefId] = useState<string | null>(null);
   const [reviewNotice, setReviewNotice] = useState<string | null>(null);
   const [resultsNotice, setResultsNotice] = useState<string | null>(null);
+  /** When the print view was opened; null while it is closed. */
+  const [reportAt, setReportAt] = useState<string | null>(null);
   const [fallbackList, setFallbackList] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const runRef = useRef<AbortController | null>(null);
@@ -223,6 +228,7 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
   const retryable = live ? retryableIds(live) : [];
   const plannedChecks = sample ? sample.checks.length : parse ? planChecks(parse).length : 0;
   const stopped = sample ? state.cancelled : live?.status === "cancelled";
+  const reportRun: ReportRun = { planned: total, cancelled: stopped, running: liveRunning };
 
   /** Start real checks. `from` and `runParse` are passed in because state updates later. */
   function launch(
@@ -507,35 +513,57 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
     }));
   }
 
-  async function exportReport() {
+  /** Open the print view, then the browser's print dialog, where the reader can choose "Save as PDF". */
+  function printReport() {
+    flushSync(() => setReportAt(new Date().toISOString()));
+    window.scrollTo(0, 0);
+    window.print();
+  }
+
+  async function downloadData() {
     if (!parse) return;
-    const run: ReportRun = { planned: total, cancelled: stopped, running: liveRunning };
-    const markdown = buildMarkdownReport(parse, revealed, {
+    const data = buildReportData(parse, revealed, {
       label: sample?.label,
       generatedAt: new Date().toISOString(),
-      run,
+      run: reportRun,
     });
     try {
-      const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+      const blob = new Blob([data], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      const partial = partialReasons(revealed, run).length > 0 ? "partial-" : "";
-      link.download = `citesure-${sample ? `${sample.id}-` : ""}${partial}report.md`;
+      const partial = partialReasons(revealed, reportRun).length > 0 ? "partial-" : "";
+      link.download = `citesure-${sample ? `${sample.id}-` : ""}${partial}report.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
-      setResultsNotice("Report downloaded as Markdown.");
+      setResultsNotice("Data downloaded as JSON.");
     } catch {
       // F20
       try {
-        await navigator.clipboard.writeText(markdown);
+        await navigator.clipboard.writeText(data);
         setResultsNotice("Download blocked; copied instead. Paste it where you want to keep it.");
       } catch {
         setResultsNotice("Download and copying were both blocked in this browser. Nothing was exported.");
       }
     }
+  }
+
+  if (reportAt && state.step === "results" && parse) {
+    return (
+      <ReportView
+        parse={parse}
+        checks={revealed}
+        run={reportRun}
+        label={sample?.label}
+        generatedAt={reportAt}
+        onClose={() => {
+          flushSync(() => setReportAt(null));
+          headingRef.current?.focus();
+        }}
+      />
+    );
   }
 
   const heading =
@@ -902,15 +930,22 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
           <div className="space-y-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <p className="text-muted-foreground">Most urgent first. Open a card for the evidence.</p>
-              <div className="flex flex-wrap gap-2">
-                <Button type="button" size="sm" variant="outline" onClick={() => void exportReport()}>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button type="button" size="sm" variant="outline" onClick={printReport}>
                   <Download aria-hidden="true" />
-                  Export report
+                  Download PDF
                 </Button>
                 <Button type="button" size="sm" variant="ghost" onClick={clearSession}>
                   <Trash2 aria-hidden="true" />
                   Clear session
                 </Button>
+                <button
+                  type="button"
+                  onClick={() => void downloadData()}
+                  className="cursor-pointer rounded-sm text-xs text-primary underline underline-offset-4"
+                >
+                  Download data (JSON)
+                </button>
               </div>
             </div>
 
@@ -1015,6 +1050,11 @@ export function CheckWorkspace({ samples }: { samples: RealSample[] }) {
                 </div>
               );
             })()}
+            {revealed.length > 0 && (
+              <p className="border-t border-border pt-4 text-sm text-muted-foreground" data-testid="evidence-line">
+                {evidenceLine(revealed)}
+              </p>
+            )}
           </div>
         )}
       </div>

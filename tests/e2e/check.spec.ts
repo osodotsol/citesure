@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { evidenceLine } from "../../components/report-data";
+import { getSample } from "../../lib/samples";
 import { checkCitations, pasteDraft } from "./helpers";
 
 test("landing → real sample → results", async ({ page }) => {
@@ -67,13 +69,14 @@ test("fixture sample → results", async ({ page }) => {
   ]);
   await expect(page.getByTestId("check-card-chk_1").getByTestId("differing-fields")).toHaveCount(0);
 
-  // The evidence footer says what was searched, who judged and what was not checked.
+  // Provenance is one line at the end of the list, not repeated on every card.
   const supported = page.getByTestId("check-card-chk_1");
   await supported.locator("summary").click();
-  await expect(supported.getByText("Abstract via OpenAlex")).toBeVisible();
-  await expect(supported.getByText("Open source")).toBeVisible();
-  await expect(supported.getByTestId("evidence-footer")).toContainText("Searched: ");
-  await expect(supported.getByTestId("evidence-footer")).toContainText("Not checked: full text.");
+  await expect(supported.locator("blockquote")).toBeVisible();
+  await expect(supported.getByRole("link", { name: "View record" })).toBeVisible();
+  await expect(supported.getByText("AI judgment")).toBeVisible();
+  await expect(page.getByTestId("results-list")).not.toContainText(/Abstract via|Retrieved|Open source|Searched:|Judged by|Not checked:/u);
+  await expect(page.getByTestId("evidence-line")).toHaveText(evidenceLine(getSample("transformer").checks));
 });
 
 test("the four tiles count the cards and filter them", async ({ page }) => {

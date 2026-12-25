@@ -8,7 +8,7 @@ const linkClass =
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-border bg-background">
+    <header className="site-header border-b border-border bg-background">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5 sm:px-6">
         <Link href="/" className="rounded-sm font-serif text-xl font-semibold tracking-tight text-foreground">
           CiteSure

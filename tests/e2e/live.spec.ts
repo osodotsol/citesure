@@ -164,9 +164,7 @@ test("live run streams cards, groups references, names the judge and stores noth
   const group = page.getByTestId("claim-group-clm_2");
   await expect(group.locator('[data-testid^="check-card-"]')).toHaveCount(2);
   await expect(group.getByText("None of these references backs this sentence")).toBeVisible();
-  const card = page.getByTestId("check-card-chk_1");
-  await card.locator("summary").click();
-  await expect(card.getByText(`Judged by ${looksFine.support.model}.`)).toBeVisible();
+  await expect(page.getByTestId("evidence-line")).toContainText(`Judged by ${looksFine.support.model}.`);
 
   const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie);
   expect(stored).not.toMatch(/Transformers|Vaswani|Pre-training/u);
@@ -306,13 +304,16 @@ test("F20: a blocked download copies the report instead, and says when that fail
   await startRun(page);
   await answer(page, 0, "chk_1", looksFine);
   await page.getByRole("button", { name: "Cancel" }).click();
-  await page.getByRole("button", { name: "Export report" }).click();
+  await page.getByRole("button", { name: "Download data (JSON)" }).click();
   await expect(page.getByText("Download blocked; copied instead.")).toBeVisible();
   const [report] = await page.evaluate(() => (window as unknown as { copied: string[] }).copied);
-  expect(report).toContain("PARTIAL REPORT.** The run was cancelled: 1 of 3 citations have a result.");
+  expect(JSON.parse(report)).toMatchObject({
+    partial: true,
+    partialReasons: ["The run was cancelled: 1 of 3 citations have a result."],
+  });
 
   await page.evaluate(() => void ((window as unknown as { copyBlocked: boolean }).copyBlocked = true));
-  await page.getByRole("button", { name: "Export report" }).click();
+  await page.getByRole("button", { name: "Download data (JSON)" }).click();
   await expect(page.getByText("Nothing was exported.")).toBeVisible();
 });
 
@@ -321,10 +322,19 @@ test("a cancelled run downloads a report marked partial", async ({ page }) => {
   await answer(page, 0, "chk_1", looksFine);
   await page.getByRole("button", { name: "Cancel" }).click();
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Export report" }).click();
+  await page.getByRole("button", { name: "Download data (JSON)" }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toBe("citesure-partial-report.md");
-  expect(fs.readFileSync(await file.path(), "utf8")).toContain("**Limits:** support was judged from abstracts only");
+  expect(file.suggestedFilename()).toBe("citesure-partial-report.json");
+  const data = JSON.parse(fs.readFileSync(await file.path(), "utf8"));
+  expect(data.note).toContain("Full text not checked.");
+  expect(data.checks).toHaveLength(1);
+
+  // The PDF view says it too.
+  await page.getByRole("button", { name: "Download PDF" }).click();
+  await expect(page.getByTestId("report-partial")).toHaveText(
+    "Partial report. The run was cancelled: 1 of 3 citations have a result.",
+  );
+  await expect(page).toHaveTitle("CiteSure partial report");
 });
 
 test("the example is loaded and labelled, and runs live only after the box and Check", async ({ page }) => {

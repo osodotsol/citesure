@@ -32,15 +32,11 @@ import {
   fieldLabel,
   formatDetails,
   formatFound,
-  formatRetrievedAt,
   formatSourceAuthors,
   formatSupport,
   markerSegments,
-  notCheckedNote,
   passageSegments,
-  passageSourceLine,
   safeHref,
-  searchedProviders,
 } from "@/lib/presentation";
 import { canRetry } from "@/lib/rules/attention";
 
@@ -148,45 +144,20 @@ function EvidencePanel({ check }: { check: CheckModel }) {
         {check.passages.length === 0 ? (
           <p className="text-sm text-muted-foreground">No source text was available to show.</p>
         ) : (
-          check.passages.map((passage) => {
-            const href = safeHref(passage.url);
-            return (
-              <figure key={passage.id} className="space-y-2">
-                <blockquote className="font-serif text-base leading-7">
-                  {passageSegments(passage, check.support.quotes).map((segment, index) =>
-                    segment.highlighted ? (
-                      <mark key={index} className="rounded-sm bg-mark px-0.5 text-mark-foreground">
-                        {segment.text}
-                      </mark>
-                    ) : (
-                      <span key={index}>{segment.text}</span>
-                    ),
-                  )}
-                </blockquote>
-                <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                  <span>{passageSourceLine(passage)}</span>
-                  <span>Retrieved {formatRetrievedAt(passage.retrievedAt)}</span>
-                  {href && (
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1 rounded-sm text-primary underline underline-offset-4"
-                    >
-                      Open source
-                      <ExternalLink className="size-3" aria-hidden="true" />
-                    </a>
-                  )}
-                </figcaption>
-              </figure>
-            );
-          })
+          check.passages.map((passage) => (
+            <blockquote key={passage.id} className="font-serif text-base leading-7">
+              {passageSegments(passage, check.support.quotes).map((segment, index) =>
+                segment.highlighted ? (
+                  <mark key={index} className="rounded-sm bg-mark px-0.5 text-mark-foreground">
+                    {segment.text}
+                  </mark>
+                ) : (
+                  <span key={index}>{segment.text}</span>
+                ),
+              )}
+            </blockquote>
+          ))
         )}
-        <div className="space-y-0.5 border-t border-border pt-3 text-xs text-muted-foreground" data-testid="evidence-footer">
-          <p>Searched: {searchedProviders(check)}.</p>
-          {check.judgeModel && <p>Judged by {check.judgeModel}.</p>}
-          <p>Not checked: {notCheckedNote(check)}</p>
-        </div>
       </div>
     </details>
   );
@@ -221,8 +192,8 @@ type CheckCardProps = {
 
 /**
  * One card per citation-reference pair: status and verdict line, the user's
- * sentence, three answers, reference beside record, evidence with its footer,
- * and the card actions (ui-system → Workspace: Results).
+ * sentence, three answers, reference beside record, evidence, and
+ * the card actions (ui-system → Workspace: Results).
  */
 export function CheckCard({
   check,
