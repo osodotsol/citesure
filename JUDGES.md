@@ -3,6 +3,7 @@
 CiteSure asks three questions about each citation in a draft. Is the paper real? Is it cited correctly? Does the source back the claim?
 
 - **Live app:** https://citesure-eosin.vercel.app (no account)
+- **Demo video (3:55):** https://youtu.be/mWIi7nonmlo
 - **Proof page:** https://citesure-eosin.vercel.app/proof
 - **Code:** https://github.com/osodotsol/citesure
 

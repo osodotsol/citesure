@@ -24,7 +24,7 @@ The list comes from `internal/PLAN.md`, written on 23 December 2026 with the not
 | Public repository | Done: https://github.com/osodotsol/citesure |
 | Licence | Done: [MIT](../LICENSE) |
 | Live demo link | Done: https://citesure-eosin.vercel.app |
-| Demo video | Not ready yet (the plan assumes 3 minutes at most; check the limit) |
+| Demo video | Done: https://youtu.be/mWIi7nonmlo (3:55). The plan assumed 3 minutes at most. The limit on the rules page is not checked |
 | Written description | Open on Devpost. Use only claims from [evidence/claims.json](../evidence/claims.json) |
 | Screenshots | Done: [docs/screenshots](screenshots/) |
 | Built-with tags | Open: Next.js, React, TypeScript, Tailwind CSS, zod, Gemini API, OpenAlex, Crossref, arXiv, Vercel |

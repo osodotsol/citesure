@@ -19,11 +19,13 @@ Your references are real. But do they say what you claim?
 [![Live demo](https://img.shields.io/badge/live-demo-166534)](https://citesure-eosin.vercel.app)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-[Live app](https://citesure-eosin.vercel.app) · [Judges: start here](#judges-start-here-3-minutes) · [Verify](REPRODUCE.md) · [Citation Lab](#citation-lab) · [How it works](#how-it-works) · [Run it](#run-it-yourself)
+[Live app](https://citesure-eosin.vercel.app) · [Demo video](https://youtu.be/mWIi7nonmlo) · [Judges: start here](#judges-start-here-3-minutes) · [Verify](REPRODUCE.md) · [Citation Lab](#citation-lab) · [How it works](#how-it-works) · [Run it](#run-it-yourself)
 
 <img src="docs/screenshots/01-landing.png" alt="The CiteSure landing page. On the left, the buttons Check my citations and See it catch 3 planted errors. On the right, a sentence from the demo draft beside the abstract it cites, with the answers Yes, Yes and Contradicted." width="900">
 
 *The live app: paste a draft, and every citation is checked three ways.*
+
+**[Demo video (3:55)](https://youtu.be/mWIi7nonmlo)**
 
 </div>
 
