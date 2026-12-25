@@ -24,7 +24,6 @@ import {
   passageSourceLine,
   runProgress,
   safeHref,
-  scopeWord,
   searchedProviders,
   sortChecks,
   summarizeChecks,
@@ -50,8 +49,10 @@ describe("attention wording", () => {
 
   it("gives a reason for each fixture card", () => {
     expect(attentionReason(byId(transformer, "chk_2"))).toBe("No database we searched has this paper.");
-    expect(attentionReason(byId(transformer, "chk_3"))).toContain("authors, year, and venue");
-    expect(attentionReason(byId(transformer, "chk_4"))).toBe("The available text contradicts the claim.");
+    expect(attentionReason(byId(transformer, "chk_3"))).toBe(
+      "First author, year, and venue differ from the record we found.",
+    );
+    expect(attentionReason(byId(transformer, "chk_4"))).toBe("The abstract says the opposite.");
     expect(attentionReason(byId(transformer, "chk_5"))).toBe(
       "The available text supports only part of the claim.",
     );
@@ -70,6 +71,31 @@ describe("attention wording", () => {
   });
 });
 
+describe("a reference that differs in one field", () => {
+  const base = byId(transformer, "chk_3");
+  const reference = transformer.parse.references.find((item) => item.id === base.referenceId)!;
+  const differing = (differs: Check["accuracy"]["differs"]): Check => ({
+    ...base,
+    accuracy: { status: "differs", differs },
+    source: { ...base.source!, year: 2021, venue: "ICLR" },
+  });
+  const written = { ...reference, year: 2018, venue: "ACL" };
+
+  it("fills the verdict line from the reference and the record", () => {
+    expect(attentionReason(differing(["year"]), written)).toBe("Your reference says 2018. The record says 2021.");
+    expect(attentionReason(differing(["venue"]), written)).toBe("Your reference says ACL. The record says ICLR.");
+  });
+  it("names the field when a value is missing or too long for the line", () => {
+    expect(attentionReason(differing(["year"]))).toBe("Year differs from the record we found.");
+    expect(attentionReason(differing(["year"]), { ...written, year: undefined })).toBe("Year differs from the record we found.");
+    expect(attentionReason(differing(["authors"]), written)).toBe("First author differs from the record we found.");
+  });
+  it("names the field in the answer", () => {
+    expect(formatDetails(differing(["year"]))).toEqual({ value: "Year differs" });
+    expect(formatDetails(differing(["title", "year"])).value).toBe("Title and year differ");
+  });
+});
+
 describe("three result rows", () => {
   it("words found values", () => {
     expect(formatFound(byId(transformer, "chk_1"))).toEqual({
@@ -83,41 +109,32 @@ describe("three result rows", () => {
   });
 
   it("words details values", () => {
-    expect(formatDetails(byId(transformer, "chk_1")).value).toBe("Match");
+    expect(formatDetails(byId(transformer, "chk_1")).value).toBe("Yes");
     expect(formatDetails(byId(transformer, "chk_3"))).toEqual({
-      value: "Differ",
-      detail: "Differing fields: authors, year, and venue.",
+      value: "First author, year, and venue differ",
     });
-    expect(formatDetails(byId(transformer, "chk_2")).value).toBe("Not applicable");
+    expect(formatDetails(byId(transformer, "chk_2")).value).toBe("Nothing to compare");
   });
 
-  it("words support with its evidence scope", () => {
-    expect(formatSupport(byId(transformer, "chk_1")).value).toBe("Supported by the abstract");
-    expect(formatSupport(byId(retrieval, "chk_1")).value).toBe(
-      "Supported by the full-text snippet",
-    );
-    expect(formatSupport(byId(transformer, "chk_5")).value).toBe(
-      "Partly supported by the full-text snippet",
-    );
-    expect(formatSupport(byId(transformer, "chk_6")).value).toBe(
-      "Not confirmed by the abstract — full text not available. Check the paper.",
-    );
-    expect(formatSupport(byId(transformer, "chk_4")).value).toBe("Contradicted by the abstract");
+  it("words support in one or two words", () => {
+    expect(formatSupport(byId(transformer, "chk_1")).value).toBe("Supported");
+    expect(formatSupport(byId(retrieval, "chk_1")).value).toBe("Supported");
+    expect(formatSupport(byId(transformer, "chk_5")).value).toBe("Partly supported");
+    expect(formatSupport(byId(transformer, "chk_6")).value).toBe("Not confirmed");
+    expect(formatSupport(byId(transformer, "chk_4")).value).toBe("Contradicted");
     expect(formatSupport(byId(transformer, "chk_8")).value).toBe(
-      "Can’t assess — no source text available",
+      "Can’t assess: no text to read",
     );
-    expect(scopeWord("abstract_only")).toBe("abstract");
-    expect(scopeWord("full_text_snippets")).toBe("full-text snippet");
   });
 
   it("states what was not checked on every card", () => {
-    expect(notCheckedNote(byId(transformer, "chk_1"))).toContain("Full text was not checked");
-    expect(notCheckedNote(byId(retrieval, "chk_1"))).toContain("Only the retrieved snippet");
-    expect(notCheckedNote(byId(transformer, "chk_8"))).toContain("only metadata could be read");
+    expect(notCheckedNote(byId(transformer, "chk_1"))).toBe("full text.");
+    expect(notCheckedNote(byId(retrieval, "chk_1"))).toContain("beyond the passages shown");
+    expect(notCheckedNote(byId(transformer, "chk_8"))).toContain("abstract and full text");
     expect(notCheckedNote(byId(transformer, "chk_2"))).toContain("no matching paper was found");
     expect(notCheckedNote(byId(transformer, "chk_10"))).toContain("until you choose a match");
-    expect(notCheckedNote(byId(retrieval, "chk_8"))).toContain("Lookup did not finish");
-    expect(notCheckedNote(byId(transformer, "chk_9"))).toContain("couldn’t be read");
+    expect(notCheckedNote(byId(retrieval, "chk_8"))).toContain("the lookup did not finish");
+    expect(notCheckedNote(byId(transformer, "chk_9"))).toContain("couldn’t read the reference");
   });
 });
 
@@ -267,6 +284,7 @@ describe("formatting helpers", () => {
     expect(formatAuthors(["A. One", "B. Two"])).toBe("A. One, B. Two");
     expect(formatAuthors([])).toBe("Authors not listed");
     expect(fieldLabel("venue")).toBe("Venue");
+    expect(fieldLabel("authors")).toBe("First author");
   });
 });
 
@@ -282,10 +300,12 @@ describe("Markdown report", () => {
     expect(report).toContain("**Sentence:**");
     expect(report).toContain("- **Is the paper real?** Yes");
     expect(report).toContain("- **Is the paper real?** Not found");
-    expect(report).toContain("- **Is it cited correctly?** Match");
-    expect(report).toContain("- **Does the source back your claim?** Supported by the abstract");
+    expect(report).toContain("- **Is it cited correctly?** Yes");
+    expect(report).toContain("- **Does the source back your claim?** Supported.");
     expect(report).not.toMatch(/\*\*(?:Found|Details|Supported):\*\*|\?\*\* No\b(?!t)/u);
-    expect(report).toContain("**What we didn’t read:**");
+    expect(report).toContain("**Not checked:** full text.");
+    // The words are ours; the sentences and abstracts in the report are not.
+    expect(report.split("\n").filter((line) => line.startsWith("- **Is") || line.startsWith("_")).join()).not.toContain("—");
     expect(report).toContain("## Warnings");
     expect(report).toContain("[11] has no matching reference");
     expect(report.match(/^## \d+\./gm)).toHaveLength(transformer.checks.length);

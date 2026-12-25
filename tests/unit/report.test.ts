@@ -42,7 +42,7 @@ describe("limits line", () => {
     expect(report).toContain("judged from abstracts only, never the full paper");
     expect(report.indexOf("**Limits:**")).toBeLessThan(report.indexOf("## 1."));
   });
-  it("mentions excerpts only when one was read", () => {
-    expect(limitsLine([makeCheck({ evidenceScope: "full_text_snippets" })])).toContain("open-access excerpts");
+  it("names passages only when one was read", () => {
+    expect(limitsLine([makeCheck({ evidenceScope: "full_text_snippets" })])).toContain("abstracts and the passages shown");
   });
 });

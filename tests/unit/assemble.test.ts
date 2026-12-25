@@ -132,7 +132,7 @@ describe("assembleCheck: failures (R5)", () => {
       support: { label: "cannot_assess", quotes: [] },
       error: { code, retryable: true },
     });
-    expect(formatSupport(check).value).toBe("Can’t assess — the AI check didn’t finish");
+    expect(formatSupport(check).value).toBe("Can’t assess: the AI check didn’t finish");
   });
 
   it("a missing judgment for readable text is a failure, not a verdict", () => {

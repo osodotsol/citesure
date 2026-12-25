@@ -67,8 +67,8 @@ describe("failure states without a test elsewhere", () => {
   it("F11: a result from the abstract says the full text was not checked", () => {
     const check = assemble(judged("supported", SUPPORT_QUOTE_TEXT));
     expect(check.evidenceScope).toBe("abstract_only");
-    expect(formatSupport(check).value).toBe("Supported by the abstract");
-    expect(notCheckedNote(check)).toBe("Full text was not checked; only the abstract was available.");
+    expect(formatSupport(check).value).toBe("Supported");
+    expect(notCheckedNote(check)).toBe("full text.");
   });
 
   it("F12: a claim the text doesn't cover is not confirmed, never not supported", () => {
@@ -82,6 +82,7 @@ describe("failure states without a test elsewhere", () => {
     const check = assemble(judged("supported", "A sentence the model made up."));
     expect(check.support).toMatchObject({ label: "not_confirmed", downgradedBy: "R4", quotes: [] });
     expect(formatSupport(check).detail).toMatch(/evidence couldn.t be verified/iu);
+    expect(attentionReason(check)).toBe("We couldn’t match the AI’s evidence to the source text.");
     expect(JSON.stringify(check)).not.toContain("made up");
   });
 });

@@ -41,8 +41,8 @@ export function partialReasons(checks: Check[], run?: ReportRun): string[] {
 
 /** What the evidence behind these results can and cannot show. */
 export function limitsLine(checks: Check[]): string {
-  const snippets = checks.some((check) => check.evidenceScope === "full_text_snippets");
-  const read = snippets ? "abstracts and short open-access excerpts" : "abstracts only";
+  const passages = checks.some((check) => check.evidenceScope === "full_text_snippets");
+  const read = passages ? "abstracts and the passages shown" : "abstracts only";
   return (
     `**Limits:** support was judged from ${read}, never the full paper. ` +
     "“Not confirmed” does not mean the paper doesn’t say it. CiteSure can be wrong, so read the source before you change a citation."
@@ -51,7 +51,7 @@ export function limitsLine(checks: Check[]): string {
 
 function row(label: string, value: string, detail?: string): string {
   // The three results are questions, which need no colon.
-  return `- **${label}${label.endsWith("?") ? "" : ":"}** ${value}${detail ? ` — ${detail}` : ""}`;
+  return `- **${label}${label.endsWith("?") ? "" : ":"}** ${value}${detail ? `${value.endsWith(".") ? "" : "."} ${detail}` : ""}`;
 }
 
 /** Markdown report built in the browser from the session's checks. */
@@ -78,7 +78,7 @@ export function buildMarkdownReport(
     const support = formatSupport(check);
 
     lines.push(`## ${index + 1}. ${check.attention ? attentionLabel(check.attention) : "Unfinished"}`, "");
-    lines.push(`_${attentionReason(check)}_`, "");
+    lines.push(`_${attentionReason(check, reference)}_`, "");
     if (claim) lines.push(`**Sentence:** ${claim.text}`, "");
     if (reference) lines.push(`**Reference:** ${reference.raw}`, "");
     lines.push(row(RESULT_QUESTIONS.found, found.value, found.detail));
@@ -94,7 +94,7 @@ export function buildMarkdownReport(
         ),
       );
     }
-    lines.push(row("What we didn’t read", notCheckedNote(check)));
+    lines.push(row("Not checked", notCheckedNote(check)));
     lines.push("");
   });
 

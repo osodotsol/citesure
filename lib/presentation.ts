@@ -1,8 +1,8 @@
 import type {
   Attention,
   Check,
+  DiffersField,
   EvidencePassage,
-  EvidenceScope,
   Identity,
   ParseResult,
   Provider,
@@ -64,6 +64,14 @@ export function attentionTone(attention: Attention): AttentionTone {
   return ATTENTION_META[attention].tone;
 }
 
+/** Code compares the first author, so that is what a difference in authors means. */
+const FIELD_NAMES: Record<DiffersField, string> = {
+  title: "title",
+  authors: "first author",
+  year: "year",
+  venue: "venue",
+};
+
 function fieldList(fields: string[]): string {
   if (fields.length <= 1) return fields.join("");
   if (fields.length === 2) return `${fields[0]} and ${fields[1]}`;
@@ -74,15 +82,30 @@ function titleCase(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-/** One-line reason for the attention chip, derived in code from the three results. */
-export function attentionReason(check: Check): string {
+/** "First author, year, and venue differ" */
+function differsLabel(fields: DiffersField[]): string {
+  return titleCase(`${fieldList(fields.map((field) => FIELD_NAMES[field]))} ${fields.length === 1 ? "differs" : "differ"}`);
+}
+
+function differsReason(check: Check, reference?: Reference): string {
+  const [field, ...others] = check.accuracy.differs;
+  if (others.length === 0 && (field === "year" || field === "venue")) {
+    const written = reference?.[field];
+    const recorded = check.source?.[field];
+    if (written && recorded) return `Your reference says ${written}. The record says ${recorded}.`;
+  }
+  return `${differsLabel(check.accuracy.differs)} from the record we found.`;
+}
+
+/** The verdict line of a card, derived in code from the three results. */
+export function attentionReason(check: Check, reference?: Reference): string {
   switch (check.attention) {
     case "needs_attention":
       if (check.identity === "not_found") return "No database we searched has this paper.";
-      if (check.accuracy.status === "differs") {
-        return `The reference differs from the record found (${fieldList(check.accuracy.differs)}).`;
+      if (check.accuracy.status === "differs") return differsReason(check, reference);
+      if (check.support.label === "contradicted") {
+        return `The ${check.evidenceScope === "abstract_only" ? "abstract" : "available text"} says the opposite.`;
       }
-      if (check.support.label === "contradicted") return "The available text contradicts the claim.";
       return "This citation needs attention.";
     case "review": {
       if (check.identity === "ambiguous") {
@@ -94,6 +117,8 @@ export function attentionReason(check: Check): string {
       if (check.support.label === "partially_supported") {
         return "The available text supports only part of the claim.";
       }
+      // R1 and R4: the abstract may well cover the claim, but no usable quote was found in it.
+      if (check.support.downgradedBy) return "We couldn’t match the AI’s evidence to the source text.";
       if (check.support.label === "not_confirmed") return "The available text doesn’t cover this claim.";
       return "Check this one yourself.";
     }
@@ -142,87 +167,62 @@ export function formatFound(check: Check): ResultRow {
 export function formatDetails(check: Check): ResultRow {
   switch (check.accuracy.status) {
     case "matches":
-      return { value: "Match" };
+      return { value: "Yes" };
     case "minor_differences":
-      return { value: "Match (formatting differences only)" };
+      return { value: "Yes", detail: "Only the formatting differs." };
     case "differs":
-      return {
-        value: "Differ",
-        detail: `Differing fields: ${fieldList(check.accuracy.differs)}.`,
-      };
+      return { value: differsLabel(check.accuracy.differs) };
     case "not_applicable":
-      return { value: "Not applicable", detail: "No record to compare." };
+      return { value: "Nothing to compare", detail: "We have no record to compare it with." };
     default:
-      return { value: "Not applicable" };
+      return { value: "Nothing to compare" };
   }
 }
 
-export function scopeWord(scope: EvidenceScope): string {
-  switch (scope) {
-    case "abstract_only":
-      return "abstract";
-    case "full_text_snippets":
-      return "full-text snippet";
-    case "metadata_only":
-      return "metadata only";
-    case "none":
-      return "available text";
-    default:
-      return "available text";
-  }
-}
-
-export function formatSupport(check: Check): ResultRow {  const scope = scopeWord(check.evidenceScope);
+/** The evidence scope is shown apart from the answer: see notCheckedNote. */
+export function formatSupport(check: Check): ResultRow {
+  const detail = check.support.reason;
   switch (check.support.label) {
     case "supported":
-      return { value: `Supported by the ${scope}`, detail: check.support.reason };
+      return { value: "Supported", detail };
     case "partially_supported":
-      return { value: `Partly supported by the ${scope}`, detail: check.support.reason };
+      return { value: "Partly supported", detail };
     case "not_confirmed":
-      return {
-        value:
-          check.evidenceScope === "abstract_only"
-            ? "Not confirmed by the abstract — full text not available. Check the paper."
-            : `Not confirmed by the ${scope} — check the paper.`,
-        detail: check.support.reason,
-      };
+      return { value: "Not confirmed", detail };
     case "contradicted":
-      return { value: `Contradicted by the ${scope}`, detail: check.support.reason };
-    case "cannot_assess":
-      if (check.evidenceScope === "metadata_only" || check.evidenceScope === "none") {
-        return { value: "Can’t assess — no source text available", detail: check.support.reason };
-      }
-      return { value: "Can’t assess — the AI check didn’t finish", detail: check.support.reason };
+      return { value: "Contradicted", detail };
     default:
-      return { value: "Can’t assess — no source text available", detail: check.support.reason };
+      return check.evidenceScope === "metadata_only" || check.evidenceScope === "none"
+        ? { value: "Can’t assess: no text to read", detail }
+        : { value: "Can’t assess: the AI check didn’t finish", detail };
   }
 }
 
-/** What was not checked, shown on every card. */
+/** What was not checked, shown on every card after the words "Not checked:". */
 export function notCheckedNote(check: Check): string {
   switch (check.evidenceScope) {
     case "abstract_only":
-      return "Full text was not checked; only the abstract was available.";
+      return "full text.";
     case "full_text_snippets":
-      return "Only the retrieved snippet was checked, not the full paper.";
+      return "the paper beyond the passages shown.";
     case "metadata_only":
-      return "No abstract or full text was available; only metadata could be read.";
+      return "abstract and full text. We found neither.";
     case "none":
       if (check.identity === "not_found") {
-        return "No source text was available because no matching paper was found.";
+        return "any source text, because no matching paper was found.";
       }
       if (check.identity === "ambiguous") {
-        return "No source text was checked until you choose a match.";
+        return "any source text, until you choose a match.";
       }
       if (check.identity === "lookup_failed") {
-        return "Lookup did not finish, so no source text was available.";
+        return "any source text, because the lookup did not finish.";
       }
       if (check.identity === "not_checked") {
-        return "The reference couldn’t be read, so its source text was not checked.";
+        return "any source text, because we couldn’t read the reference.";
       }
-      return "No source text was available.";
+      return "any source text. We found none.";
     default:
-      return "No source text was available.";
+      return "any source text. We found none.";
   }
 }
 
@@ -363,7 +363,7 @@ export type ResultTypeFilter =
 export const RESULT_TYPE_OPTIONS: { value: ResultTypeFilter; label: string }[] = [
   { value: "all", label: "All result types" },
   { value: "not_found", label: `${RESULT_QUESTIONS.found} Not found` },
-  { value: "details_differ", label: `${RESULT_QUESTIONS.details} Details differ` },
+  { value: "details_differ", label: `${RESULT_QUESTIONS.details} Differs` },
   { value: "ambiguous", label: "Two possible matches" },
   { value: "supported", label: "Supported" },
   { value: "partially_supported", label: "Partly supported" },
@@ -441,6 +441,6 @@ export function formatReferenceAuthors(reference: Reference): string {
   return formatAuthors(reference.authors);
 }
 
-export function fieldLabel(field: string): string {
-  return titleCase(field);
+export function fieldLabel(field: DiffersField): string {
+  return titleCase(FIELD_NAMES[field]);
 }
