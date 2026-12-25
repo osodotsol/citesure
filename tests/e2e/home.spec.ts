@@ -11,7 +11,7 @@ test("landing shows the headline, actions and a labelled sample card", async ({ 
     }),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "Check my citations" })).toBeVisible();
-  await expect(page.getByText("Checks whether your sources say what you claim", { exact: true })).toBeVisible();
+  await expect(page.getByText("Checks whether your sources say what you claim")).toHaveCount(0);
   await expect(page.getByTestId("subhead")).toHaveText(
     "Paste a draft. For each citation, see whether the paper is real, cited correctly, and says what you claim, with the evidence.",
   );
