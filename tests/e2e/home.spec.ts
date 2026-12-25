@@ -41,6 +41,46 @@ test("the subhead takes at most two lines at 1280 px", async ({ page }) => {
   expect(Math.round(lines)).toBeLessThanOrEqual(2);
 });
 
+for (const [width, height] of [[1280, 720], [390, 844]]) {
+  test(`the sample card fits above the fold at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const card = page.getByTestId("sample-card");
+    const box = (await card.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    expect(box.y + box.height).toBeLessThanOrEqual(height);
+    for (const text of ["Demo draft (planted errors)", "Card from a sample report", "Your sentence", "The available text contradicts the claim.", "Record found", "View record"]) {
+      await expect(page.getByText(text, { exact: true })).toBeInViewport({ ratio: 1 });
+    }
+  });
+}
+
+test("reference details are closed at first and open from the keyboard", async ({ page }) => {
+  await page.goto("/");
+  const card = page.getByTestId("sample-card");
+  await expect(card.getByText("Reference as written")).toBeHidden();
+  await expect(card.getByText("Authors:")).toBeHidden();
+  const toggle = card.locator("summary", { hasText: "Show reference details" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(card.getByText("Reference as written")).toBeVisible();
+  await expect(card.getByText("Title:")).toBeVisible();
+  await expect(card.getByText("Authors:")).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect(card.getByText("Authors:")).toBeHidden();
+});
+
+test("on a desktop the numbers sit directly under the buttons", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/");
+  const button = (await page.getByRole("link", { name: "See it catch" }).boundingBox())!;
+  const strip = (await page.getByRole("region", { name: "What we measured" }).boundingBox())!;
+  expect(strip.y - (button.y + button.height)).toBeGreaterThan(0);
+  expect(strip.y - (button.y + button.height)).toBeLessThan(60);
+});
+
 test("landing strip shows three facts from the final runs, dev and test apart", async ({ page }) => {
   const { final, finalDone } = readStats(process.cwd());
   await page.goto("/");
@@ -60,6 +100,6 @@ test("landing strip shows three facts from the final runs, dev and test apart", 
       "The same, using the author’s label where the author disagreed",
     ].map((claim) => `Dev ${valuesOf(claim)[0]} · Test ${valuesOf(claim)[1]}`),
   );
-  await strip.getByRole("link", { name: "See all results, misses and limits" }).click();
+  await strip.getByRole("link", { name: "See the proof" }).click();
   await expect(page).toHaveURL(/\/proof$/u);
 });

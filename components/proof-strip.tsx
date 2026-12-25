@@ -36,37 +36,37 @@ export function ProofStrip() {
   if (facts.some(({ rows }) => rows.some(({ values }) => values.includes(NOT_RUN)))) return null;
 
   return (
-    <section aria-labelledby="proof-strip-heading" className="border-t border-border">
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
-        <h2 id="proof-strip-heading" className="text-2xl font-semibold">
+    <section aria-labelledby="proof-strip-heading" className="space-y-3 border-t border-border pt-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h2 id="proof-strip-heading" className="text-base font-semibold">
           What we measured
         </h2>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          Small test sets, counted as correct out of all cases. We built with the dev cases and kept the
-          test cases apart, but some changes came after we saw test results.
-        </p>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-3">
-          {facts.map(({ title, rows }) => (
-            <li key={title} className="border-t border-border pt-4">
-              <h3 className="text-xl font-semibold">{title}</h3>
-              {rows.map(({ label, values: [dev, test] }) => (
-                <div key={label} className="mt-2">
-                  <p className="text-sm text-muted-foreground">{label}</p>
-                  <p className="tabular-nums">
-                    Dev {dev} · Test {test}
-                  </p>
-                </div>
-              ))}
-            </li>
-          ))}
-        </ul>
         <Link
           href="/proof"
-          className="mt-8 inline-block rounded-sm text-base text-primary underline underline-offset-4 hover:text-primary/80"
+          className="rounded-sm text-sm text-primary underline underline-offset-4 hover:text-primary/80"
         >
-          See all results, misses and limits
+          See the proof
         </Link>
       </div>
+      <ul className="grid gap-4 sm:grid-cols-3">
+        {facts.map(({ title, rows }) => (
+          <li key={title}>
+            <h3 className="text-sm leading-snug font-semibold">{title}</h3>
+            {rows.map(({ label, values: [dev, test] }) => (
+              <div key={label} className="mt-1">
+                <p className="text-xs text-muted-foreground">{label}</p>
+                <p className="text-sm tabular-nums">
+                  Dev {dev} · Test {test}
+                </p>
+              </div>
+            ))}
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs text-muted-foreground">
+        Small test sets, correct out of all cases. We built with the dev cases. Some changes came after we saw
+        test results.
+      </p>
     </section>
   );
 }
