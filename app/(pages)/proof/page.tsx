@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LabelReviewNote } from "@/components/label-review-note";
+import { MeasuredFacts } from "@/components/measured";
 import { PrivacyClaim } from "@/components/privacy-claim";
 import { ConfusionTable } from "@/components/confusion-table";
 import { StatsTable } from "@/components/stats-table";
@@ -37,6 +38,8 @@ export default function ProofPage() {
             apart. Every number is worked out again from the saved results when this page is built.
           </p>
         </div>
+
+        <MeasuredFacts />
 
         <section aria-labelledby="final-heading" className="space-y-3">
           <h2 id="final-heading" className="text-xl font-semibold">

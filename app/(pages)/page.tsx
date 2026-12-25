@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { RESULT_QUESTIONS } from "@/lib/presentation";
 import { buttonVariants } from "@/components/ui/button";
-import { ProofStrip } from "@/components/proof-strip";
+import { MeasuredLine } from "@/components/measured";
 import { SampleCard } from "@/components/sample-card";
 import { Chip } from "@/components/ui/chip";
 import { readRealSamples } from "@/lib/real-samples";
@@ -29,10 +29,10 @@ export default function Home() {
 
   return (
     <main id="main-content" className="flex-1">
-      <section className="mx-auto w-full max-w-6xl px-4 pt-4 pb-14 sm:px-6 sm:pt-10 lg:pt-8">
-        {/* On a phone the card follows the buttons; beside it on a desktop, the numbers do. */}
-        <div className="grid gap-4 sm:gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
-          <div className="space-y-3 sm:space-y-5">
+      {/* The first screen holds one idea; everything else starts below it. */}
+      <section className="mx-auto w-full max-w-6xl px-4 pt-3 pb-10 sm:px-6 sm:pt-10 lg:flex lg:min-h-[calc(100svh-3.25rem)] lg:items-center lg:py-6">
+        <div className="grid w-full gap-3 sm:gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div className="space-y-2.5 sm:space-y-6">
             <p className="w-fit rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
               Checks whether your sources say what you claim
             </p>
@@ -43,20 +43,21 @@ export default function Home() {
               Paste a draft. For each citation, see whether the paper is real, cited correctly, and says what
               you claim, with the evidence.
             </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href="/check" className={cn(buttonVariants({ size: "lg" }))}>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <Link href="/check" className={cn(buttonVariants({ size: "lg" }), "max-sm:h-9 max-sm:px-4 max-sm:text-sm")}>
                 Check my citations
               </Link>
               <Link
                 href={`/check?sample=${sample.id}&report=1`}
-                className="rounded-sm text-base text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                className={cn(buttonVariants({ size: "lg", variant: "outline" }), "max-sm:h-9 max-sm:px-4 max-sm:text-sm")}
               >
                 {demoLabel}
               </Link>
             </div>
+            <MeasuredLine />
           </div>
 
-          <div className="space-y-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="space-y-2">
             <h2 className="sr-only">Example result</h2>
             <div className="flex flex-wrap items-center gap-2">
               <Chip tone="sample">{pickerLabel(sample)}</Chip>
@@ -64,19 +65,11 @@ export default function Home() {
             </div>
             <SampleCard check={heroCheck} claim={claim} citation={citation} reference={reference} />
           </div>
-
-          <div className="space-y-5">
-            <ProofStrip />
-            <p className="max-w-xl text-sm text-muted-foreground">
-              We check the abstract or open-access snippets, not paywalled full text. We judge whether the text
-              supports your sentence, not whether you are honest.
-            </p>
-          </div>
         </div>
       </section>
 
       <section id="how-it-works" className="scroll-mt-6 border-t border-border bg-background">
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-semibold">What we check</h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
             Each citation gets separate results, never merged into a single verdict.
@@ -101,6 +94,10 @@ export default function Home() {
               </dd>
             </div>
           </dl>
+          <p className="mt-10 max-w-2xl text-sm text-muted-foreground">
+            We check the abstract or open-access snippets, not paywalled full text. We judge whether the text
+            supports your sentence, not whether you are honest.
+          </p>
         </div>
       </section>
 

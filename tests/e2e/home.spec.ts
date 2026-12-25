@@ -72,27 +72,42 @@ test("reference details are closed at first and open from the keyboard", async (
   await expect(card.getByText("Authors:")).toBeHidden();
 });
 
-test("on a desktop the numbers sit directly under the buttons", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/");
-  const button = (await page.getByRole("link", { name: "See it catch" }).boundingBox())!;
-  const strip = (await page.getByRole("region", { name: "What we measured" }).boundingBox())!;
-  expect(strip.y - (button.y + button.height)).toBeGreaterThan(0);
-  expect(strip.y - (button.y + button.height)).toBeLessThan(60);
-});
+for (const [width, height] of [[1280, 720], [390, 844]]) {
+  test(`the first screen holds one line of numbers and no small print at ${width}x${height}`, async ({ page }) => {
+    const { final, finalDone } = readStats(process.cwd());
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    if (finalDone) {
+      const [dev, onTest] = final.rows.find((row) => row.claim === "Fabricated references flagged")!.values;
+      await expect(page.getByTestId("measured-line")).toHaveText(
+        `On our own test sets: ${dev} made-up references flagged on dev, ${onTest} on test. See the proof.`,
+      );
+      await expect(page.getByTestId("measured-line")).toBeInViewport({ ratio: 1 });
+      const buttons = (await page.getByRole("link", { name: "See it catch" }).boundingBox())!;
+      const line = (await page.getByTestId("measured-line").boundingBox())!;
+      expect(line.y).toBeGreaterThanOrEqual(buttons.y + buttons.height);
+      expect(line.y - buttons.y - buttons.height).toBeLessThan(40);
+    }
+    await expect(page.getByText(/^We check the abstract or open-access snippets/u)).not.toBeInViewport();
+    await expect(page.getByRole("heading", { name: "What we check" })).not.toBeInViewport();
+    await expect(page.getByText("What we measured")).toHaveCount(0);
+  });
+}
 
-test("landing strip shows three facts from the final runs, dev and test apart", async ({ page }) => {
+test("the Proof page opens with the three facts, dev and test apart", async ({ page }) => {
   const { final, finalDone } = readStats(process.cwd());
   await page.goto("/");
-  const strip = page.getByRole("region", { name: "What we measured" });
+  await page.getByRole("link", { name: "See the proof" }).click();
+  await expect(page).toHaveURL(/\/proof$/u);
+  const facts = page.getByRole("region", { name: "What we measured" });
   if (!finalDone) {
-    await expect(strip).toHaveCount(0);
+    await expect(facts).toHaveCount(0);
     return;
   }
-  await expect(strip.getByRole("listitem")).toHaveCount(3);
-  const shown = await strip.getByText(/^Dev /u).allTextContents();
+  await expect(page.getByRole("heading", { level: 2 }).first()).toHaveText("What we measured");
+  await expect(facts.getByRole("listitem")).toHaveCount(3);
   const valuesOf = (claim: string) => final.rows.find((row) => row.claim === claim)!.values;
-  expect(shown).toEqual(
+  expect(await facts.getByText(/^Dev /u).allTextContents()).toEqual(
     [
       "Fabricated references flagged",
       "Altered flagged for the right reason",
@@ -100,6 +115,5 @@ test("landing strip shows three facts from the final runs, dev and test apart", 
       "The same, using the author’s label where the author disagreed",
     ].map((claim) => `Dev ${valuesOf(claim)[0]} · Test ${valuesOf(claim)[1]}`),
   );
-  await strip.getByRole("link", { name: "See the proof" }).click();
-  await expect(page).toHaveURL(/\/proof$/u);
+  await expect(facts.getByText("Some changes came after we saw test results.")).toBeVisible();
 });

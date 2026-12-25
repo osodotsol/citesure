@@ -30,7 +30,7 @@ export function SampleCard({
     [RESULT_QUESTIONS.support, formatSupport(check).value],
   ];
   return (
-    <Card role="article" aria-label="Example result" data-testid="sample-card" className="gap-3 p-4">
+    <Card role="article" aria-label="Example result" data-testid="sample-card" className="gap-2 p-3 sm:gap-3 sm:p-4">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         {check.attention && <AttentionChip attention={check.attention} />}
         <p className="text-sm">{attentionReason(check)}</p>
