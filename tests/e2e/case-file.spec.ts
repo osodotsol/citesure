@@ -24,22 +24,62 @@ const opacityOf = (page: Page, text: string) =>
       for (let node: Element | null = element; node; node = node.parentElement) opacity *= Number(getComputedStyle(node).opacity);
       return opacity;
     });
-const LAST = ["Is the paper real?", "Is it cited correctly?", "Does the source back your claim?", "Needs attention"];
+const ALWAYS = ["In the draft", "Is the paper real?", "Is it cited correctly?", "Does the source back your claim?", "Result"];
+/** Opacity of the three answers and the verdict, in order. */
+const answers = (page: Page) =>
+  page.getByTestId("case-file-stage").evaluate((stage) =>
+    [...stage.querySelectorAll("[class*='row'], [class*='verdict']")].map((item) => Number(getComputedStyle(item).opacity)),
+  );
 
 test.beforeEach(async ({ page }) => page.setViewportSize({ width: 1280, height: 720 }));
 
 test("the steps appear in order, and the final state holds for 3 seconds", async ({ page }) => {
   await page.goto("/");
   await seek(page, 3_600);
-  expect(await opacityOf(page, "In the draft")).toBe(1);
-  for (const text of LAST) expect(await opacityOf(page, text), text).toBe(0);
+  expect(await answers(page)).toEqual([0, 0, 0, 0]);
   for (const [ms, shown] of [[6_000, 1], [7_000, 2], [8_000, 3], [8_950, 4]]) {
     await seek(page, ms);
-    for (const [index, text] of LAST.entries()) expect(await opacityOf(page, text), `${text} at ${ms}`).toBe(index < shown ? 1 : 0);
+    expect(await answers(page), `at ${ms}`).toEqual([0, 1, 2, 3].map((index) => (index < shown ? 1 : 0)));
   }
   await seek(page, 11_990);
-  for (const text of LAST) expect(await opacityOf(page, text), text).toBe(1);
+  expect(await answers(page)).toEqual([1, 1, 1, 1]);
 });
+
+for (const width of [1280, 390]) {
+  test(`no part of the panel is empty at any moment, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    for (const ms of [0, 1_000, 3_600, 6_500, 9_000, 12_399]) {
+      await seek(page, ms);
+      for (const text of ALWAYS) expect(await opacityOf(page, text), `${text} at ${ms}`).toBe(1);
+      // The largest vertical gap between lines of visible text, down to the panel's bottom edge.
+      const gap = await page.getByTestId("case-file-stage").evaluate((stage) => {
+        const boxes: DOMRect[] = [];
+        const walker = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          let shown = true;
+          for (let node = walker.currentNode.parentElement; node && node !== stage; node = node.parentElement) {
+            if (Number(getComputedStyle(node).opacity) < 0.05) shown = false;
+          }
+          if (!shown) continue;
+          const range = document.createRange();
+          range.selectNodeContents(walker.currentNode);
+          boxes.push(...range.getClientRects());
+        }
+        boxes.sort((a, b) => a.top - b.top);
+        const edge = stage.getBoundingClientRect();
+        let [bottom, largest] = [edge.top, 0];
+        for (const box of boxes) {
+          largest = Math.max(largest, box.top - bottom);
+          bottom = Math.max(bottom, box.bottom);
+        }
+        return Math.max(largest, edge.bottom - bottom);
+      });
+      expect(gap, `gap at ${ms}`).toBeLessThanOrEqual(56);
+    }
+  });
+}
 
 test("the loop changes only opacity, transform and colours, repeats, and never shifts the layout", async ({ page }) => {
   await page.goto("/");
@@ -51,7 +91,7 @@ test("the loop changes only opacity, transform and colours, repeats, and never s
         properties: (animation.effect as KeyframeEffect).getKeyframes().flatMap((frame) => Object.keys(frame)),
         repeats: animation.effect!.getTiming().iterations === Infinity,
       })), LOOP_MS);
-  expect(animations).toHaveLength(9);
+  expect(animations).toHaveLength(7);
   expect(animations.every(({ repeats }) => repeats)).toBe(true);
   const meta = ["offset", "computedOffset", "easing", "composite"];
   const properties = new Set(animations.flatMap((item) => item.properties).filter((name) => !meta.includes(name)));
@@ -92,9 +132,9 @@ test("reduced motion shows the final state, still and without a Pause button", a
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   expect(await page.evaluate((loop) => document.getAnimations().filter((item) => item.effect?.getTiming().duration === loop).length, LOOP_MS)).toBe(0);
-  for (const text of ["In the draft", ...LAST, "Contradicted"]) expect(await opacityOf(page, text), text).toBe(1);
+  for (const text of [...ALWAYS, "Contradicted", "Needs attention"]) expect(await opacityOf(page, text), text).toBe(1);
   await expect(page.getByRole("button", { name: /the animation/u })).toHaveCount(0);
-  await expect(page.getByText("Saved result from our demo draft, not a live run.")).toBeVisible();
+  await expect(page.getByTestId("case-file")).not.toContainText("Saved result");
 });
 
 test("screen readers get the whole result once, with no hidden copy", async ({ page }) => {
@@ -110,7 +150,7 @@ test("screen readers get the whole result once, with no hidden copy", async ({ p
       - paragraph: Is the paper real? Yes
       - paragraph: Is it cited correctly? Yes
       - paragraph: Does the source back your claim? Contradicted
-      - text: Needs attention The abstract says the opposite. Saved result from our demo draft, not a live run.
+      - text: Result Needs attention The abstract says the opposite.
       - button "Pause the animation"
   `);
   const [text, hidden] = await figure.evaluate((item) => [

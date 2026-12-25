@@ -13,7 +13,8 @@ const labelClass = "text-xs text-muted-foreground";
 
 /**
  * One saved result, shown step by step. The words are on the page once, for
- * everyone: the animation only fades them in and colours their background.
+ * everyone. The sentence, abstract and questions always show, so no part of the
+ * panel is ever empty; only the highlights and answers come and go.
  */
 export function CaseFile({ data }: { data: CaseFileData }) {
   const [paused, setPaused] = useState(false);
@@ -26,7 +27,7 @@ export function CaseFile({ data }: { data: CaseFileData }) {
         className={cn("border-y border-foreground py-4 sm:py-5", paused && styles.paused)}
       >
         <h2 className="mb-3 font-sans text-sm font-semibold">A real catch from our demo draft</h2>
-        <div className={styles.stage}>
+        <div>
           <p className={labelClass}>In the draft</p>
           <p className="relative mt-1 font-serif text-base leading-snug sm:text-lg sm:leading-snug">
             {data.sentence.map((segment, index) =>
@@ -47,7 +48,7 @@ export function CaseFile({ data }: { data: CaseFileData }) {
             )}
           </p>
 
-          <div className={cn("mt-6 rounded-sm border border-foreground bg-background px-3 py-2.5 sm:mt-8 sm:px-4 sm:py-3", styles.panel)}>
+          <div className="mt-6 rounded-sm border border-foreground bg-background px-3 py-2.5 sm:mt-8 sm:px-4 sm:py-3">
             <p className={labelClass}>In the abstract of {source}</p>
             <p className="relative mt-1 font-serif text-sm leading-snug sm:text-base sm:leading-snug">
               {data.quote.map((segment, index) =>
@@ -70,28 +71,30 @@ export function CaseFile({ data }: { data: CaseFileData }) {
 
           <div className="mt-3 divide-y divide-border text-sm sm:mt-4">
             {data.rows.map(({ question, answer, tone }, index) => (
-              <p key={question} className={cn("flex justify-between gap-4 py-1.5", rowStyles[index])}>
-                <span>{question}</span> <Answer tone={tone}>{answer}</Answer>
+              <p key={question} className="flex justify-between gap-4 py-1.5">
+                <span>{question}</span>{" "}
+                <span className={rowStyles[index]}>
+                  <Answer tone={tone}>{answer}</Answer>
+                </span>
               </p>
             ))}
-          </div>
-
-          <div className={cn("mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm", styles.verdict)}>
-            <AttentionChip attention={data.attention} />
-            <span className="font-semibold">{data.reason}</span>
+            <div className="flex items-center justify-between gap-3 pt-2.5">
+              <span>Result</span>
+              <div className={cn("flex flex-wrap items-center justify-end gap-x-3 gap-y-1", styles.verdict)}>
+                <AttentionChip attention={data.attention} />
+                <span className="font-semibold">{data.reason}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="mt-2 flex items-center justify-between gap-4">
-        <figcaption className="text-xs text-muted-foreground">
-          Saved result from our demo draft, not a live run.
-        </figcaption>
+      <div className="mt-2 flex justify-end motion-reduce:hidden">
         <Button
           type="button"
           size="xs"
           variant="outline"
-          className="rounded-sm motion-reduce:hidden"
+          className="rounded-sm"
           onClick={() => setPaused((value) => !value)}
         >
           {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
