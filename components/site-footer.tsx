@@ -1,10 +1,15 @@
+import { REPO_URL } from "@/components/links";
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>SLAY HACKS 2026 · open source</p>
-        <p>Data from OpenAlex, Crossref, Semantic Scholar, arXiv</p>
-      </div>
+      <p className="mx-auto w-full max-w-6xl px-4 py-6 text-sm text-muted-foreground sm:px-6">
+        Built for SLAY HACKS 2026 ·{" "}
+        <a href={REPO_URL} className="rounded-sm underline underline-offset-4">
+          Source on GitHub
+        </a>{" "}
+        · Data from OpenAlex, Crossref and arXiv
+      </p>
     </footer>
   );
 }
