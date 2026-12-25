@@ -3,7 +3,7 @@
 CiteSure asks three questions about each citation in a draft. Is the paper real? Is it cited correctly? Does the source back the claim?
 
 - **Live app:** https://citesure-eosin.vercel.app (no account)
-- **Demo video:** TODO
+- **Proof page:** https://citesure-eosin.vercel.app/proof
 - **Code:** https://github.com/osodotsol/citesure
 
 Steps 1 and 2 use a **saved result** of a real run. It opens at once and calls no paper database and no AI.
@@ -46,7 +46,7 @@ Press **Download PDF** if you want the same results as a report. Your browser's 
 
 ## 3. Open the Proof page (30 seconds)
 
-Press **Proof** at the top.
+Open the [Proof page](https://citesure-eosin.vercel.app/proof), or press **Proof** at the top. There is nothing to install.
 
 **You should see:** four result boxes with dev and test counts, then "What it got wrong" with every missed case, then the limits.
 
@@ -56,7 +56,7 @@ Press **Proof** at the top.
 
 The full table is under [Results in the README](README.md#results).
 
-## 4. Check our numbers yourself (60 seconds)
+## 4. Optional: check our numbers yourself
 
 You need Node 20 or later. You need no keys.
 

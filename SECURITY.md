@@ -7,7 +7,7 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 - Keys live only in server environment variables: `GEMINI_API_KEY`, `GEMINI_MODELS` (optional), `OPENALEX_API_KEY`, `CROSSREF_MAILTO`, `S2_API_KEY` (optional).
 - Locally they go in `.env.local`, which is never committed (`.gitignore` excludes `.env*`).
 - `.env.example` lists the variable names with empty values and is the only env file in git.
-- Keys are never placed in code, logs, commits, the client bundle or any address a visitor sees. The one key in an address is OpenAlex's: our server sends it as the `api_key` parameter of its HTTPS requests to OpenAlex. (An automated check of the client bundle is planned for M5.)
+- Keys are never placed in code, logs, commits, the client bundle or any address a visitor sees. The one key in an address is OpenAlex's: our server sends it as the `api_key` parameter of its HTTPS requests to OpenAlex. A scan by hand of the built client files on 25 December 2026 found no key, key name or key header. No automated check does this yet.
 - Gemini keys are sent in a request header, not a query string. Every Gemini request sets `store: false`, because the API stores requests by default.
 
 ## User data: what is processed, sent and stored
@@ -31,10 +31,10 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 ## Other controls
 
 - Every request is validated by the zod schemas in `lib/model`; `/api/parse` enforces the 60,000-character and 60-reference limits. `/api/runs` takes at most 80 checks and 500,000 characters.
-- Both API routes limit requests per visitor, and `/api/runs` also limits citations per run and runs per day (`lib/rate-limit.ts`). A refused request gets HTTP 429. `LIVE_RUNS=off` stops live checks completely.
+- Rate limits are built and tested. Both API routes limit requests per visitor, and `/api/runs` also limits citations per run and runs per day (`lib/rate-limit.ts`). A refused request gets HTTP 429. `LIVE_RUNS=off` stops live checks completely.
 - A visitor is a salted hash of their IP address, kept in memory only. The random salt is replaced and the counts are cleared at 00:00 UTC. Neither the address nor the hash is logged or stored by us.
-- Each serverless instance counts separately and starts from zero, so a public site also needs a Vercel Firewall rule. That is not set up yet.
-- Planned, not built yet: `npm audit` in CI.
+- Each serverless instance counts separately and starts from zero, so a public site also needs a Vercel Firewall rule. That rule is not recorded as set up.
+- `npm audit`, run by hand on 25 December 2026, reported nothing for the packages the app runs on. It reported 3 problems, 2 of them critical, in Vitest and two packages it uses. Those run only in tests and are not deployed. The fix needs a newer major version of Vitest, which did not run on our computer (see [docs/DECISIONS.md](docs/DECISIONS.md)). `npm audit` does not run in CI.
 - User and provider text is never rendered as HTML (no `dangerouslySetInnerHTML`).
 - The server never accepts evidence text or verdicts from the browser; it fetches and computes them itself.
 - No analytics or third-party scripts on the page.

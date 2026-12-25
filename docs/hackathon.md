@@ -24,11 +24,11 @@ The list comes from `internal/PLAN.md`, written on 23 December 2026 with the not
 | Public repository | Done: https://github.com/osodotsol/citesure |
 | Licence | Done: [MIT](../LICENSE) |
 | Live demo link | Done: https://citesure-eosin.vercel.app |
-| Demo video | **To do** (the plan assumes 3 minutes at most; check the limit) |
-| Written description | **To do** on Devpost. Use only claims from [evidence/claims.json](../evidence/claims.json) |
+| Demo video | Not ready yet (the plan assumes 3 minutes at most; check the limit) |
+| Written description | Open on Devpost. Use only claims from [evidence/claims.json](../evidence/claims.json) |
 | Screenshots | Done: [docs/screenshots](screenshots/) |
-| Built-with tags | **To do**: Next.js, React, TypeScript, Tailwind CSS, zod, Gemini API, OpenAlex, Crossref, arXiv, Vercel |
+| Built-with tags | Open: Next.js, React, TypeScript, Tailwind CSS, zod, Gemini API, OpenAlex, Crossref, arXiv, Vercel |
 | Code written during the event | First commit on 23 December 2026. The rules on earlier work were not checked |
 | Data sources credited | Done: [README, credits](../README.md#credits-and-licences) |
-| Student eligibility proof, if asked | **To do**: the author keeps it ready |
+| Student eligibility proof, if asked | Open: the author keeps it ready |
 | Deadline | 25 December 2026, 23:00 WAT, as recorded in the plan. The plan also notes that the rules text still named another date |

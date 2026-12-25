@@ -11,7 +11,7 @@ Made on 25 December 2026 at commit `07113f4`, before anything below was written.
 | `npm run verify:tamper` | Missing | Only unit tests changed evidence on purpose | Done, with tests |
 | `npm run proof` | Missing | | Done: 12 classes, with tests |
 | Claims ledger | Missing | | Done: `evidence/claims.json`, checked by `verify` |
-| README: promise, link bar, badges | Partly | Live link was a TODO. No test count | Done |
+| README: promise, link bar, badges | Partly | The live link was missing. No test count | Done |
 | README: problem with dated cases | Partly | One case, no scenario | Done |
 | README: rules in a code block, features | Missing | | Done |
 | README: judges' path | Partly | Link missing, no expected results | Done |
@@ -26,7 +26,7 @@ Made on 25 December 2026 at commit `07113f4`, before anything below was written.
 | README: honesty table | Missing | | Done |
 | README: limits, privacy, principles | Partly | No privacy claim, no principles | Done |
 | README: run it, layout, costs, credits | Partly | No layout, no credits, no expected output | Done |
-| `JUDGES.md` | Partly | Links were TODO, old button names | Done. The video link is still a TODO |
+| `JUDGES.md` | Partly | Links were missing, old button names | Done. The video link comes later |
 | `REPRODUCE.md` | Missing | | Done |
 | `PRIVACY.md` | Missing | Spread over `SECURITY.md` and the site | Done |
 | `THREAT_MODEL.md` | Missing | | Done |
