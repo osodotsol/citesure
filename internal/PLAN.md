@@ -894,6 +894,8 @@ About 65 hours remain from 06:00 WAT on 23 Dec to the 25 Dec 23:00 WAT deadline.
 
 ### M6: Refinement, demonstration, submission (8.5 h)
 
+**Status, 25 Dec 2026 (M6-D1, documentation pass):** README, JUDGES, REPRODUCE, PRIVACY, THREAT_MODEL, claims ledger, `verify:tamper`, `proof`, screenshots and `templates/` are written. Still open: demo video, Devpost form, reading the rules page, and the link check in a private window.
+
 - [ ] UI polish from the M1 walkthrough notes; performance check.
 - [ ] Final demo script; record on the deployed product; edit; captions; upload.
 - [ ] Devpost write-up, screenshots, diagrams from this doc.

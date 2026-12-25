@@ -320,3 +320,20 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
   ```
 
   Status: done.
+
+### 2026-12-25: M6-D1, documentation and proof package
+
+No file in `lib/`, `bench/`, `app/`, `components/`, `evidence/runs/` or the `PROTOCOL` files changed.
+
+- **`npm run verify` prints one line for each step.** The line for each number is now behind `--details`. A failure names the file and the reason. The claims ledger is a new step. Status: done.
+- **What "ALL PASS RULES MET" means.** The committed pass rules set no minimum score. They fix which run counts, how it is graded and what must be reported. `npm run proof` checks that and prints the scores next to it. It does not say that a score is good. Status: done.
+- **Plan goals are not pass rules.** `internal/PLAN.md` has goals for genuine found, fabricated flagged and "supported" right. The final run meets them, except "supported" right on the dev cases with the author's labels, which is 4/5 against a goal of 90%. The number is in the README table. Status: noted.
+- **Claims ledger.** `evidence/claims.json` lists each public claim with a status, its evidence and its limits. `verify` checks that the paths and tests exist and that the numbers match. It cannot check that a test really covers a claim. Status: done.
+- **Test counts are generated.** `npm run test:count` runs all tests and writes `evidence/test-run.json` only when every test passes. The README badge reads it. Status: done.
+- **The README carries the day it was written.** `verify` reads that day back, so the check does not fail on the next day. Status: done.
+- **Licence holder.** `LICENSE` now says `osodotsol`, as Samuel asked. Status: done.
+- **Judging criteria come from Samuel.** The Devpost page and its rules page answered HTTP 403 to our tool. `docs/hackathon.md` says so. Samuel should compare them with the rules page. Status: open.
+- **`.env.example` was not checked.** Agents may not open `.env*` files here. Samuel should confirm that it holds names only. Status: open.
+- **Gemini free tier and visitors from the EEA, Switzerland and the UK.** Google's terms ask for the paid service when an app is offered to users there. The live site uses the free tier and does not block those visitors. The README and `PRIVACY.md` say so. Status: open (Samuel).
+- **Plan review: FAIL, fixed.** The main findings were sentences stronger than the code (when "Couldn't check" appears, where the full-text note is shown, what was frozen for the final run), two claims pointing at the wrong test, and `proof` not checking the hashes. All are fixed. Not changed: the approved privacy claim, and the note in `PRIVACY.md` that Vercel can list the addresses a function calls. A similar sentence was removed from the site on Samuel's instruction, so Samuel should decide if the note stays. Status: open for that note.
+- **Both test suites at once can overload a computer.** Set-up steps in the unit tests timed out while the browser tests and another program ran. `test:count` now runs one suite after the other. Status: done.
