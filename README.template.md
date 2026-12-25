@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="app/icon.svg" alt="CiteSure logo: a green tick inside square brackets, like a citation marker" width="72" height="72">
+<img src="app/icon.svg" alt="CiteSure logo: a green tick inside square brackets, like a citation marker" width="48" height="48">
 
 # CiteSure
 
@@ -21,9 +21,9 @@ Your references are real. But do they say what you claim?
 
 [Live app](https://citesure-eosin.vercel.app) · [Judges: start here](#judges-start-here-3-minutes) · [Verify](REPRODUCE.md) · [Citation Lab](#citation-lab) · [How it works](#how-it-works) · [Run it](#run-it-yourself)
 
-<img src="docs/screenshots/05-card-contradicted-evidence.png" alt="A result card marked Needs attention. The paper is real and cited correctly, but the abstract says the opposite of the sentence. The contradicting sentence is highlighted in the abstract." width="900">
+<img src="docs/screenshots/01-landing.png" alt="The CiteSure landing page. On the left, the buttons Check my citations and See it catch 3 planted errors. On the right, a sentence from the demo draft beside the abstract it cites, with the answers Yes, Yes and Contradicted." width="900">
 
-*A real paper, cited correctly, for a sentence it contradicts. The highlighted words are the paper's own. From the saved demo run.*
+*The live app: paste a draft, and every citation is checked three ways.*
 
 </div>
 
@@ -61,6 +61,10 @@ no readable source text   ->  "can't assess", never "supported"
 ```
 
 "Word for word" ignores letter case, extra spaces and typography, such as curly quotes, dash styles and joined letters. A changed word or number does not pass.
+
+<img src="docs/screenshots/05-card-contradicted-evidence.png" alt="A result card marked Needs attention. The paper is real and cited correctly, but the abstract says the opposite of the sentence. The contradicting sentence is highlighted in the abstract." width="720">
+
+*A real paper, cited correctly, for a sentence it contradicts. The highlighted words are the paper's own. From the saved demo run.*
 
 - **Existence check.** Code searches OpenAlex, Crossref and arXiv (and Semantic Scholar, if whoever runs the site sets a key for it). "Not found" means that these databases do not have the paper. It does not mean the paper is fake.
 - **Detail match.** Code compares the title, first author and year with the record. At least one author must be shared. Years one apart count as the same. A different venue is listed only next to another difference.
