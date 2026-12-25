@@ -1,4 +1,5 @@
 import { LabelReviewNote } from "@/components/label-review-note";
+import { PrivacyClaim } from "@/components/privacy-claim";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function ProofPage() {
@@ -34,6 +35,15 @@ export default function ProofPage() {
         </section>
 
         <LabelReviewNote />
+
+        <section aria-labelledby="privacy-heading" className="space-y-3">
+          <h2 id="privacy-heading" className="text-xl font-semibold">
+            Privacy
+          </h2>
+          <div className="text-sm text-muted-foreground">
+            <PrivacyClaim />
+          </div>
+        </section>
 
         <p className="max-w-2xl text-sm text-muted-foreground">
           Checks abstracts and open-access snippets, not paywalled full text. Never judges honesty.

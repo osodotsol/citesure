@@ -88,6 +88,8 @@ export async function fetchProvider(
         try {
           return await fetchImpl(url, {
             headers,
+            // The address can hold a reference title; Next.js must not save it to its data cache.
+            cache: "no-store",
             signal: withCancel(controller.signal, signal),
           });
         } finally {

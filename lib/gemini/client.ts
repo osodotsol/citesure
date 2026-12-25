@@ -97,6 +97,8 @@ async function attemptModel(
   try {
     const response = await (context.fetchImpl ?? fetch)(ENDPOINT, {
       method: "POST",
+      // Next.js must not save claims to its data cache.
+      cache: "no-store",
       headers: {
         "content-type": "application/json",
         "x-goog-api-key": apiKey,

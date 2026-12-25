@@ -1,4 +1,5 @@
 import { LabelReviewNote } from "@/components/label-review-note";
+import { PrivacyClaim } from "@/components/privacy-claim";
 import { Card, CardContent } from "@/components/ui/card";
 
 const PIPELINE = [
@@ -77,6 +78,7 @@ export default function AboutPage() {
           </h2>
           <Card>
             <CardContent className="space-y-2 pt-5 text-sm text-muted-foreground sm:pt-6">
+              <PrivacyClaim />
               <p>
                 When you check a draft, the citing sentences are sent to Google’s Gemini free tier, where
                 Google may use them to improve its products and people may read them. A reference entry is

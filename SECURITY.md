@@ -15,17 +15,18 @@ CiteSure checks citations in unpublished drafts, so privacy is part of the produ
 | Data | Processed where | Sent to | Stored by us |
 | --- | --- | --- | --- |
 | Full draft text | Browser; our server’s memory during `/api/parse` | No third party | No |
-| Reference entries | Server | Paper databases as search queries; Gemini only for unreadable entries | Not on disk. Titles stay in the server’s memory as lookup keys for the paper cache until it is cleared |
+| Reference entries | Server | Paper databases as search queries; Gemini only for unreadable entries | No. The in-memory paper cache finds a title again by a salted hash of it |
 | Citing sentences (claims) | Server | Gemini (judging); Semantic Scholar as a snippet search query, if snippets are enabled | No |
 | Abstracts and snippets | Server | Gemini | Public paper data in an in-memory cache |
 | Results | Browser | Nobody | Browser memory until the tab closes or Clear session |
 | Logs | Server | Vercel’s logs | Error codes, counts, timings; no text |
 
-(Copied from PLAN.md → Privacy and security → Data inventory.)
+(Based on `internal/PLAN.md` → Privacy and security → Data inventory.)
 
 - No database, no accounts, no share links. Session results live in browser memory until the tab closes or **Clear session**.
 - Gemini free tier: Google may use submitted content to improve its products and human reviewers may read it. The Check page says so, asks people not to paste confidential work, and sends nothing to Gemini until they accept. Both API routes enforce this: `/api/runs` rejects a request without it, and `/api/parse` then uses our own code only.
-- The "nothing is stored" claim appears in the UI only after the M5 privacy test passes (logs inspected after a full run; code review finds no storage call).
+- The app says "CiteSure does not store your draft" because `tests/contract/privacy.test.ts` passes. It watches file writes, the console and every address during full runs on simulated service replies. It has not been repeated on Vercel yet.
+- Titles from the reference list go to paper databases inside search addresses. Vercel's logs can list a function's outgoing requests, and its documentation does not say whether search terms are included.
 
 ## Other controls
 

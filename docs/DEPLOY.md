@@ -20,7 +20,7 @@ Nothing is deployed yet. The free Hobby plan is enough: it allows functions to r
    | `RATE_PARSES_PER_HOUR` | No | Drafts one visitor can have read in an hour. Default 30 |
 
 4. Deploy, then open `/check`, load a sample, and run one short pasted draft.
-5. In **Logs**, check that lines hold only codes and timings, never draft text.
+5. In **Logs**, check that lines hold only codes and timings, never draft text. Also open one `/api/runs` request and look at **Outgoing Requests**: if it shows search terms, reference titles from drafts are kept there for as long as your plan keeps logs, and the wording on About and Proof should say so.
 
 ## Before you share the link
 

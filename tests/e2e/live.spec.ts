@@ -94,6 +94,8 @@ test("nothing can run until the Gemini notice is accepted", async ({ page }) => 
 });
 
 test("live run streams cards, groups references, names the judge and stores nothing", async ({ page }) => {
+  const addresses: string[] = [];
+  page.on("request", (request) => void addresses.push(decodeURIComponent(request.url())));
   await startRun(page);
   await expect(page.getByTestId("sample-label")).toHaveCount(0);
   expect((await runs(page))[0].body.aiNoticeAccepted).toBe(true);
@@ -118,6 +120,8 @@ test("live run streams cards, groups references, names the judge and stores noth
 
   const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie);
   expect(stored).not.toMatch(/Transformers|Vaswani|Pre-training/u);
+  expect(addresses.some((url) => url.endsWith("/api/parse"))).toBe(true);
+  expect(addresses.join("\n")).not.toMatch(/Transformers|Vaswani|Pre-training/u);
 });
 
 test("cancel keeps finished cards and resume sends only the rest", async ({ page }) => {

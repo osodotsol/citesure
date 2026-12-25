@@ -310,6 +310,16 @@ describe("LruCache", () => {
   });
 });
 
+describe("LruCache privacy", () => {
+  it("holds no reference title, only a salted hash of it", () => {
+    const [first, second] = [new LruCache<number>(2), new LruCache<number>(2)];
+    for (const cache of [first, second]) cache.set("crossref:title:sentinel title", 1);
+    const keysOf = (cache: LruCache<number>) => [...(cache as unknown as { store: Map<string, number> }).store.keys()];
+    expect(JSON.stringify([keysOf(first), Object.keys(first)])).not.toContain("sentinel");
+    expect(keysOf(first)).not.toEqual(keysOf(second));
+  });
+});
+
 describe("fetchProvider", () => {
   it("returns 404 responses for adapters to interpret", async () => {
     const fetchImpl = vi.fn(async () => new Response("not found", { status: 404 }));
