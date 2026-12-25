@@ -4,7 +4,7 @@
 
 ## Final runs
 
-The pass rules are in `PROTOCOL-resolve.txt` and `PROTOCOL-judge.txt`. They were committed before any final run. **No final run has been made yet.**
+The pass rules are in `PROTOCOL-resolve.txt` and `PROTOCOL-judge.txt`. They were committed before any final run. The final runs of both are in `runs/2026-12-25-5567bb1/`. They were made on the commit that added the rules.
 
 Each run of a benchmark script adds a file to `runs/<date>-<commit>/` and never replaces one. The file starts with a `run` block:
 
