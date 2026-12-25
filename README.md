@@ -16,8 +16,8 @@ In plain words: experts can miss a made-up reference. A real paper cited for som
 > ### Judges: start here (3 minutes)
 >
 > 1. Open the live app: TODO: add live link.
-> 2. On the Check page, open **Demo draft (planted errors)** and run it. It shows saved results of a real run, with three mistakes we put in on purpose.
-> 3. Open the Proof page. It shows the numbers in the table below, the cases CiteSure got wrong and what the numbers do not show.
+> 2. On the Check page, open the saved result **Planted errors demo**. It shows a real run on a draft with three mistakes we put in on purpose.
+> 3. Open the Proof page. It shows the results of the [final run](evidence/runs/2026-12-25-5567bb1/), the cases CiteSure got wrong and its limits.
 > 4. Run `npm ci`, then `npm run verify`. It needs no keys, recomputes the numbers below from the saved results and ends with `VERIFY OK`.
 >
 > More detail: [JUDGES.md](JUDGES.md)
@@ -104,14 +104,14 @@ CiteSure is not the only tool that assesses support. [GPTZero Citation Check](ht
 
 - **Three separate answers.** Paper found, details match, and claim supported are never merged into one score, because each problem needs a different fix.
 - **The source's own words.** A verdict of supported, partly supported or contradicted needs a sentence that our code found in the abstract. If the AI quotes something that is not there, the quote is dropped.
-- **It says what it could not check.** "The abstract does not mention this" is never shown as "not supported".
+- **It says what it could not check.** When the abstract does not mention a claim, the answer is "Not confirmed", never "not supported".
 - **For the writer, before submitting.** It describes evidence and never judges honesty.
 - **Results you can check.** The test cases, saved results and misses are in this repository.
 
 ## How it works
 
 1. **Parse.** Code splits the reference list and links each citation to its sentence.
-2. **Find.** Code looks up each reference in OpenAlex and Crossref, and in arXiv when those give no clear match. Semantic Scholar is added if you have a key.
+2. **Find.** Code looks up each reference in OpenAlex, Crossref and arXiv. It skips arXiv when the reference has an arXiv number that the other two already matched.
 3. **Read.** Code fetches the abstract.
 4. **Judge.** Gemini decides whether the abstract supports the sentence and quotes the sentences it relied on. This is the only verdict AI makes.
 5. **Check the quotes.** Code looks for each quote in the abstract.
@@ -144,7 +144,7 @@ Contributors: run `git config core.hooksPath .githooks` once, so each commit is 
 - **Changes made after seeing test results influenced the test split.** Read its numbers with that in mind:
   - Failed lookups on both splits led us to change retries, waiting times and timeouts.
   - We replaced the altered references. Cases that were one year off became "harmless differences", and new altered cases were added.
-  - The rule for "not found" changed. A failure at arXiv or Semantic Scholar no longer blocks it.
+  - The rule for "not found" changed. A failure at a database other than OpenAlex and Crossref no longer blocks it.
   - Author matching now accepts names written family name first, after `gen-test-07` was flagged by mistake.
   - The label of `gen-test-09` changed, because the reference gives the wrong year. The table shows the count before and after.
   - "Altered references flagged" now counts a flag for any reason. The stricter count is in its own row.

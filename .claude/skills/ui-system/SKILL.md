@@ -5,98 +5,79 @@ description: Use when building or changing UI (pages, workspace states, result c
 
 # UI system
 
-Source: `internal/PLAN.md` → Screens; User journey → Information architecture; Requirements → Non-functional; AI design → Responsible AI commitments. Copied verbatim, with the M0 plan corrections (logged in `docs/DECISIONS.md`).
-Never show a number unless it is read from `bench/results/` or computed at run time. Render all external text as text, never HTML.
+Describes the interface as built on 25 December 2026. It started from `internal/PLAN.md` → Screens; Samuel's later prompts changed it, and `docs/DECISIONS.md` logs each change. Where the two differ, this file and the code win.
+Never show a number unless it is read from `evidence/` (through `scripts/lib/stats.ts`), from `samples/`, or computed at run time. Render all external text as text, never HTML.
 
-### Information architecture
+### Routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Landing: understand in 5 seconds, start in 10 |
+| `/` | Landing |
 | `/check` | Workspace with four states on one page: Input → Review → Running → Results |
-| `/proof` | Benchmark results, method, limits, how to reproduce |
-| `/about` | How it works, privacy, Responsible AI, data sources |
+| `/proof` | Results of the final run, misses, limits, all numbers |
+| `/how-it-works` | Steps, the three answers, what is sent where, Responsible AI, who built it |
+| `/about` | Redirects to `/how-it-works` |
 
 There is no `/r/[id]` page: nothing is stored, so there is nothing to share by link.
 
-## Screens
+Header: How it works, Proof, GitHub, and a small "Check a draft" button. Footer: one line with the hackathon, the repository and the data sources. No small label above a page title.
 
-The product should feel like a library tool, not a chatbot: quiet, legible, precise. Every status is a word plus an icon, never a percentage or a traffic light.
+## Copy
 
-### Visual direction
+Plain sentences, no hype words, no em dashes. Copy must match the code:
 
-- **Palette:** off-white “paper” background, near-black ink text, one deep-blue accent for actions and links. Dark mode derived from the same tokens.
-- **Type:** a serif for headlines (Source Serif 4), Inter for interface text; body 16 px, line height 1.6; source quotes in the serif to read as “the paper’s words”.
-- **Avoid:** gradients, glows, robot or sparkle imagery, chat bubbles, more than two calls to action, rows of marketing cards.
-- **Components:** shadcn/ui on Tailwind; one card style, one table style, one status chip style.
-- **Motion:** only the progress tracker and cards appearing; no decoration.
+- **Sources:** OpenAlex, Crossref and arXiv. Semantic Scholar is called only when `S2_API_KEY` is set. If a deployment sets it, name it on the footer, landing and How it works first.
+- **"Is it cited correctly?"** compares title, first author and year (one year apart counts as the same). A different venue is listed only next to another difference, so never say that we check the venue.
+- **We read abstracts only.** Never mention snippets or full text as something we read.
 
-### Status language (replaces green/red verdicts)
+## Visual direction
+
+- **One light theme:** white page, near-black text, one green accent for the primary button, links and focus rings. Tokens are in `app/globals.css`; no colour is written in a component. `tests/unit/contrast.test.ts` checks WCAG AA.
+- **Type:** Source Serif 4 for headlines, big numbers and the source's own words; Inter for the rest. Body 16 px, line height 1.6.
+- **Avoid:** gradients, glows, shadows, robot or sparkle imagery, chat bubbles, dark mode, rows of marketing cards.
+- **Motion:** the landing case file, progress and disclosure arrows. Nothing moves with reduced motion.
+
+## Status and answers
+
+Every status is an icon plus words, never colour alone, a percentage or a traffic light.
 
 | Attention level | Shown when | Look |
 | --- | --- | --- |
-| Needs attention | Paper not found; details don’t match; or the available text contradicts the claim | Amber outline, warning icon |
-| Review | Support only partial, or not confirmed by the available text | Slate outline, eye icon |
-| Looks fine | Found, details match, supported by verified evidence | Thin green outline, check icon, no fill |
-| Couldn’t check | A service failed, or no usable source text | Grey dashed outline, pause icon; Retry only when `error.retryable` is true (F10 cannot_assess with no error shows no Retry) |
+| Needs attention | Paper not found; details differ; or the abstract contradicts the sentence | Amber, warning icon |
+| Review | Support only partial, or not confirmed; or several papers match | Slate, eye icon |
+| Looks fine | Found, details match, supported by a quote code found in the abstract | Green, check icon |
+| Couldn't check | A service failed, or no usable source text | Grey, pause icon; Retry only when `error.retryable` is true |
 
-Inside each card, the three results are shown separately (see Verification model), each with its own word.
+The three answers have their own tone (`components/answer.tsx`):
 
-### 1. Landing (`/`)
+| Tone | Icon | Answers |
+| --- | --- | --- |
+| Good | Green check | Yes, Supported |
+| Problem | Amber warning | Not found, "[field] differs", Contradicted, Partly supported |
+| Neutral | Grey dash | Nothing to compare, Can't assess, Not confirmed, matches to choose from, Not checked |
 
-| Block | Content |
-| --- | --- |
-| Header | Name; links: How it works, Proof, About |
-| Headline | Your references are real. But do they say what you claim? |
-| Subline | A real paper can still be cited for something it never says. Paste your draft: we find each source, check its details, and show whether its text backs your sentence, with the evidence. |
-| Actions | **Check my citations** (primary); See a sample report (text link) |
-| Hero visual | One real card from a sample: three result rows and an evidence quote |
-| What we check | Three short lines: Found? Details match? Supported by the text we could read? |
-| Proof strip | Numbers read live from the benchmark file; hidden until benchmarks have run |
-| Limits line | Checks abstracts and open-access snippets, not paywalled full text. Never judges honesty. |
-| Footer | SLAY HACKS 2026; open source; data from OpenAlex, Crossref, Semantic Scholar, arXiv |
+Words come from `lib/presentation.ts`, also in the exported report.
 
-### 2. Workspace (`/check`): Input
+## Screens
 
-- Paste box: “Paste your draft, including the reference list.”
-- Two sample buttons, each labelled **Sample**.
-- Privacy note, exact wording finalised in M5: what is sent (citing sentences and reference entries) and to whom (Google’s Gemini API), and that nothing is stored by us.
-- Over 60,000 characters: blocked in the browser before sending (no Issue). Over 60 references: allowed, the F02 Issue says “We’ll check the first 60 references”.
-- Button: **Read my references** (runs parsing only).
+**Landing.** H1 at 64 to 68 px on a desktop, top aligned with the case file. One line of subhead, two buttons, one number from the test cases of the final run, one line of context, all on the first screen. The case file replays one saved result; its words are in the page once. Below: "Three questions per citation" and the scope line.
 
-### 3. Workspace: Review
+**Check, input.** Example line with "Clear and paste your own", the box with its hint on citation formats, then in this order: notice, Read more (closed), "I understand", "Check citations" (disabled until ticked), helper. Then the saved results, which open at once. A draft without warnings goes straight to Running; one with warnings, or with nothing to check, stops at Review.
 
-- Counts: references, citations, sentences.
-- Reference list with parsed title, authors, year; edit icon per entry.
-- Warnings: markers with no entry; entries that couldn’t be read; duplicates.
-- Button: **Check N citations**; secondary: Back to edit.
+**Results.** Four tiles with counts that are also filters, plus All. Export report and Clear session. Cards, most urgent first.
 
-### 4. Workspace: Running
+**Card, top to bottom:**
 
-- Tracker: Finding papers (12/23) · Getting evidence (9/23) · Checking claims (14/31).
-- Cards stream in below; Cancel keeps finished results.
+1. Status chip and "Reference n · [n]", then the verdict line, larger and bold.
+2. The user's sentence with the marker highlighted (once above the group when a sentence has several references).
+3. Three answer rows: question left, answer right, explanation under it. The answer that came from the AI has an "AI judgment" tag.
+4. Reference as written beside the record found. Only fields that differ are listed: "Year: 2018 → record says 2021".
+5. Evidence, open at first only when the card needs attention and has a quote. Its footer says what was searched, who judged and what was not checked.
+6. Recheck, Edit reference, Choose match (if ambiguous), Mark reviewed.
 
-### 5. Workspace: Results
+**Proof.** Final run only: four result cards, "What it got wrong", "Limits" (seven at most, with the exact label-review disclaimer), "Show all numbers" (closed), "Check it yourself". Never show one version of the judge's labels without the other.
 
-- **Summary line:** 23 references: 19 found, 3 not found, 1 needs a choice. 31 citations: 4 need attention, 9 to review, 15 look fine, 3 couldn’t be checked.
-- Filters by attention level and by result type.
-- **Card anatomy:**
-  - Attention chip and a one-line reason.
-  - The user’s sentence with the marker highlighted.
-  - Reference as written → the record found (title, authors, year, venue, link). Differing fields underlined, with what the record says.
-  - Three rows: **Found:** yes / no / two possible matches · **Details:** match / differ (which) · **Supported:** label + evidence scope, e.g. “Not confirmed by the abstract — full text not available”.
-  - **Evidence panel** (expand): the source’s own text with the relied-on sentence highlighted; where it came from (Abstract via OpenAlex; or snippet, section “Results”, via Semantic Scholar); retrieved time; open-source link.
-  - **Not checked:** what evidence was unavailable.
-  - Actions: Recheck · Edit reference · Choose match (if ambiguous) · Mark reviewed.
-- Page actions: **Export report** (Markdown) · Clear session.
-
-### 6. Proof (`/proof`)
-
-Reads `bench/results/*.json` only: NeurIPS 2025 replay (caught, missed, false alarms on real references); claim-support accuracy per label with a confusion table; hard-case results with failures listed; run date, commit, model, the reproduce command; known limits.
-
-### 7. About (`/about`)
-
-The pipeline diagram, the three results explained, what is sent where, Responsible AI commitments, data sources and attribution (Semantic Scholar requires visible credit when its data is displayed).
+**How it works.** Six numbered steps without boxes, only the fourth tagged AI; the possible answers; what is sent where, with the fixed privacy claim from `components/privacy-claim.tsx`; Responsible AI; who built it.
 
 <!-- from PLAN.md → Requirements → Non-functional requirements -->
 
@@ -112,6 +93,6 @@ The pipeline diagram, the three results explained, what is sent where, Responsib
 2. **Shows the source’s own words** with where they came from.
 3. **States what wasn’t checked,** on every card.
 4. **The person decides.** No automatic grading, reporting or sharing.
-5. **Sends the minimum** to third parties and stores nothing about the user’s document (Privacy and security).
+5. **Sends only sentences with citations to the AI,** and references our code can’t read. Never the whole draft.
 6. **Publishes its accuracy,** including failures, from reproducible benchmarks.
 7. **Resists manipulation:** injected instructions in a claim or a passage are tested and cannot create evidence, because evidence must exist in retrieved text.
