@@ -77,7 +77,7 @@ export default function ProofPage() {
               <p className="text-sm text-muted-foreground">
                 {file}, judged by {[...new Set(tables.flatMap((table) => table.models))].join(", ")}
               </p>
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid gap-4">
                 {tables.map((table) => (
                   <ConfusionTable key={`${table.split}-${table.labels}`} table={table} />
                 ))}

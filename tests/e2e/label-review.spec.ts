@@ -57,3 +57,13 @@ test("/proof fits a phone", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test("/proof shows the judge tables whole on a desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await page.goto("/proof");
+  const tables = page.getByRole("region", { name: /^Table: / });
+  await expect(tables.first()).toBeVisible();
+  for (const hidden of await tables.evaluateAll((all) => all.map((box) => box.scrollWidth - box.clientWidth))) {
+    expect(hidden).toBeLessThanOrEqual(0);
+  }
+});
