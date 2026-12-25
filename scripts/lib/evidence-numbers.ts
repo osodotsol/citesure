@@ -474,7 +474,7 @@ export function readRuns(root: string): DatedRun[] {
       }
       if (record.protocol) {
         const rules = path.join(root, "evidence", PROTOCOL_FILES[name] ?? "");
-        const same = PROTOCOL_FILES[name] && fs.existsSync(rules) && sha256(fs.readFileSync(rules)) === record.protocol.sha256;
+        const same = PROTOCOL_FILES[name] && fs.existsSync(rules) && sha256(fs.readFileSync(rules, "utf8")) === record.protocol.sha256;
         if (!same) problems.push("the pass rules changed after this run");
       }
       const spec = FILES.find((item) => item.file === `${name}.json`);

@@ -9,8 +9,8 @@ const NAMES: Record<string, string> = {
 };
 
 /** One split under one version of the labels. */
-export function ConfusionTable({ table }: { table: JudgeTable }) {
-  const title = `${table.split === "dev" ? "Dev" : "Test"} cases, ${table.labels} labels`;
+export function ConfusionTable({ run, table }: { run: string; table: JudgeTable }) {
+  const title = `${run}: ${table.split === "dev" ? "dev" : "test"} cases, ${table.labels} labels`;
   const columns = Object.keys(Object.values(table.confusion)[0] ?? {});
   return (
     <div className="overflow-x-auto rounded-xl border border-border bg-card" tabIndex={0} role="region" aria-label={`Table: ${title}`}>

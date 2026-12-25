@@ -40,7 +40,7 @@ export default function ProofPage() {
             Final runs, under pass rules written first
           </h2>
           {stats.finalDone ? (
-            <StatsTable caption="Final runs" table={stats.final} />
+            <StatsTable caption="Final runs, dev and test cases" table={stats.final} />
           ) : (
             <p className="font-serif text-lg font-semibold" data-testid="final-not-run">
               Final benchmark: {NOT_RUN}.
@@ -79,7 +79,11 @@ export default function ProofPage() {
               </p>
               <div className="grid gap-4">
                 {tables.map((table) => (
-                  <ConfusionTable key={`${table.split}-${table.labels}`} table={table} />
+                  <ConfusionTable
+                    key={`${table.split}-${table.labels}`}
+                    run={file.startsWith("evidence/runs/") ? "Final run" : "Working run"}
+                    table={table}
+                  />
                 ))}
               </div>
             </div>

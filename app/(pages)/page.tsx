@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CheckCard } from "@/components/check-card";
 import { buttonVariants } from "@/components/ui/button";
+import { ProofStrip } from "@/components/proof-strip";
 import { Chip } from "@/components/ui/chip";
 import { readRealSamples } from "@/lib/real-samples";
 import { getSample, pickerLabel, type WorkspaceSample } from "@/lib/samples";
@@ -92,7 +93,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Proof strip: hidden until benchmark results exist (M5). */}
+      <ProofStrip />
     </main>
   );
 }

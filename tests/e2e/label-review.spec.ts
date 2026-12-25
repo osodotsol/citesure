@@ -29,9 +29,9 @@ for (const path of ["/proof", "/about", "/check"]) {
 test("/proof shows every number that npm run stats gives, its misses and its limits", async ({ page }) => {
   const stats = readStats(process.cwd());
   await page.goto("/proof");
-  if (stats.finalDone) await expect(page.getByRole("region", { name: "Final runs" })).toBeVisible();
-  else await expect(page.getByTestId("final-not-run")).toHaveText("Final benchmark: not yet run.");
+  if (!stats.finalDone) await expect(page.getByTestId("final-not-run")).toHaveText("Final benchmark: not yet run.");
   for (const [name, table] of [
+    ...(stats.finalDone ? [["Final runs, dev and test cases", stats.final] as const] : []),
     ["Working runs, dev and test cases", stats.working],
     ["Working runs without dev and test cases", stats.whole],
   ] as const) {
@@ -44,7 +44,7 @@ test("/proof shows every number that npm run stats gives, its misses and its lim
   for (const { file, tables } of stats.judge) {
     await expect(page.getByText(`${file}, judged by ${tables[0].models.join(", ")}`)).toBeVisible();
     for (const { split, labels, correctPerLabel } of tables) {
-      const table = page.getByRole("table", { name: `${split === "dev" ? "Dev" : "Test"} cases, ${labels} labels`, exact: true });
+      const table = page.getByRole("table", { name: `${file.includes("/runs/") ? "Final" : "Working"} run: ${split} cases, ${labels} labels`, exact: true });
       const correct = await table.locator("tbody tr td:last-child").first().allTextContents();
       expect(correct).toEqual([Object.values(correctPerLabel)[0]]);
     }
