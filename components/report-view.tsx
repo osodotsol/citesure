@@ -3,8 +3,10 @@
 import { useLayoutEffect, useRef } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Answer, answerTones } from "@/components/answer";
+import { suggestedReference } from "@/components/apa-reference";
 import { AttentionChip } from "@/components/attention-chip";
 import { evidenceLine } from "@/components/report-data";
+import { SuggestedReferenceText } from "@/components/suggested-reference";
 import { Button } from "@/components/ui/button";
 import type { Attention, Check, ParseResult } from "@/lib/model";
 import {
@@ -90,6 +92,7 @@ export function ReportView({
           (item) => item.claimId === check.claimId && item.referenceIds.includes(check.referenceId),
         )?.marker;
         const tones = answerTones(check);
+        const suggestion = suggestedReference(check);
         const answers = [
           { question: RESULT_QUESTIONS.found, tone: tones.found, value: formatFound(check).value },
           { question: RESULT_QUESTIONS.details, tone: tones.details, value: formatDetails(check).value },
@@ -109,6 +112,11 @@ export function ReportView({
             <h2 className="text-xl leading-snug font-semibold">{attentionReason(check, reference)}</h2>
             <p className="font-serif">{claim?.text ?? "Sentence not found in the parsed draft."}</p>
             {reference && <p className="text-sm break-words text-muted-foreground">{reference.raw}</p>}
+            {suggestion && (
+              <div className="border-l-2 border-input pl-4">
+                <SuggestedReferenceText reference={suggestion} />
+              </div>
+            )}
             <dl className="divide-y divide-border border-y border-border text-sm">
               {answers.map(({ question, tone, value }) => (
                 <div key={question} className="flex justify-between gap-4 py-1.5">

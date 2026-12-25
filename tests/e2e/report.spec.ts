@@ -29,6 +29,10 @@ test("Download PDF opens a report with every card and prints it once", async ({ 
     await expect(card.locator("blockquote")).toHaveCount(check.support.quotes.length);
     for (const quote of check.support.quotes) await expect(card).toContainText(quote.text);
   }
+  // The suggestion is printed for the reference that differs, and for no other.
+  const differing = planted.checks.filter((check) => check.accuracy.status === "differs");
+  await expect(page.getByTestId("suggested-text")).toHaveCount(differing.length);
+  await expect(page.getByTestId(`report-card-${differing[0].id}`).getByTestId("suggested-text")).toContainText("(2021)");
   await expect(page.getByTestId("report-counts")).toHaveText("5 citations: 3 Needs attention · 0 Review · 2 Looks fine · 0 Couldn’t check");
   await expect(page.getByTestId("report-footer")).toHaveText(`${evidenceLine(planted.checks)} CiteSure does not judge honesty.`);
   await expect(page.locator("[data-report]")).toContainText(planted.label);

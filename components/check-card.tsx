@@ -12,8 +12,10 @@ import {
   Search,
 } from "lucide-react";
 import { Answer, answerTones, type AnswerTone } from "@/components/answer";
+import { suggestedReference } from "@/components/apa-reference";
 import { AttentionChip } from "@/components/attention-chip";
 import { ReferenceEditor } from "@/components/reference-editor";
+import { SuggestedReference } from "@/components/suggested-reference";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
@@ -215,6 +217,7 @@ export function CheckCard({
   const details = formatDetails(check);
   const support = formatSupport(check);
   const tones = answerTones(check);
+  const suggestion = suggestedReference(check);
   const differs = check.accuracy.status === "differs" ? check.accuracy.differs : [];
   const claimText = claim?.text ?? "Sentence not found in the parsed draft.";
   const marker = citation?.marker ?? "";
@@ -325,6 +328,8 @@ export function CheckCard({
         {reference && check.source && differs.length > 0 && (
           <DifferingFields reference={reference} source={check.source} differs={differs} />
         )}
+
+        {suggestion && <SuggestedReference reference={suggestion} />}
 
         <EvidencePanel check={check} />
 
