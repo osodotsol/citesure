@@ -24,4 +24,5 @@ In this folder:
 | [DEPLOY.md](DEPLOY.md) | Steps and settings for Vercel |
 | [AUDIT.md](AUDIT.md) | What was missing before the documentation pass, and what was done |
 | [screenshots/](screenshots/) | Pictures of the live site, and saved output of two commands |
+| [CiteSure-judge-pack.pdf](CiteSure-judge-pack.pdf) | Short PDF for judges, written by `npm run judge-pack` |
 | [social-preview.png](social-preview.png) | Picture for the repository's link preview |

@@ -27,7 +27,8 @@
     "stats": "tsx scripts/stats.ts",
     "check:repo": "node scripts/check-repo.mjs",
     "captures": "tsx scripts/captures.ts",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "judge-pack": "tsx scripts/judge-pack.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
