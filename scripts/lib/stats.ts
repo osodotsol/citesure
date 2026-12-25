@@ -97,7 +97,10 @@ export function samplesTable(root: string): string {
   const rows = ["planted", "lora", "proteins"].map((id) => {
     const file = `samples/${id}.json`;
     const sample = JSON.parse(fs.readFileSync(path.join(root, file), "utf8")) as RealSample;
-    const kind = sample.planted ? `our own draft, with ${sample.planted.length} planted errors` : `a passage quoted from [${sample.source.title}](${sample.source.url})`;
+    const source = `[${sample.source.title}](${sample.source.url})`;
+    const kind = sample.planted
+      ? `adapted from the cited abstracts and ${source}, with ${sample.planted.length} planted errors`
+      : `a passage quoted from ${source}`;
     return [
       `[${sample.name}](${file})`,
       kind,

@@ -245,3 +245,20 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
 - **Privacy note on the Check input screen not added.** PLAN.md asks for one there, but Samuel's prompt names About and Proof only. The notice about Gemini is already on that screen. Status: Samuel to decide.
 - **Known limits of the rate limit.** Someone with a large IPv6 block can use several /64 networks, and AI reading in `/api/parse` counts only toward the 30 reads an hour, not the daily cap. Status: accepted; the Firewall rule covers both.
 - **Pass rules committed** as `evidence/PROTOCOL-resolve.txt` and `evidence/PROTOCOL-judge.txt`, after the last code change and before any final run. The frozen commit is the one that adds them. A later change to code, corpus or labels means the rules must be committed again before the runs. Plan review after the fixes: PASS. Status: final runs open (Samuel, needs keys).
+
+### 2026-12-25: M5b text and polish
+
+- **M5b changed UI only.** It also changed text, tests and `scripts/lib` (the README sample table, and one file read as text to silence a dev server error). Nothing in `lib/` or `bench/` was changed. Output of `git diff --stat 5567bb1..HEAD -- lib bench`:
+
+  ```
+   bench/results/judge-bench.json   | 1016 +++++++++++++++-----------------------
+   bench/results/resolve-bench.json |    4 +-
+   2 files changed, 409 insertions(+), 611 deletions(-)
+  ```
+
+  This was expected to be empty. Both files are results that the final runs wrote, committed by Samuel in `2b1f85c`. The same command from that commit, `git diff --stat 2b1f85c..HEAD -- lib bench`, prints nothing. Status: done.
+- **The final runs still count.** They ran on `5567bb1`, before these changes, and their files record that commit. The pass rules also freeze `app/`, `components/` and `scripts/`, so another run on newer code would not follow them. Status: note.
+- **Tests no longer assume that no final run exists.** Three unit tests and one e2e test failed once `2b1f85c` was committed. Status: done.
+- **Landing strip.** It shows three rows of the final runs. Altered references use the stricter count (flagged for the right reason), and the judge is shown under both label versions, as its pass rules require. The strip is hidden when there is no final run. Status: done.
+- **Privacy note on the Check input screen** added on Samuel's instruction, with the same component as About and Proof. Status: done.
+- **Accessibility pass.** Checked with axe-core, which is already installed through ESLint, in light and dark, and by keyboard. Fixed: faint focus rings; focus jumping past the header on load; focus lost after saving an edit, cancelling it or rechecking; skipped heading levels; stray text in a definition list; a year error not tied to its field; progress announced at every count, now at each quarter; input borders with too little contrast; no reduced-motion rule; the same title on every page. No screen reader was tried. Status: done.

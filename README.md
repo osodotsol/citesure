@@ -94,7 +94,7 @@ The samples in the app are saved results of real runs. Opening one replays the f
 
 | Sample | What it is | Citations | Real run on | Commit | Judged by |
 | --- | --- | --- | --- | --- | --- |
-| [Model tuning draft](samples/planted.json) | our own draft, with 3 planted errors | 5 | 2026-12-24 14:12 UTC | `c93be72` | `gemini-3.5-flash-lite` |
+| [Model tuning draft](samples/planted.json) | adapted from the cited abstracts and [The Primacy of Magnitude in Low-Rank Adaptation (NeurIPS 2025)](https://papers.neurips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf), with 3 planted errors | 5 | 2026-12-24 14:12 UTC | `c93be72` | `gemini-3.5-flash-lite` |
 | [Language model tuning passage](samples/lora.json) | a passage quoted from [The Primacy of Magnitude in Low-Rank Adaptation (NeurIPS 2025)](https://papers.neurips.cc/paper_files/paper/2025/file/0010665e949927b74faf6e3ada6d7f72-Paper-Conference.pdf) | 12 | 2026-12-24 14:11 UTC | `c93be72` | `gemini-3.5-flash-lite` |
 | [Protein structure passage](samples/proteins.json) | a passage quoted from [NeuralPLexer3 (NeurIPS 2025)](https://papers.neurips.cc/paper_files/paper/2025/file/0010031a1b4910aa67edbda26a705518-Paper-Conference.pdf) | 9 | 2026-12-24 14:45 UTC | `e628249` | `gemini-3.5-flash-lite` |
 
