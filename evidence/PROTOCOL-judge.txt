@@ -1,0 +1,47 @@
+PASS RULES: judging support (npm run bench:judge)
+Written on 25 December 2026, before any final run.
+
+FROZEN COMMIT
+The commit that adds this file. Print it with:
+  git log -1 --format=%H -- evidence/PROTOCOL-judge.txt
+No code, corpus or label change after this file. If any changes, these rules must
+be written again and committed before a new run.
+
+WHAT IS TESTED
+- Prompt v1, unchanged: judge-v1 in lib/judge/prompt.ts. SHA-256 of its text:
+  ab3b7aa4e0f563d26678b0c039ddbff64ca3a318282069c5255109566976dfed
+- Judged by gemini-3.5-flash-lite, as reported by Google in each reply. A run in
+  which another model answered any case is invalid.
+- 34 claims, 17 in dev and 17 in test, each with one abstract.
+
+THE RUN
+1. Run once, on a clean tree, dev and test together.
+2. Run again only after an infrastructure failure: a run that was invalid or that
+   stopped early. A bad result is not a reason to run again.
+3. Keep every run in evidence/runs/ with its status (valid, invalid or failed).
+   The first valid run under these rules is the final one.
+4. Save every reply as the model wrote it. npm run verify grades the replies again.
+
+VALID OR NOT
+A split is invalid if more than 20% of its requests failed after retries, or if
+GEMINI_API_KEY is missing. If any split is invalid, the whole run is invalid and
+none of its numbers are reported.
+
+WHAT IS REPORTED
+Counts as n/N, dev and test separately, never added together:
+- Correct answers under BOTH label versions: the original labels, and the
+  author-reviewed labels (docs/LABEL-REVIEW.md). Never one of them alone.
+- Every case labelled supported and judged contradicted, or the reverse, by id,
+  under both label versions.
+- How often "supported" was right when shown, under both label versions.
+- Correct answers on only the labels the author agreed with, next to the counts
+  above and never instead of them.
+- Quotes dropped because they are not in the abstract, out of all quotes returned.
+- Every wrong case by its id. A case without an answer counts as wrong.
+
+KNOWN BEFORE THE RUN
+- An AI assistant wrote the claims and the original labels.
+- The author reviewed 20 of the 34 labels and disagreed with one (sup-dev-03).
+- The working run of 24 December (evidence/judge-bench.json) was seen before these
+  rules were written.
+- The model ignores the temperature setting, so another run can give other answers.

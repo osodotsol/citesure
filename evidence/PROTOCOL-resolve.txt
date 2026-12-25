@@ -1,0 +1,54 @@
+PASS RULES: finding papers (npm run bench:resolve)
+Written on 25 December 2026, before any final run.
+
+FROZEN COMMIT
+The commit that adds this file. Print it with:
+  git log -1 --format=%H -- evidence/PROTOCOL-resolve.txt
+No code or corpus change after this file. If either changes, these rules must be
+written again and committed before a new run. The script compares app/, components/,
+lib/, bench/scripts/, bench/corpus/, scripts/, the package files and
+docs/LABEL-REVIEW.md with that commit.
+
+THE RUN
+1. Run once, on a clean tree, dev and test together.
+2. Run again only after an infrastructure failure: a run that was invalid or that
+   stopped early. A bad result is not a reason to run again.
+3. Keep every run in evidence/runs/ with its status (valid, invalid or failed).
+   The first valid run under these rules is the final one.
+
+VALID OR NOT
+A split is invalid if more than 20% of its requests to the required providers
+(OpenAlex and Crossref) failed, or if OPENALEX_API_KEY is missing. If any split is
+invalid, the whole run is invalid and none of its numbers are reported.
+
+WHAT IS REPORTED
+Counts as n/N, dev and test separately, never added together:
+- genuine references found, and genuine references flagged by mistake (also with
+  the label of gen-test-09 as it was before it was changed)
+- fabricated references flagged
+- altered references flagged, and flagged for the right reason
+- harmless differences flagged by mistake
+- ambiguous references reported as ambiguous
+Every wrong case is listed by its id.
+
+KNOWN BEFORE THE RUN
+- fab-test-09 is a documented miss. It is a fabricated reference that CiteSure
+  accepts: the paper is real, one co-author is invented and two are missing.
+  It stays in the count.
+- The working run of 24 December (evidence/resolve-bench.json) was seen before
+  these rules were written.
+
+CHANGES MADE AFTER SEEING RESULTS (post hoc, from docs/DECISIONS.md)
+The test split is therefore not untouched.
+- M2c: altered references that were one year off became "harmless differences",
+  and ten new altered references were added.
+- M2d and M2e: waiting times, retries and timeouts changed after failed lookups on
+  both splits.
+- R9 revision: a failure at Semantic Scholar or arXiv no longer blocks "not found".
+  M3 step 0 then stopped requiring arXiv for any reference.
+- gen-test-07: author matching accepts names written family name first.
+- gen-test-09: label changed to "year differs", because the reference is wrong.
+- Altered detection counts a flag for any reason. The stricter count is separate.
+- M4 close: papers with the same title by unrelated authors are dropped when the
+  reference names the venue. This came from a sample run (post-dev-01, not counted)
+  and cannot affect the ambiguous cases.
