@@ -1,11 +1,10 @@
 {
-  "generatedAt": "2026-12-24T13:01:39.710Z",
-  "commit": "5abd48aa9413d2b79a02a39b97ef616afb78692f",
+  "generatedAt": "2026-12-25T03:35:03.782Z",
+  "commit": "5567bb1f38ca4ca48e4f9c8740500df485e67176",
   "script": "bench/scripts/judge-bench.ts",
   "promptVersion": "judge-v1",
+  "promptSha256": "ab3b7aa4e0f563d26678b0c039ddbff64ca3a318282069c5255109566976dfed",
   "models": [
-    "gemini-3.8-flash",
-    "gemini-3.6-flash",
     "gemini-3.5-flash-lite"
   ],
   "geminiKeyPresent": true,
@@ -62,6 +61,57 @@
         "dropped": 0,
         "rate": 0
       }
+    },
+    "authorReviewed": {
+      "cases": 17,
+      "correct": "15/17",
+      "correctPerLabel": {
+        "supported": "4/4",
+        "partially_supported": "3/5",
+        "not_confirmed": "5/5",
+        "contradicted": "3/3"
+      },
+      "supportedShownCorrectly": "4/5",
+      "confusion": {
+        "supported": {
+          "supported": 4,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "partially_supported": {
+          "supported": 1,
+          "partially_supported": 3,
+          "not_confirmed": 1,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "not_confirmed": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 5,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 3,
+          "couldnt_check": 0
+        }
+      },
+      "downgradedByQuoteChecks": 0,
+      "quotes": {
+        "returned": 11,
+        "dropped": 0,
+        "rate": 0
+      }
+    },
+    "oppositeErrors": {
+      "originalLabels": [],
+      "authorReviewedLabels": []
     },
     "authorAgreed": {
       "cases": 9,
@@ -167,8 +217,15 @@
         "expected": "contradicted",
         "modelLabel": "contradicted",
         "final": "contradicted",
-        "reason": "The passages state that LoRA substantially underperforms full finetuning in standard low-rank settings.",
+        "reason": "The passage states that LoRA substantially underperforms full finetuning in standard low-rank settings, which is the opposite of the claim.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4397028161_openalex",
+            "sentence": "Our results show that, in the standard low-rank settings, LoRA substantially underperforms full finetuning.",
+            "stance": "contradicts"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -180,8 +237,15 @@
         "expected": "supported",
         "modelLabel": "supported",
         "final": "supported",
-        "reason": "The passage explicitly states that LoRA mitigates forgetting more than common regularization techniques such as weight decay and dropout.",
+        "reason": "The passage explicitly states that LoRA mitigates forgetting more than common regularization techniques like weight decay and dropout.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4397028161_openalex",
+            "sentence": "We show that LoRA mitigates forgetting more than common regularization techniques such as weight decay and dropout; it also helps maintain more diverse generations.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -193,8 +257,9 @@
         "expected": "not_confirmed",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The passage discusses FeDeRA improving training efficiency and robustness against data heterogeneity, but does not mention preventing training data reconstruction.",
+        "reason": "The passage discusses FeDeRA's performance, efficiency, and robustness against data heterogeneity, but does not mention data reconstruction by an attacker.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -208,6 +273,13 @@
         "final": "supported",
         "reason": "The passage states that soft prompts are learned through backpropagation and can be tuned to incorporate signals from any number of labeled examples.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W3152956381_openalex",
+            "sentence": "Unlike the discrete text prompts used by GPT-3, soft prompts are learned through backpropagation and can be tuned to incorporate signals from any number of labeled examples.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -219,8 +291,15 @@
         "expected": "partially_supported",
         "modelLabel": "partially_supported",
         "final": "partially_supported",
-        "reason": "The passages state the unified framework produced new methods tuning fewer parameters, but do not mention that they are easier for practitioners to implement.",
+        "reason": "The passages state that the framework instantiates methods that tune fewer parameters and are more effective, but do not mention whether they are easier for practitioners to implement.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W3205949070_openalex",
+            "sentence": "Furthermore, our unified framework enables the transfer of design elements across different approaches, and as a result we are able to instantiate new parameter-efficient fine-tuning methods that tune less parameters than previous methods while being more effective, achieving comparable results to fine-tuning all parameters on all four tasks.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -232,8 +311,15 @@
         "expected": "supported",
         "modelLabel": "supported",
         "final": "supported",
-        "reason": "The passage confirms FeDeRA initializes its low-rank matrices using singular value decomposition on the pre-trained weight matrices.",
+        "reason": "The passage confirms that FeDeRA initializes its low-rank matrices using the results of performing singular value decomposition (SVD) on the pre-trained weight matrices.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4396821290_openalex",
+            "sentence": "Different from LoRA which simply initializes these low-rank matrices by random sampling or zeros, the proposed FeDeRA initializes these matrices by the results of performing singular value decomposition (SVD) on the pre-trained weight matrices.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -245,8 +331,9 @@
         "expected": "not_confirmed",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The passage introduces KronA and discusses Kronecker products, but does not provide any comparison of GPU memory usage during training relative to LoRA.",
+        "reason": "The passage introduces KronA and discusses its methodology, but does not provide any information regarding its GPU memory consumption during training compared to LoRA.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -258,8 +345,15 @@
         "expected": "supported",
         "modelLabel": "supported",
         "final": "supported",
-        "reason": "The passage confirms that LoRA freezes pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture.",
+        "reason": "The passage states that LoRA freezes the pre-trained model weights and injects trainable rank decomposition (low-rank) matrices into each layer of the Transformer architecture.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W3168867926_openalex",
+            "sentence": "We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -271,8 +365,9 @@
         "expected": "not_confirmed",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The provided passage does not discuss prefix tuning or its usage in industry.",
+        "reason": "The provided passage does not mention industry usage or prefix tuning specifically.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -284,8 +379,15 @@
         "expected": "partially_supported",
         "modelLabel": "partially_supported",
         "final": "partially_supported",
-        "reason": "The passage states Kronecker-based modules outperform state-of-the-art PET methods on GLUE, but does not mention machine translation.",
+        "reason": "The passage states Kronecker-based modules outperform state-of-the-art PET methods on the GLUE benchmark, but does not mention machine translation.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_arxiv_221210650_arxiv",
+            "sentence": "We apply the proposed methods for fine-tuning T5 on the GLUE benchmark to show that incorporating the Kronecker-based modules can outperform state-of-the-art PET methods.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -297,8 +399,9 @@
         "expected": "partially_supported",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The passage discusses LoRA underperforming full finetuning in standard settings, but does not mention models above 70 billion parameters.",
+        "reason": "The passage discusses LoRA underperforming full finetuning, but does not mention models above 70 billion parameters.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -310,8 +413,15 @@
         "expected": "contradicted",
         "modelLabel": "contradicted",
         "final": "contradicted",
-        "reason": "The passage explicitly states that, unlike adapters, LoRA has no additional inference latency, contradicting the claim that it slows a model down.",
+        "reason": "The passage explicitly states that, unlike adapters, LoRA has no additional inference latency.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W3168867926_openalex",
+            "sentence": "LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency.",
+            "stance": "contradicts"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -323,8 +433,15 @@
         "expected": "partially_supported",
         "modelLabel": "partially_supported",
         "final": "partially_supported",
-        "reason": "The passages state that LoRA reduces trainable parameters by 10,000 times, but they mention reducing GPU memory requirement by 3 times instead of halving electricity.",
+        "reason": "The passages state that LoRA reduces trainable parameters by 10,000 times, but they mention reducing GPU memory requirement by 3 times, not halving electricity.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W3168867926_openalex",
+            "sentence": "Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -336,8 +453,9 @@
         "expected": "not_confirmed",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The passages do not mention whether adapters give the highest accuracy on multimodal foundation models.",
+        "reason": "The passages survey PEFT techniques across foundation models but do not mention accuracy on multimodal foundation models.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -349,8 +467,15 @@
         "expected": "contradicted",
         "modelLabel": "contradicted",
         "final": "contradicted",
-        "reason": "The passage states the opposite: prompt tuning actually becomes more competitive and closes the gap with scale.",
+        "reason": "The passages state that prompt tuning becomes more competitive and closes the gap with model tuning as models exceed billions of parameters.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W3152956381_openalex",
+            "sentence": "More remarkably, through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale: as models exceed billions of parameters, our method “closes the gap” and matches the strong performance of model tuning (where all model weights are tuned).",
+            "stance": "contradicts"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -362,8 +487,15 @@
         "expected": "supported",
         "modelLabel": "supported",
         "final": "supported",
-        "reason": "The passages confirm that as data across users becomes more diverse, the gap between fully fine-tuning and employing PEFT methods widens.",
+        "reason": "The passages state that as data across users becomes more diverse, the performance gap between fully fine-tuning and PEFT methods widens.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4385848613_openalex",
+            "sentence": "Specifically, our investigation reveals that as the data across users becomes more diverse, the gap between fully fine-tuning the model and employing PEFT methods widens.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -375,8 +507,9 @@
         "expected": "not_confirmed",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The passages do not mention toxicity or whether prompt tuning affects the production of toxic text.",
+        "reason": "The passages discuss prompt tuning for downstream tasks, scale, and robustness, but do not mention toxicity.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -384,319 +517,86 @@
       }
     ],
     "models": {
-      "gemini-3.8-flash": {
-        "tries": 20,
-        "failed": 20,
-        "causes": {
-          "rate_limited (429)": 20
-        }
-      },
-      "gemini-3.6-flash": {
-        "tries": 17,
-        "failed": 17,
-        "causes": {
-          "rate_limited (429)": 16,
-          "timeout": 1
-        }
-      },
       "gemini-3.5-flash-lite": {
-        "tries": 6,
-        "failed": 1,
-        "causes": {
-          "overloaded (503)": 1
-        }
+        "tries": 5,
+        "failed": 0,
+        "causes": {}
       }
     },
     "attempts": [
       {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 523,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 567,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 232,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 218,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 272,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 569,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 939,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 636,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 720,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 251,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 210,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 754,
-        "kind": "rate_limited",
-        "status": 429
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 1930
       },
       {
         "model": "gemini-3.5-flash-lite",
         "ok": true,
-        "ms": 2450
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 213,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 229,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 199,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 30009,
-        "kind": "timeout"
+        "ms": 2022
       },
       {
         "model": "gemini-3.5-flash-lite",
         "ok": true,
-        "ms": 1720
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 333,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 203,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 531,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 234,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 196,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 201,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 198,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 254,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 1359,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 191,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 230,
-        "kind": "rate_limited",
-        "status": 429
+        "ms": 1397
       },
       {
         "model": "gemini-3.5-flash-lite",
         "ok": true,
-        "ms": 2311
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 217,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 200,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 199,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 188,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 213,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.5-flash-lite",
-        "ok": false,
-        "ms": 1822,
-        "kind": "overloaded",
-        "status": 503
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 402,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 204,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 287,
-        "kind": "rate_limited",
-        "status": 429
+        "ms": 1841
       },
       {
         "model": "gemini-3.5-flash-lite",
         "ok": true,
-        "ms": 1722
-      },
+        "ms": 856
+      }
+    ],
+    "rawReplies": [
       {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 225,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 524,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
+        "checkIds": [
+          "chk_1",
+          "chk_2",
+          "chk_3",
+          "chk_4"
+        ],
         "model": "gemini-3.5-flash-lite",
-        "ok": true,
-        "ms": 1323
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_1\",\n      \"label\": \"contradicted\",\n      \"reason\": \"The passage states that LoRA substantially underperforms full finetuning in standard low-rank settings, which is the opposite of the claim.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Our results show that, in the standard low-rank settings, LoRA substantially underperforms full finetuning.\",\n          \"stance\": \"contradicts\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_2\",\n      \"label\": \"supported\",\n      \"reason\": \"The passage explicitly states that LoRA mitigates forgetting more than common regularization techniques like weight decay and dropout.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"We show that LoRA mitigates forgetting more than common regularization techniques such as weight decay and dropout; it also helps maintain more diverse generations.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_3\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passage discusses FeDeRA's performance, efficiency, and robustness against data heterogeneity, but does not mention data reconstruction by an attacker.\",\n      \"evidence\": []\n    },\n    {\n      \"checkId\": \"chk_4\",\n      \"label\": \"supported\",\n      \"reason\": \"The passage states that soft prompts are learned through backpropagation and can be tuned to incorporate signals from any number of labeled examples.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Unlike the discrete text prompts used by GPT-3, soft prompts are learned through backpropagation and can be tuned to incorporate signals from any number of labeled examples.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    }\n  ]\n}"
+      },
+      {
+        "checkIds": [
+          "chk_5",
+          "chk_6",
+          "chk_7",
+          "chk_8"
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_5\",\n      \"label\": \"partially_supported\",\n      \"reason\": \"The passages state that the framework instantiates methods that tune fewer parameters and are more effective, but do not mention whether they are easier for practitioners to implement.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Furthermore, our unified framework enables the transfer of design elements across different approaches, and as a result we are able to instantiate new parameter-efficient fine-tuning methods that tune less parameters than previous methods while being more effective, achieving comparable results to fine-tuning all parameters on all four tasks.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_6\",\n      \"label\": \"supported\",\n      \"reason\": \"The passage confirms that FeDeRA initializes its low-rank matrices using the results of performing singular value decomposition (SVD) on the pre-trained weight matrices.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Different from LoRA which simply initializes these low-rank matrices by random sampling or zeros, the proposed FeDeRA initializes these matrices by the results of performing singular value decomposition (SVD) on the pre-trained weight matrices.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_7\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passage introduces KronA and discusses its methodology, but does not provide any information regarding its GPU memory consumption during training compared to LoRA.\",\n      \"evidence\": []\n    },\n    {\n      \"checkId\": \"chk_8\",\n      \"label\": \"supported\",\n      \"reason\": \"The passage states that LoRA freezes the pre-trained model weights and injects trainable rank decomposition (low-rank) matrices into each layer of the Transformer architecture.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    }\n  ]\n}"
+      },
+      {
+        "checkIds": [
+          "chk_9",
+          "chk_10",
+          "chk_11",
+          "chk_12"
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_9\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The provided passage does not mention industry usage or prefix tuning specifically.\",\n      \"evidence\": []\n    },\n    {\n      \"checkId\": \"chk_10\",\n      \"label\": \"partially_supported\",\n      \"reason\": \"The passage states Kronecker-based modules outperform state-of-the-art PET methods on the GLUE benchmark, but does not mention machine translation.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"We apply the proposed methods for fine-tuning T5 on the GLUE benchmark to show that incorporating the Kronecker-based modules can outperform state-of-the-art PET methods.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_11\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passage discusses LoRA underperforming full finetuning, but does not mention models above 70 billion parameters.\",\n      \"evidence\": []\n    },\n    {\n      \"checkId\": \"chk_12\",\n      \"label\": \"contradicted\",\n      \"reason\": \"The passage explicitly states that, unlike adapters, LoRA has no additional inference latency.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency.\",\n          \"stance\": \"contradicts\"\n        }\n      ]\n    }\n  ]\n}"
+      },
+      {
+        "checkIds": [
+          "chk_13",
+          "chk_14",
+          "chk_15",
+          "chk_16"
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_13\",\n      \"label\": \"partially_supported\",\n      \"reason\": \"The passages state that LoRA reduces trainable parameters by 10,000 times, but they mention reducing GPU memory requirement by 3 times, not halving electricity.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_14\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passages survey PEFT techniques across foundation models but do not mention accuracy on multimodal foundation models.\",\n      \"evidence\": []\n    },\n    {\n      \"checkId\": \"chk_15\",\n      \"label\": \"contradicted\",\n      \"reason\": \"The passages state that prompt tuning becomes more competitive and closes the gap with model tuning as models exceed billions of parameters.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"More remarkably, through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale: as models exceed billions of parameters, our method “closes the gap” and matches the strong performance of model tuning (where all model weights are tuned).\",\n          \"stance\": \"contradicts\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_16\",\n      \"label\": \"supported\",\n      \"reason\": \"The passages state that as data across users becomes more diverse, the performance gap between fully fine-tuning and PEFT methods widens.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Specifically, our investigation reveals that as the data across users becomes more diverse, the gap between fully fine-tuning the model and employing PEFT methods widens.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    }\n  ]\n}"
+      },
+      {
+        "checkIds": [
+          "chk_17"
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_17\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passages discuss prompt tuning for downstream tasks, scale, and robustness, but do not mention toxicity.\",\n      \"evidence\": []\n    }\n  ]\n}"
       }
     ]
   },
@@ -751,6 +651,57 @@
         "dropped": 0,
         "rate": 0
       }
+    },
+    "authorReviewed": {
+      "cases": 17,
+      "correct": "17/17",
+      "correctPerLabel": {
+        "supported": "5/5",
+        "partially_supported": "4/4",
+        "not_confirmed": "5/5",
+        "contradicted": "3/3"
+      },
+      "supportedShownCorrectly": "5/5",
+      "confusion": {
+        "supported": {
+          "supported": 5,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 4,
+          "not_confirmed": 0,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "not_confirmed": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 5,
+          "contradicted": 0,
+          "couldnt_check": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "partially_supported": 0,
+          "not_confirmed": 0,
+          "contradicted": 3,
+          "couldnt_check": 0
+        }
+      },
+      "downgradedByQuoteChecks": 0,
+      "quotes": {
+        "returned": 13,
+        "dropped": 0,
+        "rate": 0
+      }
+    },
+    "oppositeErrors": {
+      "originalLabels": [],
+      "authorReviewedLabels": []
     },
     "authorAgreed": {
       "cases": 10,
@@ -854,8 +805,15 @@
         "expected": "supported",
         "modelLabel": "supported",
         "final": "supported",
-        "reason": "The passages state that FedPara achieves comparable performance while requiring 3 to 10 times lower communication costs.",
+        "reason": "The passages state FedPara achieves comparable performance while requiring 3 to 10 times lower communication costs than the model with original layers.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W3209119160_openalex",
+            "sentence": "This property enables to achieve comparable performance while requiring 3 to 10 times lower communication costs than the model with the original layers, which is not achievable by the traditional low-rank methods.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -867,8 +825,9 @@
         "expected": "not_confirmed",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The passages do not mention whether mPLUG-Owl describes non-existent objects less often than other models.",
+        "reason": "The passages do not mention whether mPLUG-Owl describes objects not in the image less often than other models.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -880,8 +839,15 @@
         "expected": "contradicted",
         "modelLabel": "contradicted",
         "final": "contradicted",
-        "reason": "The passage states that the finetuned multi-view diffusion model outperforms image-based methods, which directly contradicts the claim.",
+        "reason": "The passages state the finetuned multi-view diffusion model outperforms image-based methods, which contradicts the claim that it performs worse.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4389115686_openalex",
+            "sentence": "Finally, we demonstrate that our model provides a strong multi-view 3D-prior and can serve as a base to finetune a multi-view diffusion model that jointly generates multiple views of objects in a feedforward fashion, outperforming image-based methods at a fraction of their compute budget.",
+            "stance": "contradicts"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -893,8 +859,9 @@
         "expected": "not_confirmed",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The passages discuss AnimateDiff generating animations and clips, but do not mention whether it produces longer clips than earlier systems.",
+        "reason": "The passages do not discuss clip length compared to earlier text-to-video systems.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -908,6 +875,13 @@
         "final": "partially_supported",
         "reason": "The passages state mPLUG-Owl outperforms existing multi-modal models, but do not mention running in real time on mobile phones.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4367367040_openalex",
+            "sentence": "Experimental results show that our model outperforms existing multi-modal models, demonstrating mPLUG-Owl's impressive instruction and visual understanding ability, multi-turn conversation ability, and knowledge reasoning ability.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -921,6 +895,13 @@
         "final": "contradicted",
         "reason": "The passages state that AnimateDiff animates personalized T2I models without requiring model-specific tuning, contradicting the claim.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4383994075_openalex",
+            "sentence": "In this paper, we present AnimateDiff, a practical framework for animating personalized T2I models without requiring model-specific tuning.",
+            "stance": "contradicts"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -934,6 +915,7 @@
         "final": "not_confirmed",
         "reason": "The passages do not mention client device dropouts during training for FedPara.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -947,6 +929,13 @@
         "final": "partially_supported",
         "reason": "The passages state DreamBooth can show a subject under new lighting conditions, but do not mention a user study preference.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4386072096_openalex",
+            "sentence": "By leveraging the semantic prior embedded in the model with a new autogenous class-specific prior preservation loss, our technique enables synthesizing the subject in diverse scenes, poses, views and lighting conditions that do not appear in the reference images.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -958,8 +947,15 @@
         "expected": "contradicted",
         "modelLabel": "contradicted",
         "final": "contradicted",
-        "reason": "The passage explicitly states that FedPara is not restricted to low-rank constraints, contradicting the claim.",
+        "reason": "The passage explicitly states that FedPara is not restricted to low-rank constraints, contrary to the claim.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W3209119160_openalex",
+            "sentence": "Compared to the conventional low-rank parameterization, our FedPara method is not restricted to low-rank constraints, and thereby it has a far larger capacity.",
+            "stance": "contradicts"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -973,6 +969,13 @@
         "final": "supported",
         "reason": "The passage confirms that 4-bit LoRA fine-tuned models scored 10 points higher than GPT-4 on average.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4396821554_openalex",
+            "sentence": "We find that 4-bit LoRA fine-tuned models outperform base models by 34 points and GPT-4 by 10 points on average.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -984,8 +987,15 @@
         "expected": "supported",
         "modelLabel": "supported",
         "final": "supported",
-        "reason": "The passage states that AnimateDiff's motion module can be trained once and seamlessly integrated into any personalized T2Is originating from the same base T2I.",
+        "reason": "The passage states that AnimateDiff's motion module can be trained once and integrated into any personalized T2Is from the same base T2I.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4383994075_openalex",
+            "sentence": "At the core of our framework is a plug-and-play motion module that can be trained once and seamlessly integrated into any personalized T2Is originating from the same base T2I.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -997,8 +1007,20 @@
         "expected": "supported",
         "modelLabel": "supported",
         "final": "supported",
-        "reason": "The passage states that given just a few images of a subject, the model synthesizes novel images of the subject in different scenes.",
+        "reason": "The passage states that given just a few images of a subject, DreamBooth fine-tunes the model to synthesize novel images in different scenes.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4386072096_openalex",
+            "sentence": "Given as input just a few images of a subject, we fine-tune a pretrained text-to-image model such that it learns to bind a unique identifier with that specific subject.",
+            "stance": "supports"
+          },
+          {
+            "passageId": "psg_src_openalex_W4386072096_openalex",
+            "sentence": "Once the subject is embedded in the output domain of the model, the unique identifier can be used to synthesize novel photorealistic images of the subject contextualized in different scenes.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 2,
           "dropped": 0
@@ -1010,8 +1032,15 @@
         "expected": "supported",
         "modelLabel": "supported",
         "final": "supported",
-        "reason": "The passages explicitly demonstrate the necessity of a well-curated pretraining dataset for generating high-quality videos.",
+        "reason": "The passage explicitly states the necessity of a well-curated pretraining dataset for generating high-quality videos.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4389115686_openalex",
+            "sentence": "Furthermore, we demonstrate the necessity of a well-curated pretraining dataset for generating high-quality videos and present a systematic curation process to train a strong base model, including captioning and filtering strategies.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -1023,8 +1052,9 @@
         "expected": "not_confirmed",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The passages do not mention Chinese exams or comparing LLaMA scores with ChatGPT.",
+        "reason": "The passage discusses LLaMA instruction tuning and Chinese language applications, but does not mention scoring higher than ChatGPT on Chinese exams.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -1036,8 +1066,15 @@
         "expected": "partially_supported",
         "modelLabel": "partially_supported",
         "final": "partially_supported",
-        "reason": "The passages state that LoRA-based tuning reduces training costs, but do not mention accuracy on Chinese answers.",
+        "reason": "The passage supports that LoRA-based tuning has training cost benefits, but it does not state that it gives more accurate answers in Chinese.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4366456545_openalex",
+            "sentence": "In comparison to full-parameter fine-tuning, LoRA-based tuning demonstrates salient benefits in terms of training costs.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -1049,8 +1086,15 @@
         "expected": "partially_supported",
         "modelLabel": "partially_supported",
         "final": "partially_supported",
-        "reason": "The passages confirm LoRAX serves multiple models on one GPU, but do not mention doubling inference server throughput.",
+        "reason": "The passage confirms LoRAX serves several models on a single GPU, but it does not state that it doubles the throughput of other servers.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [
+          {
+            "passageId": "psg_src_openalex_W4396821554_openalex",
+            "sentence": "Finally, we evaluate the latency and concurrency capabilities of LoRAX, an open-source Multi-LoRA inference server that facilitates the deployment of multiple LoRA fine-tuned models on a single GPU using shared base model weights and dynamic adapter loading.",
+            "stance": "supports"
+          }
+        ],
         "quotes": {
           "returned": 1,
           "dropped": 0
@@ -1062,8 +1106,9 @@
         "expected": "not_confirmed",
         "modelLabel": "not_confirmed",
         "final": "not_confirmed",
-        "reason": "The passages do not mention whether Stable Video Diffusion was trained only on videos whose owners had given permission.",
+        "reason": "The passages do not mention whether Stable Video Diffusion was trained only on videos whose owners gave permission.",
         "model": "gemini-3.5-flash-lite",
+        "modelQuotes": [],
         "quotes": {
           "returned": 0,
           "dropped": 0
@@ -1071,22 +1116,6 @@
       }
     ],
     "models": {
-      "gemini-3.8-flash": {
-        "tries": 20,
-        "failed": 20,
-        "causes": {
-          "rate_limited (429)": 19,
-          "overloaded (503)": 1
-        }
-      },
-      "gemini-3.6-flash": {
-        "tries": 20,
-        "failed": 20,
-        "causes": {
-          "rate_limited (429)": 19,
-          "overloaded (503)": 1
-        }
-      },
       "gemini-3.5-flash-lite": {
         "tries": 5,
         "failed": 0,
@@ -1095,309 +1124,78 @@
     },
     "attempts": [
       {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 1021,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 2371,
-        "kind": "overloaded",
-        "status": 503
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 226,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 217,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 242,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 203,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 581,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 755,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 211,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 1948,
-        "kind": "overloaded",
-        "status": 503
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 237,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 201,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 220,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 1056,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 192,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 227,
-        "kind": "rate_limited",
-        "status": 429
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 1441
       },
       {
         "model": "gemini-3.5-flash-lite",
         "ok": true,
-        "ms": 2006
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 224,
-        "kind": "rate_limited",
-        "status": 429
+        "ms": 1571
       },
       {
         "model": "gemini-3.5-flash-lite",
         "ok": true,
-        "ms": 4416
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 215,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 223,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 214,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 216,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 217,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 201,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 210,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 206,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 218,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 202,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 210,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 203,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 321,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 172,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 207,
-        "kind": "rate_limited",
-        "status": 429
+        "ms": 1610
       },
       {
         "model": "gemini-3.5-flash-lite",
         "ok": true,
-        "ms": 3679
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 802,
-        "kind": "rate_limited",
-        "status": 429
+        "ms": 678
       },
       {
         "model": "gemini-3.5-flash-lite",
         "ok": true,
-        "ms": 4051
-      },
+        "ms": 2595
+      }
+    ],
+    "rawReplies": [
       {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 239,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 200,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.8-flash",
-        "ok": false,
-        "ms": 958,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 190,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 196,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 189,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "ok": false,
-        "ms": 189,
-        "kind": "rate_limited",
-        "status": 429
-      },
-      {
+        "checkIds": [
+          "chk_5",
+          "chk_6",
+          "chk_7",
+          "chk_8"
+        ],
         "model": "gemini-3.5-flash-lite",
-        "ok": true,
-        "ms": 786
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_5\",\n      \"label\": \"partially_supported\",\n      \"reason\": \"The passages state mPLUG-Owl outperforms existing multi-modal models, but do not mention running in real time on mobile phones.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Experimental results show that our model outperforms existing multi-modal models, demonstrating mPLUG-Owl's impressive instruction and visual understanding ability, multi-turn conversation ability, and knowledge reasoning ability.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_6\",\n      \"label\": \"contradicted\",\n      \"reason\": \"The passages state that AnimateDiff animates personalized T2I models without requiring model-specific tuning, contradicting the claim.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"In this paper, we present AnimateDiff, a practical framework for animating personalized T2I models without requiring model-specific tuning.\",\n          \"stance\": \"contradicts\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_7\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passages do not mention client device dropouts during training for FedPara.\",\n      \"evidence\": []\n    },\n    {\n      \"checkId\": \"chk_8\",\n      \"label\": \"partially_supported\",\n      \"reason\": \"The passages state DreamBooth can show a subject under new lighting conditions, but do not mention a user study preference.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"By leveraging the semantic prior embedded in the model with a new autogenous class-specific prior preservation loss, our technique enables synthesizing the subject in diverse scenes, poses, views and lighting conditions that do not appear in the reference images.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    }\n  ]\n}"
+      },
+      {
+        "checkIds": [
+          "chk_1",
+          "chk_2",
+          "chk_3",
+          "chk_4"
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_1\",\n      \"label\": \"supported\",\n      \"reason\": \"The passages state FedPara achieves comparable performance while requiring 3 to 10 times lower communication costs than the model with original layers.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"This property enables to achieve comparable performance while requiring 3 to 10 times lower communication costs than the model with the original layers, which is not achievable by the traditional low-rank methods.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_2\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passages do not mention whether mPLUG-Owl describes objects not in the image less often than other models.\",\n      \"evidence\": []\n    },\n    {\n      \"checkId\": \"chk_3\",\n      \"label\": \"contradicted\",\n      \"reason\": \"The passages state the finetuned multi-view diffusion model outperforms image-based methods, which contradicts the claim that it performs worse.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Finally, we demonstrate that our model provides a strong multi-view 3D-prior and can serve as a base to finetune a multi-view diffusion model that jointly generates multiple views of objects in a feedforward fashion, outperforming image-based methods at a fraction of their compute budget.\",\n          \"stance\": \"contradicts\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_4\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passages do not discuss clip length compared to earlier text-to-video systems.\",\n      \"evidence\": []\n    }\n  ]\n}"
+      },
+      {
+        "checkIds": [
+          "chk_9",
+          "chk_10",
+          "chk_11",
+          "chk_12"
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_9\",\n      \"label\": \"contradicted\",\n      \"reason\": \"The passage explicitly states that FedPara is not restricted to low-rank constraints, contrary to the claim.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Compared to the conventional low-rank parameterization, our FedPara method is not restricted to low-rank constraints, and thereby it has a far larger capacity.\",\n          \"stance\": \"contradicts\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_10\",\n      \"label\": \"supported\",\n      \"reason\": \"The passage confirms that 4-bit LoRA fine-tuned models scored 10 points higher than GPT-4 on average.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"We find that 4-bit LoRA fine-tuned models outperform base models by 34 points and GPT-4 by 10 points on average.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_11\",\n      \"label\": \"supported\",\n      \"reason\": \"The passage states that AnimateDiff's motion module can be trained once and integrated into any personalized T2Is from the same base T2I.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"At the core of our framework is a plug-and-play motion module that can be trained once and seamlessly integrated into any personalized T2Is originating from the same base T2I.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_12\",\n      \"label\": \"supported\",\n      \"reason\": \"The passage states that given just a few images of a subject, DreamBooth fine-tunes the model to synthesize novel images in different scenes.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Given as input just a few images of a subject, we fine-tune a pretrained text-to-image model such that it learns to bind a unique identifier with that specific subject.\",\n          \"stance\": \"supports\"\n        },\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Once the subject is embedded in the output domain of the model, the unique identifier can be used to synthesize novel photorealistic images of the subject contextualized in different scenes.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    }\n  ]\n}"
+      },
+      {
+        "checkIds": [
+          "chk_17"
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_17\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passages do not mention whether Stable Video Diffusion was trained only on videos whose owners gave permission.\",\n      \"evidence\": []\n    }\n  ]\n}"
+      },
+      {
+        "checkIds": [
+          "chk_13",
+          "chk_14",
+          "chk_15",
+          "chk_16"
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "text": "{\n  \"items\": [\n    {\n      \"checkId\": \"chk_13\",\n      \"label\": \"supported\",\n      \"reason\": \"The passage explicitly states the necessity of a well-curated pretraining dataset for generating high-quality videos.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Furthermore, we demonstrate the necessity of a well-curated pretraining dataset for generating high-quality videos and present a systematic curation process to train a strong base model, including captioning and filtering strategies.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_14\",\n      \"label\": \"not_confirmed\",\n      \"reason\": \"The passage discusses LLaMA instruction tuning and Chinese language applications, but does not mention scoring higher than ChatGPT on Chinese exams.\",\n      \"evidence\": []\n    },\n    {\n      \"checkId\": \"chk_15\",\n      \"label\": \"partially_supported\",\n      \"reason\": \"The passage supports that LoRA-based tuning has training cost benefits, but it does not state that it gives more accurate answers in Chinese.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"In comparison to full-parameter fine-tuning, LoRA-based tuning demonstrates salient benefits in terms of training costs.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    },\n    {\n      \"checkId\": \"chk_16\",\n      \"label\": \"partially_supported\",\n      \"reason\": \"The passage confirms LoRAX serves several models on a single GPU, but it does not state that it doubles the throughput of other servers.\",\n      \"evidence\": [\n        {\n          \"passageId\": \"p1\",\n          \"sentence\": \"Finally, we evaluate the latency and concurrency capabilities of LoRAX, an open-source Multi-LoRA inference server that facilitates the deployment of multiple LoRA fine-tuned models on a single GPU using shared base model weights and dynamic adapter loading.\",\n          \"stance\": \"supports\"\n        }\n      ]\n    }\n  ]\n}"
       }
     ]
   }

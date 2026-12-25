@@ -28,7 +28,26 @@ The results are counts, such as 9/10, and the times are in seconds. They are rec
 
 <!-- stats:start -->
 
-Final runs, under [pass rules](evidence/README.md) committed first: **not yet run**.
+Final runs, under [pass rules](evidence/README.md) committed first:
+
+| Claim | Dev | Test | Command | File |
+| --- | --- | --- | --- | --- |
+| Genuine references found | 10/10 | 10/10 | `npm run bench:resolve` | [resolve-bench.json](evidence/runs/2026-12-25-5567bb1/resolve-bench.json) |
+| Genuine flagged by mistake | 0/10 | 0/10 | `npm run bench:resolve` | [resolve-bench.json](evidence/runs/2026-12-25-5567bb1/resolve-bench.json) |
+| Genuine flagged by mistake, before one label was changed after the test | 0/10 | 1/10 | `npm run bench:resolve` | [resolve-bench.json](evidence/runs/2026-12-25-5567bb1/resolve-bench.json) |
+| Fabricated references flagged | 10/10 | 9/10 | `npm run bench:resolve` | [resolve-bench.json](evidence/runs/2026-12-25-5567bb1/resolve-bench.json) |
+| Altered references flagged | 7/7 | 6/6 | `npm run bench:resolve` | [resolve-bench.json](evidence/runs/2026-12-25-5567bb1/resolve-bench.json) |
+| Altered flagged for the right reason | 6/7 | 6/6 | `npm run bench:resolve` | [resolve-bench.json](evidence/runs/2026-12-25-5567bb1/resolve-bench.json) |
+| Harmless differences flagged by mistake | 0/3 | 0/4 | `npm run bench:resolve` | [resolve-bench.json](evidence/runs/2026-12-25-5567bb1/resolve-bench.json) |
+| Ambiguous references reported as ambiguous | 2/2 | 3/3 | `npm run bench:resolve` | [resolve-bench.json](evidence/runs/2026-12-25-5567bb1/resolve-bench.json) |
+| AI judge gave the labelled answer | 16/17 | 17/17 | `npm run bench:judge` | [judge-bench.json](evidence/runs/2026-12-25-5567bb1/judge-bench.json) |
+| The same, using the author’s label where the author disagreed | 15/17 | 17/17 | `npm run bench:judge` | [judge-bench.json](evidence/runs/2026-12-25-5567bb1/judge-bench.json) |
+| The same, only labels the author agreed with | 8/9 | 10/10 | `npm run bench:judge` | [judge-bench.json](evidence/runs/2026-12-25-5567bb1/judge-bench.json) |
+| “Supported” was right when shown | 5/5 | 5/5 | `npm run bench:judge` | [judge-bench.json](evidence/runs/2026-12-25-5567bb1/judge-bench.json) |
+| “Supported” was right when shown, using the author’s label | 4/5 | 5/5 | `npm run bench:judge` | [judge-bench.json](evidence/runs/2026-12-25-5567bb1/judge-bench.json) |
+| Supported and contradicted mixed up | 0/8 | 0/8 | `npm run bench:judge` | [judge-bench.json](evidence/runs/2026-12-25-5567bb1/judge-bench.json) |
+| Supported and contradicted mixed up, using the author’s label | 0/7 | 0/8 | `npm run bench:judge` | [judge-bench.json](evidence/runs/2026-12-25-5567bb1/judge-bench.json) |
+| Model quotes dropped because they are not in the abstract | 0/11 | 0/13 | `npm run bench:judge` | [judge-bench.json](evidence/runs/2026-12-25-5567bb1/judge-bench.json) |
 
 Working runs, before pass rules were written. Not a final benchmark.
 
@@ -63,7 +82,7 @@ These have no dev and test split:
 
 Judge labels: 20 cases reviewed by the author (19 agreed, 1 disagreed). Separately, an AI second review agreed with all 20. Not independent third-party verification.
 
-Runs: resolve-bench.json: 2026-12-24, commit e628249; judge-bench.json: 2026-12-24, commit 5abd48a; parse-accuracy.json: 2026-12-23, commit 10e34d9; run-time.json: 2026-12-24, commit c93be72.
+Runs: runs/2026-12-25-5567bb1/resolve-bench.json: 2026-12-25, commit 5567bb1; runs/2026-12-25-5567bb1/judge-bench.json: 2026-12-25, commit 5567bb1; resolve-bench.json: 2026-12-24, commit e628249; judge-bench.json: 2026-12-24, commit 5abd48a; parse-accuracy.json: 2026-12-23, commit 10e34d9; run-time.json: 2026-12-24, commit c93be72.
 
 <!-- stats:end -->
 
