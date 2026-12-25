@@ -262,3 +262,30 @@ Applied from Samuel's M0 prompt; each is a **Proposed change to PLAN.md** for Sa
 - **Landing strip.** It shows three rows of the final runs. Altered references use the stricter count (flagged for the right reason), and the judge is shown under both label versions, as its pass rules require. The strip is hidden when there is no final run. Status: done.
 - **Privacy note on the Check input screen** added on Samuel's instruction, with the same component as About and Proof. Status: done.
 - **Accessibility pass.** Checked with axe-core, which is already installed through ESLint, in light and dark, and by keyboard. Fixed: faint focus rings; focus jumping past the header on load; focus lost after saving an edit, cancelling it or rechecking; skipped heading levels; stray text in a definition list; a year error not tied to its field; progress announced at every count, now at each quarter; input borders with too little contrast; no reduced-motion rule; the same title on every page. No screen reader was tried. Status: done.
+
+### 2026-12-25: UI polish 1, result names
+
+- **The three results are now questions** on the cards, the filter, the landing page, About and the exported report: "Is the paper real?", "Is it cited correctly?" and "Does the source back your claim?" (Samuel). **Proposed change to PLAN.md → Screens → Card anatomy:** use these names instead of Found, Details and Supported. Status: done; plan wording proposed.
+- **"Not found" replaces "No"** as the answer to "Is the paper real?". A blog, or a paper missing from the databases, was answered "No", which reads as an accusation. Status: done.
+- **The benchmarks are not affected.** After the frozen commit `5567bb1`, only `lib/presentation.ts` and `lib/report.ts` changed in `lib/`. No file in `bench/`, and none in the lookup, evidence, judge, quote check or rules code, imports either of them, directly or through another file. The imports of every file were followed to the end; the first line is a control that does reach one:
+
+  ```
+  app/api/parse/*.ts: 1 files, 1 reach presentation.ts or report.ts
+     app/api/parse/route.ts -> lib/presentation.ts
+  bench/**/*.ts: 20 files, 0 reach presentation.ts or report.ts
+  lib/resolve/**/*.ts: 12 files, 0 reach presentation.ts or report.ts
+  lib/judge/**/*.ts: 3 files, 0 reach presentation.ts or report.ts
+  lib/ground/**/*.ts: 2 files, 0 reach presentation.ts or report.ts
+  lib/rules/**/*.ts: 5 files, 0 reach presentation.ts or report.ts
+  lib/evidence/**/*.ts: 2 files, 0 reach presentation.ts or report.ts
+  ```
+
+  A search for direct imports (`grep -rnE "(presentation|report)[\"']"` in the same folders) finds nothing. Output of `git diff --stat 5567bb1..HEAD -- lib`:
+
+  ```
+   lib/presentation.ts | 14 +++++++++++---
+   lib/report.ts       | 10 ++++++----
+   2 files changed, 17 insertions(+), 7 deletions(-)
+  ```
+
+  Status: done.
