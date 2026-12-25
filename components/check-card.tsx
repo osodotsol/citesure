@@ -72,7 +72,7 @@ function sourceField(source: SourceRecord, field: DiffersField): string | undefi
   }
 }
 
-export function RecordSummary({ record }: { record: SourceRecord }) {
+function RecordSummary({ record }: { record: SourceRecord }) {
   const href = safeHref(record.url);
   const yearVenue = [record.year, record.venue].filter((value) => value !== undefined && value !== "").join(" · ");
   return (
@@ -96,7 +96,7 @@ export function RecordSummary({ record }: { record: SourceRecord }) {
 }
 
 /** The user's sentence with the citation marker highlighted. */
-export function SentenceText({ text, marker }: { text: string; marker: string }) {
+function SentenceText({ text, marker }: { text: string; marker: string }) {
   return (
     <>
       {markerSegments(text, marker).map((segment, index) =>
@@ -113,7 +113,7 @@ export function SentenceText({ text, marker }: { text: string; marker: string })
 }
 
 /** The reference as the user wrote it, field by field, with what the record says where they differ. */
-export function ReferenceAsWritten({
+function ReferenceAsWritten({
   reference,
   source,
   differs,
@@ -161,7 +161,7 @@ export function ReferenceAsWritten({
 }
 
 /** The source's own words, closed until the reader opens it. */
-export function EvidencePanel({ check }: { check: CheckModel }) {
+function EvidencePanel({ check }: { check: CheckModel }) {
   return (
     <details
       className="group rounded-lg border border-border bg-background/50"
@@ -509,7 +509,7 @@ export function CheckCard({
   );
 }
 
-export function ResultRow({
+function ResultRow({
   label,
   value,
   detail,

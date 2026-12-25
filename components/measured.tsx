@@ -40,7 +40,7 @@ export function MeasuredLine() {
   return (
     <p className="text-xs text-muted-foreground sm:text-sm" data-testid="measured-line">
       On our own test sets: {pair[0]} made-up references flagged on dev, {pair[1]} on test.{" "}
-      <Link href="/proof" className="rounded-sm text-primary underline underline-offset-4">
+      <Link href="/proof" className="rounded-sm whitespace-nowrap text-primary underline underline-offset-4">
         See the proof
       </Link>
       .

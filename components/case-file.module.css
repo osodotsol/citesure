@@ -1,0 +1,73 @@
+/*
+ * The final state is the plain, unanimated one, so it is what shows without
+ * motion. One loop is 12.4 s: 8.9 s of steps, 3.1 s of the final state, then a
+ * short fade. Only transform and opacity move, so nothing shifts the layout.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .stage,
+  .marker,
+  .line,
+  .panel,
+  .phrase,
+  .row1,
+  .row2,
+  .row3,
+  .verdict {
+    animation-duration: 12.4s;
+    animation-timing-function: ease-out;
+    animation-iteration-count: infinite;
+  }
+  .stage { animation-name: stage; }
+  .marker { animation-name: marker; }
+  .line { animation-name: line; }
+  .panel { animation-name: panel; }
+  .phrase { animation-name: phrase; }
+  .row1 { animation-name: row1; }
+  .row2 { animation-name: row2; }
+  .row3 { animation-name: row3; }
+  .verdict { animation-name: verdict; }
+
+  .paused :is(.stage, .marker, .line, .panel, .phrase, .row1, .row2, .row3, .verdict) {
+    animation-play-state: paused;
+  }
+}
+
+.line { transform-origin: top; }
+
+@keyframes stage {
+  0% { opacity: 0; }
+  5%, 96.8% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes marker {
+  0%, 12% { opacity: 0; }
+  16%, 100% { opacity: 1; }
+}
+@keyframes line {
+  0%, 17% { transform: scaleY(0); }
+  23%, 100% { transform: scaleY(1); }
+}
+@keyframes panel {
+  0%, 22% { opacity: 0; transform: translateY(6px); }
+  27%, 100% { opacity: 1; transform: none; }
+}
+@keyframes phrase {
+  0%, 33% { opacity: 0; }
+  38%, 100% { opacity: 1; }
+}
+@keyframes row1 {
+  0%, 44% { opacity: 0; transform: translateY(6px); }
+  48%, 100% { opacity: 1; transform: none; }
+}
+@keyframes row2 {
+  0%, 52% { opacity: 0; transform: translateY(6px); }
+  56%, 100% { opacity: 1; transform: none; }
+}
+@keyframes row3 {
+  0%, 60% { opacity: 0; transform: translateY(6px); }
+  64%, 100% { opacity: 1; transform: none; }
+}
+@keyframes verdict {
+  0%, 68% { opacity: 0; transform: translateY(6px); }
+  71.8%, 100% { opacity: 1; transform: none; }
+}

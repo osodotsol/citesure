@@ -1,31 +1,19 @@
 import Link from "next/link";
 import { RESULT_QUESTIONS } from "@/lib/presentation";
 import { buttonVariants } from "@/components/ui/button";
+import { CaseFile } from "@/components/case-file";
+import { buildCaseFile } from "@/components/case-file-data";
 import { MeasuredLine } from "@/components/measured";
-import { SampleCard } from "@/components/sample-card";
-import { Chip } from "@/components/ui/chip";
 import { readRealSamples } from "@/lib/real-samples";
-import { getSample, pickerLabel, plantedOutcomes, type WorkspaceSample } from "@/lib/samples";
+import { plantedOutcomes } from "@/lib/samples";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
-  // The hero is a real result once the demo draft has been run and caught the reversed sentence.
-  const contradicted = (item: WorkspaceSample) =>
-    item.checks.find((check) => check.support.label === "contradicted");
-  const demo = readRealSamples().find((item) => item.planted && contradicted(item));
-  const sample: WorkspaceSample = demo ?? getSample("transformer");
+  const demo = readRealSamples().find((item) => item.planted);
+  const caseFile = demo ? buildCaseFile(demo) : null;
   // The link promises only what the saved run did.
   const planted = demo ? plantedOutcomes(demo) : [];
-  const demoLabel =
-    planted.length > 0 && planted.every(({ caught }) => caught)
-      ? `See it catch ${planted.length} planted errors`
-      : "See a sample report";
-  const heroCheck = contradicted(sample) ?? sample.checks[0];
-  const claim = sample.parse.claims.find((item) => item.id === heroCheck.claimId);
-  const citation = sample.parse.citations.find(
-    (item) => item.claimId === heroCheck.claimId && item.referenceIds.includes(heroCheck.referenceId),
-  );
-  const reference = sample.parse.references.find((item) => item.id === heroCheck.referenceId);
+  const caught = planted.length > 0 && planted.every((outcome) => outcome.caught);
 
   return (
     <main id="main-content" className="flex-1">
@@ -44,24 +32,24 @@ export default function Home() {
               <Link href="/check" className={cn(buttonVariants({ size: "lg" }), "rounded-sm max-sm:h-10 max-sm:px-4 max-sm:text-sm")}>
                 Check my citations
               </Link>
-              <Link
-                href={`/check?sample=${sample.id}&report=1`}
-                className={cn(buttonVariants({ size: "lg", variant: "outline" }), "rounded-sm max-sm:h-10 max-sm:px-4 max-sm:text-sm")}
-              >
-                {demoLabel}
-              </Link>
+              {demo && (
+                <Link
+                  href={`/check?sample=${demo.id}&report=1`}
+                  className={cn(buttonVariants({ size: "lg", variant: "outline" }), "rounded-sm max-sm:h-10 max-sm:px-4 max-sm:text-sm")}
+                >
+                  {caught ? `See it catch ${planted.length} planted errors` : "See a sample report"}
+                </Link>
+              )}
             </div>
             <MeasuredLine />
           </div>
 
-          <div className="space-y-2">
-            <h2 className="sr-only">Example result</h2>
-            <div className="flex flex-wrap items-center gap-2">
-              <Chip tone="sample">{pickerLabel(sample)}</Chip>
-              <span className="text-xs text-muted-foreground">Card from a sample report</span>
+          {caseFile && (
+            <div className="min-w-0">
+              <h2 className="sr-only">One result, step by step</h2>
+              <CaseFile data={caseFile} />
             </div>
-            <SampleCard check={heroCheck} claim={claim} citation={citation} reference={reference} />
-          </div>
+          )}
         </div>
       </section>
 

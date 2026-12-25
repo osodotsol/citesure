@@ -15,13 +15,12 @@ test("landing shows the headline, actions and a labelled sample card", async ({ 
   await expect(page.getByTestId("subhead")).toHaveText(
     "Paste a draft. For each citation, see whether the paper is real, cited correctly, and says what you claim, with the evidence.",
   );
-  await expect(page.getByText(/^(Sample \(|Demo draft \()/u).first()).toBeVisible();
   for (const question of ["Is the paper real?", "Is it cited correctly?", "Does the source back your claim?"]) {
     await expect(page.getByRole("term").filter({ hasText: question }).first()).toBeVisible();
   }
   await expect(
     page.getByText(
-      "We check the abstract or open-access snippets, not paywalled full text. We judge whether the text supports your sentence, not whether you are honest.",
+      "We read the abstract, not the full paper. We judge whether that text supports your sentence, not whether you are honest.",
     ),
   ).toBeVisible();
 });
@@ -41,35 +40,33 @@ test("the subhead takes at most two lines at 1280 px", async ({ page }) => {
   expect(Math.round(lines)).toBeLessThanOrEqual(2);
 });
 
-for (const [width, height] of [[1280, 720], [390, 844]]) {
-  test(`the sample card fits above the fold at ${width}x${height}`, async ({ page }) => {
-    await page.setViewportSize({ width, height });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    const card = page.getByTestId("sample-card");
-    const box = (await card.boundingBox())!;
-    expect(box.x).toBeGreaterThanOrEqual(0);
-    expect(box.x + box.width).toBeLessThanOrEqual(width);
-    expect(box.y + box.height).toBeLessThanOrEqual(height);
-    for (const text of ["Demo draft (planted errors)", "Card from a sample report", "Your sentence", "The available text contradicts the claim.", "Record found", "View record"]) {
-      await expect(page.getByText(text, { exact: true })).toBeInViewport({ ratio: 1 });
-    }
-  });
-}
-
-test("reference details are closed at first and open from the keyboard", async ({ page }) => {
+test("the headline is large and heavy on a wide screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto("/");
-  const card = page.getByTestId("sample-card");
-  await expect(card.getByText("Reference as written")).toBeHidden();
-  await expect(card.getByText("Authors:")).toBeHidden();
-  const toggle = card.locator("summary", { hasText: "Show reference details" });
-  await toggle.focus();
-  await page.keyboard.press("Enter");
-  await expect(card.getByText("Reference as written")).toBeVisible();
-  await expect(card.getByText("Title:")).toBeVisible();
-  await expect(card.getByText("Authors:")).toBeVisible();
-  await page.keyboard.press("Space");
-  await expect(card.getByText("Authors:")).toBeHidden();
+  const style = await page.getByRole("heading", { level: 1 }).evaluate((heading) => {
+    const { fontSize, fontWeight, fontFamily } = getComputedStyle(heading);
+    return { size: parseFloat(fontSize), weight: Number(fontWeight), fontFamily };
+  });
+  expect(style.size).toBe(84);
+  expect(style.weight).toBeGreaterThanOrEqual(700);
+  expect(style.fontFamily).toMatch(/Source Serif/u);
+});
+
+test("the landing page has corners of at most 6px, no shadows, and one pill: the verdict", async ({ page }) => {
+  await page.goto("/");
+  const found = await page.locator("main").evaluate((main) =>
+    [...main.querySelectorAll("*")].flatMap((element) => {
+      const { borderTopLeftRadius, boxShadow } = getComputedStyle(element);
+      const rounded = parseFloat(borderTopLeftRadius) > 6;
+      return rounded || boxShadow !== "none" ? [element.textContent?.trim()] : [];
+    }),
+  );
+  expect(found).toEqual(["Needs attention"]);
+});
+
+test("the landing copy has no em dash and claims no snippets", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.locator("main").innerText()).not.toMatch(/—|snippet/iu);
 });
 
 for (const [width, height] of [[1280, 720], [390, 844]]) {
@@ -88,7 +85,7 @@ for (const [width, height] of [[1280, 720], [390, 844]]) {
       expect(line.y).toBeGreaterThanOrEqual(buttons.y + buttons.height);
       expect(line.y - buttons.y - buttons.height).toBeLessThan(40);
     }
-    await expect(page.getByText(/^We check the abstract or open-access snippets/u)).not.toBeInViewport();
+    await expect(page.getByText(/^We read the abstract, not the full paper/u)).not.toBeInViewport();
     await expect(page.getByRole("heading", { name: "What we check" })).not.toBeInViewport();
     await expect(page.getByText("What we measured")).toHaveCount(0);
   });
